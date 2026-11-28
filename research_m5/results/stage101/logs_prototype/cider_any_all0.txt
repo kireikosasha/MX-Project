@@ -1,0 +1,57 @@
+layer all | every symbol a transition (level 0), but 0 said freely
+    parts 2, (2,), number: price 3 + 0, 139 beginnings, 30k clauses, 0 wrong (0 s)
+    parts 2, (2,), table: price 0 + 0, 139 beginnings, 29k clauses, 0 wrong (0 s)
+  kept nothing kept (price 0): apple: nothing | wasp: nothing | crank: nothing | bottle: nothing | shown: '0'
+    parts 2, (2,), table: no machine (1 s)
+    parts 3, (2,), number: no machine (1 s)
+    parts 3, (2,), table: no machine (13 s)
+    parts 2, (2,), compared, number: no machine (14 s)
+    parts 2, (2,), compared, table: no machine (15 s)
+    parts 3, (3, 2), number: no machine (15 s)
+    parts 3, (3, 2), table: no machine (25 s)
+    parts 4, (3, 2), number: no machine (25 s)
+    parts 4, (3, 2), table: out of time, at least 0 + 0 (41 s)
+    parts 3, (2,), compared, number: no machine (41 s)
+    parts 3, (2,), compared, table: out of time, at least 0 + 0 (56 s)
+    parts 3, (3, 2), compared, number: no machine (56 s)
+    parts 3, (3, 2), compared, table: out of time, at least 0 + 0 (72 s)
+    parts 3, (2,), steps by k, number: price 39 (or less) + 2, 221 beginnings, 1911k clauses, 0 wrong (88 s)
+    parts 3, (2,), steps by k, table: out of time, at least 0 + 2 (105 s)
+    parts 2, (2,), number: none cheaper than 9 (106 s)
+    parts 3, (2,), whole of the first kind, number: none cheaper than 41 (124 s)
+    parts 3, (2,), whole of the first kind, table: none cheaper than 41 (140 s)
+    parts 3, (3, 2), whole of the first kind, number: none cheaper than 41 (157 s)
+    parts 2, (2,), number: none cheaper than 15 (157 s)
+    parts 2, (2,), number: none cheaper than 21 (157 s)
+    parts 2, (2,), number: none cheaper than 27 (158 s)
+    parts 2, (2,), number: none cheaper than 33 (158 s)
+    parts 2, (2,), number: none cheaper than 39 (158 s)
+    parts 2, (2,), number: none cheaper than 41 (158 s)
+    parts 3, (3, 2), whole of the first kind, table: none cheaper than 41 (176 s)
+    parts 2, (2,), whole, number: none cheaper than 41 (186 s)
+  asked 1 (plain): answered wrongly; kept 3 counts (abc) (price 41): apple: a+1 | wasp: if a>0 and b>0: a-1 | crank: if a>0: a-1, b+1 | bottle: if b>0 and b>=2 and b>=3: b-2, c+1 | shown: '{c}'
+    parts 3, (2,), steps by k, number: price 26 + 2, 223 beginnings, 1915k clauses, 0 wrong (212 s)
+    parts 4, (3, 2), table: none cheaper than 28 (215 s)
+    parts 3, (2,), compared, table: none cheaper than 28 (222 s)
+    parts 3, (3, 2), compared, table: none cheaper than 28 (225 s)
+    parts 3, (2,), steps by k, table: out of time, at least 0 + 2 (255 s)
+    parts 2, (2,), whole, table: none cheaper than 28 (266 s)
+  asked 2 (1 rival): answered wrongly; kept 3 counts (abc) (price 28): apple: a+1 | wasp: if a>0: a-1 | crank: if a>0: a-1, b+1 | bottle: if b>=2: b-2, c+1 | shown: '{c}'
+  asked 3 (plain): answered rightly
+  asked 4 (again): answered rightly
+  asked 5 (plain): answered rightly
+  asked 6 (again): answered rightly
+  asked 7 (alive): answered rightly
+  asked 8 (pumped): answered rightly
+  asked 9 (plain): answered rightly
+  asked 10 (again): answered rightly
+  asked 11 (plain): answered rightly
+  asked 12 (again): answered rightly
+  asked 13 (alive): answered rightly
+  asked 14 (pumped): answered rightly
+  asked 15 (plain): answered rightly
+  asked 16 (again): answered rightly
+3 counts (abc) (price 28): apple: a+1 | wasp: if a>0: a-1 | crank: if a>0: a-1, b+1 | bottle: if b>=2: b-2, c+1 | shown: '{c}'; asked 16; 274 s
+20 100.0 %
+100 100.0 %
+500 100.0 %

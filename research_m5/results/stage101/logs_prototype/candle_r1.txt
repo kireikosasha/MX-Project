@@ -1,0 +1,30 @@
+layer parts 3, (2,), whole of the first kind, number | every symbol a transition (level 1), but 0 said freely
+    parts 3, (2,), whole of the first kind, number: none cheaper than 9 (0 s)
+    parts 3, (2,), whole of the first kind, number: price 6 + 3, 139 beginnings, 100k clauses, 0 wrong (0 s)
+  kept 1 count (a) (price 9): wick: empty a | heat: nothing | dip: nothing | pack: nothing | shown: '{-a}'
+    parts 3, (2,), whole of the first kind, number: none cheaper than 15 (1 s)
+    parts 3, (2,), whole of the first kind, number: none cheaper than 21 (1 s)
+    parts 3, (2,), whole of the first kind, number: none cheaper than 27 (4 s)
+    parts 3, (2,), whole of the first kind, number: price 26 (or less) + 3, 186 beginnings, 1446k clauses, 0 wrong (19 s)
+  asked 1 (plain): answered wrongly; kept 3 counts (abc), switch x of 2 (price 29): wick: a+1, x on | heat: nothing | dip: if x=0: pour a into b, x=0 | pack: if b>0: b-1, c+1 | shown: '{c}'
+    parts 3, (2,), whole of the first kind, number: price 27 + 3, 203 beginnings, 3137k clauses, 0 wrong (56 s)
+  asked 2 (1 rival): answered wrongly; kept 3 counts (abc), switch x of 2 (price 30): wick: a+1 | heat: x=1 | dip: if x=1: pour a into b, x=0 | pack: if b>0: b-1, c+1 | shown: '{c}'
+  asked 3 (1 rival): answered rightly
+  asked 4 (plain): answered rightly
+  asked 5 (again): answered rightly
+  asked 6 (plain): answered rightly
+  asked 7 (again): answered rightly
+  asked 8 (alive): answered rightly
+  asked 9 (pumped): answered rightly
+  asked 10 (plain): answered rightly
+  asked 11 (again): answered rightly
+  asked 12 (plain): answered rightly
+  asked 13 (again): answered rightly
+  asked 14 (alive): answered rightly
+  asked 15 (pumped): answered rightly
+  asked 16 (plain): answered rightly
+  asked 17 (again): answered rightly
+3 counts (abc), switch x of 2 (price 30): wick: a+1 | heat: x=1 | dip: if x=1: pour a into b, x=0 | pack: if b>0: b-1, c+1 | shown: '{c}'; asked 17; 137 s
+20 100.0 %
+100 100.0 %
+500 100.0 %

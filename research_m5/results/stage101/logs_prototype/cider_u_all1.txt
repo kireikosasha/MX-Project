@@ -1,0 +1,25 @@
+layer all | every symbol a transition (level 1), but 0 said freely
+    parts 2, (2,), number: price 3 + 0, 139 beginnings, 30k clauses, 0 wrong (0 s)
+    parts 3, (2,), number: none cheaper than 3 (0 s)
+    parts 2, (2,), compared, number: none cheaper than 3 (0 s)
+    parts 3, (3, 2), number: none cheaper than 3 (0 s)
+    parts 4, (3, 2), number: none cheaper than 3 (1 s)
+    parts 3, (2,), compared, number: none cheaper than 3 (1 s)
+    parts 3, (3, 2), compared, number: none cheaper than 3 (1 s)
+    parts 3, (2,), steps by k, number: none cheaper than 3 (1 s)
+  kept 1 count (a) (price 3): apple: nothing | wasp: nothing | crank: nothing | bottle: nothing | shown: '{-a}'
+    parts 2, (2,), number: none cheaper than 9 (1 s)
+    parts 3, (2,), number: price 36 + 0, 221 beginnings, 207k clauses, 0 wrong (11 s)
+    parts 2, (2,), compared, number: none cheaper than 36 (12 s)
+    parts 3, (3, 2), number: price 30 + 0, 221 beginnings, 215k clauses, 0 wrong (23 s)
+    parts 4, (3, 2), number: none cheaper than 30 (25 s)
+    parts 3, (2,), whole of the first kind, number: none cheaper than 30 (55 s)
+  asked 1 (plain): answered wrongly; kept 2 counts (ab), switch x of 3 (price 30): apple: if x=1: a+1, x=1 | wasp: if x=0: x=2 | crank: x on | bottle: if a>0 and x=2: b+1, x=1 | shown: '{b}'
+    parts 3, (2,), compared, number: price 39 + 0, 222 beginnings, 314k clauses, 0 wrong (59 s)
+    parts 3, (3, 2), compared, number: price 34 (or less) + 0, 222 beginnings, 323k clauses, 0 wrong (74 s)
+    parts 3, (2,), steps by k, number: price 31 (or less) + 2, 222 beginnings, 1913k clauses, 0 wrong (91 s)
+  asked 2 (1 rival): answered wrongly; kept 3 counts (abc), switch x of 2 (price 33): apple: if a>=2: a-2, b+1 | wasp: nothing | crank: if a<2: a+1, x on | bottle: if b>0 and x=1: c+1, x=0 | shown: '{c}'
+  asked 3 (3 rivals): answered rightly
+    parts 3, (3, 2), compared, number: price 36 (or less) + 0, 251 beginnings, 354k clauses, 0 wrong (154 s)
+  asked 4 (1 rival): answered wrongly; kept 2 counts (ab), switches x of 3, y of 2 (price 36): apple: if x=1 and y=0: a+1, x on, y=0 | wasp: nothing | crank: x on, y on | bottle: if a>0 and x=0: b+1, x=1 | shown: '{b}'
+    parts 3, (3, 2), whole of the first kind, number: out of time, at least 0 + 3 (215 s)

@@ -1,0 +1,51 @@
+layer all | every symbol a transition (level 2), but 0 said freely
+    parts 2, (2,), number: price 20 + 0, 139 beginnings, 36k clauses, 0 wrong (0 s)
+    parts 3, (2,), number: price 19 + 0, 139 beginnings, 49k clauses, 0 wrong (0 s)
+    parts 2, (2,), compared, number: none cheaper than 19 (1 s)
+    parts 3, (3, 2), number: none cheaper than 19 (1 s)
+    parts 4, (3, 2), number: none cheaper than 19 (1 s)
+    parts 3, (2,), compared, number: none cheaper than 19 (1 s)
+    parts 3, (3, 2), compared, number: none cheaper than 19 (1 s)
+    parts 3, (2,), steps by k, number: none cheaper than 19 (2 s)
+    parts 3, (2,), whole of the first kind, number: none cheaper than 19 (2 s)
+    parts 3, (3, 2), whole of the first kind, number: none cheaper than 19 (3 s)
+    parts 2, (2,), whole, number: none cheaper than 19 (3 s)
+  kept 3 counts (abc) (price 19): spawn: a+1 | mist: b+1 | fan: nothing | pick: if a>0 and b>0: c+1 | shown: '{c}'
+    parts 3, (2,), number: none cheaper than 25 (3 s)
+    parts 2, (2,), compared, number: no machine (4 s)
+    parts 3, (3, 2), number: price 30 + 0, 221 beginnings, 231k clauses, 0 wrong (14 s)
+    parts 4, (3, 2), number: none cheaper than 30 (16 s)
+    parts 3, (2,), whole of the first kind, number: none cheaper than 30 (38 s)
+  asked 1 (plain): answered wrongly; kept 2 counts (ab), switches x of 2, y of 2 (price 30): spawn: a+1 | mist: y=1 | fan: if x=1: x=1, y=0 | pick: if a>0 and y=1: a-1, b+1, x on, y=1 | shown: '{b}'
+    parts 3, (2,), compared, number: price 44 (or less) + 0, 269 beginnings, 431k clauses, 0 wrong (60 s)
+    parts 3, (3, 2), compared, number: out of time, at least 19 + 0 (76 s)
+  asked 2 (plain): answered wrongly; kept 3 counts (abc), switch x of 2 (price 44): spawn: a+1, x=0 | mist: if b>0 and c>0 and x=1: b-1, x=1; else b+1, x=1 | fan: if b>0 and x=1: b-1, x=1 | pick: if a>0 and b>0: c+1, x on | shown: '{c}'
+    parts 3, (2,), compared, number: none cheaper than 50 (116 s)
+    parts 3, (2,), steps by k, number: out of time, at least 17 + 2 (134 s)
+    parts 2, (2,), whole, number: no machine (148 s)
+    parts 2, (2,), number: none cheaper than 26 (149 s)
+    parts 3, (2,), number: none cheaper than 31 (150 s)
+    parts 3, (3, 2), compared, number: price 49 (or less) + 0, 290 beginnings, 486k clauses, 0 wrong (180 s)
+  asked 3 (1 rival): answered wrongly; kept 3 counts (abc), switches x of 2, y of 2 (price 49): spawn: a+1 | mist: if y=0: b+1, y on; else if b>0 and x=1: b-1, x=1 | fan: if b>0 and c>0: b-1, x=0, y=0 | pick: if a>0 and b>0: a-1, c+1, x=1, y=0 | shown: '{c}'
+    parts 3, (3, 2), compared, number: price 53 (or less) + 0, 295 beginnings, 503k clauses, 0 wrong (271 s)
+  asked 4 (1 rival): answered wrongly; kept 3 counts (abc), switches x of 2, y of 2 (price 53): spawn: if a>0 and b>0 and y=0: b+1, x on, y on; else if y=0: a+1, x=0, y=0 | mist: if x=0: b+1, x=0 | fan: if b>0: b-1, y=0 | pick: if a>0 and b>0: a-1, b-1, c+1, x on | shown: '{c}'
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+    parts 3, (3, 2), whole of the first kind, number: out of time, at least 16 + 3 (329 s)
+    parts 3, (3, 2), compared, number: out of time, at least 19 + 0 (449 s)
+    parts 3, (2,), steps by k, number: out of time, at least 17 + 2 (479 s)
+    parts 2, (2,), number: none cheaper than 32 (480 s)
+    parts 3, (3, 2), number: none cheaper than 36 (489 s)
+    parts 4, (3, 2), number: out of time, at least 30 + 0 (504 s)
+terminate called after throwing an instance of 'std::bad_alloc'
+  what():  std::bad_alloc
+    parts 3, (2,), whole of the first kind, number: out of time, at least 27 + 3 (520 s)
+    parts 3, (2,), number: none cheaper than 37 (521 s)
+    parts 2, (2,), number: none cheaper than 38 (522 s)
+    parts 3, (3, 2), number: out of time, at least 36 + 0 (537 s)
+    parts 3, (2,), number: none cheaper than 43 (539 s)
+    parts 2, (2,), number: none cheaper than 44 (539 s)
+    parts 3, (2,), number: none cheaper than 49 (541 s)
+    parts 2, (2,), number: none cheaper than 50 (542 s)
+    parts 3, (2,), number: none cheaper than 55 (544 s)
+    parts 2, (2,), number: none cheaper than 56 (545 s)

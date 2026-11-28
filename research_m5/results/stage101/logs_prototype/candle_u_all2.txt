@@ -1,0 +1,31 @@
+layer all | every symbol a transition (level 2), but 0 said freely
+    parts 2, (2,), number: price 3 + 0, 139 beginnings, 36k clauses, 0 wrong (0 s)
+    parts 3, (2,), number: none cheaper than 3 (0 s)
+    parts 2, (2,), compared, number: none cheaper than 3 (0 s)
+    parts 3, (3, 2), number: none cheaper than 3 (0 s)
+    parts 4, (3, 2), number: none cheaper than 3 (1 s)
+    parts 3, (2,), compared, number: none cheaper than 3 (1 s)
+    parts 3, (3, 2), compared, number: none cheaper than 3 (1 s)
+    parts 3, (2,), steps by k, number: none cheaper than 3 (1 s)
+  kept 1 count (a) (price 3): wick: nothing | heat: nothing | dip: nothing | pack: nothing | shown: '{-a}'
+    parts 2, (2,), number: none cheaper than 9 (2 s)
+    parts 3, (2,), number: price 29 + 0, 202 beginnings, 155k clauses, 0 wrong (7 s)
+    parts 2, (2,), compared, number: none cheaper than 29 (7 s)
+    parts 3, (3, 2), number: none cheaper than 29 (17 s)
+    parts 4, (3, 2), number: none cheaper than 29 (25 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 0 + 3 (52 s)
+  asked 1 (plain): answered wrongly; kept 3 counts (abc), switch x of 2 (price 29): wick: a+1 | heat: x=1 | dip: if x=1: b+1, x=0 | pack: if a>0 and b>0: b-1, c+1, x=1 | shown: '{c}'
+  asked 2 (1 rival): answered rightly
+    parts 3, (2,), compared, number: price 32 + 0, 218 beginnings, 305k clauses, 0 wrong (66 s)
+    parts 3, (3, 2), compared, number: none cheaper than 32 (74 s)
+    parts 3, (2,), steps by k, number: out of time, at least 1 + 2 (91 s)
+    parts 2, (2,), number: none cheaper than 15 (91 s)
+    parts 2, (2,), number: none cheaper than 21 (91 s)
+    parts 2, (2,), number: none cheaper than 27 (92 s)
+  asked 3 (1 rival): answered wrongly; kept 3 counts (abc), switch x of 2 (price 32): wick: a+1 | heat: x=1 | dip: if a>0 and x=1: b+1, x=0 | pack: if b>0: b-1, c+1, x=1 | shown: '{c}'
+  asked 4 (1 rival): answered rightly
+  asked 5 (1 rival): answered rightly
+    parts 3, (2,), steps by k, number: out of time, at least 1 + 2 (138 s)
+    parts 3, (3, 2), whole of the first kind, number: price 30 (or less) + 3, 279 beginnings, 6792k clauses, 0 wrong (168 s)
+  asked 6 (plain): answered wrongly; kept 3 counts (abc), switches x of 2, y of 2 (price 33): wick: a+1 | heat: x=1 | dip: if x=1: pour a into b, x on | pack: if b>0: b-1, c+1 | shown: '{c}'
+  asked 7 (plain): answered rightly
