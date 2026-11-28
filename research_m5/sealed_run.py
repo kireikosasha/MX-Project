@@ -49,10 +49,21 @@ def one(path, out, a):
                 if a.lists:  # (stage 97: the machine of parts said as lists of commands, lists.py)
                     import lists
                     family = lists.LISTS
-                g, g_asked, _ = guarded.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
-                                              t0 + a.minutes * 60 * a.guarded, H, cap=a.cap, family=family)
+                n, n_asked, said = None, 0, ""
+                if a.nets:  # (stage 101: first the machine as a net of transitions, level by level, nets.py)
+                    import nets
+                    n, n_asked, _, level = nets.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
+                                                      t0 + a.minutes * 60 * a.guarded, H, cap=a.cap)
+                    spent += n_asked
+                    said = (f"nets.py {n_asked} ({'nothing' if n is None else ('sure' if n.sure else 'found') + f', level {level}'}, "
+                            f"{time.time() - t0:.0f} s), ")
+                g, g_asked = (n, 0) if n is not None and n.sure else \
+                    guarded.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
+                                  t0 + a.minutes * 60 * a.guarded, H, cap=a.cap, family=family)[:2]
                 spent += g_asked
-                print(f"{os.path.basename(os.path.dirname(path))}: parts.py asked {spent - g_asked}, guarded.py "
+                if n is not None and not n.sure and (g is None or not g.sure) and not guarded.wrong(n, H):
+                    g = n  # (neither sure: the net answered rightly what lists.py went on to ask)
+                print(f"{os.path.basename(os.path.dirname(path))}: parts.py asked {spent - g_asked - n_asked}, {said}guarded.py "
                       f"{g_asked} ({'sure' if g is not None and g.sure else 'found' if g is not None else 'nothing'}, "
                       f"{time.time() - t0:.0f} s)", file=sys.stderr, flush=True)
                 for sp in getattr(H, "spaces", {}).values():
@@ -176,6 +187,7 @@ def main():
     ap.add_argument("--share", type=int, default=0, help="with --guarded: so many questions parts.py leaves to guarded.py "
                     "(besides --keep-asks): one learner does not spend the questions of the next")
     ap.add_argument("--lists", action="store_true", help="with --guarded: the machine of parts is said as lists of guarded commands (lists.py), not as one table")
+    ap.add_argument("--nets", action="store_true", help="with --guarded: first the machine is looked for as a net of transitions (nets.py), level by level; lists.py or the table goes on with the time left")
     ap.add_argument("--cap", type=int, default=0, help="with --guarded: it gives up when the cheapest machine costs more")
     ap.add_argument("--sum", action="store_true", help="with --watch, when every answer is a whole number that never goes down in the stories heard (a count): the machine is looked for that answers what each symbol adds to the number shown (the answer of the last move, as with --mealy), and the number is told as the sum")
     ap.add_argument("--pairs", action="store_true", help="with --watch: stories are asked through the pairs of moves of the kept machine that no story has made, and a machine is sure only when none is left")
