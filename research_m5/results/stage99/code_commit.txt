@@ -8,3 +8,15 @@ again). open_pipeline_asks.txt: what each learner asked (stderr of the run, sort
 Rope walk, orchid nursery and quarry had finished learning but not the final check when the container restarted, so
 they were run again from the start; their first stderr line stays in open_pipeline_asks.txt, the result is the second
 run. Three solver children of guarded.py (groups 0 and 3) died of std::bad_alloc; the learners went on.
+
+blind_results.txt: the blind pool 99 (sealed/stage99_families, committed in b82f702 before any run), one run of the code
+1004ef4 with the flags above (stage 93 and --cap 60 --lists, no --share), as named in README (77be072). Four groups of
+three rules on four cores, nothing else on the machine; no process was killed for memory (one solver child of guarded.py
+in the group of 04, 08, 12 died of std::bad_alloc, the learner went on). blind_results_asks.txt: what each learner asked
+(stderr of that run, group by group).
+blind_results_code_edcb7ff.txt: the same pool, groups and flags of stage 93 with --cap 60 (no --lists), the code edcb7ff
+(stage 96), run after it.
+blind_results_code_81f6969.txt: the same pool, groups and flags with --lists, the code 81f6969 (stage 98), run after
+that, for information only (seven solver children died of std::bad_alloc in the groups of 01, 05, 09 and of 04, 08, 12;
+the learners went on).
+blind_strict.txt: worlds/strict.py on the machines kept by each of the three runs.
