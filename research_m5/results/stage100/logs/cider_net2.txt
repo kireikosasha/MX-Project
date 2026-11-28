@@ -1,0 +1,9 @@
+layer parts 3, (2,), steps by k, number | every symbol a transition (level 2), but 0 said freely
+    parts 3, (2,), steps by k, number: price 6 + 2, 139 beginnings, 284k clauses, 0 wrong (1 s)
+  kept 1 count (a) (price 8): apple: nothing | wasp: nothing | crank: nothing | bottle: nothing | shown: '{-a}'
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (21 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (51 s)
+    parts 3, (2,), steps by k, number: price 29 (or less) + 2, 221 beginnings, 1991k clauses, 0 wrong (111 s)
+  asked 1 (plain): answered wrongly; kept 2 counts (ab), switch x of 2 (price 31): apple: if b>0: nothing; else a+1 | wasp: nothing | crank: if a>=3: a-1, x on; else if b>0: a+3 | bottle: if x=1: b+1, x on | shown: '{b}'
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (264 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (384 s)

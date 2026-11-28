@@ -1,0 +1,52 @@
+33 machines of lists.py (taken, or built by hand): Counter({'98': 8, '93': 8, '99': 7, '95': 5, '97': 5})
+57 different lists among 127 symbols; the commonest:
+   34 (in 25 rules)  always -> A+1
+   14 (in 12 rules)  A>0 -> A-1
+    9 (in  7 rules)  A>0 -> A-1, B+1
+    7 (in  7 rules)  always -> X:on
+    3 (in  3 rules)  A>0 -> A-1, B~-1
+    3 (in  3 rules)  A>0 -> A-1, B~+1
+    3 (in  3 rules)  always -> X:1
+    2 (in  1 rules)  A>0 -> A-1, B+1 ; always -> C+1
+    2 (in  2 rules)  always -> empty A
+    2 (in  2 rules)  A>0 & X=0 -> A-1 ; B>0 & X=1 -> B-1
+    2 (in  2 rules)  always -> X:0
+    1 (in  1 rules)  A>0 -> A-1 ; B>0 -> B-1, C+1
+    1 (in  1 rules)  A<B & C>0 -> A+1, C-1
+    1 (in  1 rules)  A>0 & X=0 -> A-1, X:1
+lists met once: 46
+93 01-climbing-gym        symbols 5, lists not met in other pools 3: ['A>0 & X=0 -> A-1, X:1', 'X=1 -> A+1, X:0', 'X=1 -> A+1, X:on']
+93 02-seed-bank           symbols 4, lists not met in other pools 0: []
+93 04-car-rental-desk     symbols 4, lists not met in other pools 2: ['A>0 -> A-1 ; B>0 -> B-1 ; always -> C+1', 'A>0 -> A-1 ; always -> B+1']
+93 06-orchid-nursery      symbols 4, lists not met in other pools 3: ['A~<0 -> nothing ; always -> A~-1', 'A>0 & B~>0 -> A-1 ; B~>0 -> nothing ; always -> B~+1', 'A~>0 -> nothing ; B>0 -> B-1']
+93 07-film-festival       symbols 4, lists not met in other pools 3: ['always -> X:2', 'X=2 -> A~-1 ; X=1 -> A~+1', 'X=1 -> A~-1 ; X=2 -> A~+1']
+93 08-space-station       symbols 4, lists not met in other pools 1: ['A>0 & B>0 -> A-1']
+93 09-fish-hatchery       symbols 4, lists not met in other pools 0: []
+93 10-call-center         symbols 5, lists not met in other pools 2: ['always -> pour A B~-', 'always -> pour A B~']
+95 01-ambulance-depot     symbols 3, lists not met in other pools 3: ['A>0 -> A-1, B+1 ; always -> C+1', 'A>0 -> A-1 ; B>0 -> B-1, C+1', 'A>0 -> A-1, B+1 ; always -> C+1']
+95 03-paper-mill          symbols 4, lists not met in other pools 0: []
+95 06-polling-station     symbols 4, lists not met in other pools 0: []
+95 07-horse-stable        symbols 4, lists not met in other pools 3: ['always -> A+1, B~+1', 'always -> A+1, B~-1', 'A>0 & B~<0 -> A-1, B~+1 ; A>0 -> A-1, B~-1']
+95 10-sushi-conveyor      symbols 4, lists not met in other pools 1: ['A>0 & X=1 -> A-1 ; B>0 -> B-1 ; A>0 -> A-1']
+97 01-rope-walk           symbols 4, lists not met in other pools 1: ['X=0 -> pour A B~ ; always -> pour A B~-']
+97 03-cannery             symbols 3, lists not met in other pools 0: []
+97 05-signal-box          symbols 4, lists not met in other pools 1: ['A>0 & X=1 -> A-1 ; B>0 & X=0 -> B-1']
+97 08-falconry            symbols 4, lists not met in other pools 1: ['A>0 -> B+1']
+97 10-fencing-club        symbols 4, lists not met in other pools 2: ['X=1 -> A~-1 ; always -> A~+1', 'X=1 -> A~+1 ; always -> A~-1']
+98 01-bell-foundry        symbols 4, lists not met in other pools 1: ['A<B & C>0 -> A+1, C-1']
+98 02-chocolate-factory   symbols 3, lists not met in other pools 2: ['A<k -> A+1', 'A<k & A>0 -> B~-k ; always -> B~+k']
+98 06-coin-mint           symbols 3, lists not met in other pools 2: ['always -> A~+1', 'A~=0 -> nothing ; X=0 -> A~-1, B~+1 ; always -> A~-1, B~-1']
+98 07-sheep-farm          symbols 4, lists not met in other pools 2: ['X=0 -> A+1 ; always -> B+1', 'X=1 -> pour A B']
+98 08-escape-room         symbols 4, lists not met in other pools 1: ['A>0 & X=0 -> A-1, B+1']
+98 10-rowing-club         symbols 4, lists not met in other pools 2: ['A>=k -> A-k', 'A>0 & B>=k -> A-1, B-k']
+98 11-silk-farm           symbols 4, lists not met in other pools 1: ['A>0 & B>0 -> A-1, B-1, C+1']
+98 12-jewelry-workshop    symbols 3, lists not met in other pools 3: ['X=2 -> Y:1 ; always -> X:on', 'X=1 -> A+1, X:0, Y:0 ; always -> B+1', 'always -> X:0, Y:0']
+99 01-cider-press         symbols 4, lists not met in other pools 1: ['A>=k -> A-k, B+1']
+99 02-olive-mill          symbols 3, lists not met in other pools 0: []
+99 03-comic-shop          symbols 4, lists not met in other pools 1: ['A>0 -> A-1 ; B>0 -> B-1']
+99 05-mushroom-farm       symbols 4, lists not met in other pools 2: ['A<k -> A+1 ; B>0 -> B-1', 'A>0 & B>0 -> A-1, C+1']
+99 06-pawn-shop           symbols 4, lists not met in other pools 0: []
+99 11-candle-factory      symbols 4, lists not met in other pools 1: ['X=1 -> pour A B, X:on']
+99 12-kite-festival       symbols 3, lists not met in other pools 3: ['A~=0 -> B+1', 'A>0 -> A-1, B~+1 ; B~=0 -> A+1 ; C>0 -> C-1', 'A~<0 -> nothing ; B>0 -> B-1 ; A~=0 & C>0 -> A~-1, B+1, C-1 ; always -> A~-1, B+1']
+rules by the number of lists not met in other pools: {0: 7, 1: 11, 2: 8, 3: 7}
+{'93': [3, 0, 2, 3, 3, 1, 0, 2], '95': [3, 0, 0, 3, 1], '97': [1, 0, 1, 1, 2], '98': [1, 2, 2, 2, 1, 2, 1, 3], '99': [1, 0, 1, 2, 0, 1, 3]}

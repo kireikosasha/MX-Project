@@ -1,0 +1,26 @@
+the machine the sketch is of: 3 counts (abc) (price 2): spawn: a+1 | mist: if b<2: b+1; else if a>0: a-1 | fan: if b>0: b-1 | pick: if a>0 and b>0: a-1, c+1 | shown: '{c}'
+layer parts 3, (2,), steps by k, number | plain
+    parts 3, (2,), steps by k, number: price 18 + 2, 139 beginnings, 284k clauses, 0 wrong (3 s)
+  kept 2 counts (ab) (price 20): spawn: a+1 | mist: if a<2: a+2 | fan: nothing | pick: if a>=3: b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 21 + 2, 156 beginnings, 386k clauses, 0 wrong (19 s)
+  asked 1 (1 rival): answered wrongly; kept 2 counts (ab) (price 23): spawn: if a<2: a+2 | mist: a+1 | fan: nothing | pick: if a>=3 and b<4: b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 22 + 2, 158 beginnings, 391k clauses, 0 wrong (36 s)
+  asked 2 (1 rival): answered wrongly; kept 2 counts (ab) (price 24): spawn: if a<3: a+3 | mist: a+1 | fan: nothing | pick: if a>=3 and a>=4: a-3, b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (82 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (112 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (172 s)
+    parts 3, (2,), steps by k, number: price 31 (or less) + 2, 219 beginnings, 1142k clauses, 0 wrong (292 s)
+  asked 3 (plain): answered wrongly; kept 2 counts (ab), switch x of 2 (price 33): spawn: if x=1 and b>=2: nothing; else a+1 | mist: x=1 | fan: if b<3: x=0 | pick: if a>0 and x=1: a-1, b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (444 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (564 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (684 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (804 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (924 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (1045 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (1165 s)
+    parts 3, (2,), steps by k, number: price 82 (or less) + 2, 322 beginnings, 3711k clauses, 0 wrong (1260 s)
+  asked 4 (plain): answered wrongly; kept 3 counts (abc), switch x of 2 (price 84): spawn: if a>0 and c>=2 and c>=3: a+3, c-2; else if b>0 and a<4 and c<4: c+4; else if a<2: a+1; else if a>=4 and b<3: a-3 | mist: x=1 | fan: if c=0 and a>=2 and a<3: nothing; else if a>0 and a>=4 and b>=3: a-3; else if a=0 and c=0: nothing; else a+4, x=0 | pick: if a>0 and x=1: a-1, b+1 | shown: '{b}'
+NOT SURE: 3 counts (abc), switch x of 2 (price 84): spawn: if a>0 and c>=2 and c>=3: a+3, c-2; else if b>0 and a<4 and c<4: c+4; else if a<2: a+1; else if a>=4 and b<3: a-3 | mist: x=1 | fan: if c=0 and a>=2 and a<3: nothing; else if a>0 and a>=4 and b>=3: a-3; else if a=0 and c=0: nothing; else a+4, x=0 | pick: if a>0 and x=1: a-1, b+1 | shown: '{b}'; asked 4; the first machine that answers all heard after 3 s; 1260 s
+20 51.666666666666664 %
+100 12.0 %
+500 5.0 %

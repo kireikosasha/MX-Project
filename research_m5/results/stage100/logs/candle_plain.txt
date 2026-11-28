@@ -1,0 +1,19 @@
+layer parts 3, (2,), whole of the first kind, number | plain
+    parts 3, (2,), whole of the first kind, number: price 6 + 3, 139 beginnings, 130k clauses, 0 wrong (1 s)
+  kept 1 count (a) (price 9): wick: empty a | heat: nothing | dip: nothing | pack: nothing | shown: '{a}'
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (18 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (48 s)
+    parts 3, (2,), whole of the first kind, number: price 31 (or less) + 3, 193 beginnings, 2114k clauses, 0 wrong (108 s)
+  asked 1 (plain): answered wrongly; kept 1 count (b), 1 difference (a), switch x of 2 (price 34): wick: nothing | heat: if a>0: a-1 | dip: if x=1: a-1; else empty b | pack: if a=0: a+1, x=1; else if a<0: a+1, b+1 | shown: '{b}'
+    parts 3, (2,), whole of the first kind, number: price 30 (or less) + 3, 259 beginnings, 5582k clauses, 0 wrong (263 s)
+  asked 2 (plain): answered wrongly; kept 1 count (b), 1 difference (a), switch x of 2 (price 33): wick: nothing | heat: if x=1: a-1; else a+1, x on | dip: if b=0: empty b; else a-1 | pack: if a<0: a+1, b+1, x on | shown: '{b}'
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (427 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (547 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (667 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (787 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (907 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (1027 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (1148 s)
+    parts 3, (2,), whole of the first kind, number: out of time, at least 18 + 3 (1260 s)
+  asked 3 (plain): answered wrongly; kept None
+nothing found; asked 3; 1260 s

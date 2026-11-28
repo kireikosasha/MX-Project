@@ -1,0 +1,19 @@
+layer parts 3, (2,), steps by k, number | plain
+    parts 3, (2,), steps by k, number: price 6 + 2, 139 beginnings, 284k clauses, 0 wrong (1 s)
+  kept 1 count (a) (price 8): apple: nothing | wasp: nothing | crank: nothing | bottle: nothing | shown: '{-a}'
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (27 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (57 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (117 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (237 s)
+    parts 3, (2,), steps by k, number: price 29 (or less) + 2, 221 beginnings, 1991k clauses, 0 wrong (357 s)
+  asked 1 (plain): answered wrongly; kept 2 counts (ab), switch x of 2 (price 31): apple: nothing | wasp: nothing | crank: if a>=4: a-4, x on; else if x=0: a+1 | bottle: if x=1: b+1, x on; else if a>=2: a+2 | shown: '{b}'
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (511 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (631 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (751 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (871 s)
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (991 s)
+    parts 3, (2,), steps by k, number: price 76 (or less) + 2, 272 beginnings, 2715k clauses, 0 wrong (1111 s)
+  asked 2 (plain): answered wrongly; kept 2 counts (ab), switch x of 2 (price 78): apple: nothing | wasp: nothing | crank: if x=1 and a>=2 and a<3: a+3; else if x=0 and a<4: a+2, x on; else if x=0: nothing; else x on | bottle: if x=1 and a>=4 and b<2: a-1; else if a>=3 and b>=3 and b<4: b+1, x=1; else if a>0 and a<2 and b<2: a-1, b+1; else if a>0 and x=0 and a>=4: a-4, b+1, x=1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: out of time, at least 18 + 2 (1260 s)
+  asked 3 (plain): answered wrongly; kept None
+nothing found; asked 3; 1260 s

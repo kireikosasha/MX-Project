@@ -1,0 +1,26 @@
+layer parts 3, (2,), steps by k, number | every symbol a transition (level 0), but 0 said freely
+    parts 3, (2,), steps by k, number: price 6 + 2, 139 beginnings, 232k clauses, 0 wrong (1 s)
+  kept 1 count (a) (price 8): apple: nothing | wasp: nothing | crank: nothing | bottle: nothing | shown: '{-a}'
+    parts 3, (2,), steps by k, number: out of time, at least 24 + 2 (27 s)
+    parts 3, (2,), steps by k, number: price 33 (or less) + 2, 221 beginnings, 1911k clauses, 0 wrong (57 s)
+  asked 1 (plain): answered wrongly; kept 3 counts (abc) (price 35): apple: if a>=3: a-1, b+1 | wasp: a+1 | crank: if b>=3: a+1, b+1 | bottle: if a>=3 and b>=4: a-3, b-3, c+1 | shown: '{c}'
+    parts 3, (2,), steps by k, number: price 26 + 2, 223 beginnings, 1915k clauses, 0 wrong (81 s)
+  asked 2 (1 rival): answered wrongly; kept 3 counts (abc) (price 28): apple: a+1 | wasp: if a>0: a-1 | crank: if a>0: a-1, b+1 | bottle: if b>=2: b-2, c+1 | shown: '{c}'
+  asked 3 (plain): answered rightly
+  asked 4 (again): answered rightly
+  asked 5 (plain): answered rightly
+  asked 6 (again): answered rightly
+  asked 7 (alive): answered rightly
+  asked 8 (pumped): answered rightly
+  asked 9 (plain): answered rightly
+  asked 10 (again): answered rightly
+  asked 11 (plain): answered rightly
+  asked 12 (again): answered rightly
+  asked 13 (alive): answered rightly
+  asked 14 (pumped): answered rightly
+  asked 15 (plain): answered rightly
+  asked 16 (again): answered rightly
+3 counts (abc) (price 28): apple: a+1 | wasp: if a>0: a-1 | crank: if a>0: a-1, b+1 | bottle: if b>=2: b-2, c+1 | shown: '{c}'; asked 16; 91 s
+20 100.0 %
+100 100.0 %
+500 100.0 %

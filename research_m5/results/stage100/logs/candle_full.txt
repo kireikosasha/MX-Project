@@ -1,0 +1,23 @@
+layer parts 3, (2,), whole of the first kind, number | sketch (full): kinds ['count', 'count', 'count'], sizes [2], moves {'wick': [0], 'heat': [], 'dip': [0, 1], 'pack': [1, 2]}, reads {'wick': [], 'heat': [], 'dip': [3], 'pack': [1]}, sets {'wick': [], 'heat': [0], 'dip': [0], 'pack': []}, display reads []
+    parts 3, (2,), whole of the first kind, number: price 15 + 3, 139 beginnings, 130k clauses, 0 wrong (0 s)
+  kept 3 counts (abc), switch x of 2 (price 18): wick: empty a | heat: nothing | dip: nothing | pack: nothing | shown: '{-c}'
+    parts 3, (2,), whole of the first kind, number: price 27 + 3, 202 beginnings, 3178k clauses, 0 wrong (9 s)
+  asked 1 (plain): answered wrongly; kept 3 counts (abc), switch x of 2 (price 30): wick: a+1 | heat: x=1 | dip: if x=1: pour a into b, x on | pack: if b>0: b-1, c+1 | shown: '{c}'
+  asked 2 (plain): answered rightly
+  asked 3 (again): answered rightly
+  asked 4 (plain): answered rightly
+  asked 5 (again): answered rightly
+  asked 6 (alive): answered rightly
+  asked 7 (pumped): answered rightly
+  asked 8 (plain): answered rightly
+  asked 9 (again): answered rightly
+  asked 10 (plain): answered rightly
+  asked 11 (again): answered rightly
+  asked 12 (alive): answered rightly
+  asked 13 (pumped): answered rightly
+  asked 14 (plain): answered rightly
+  asked 15 (again): answered rightly
+3 counts (abc), switch x of 2 (price 30): wick: a+1 | heat: x=1 | dip: if x=1: pour a into b, x on | pack: if b>0: b-1, c+1 | shown: '{c}'; asked 15; the first machine that answers all heard after 0 s; 18 s
+20 100.0 %
+100 100.0 %
+500 100.0 %

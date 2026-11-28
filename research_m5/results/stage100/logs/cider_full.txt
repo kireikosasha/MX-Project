@@ -1,0 +1,23 @@
+layer parts 3, (2,), steps by k, number | sketch (full): kinds ['count', 'count', 'count'], sizes [1], moves {'apple': [0], 'wasp': [0], 'crank': [0, 1], 'bottle': [1, 2]}, reads {'apple': [], 'wasp': [0], 'crank': [0], 'bottle': [7]}, sets {'apple': [], 'wasp': [], 'crank': [], 'bottle': []}, display reads []
+    parts 3, (2,), steps by k, number: price 13 + 2, 139 beginnings, 284k clauses, 0 wrong (1 s)
+  kept 3 counts (abc) (price 15): apple: nothing | wasp: nothing | crank: nothing | bottle: if b>=2: nothing | shown: '{a}'
+    parts 3, (2,), steps by k, number: price 26 + 2, 176 beginnings, 675k clauses, 0 wrong (4 s)
+  asked 1 (plain): answered wrongly; kept 3 counts (abc) (price 28): apple: a+1 | wasp: if a>0: a-1 | crank: if a>0: a-1, b+1 | bottle: if b>=2: b-2, c+1 | shown: '{c}'
+  asked 2 (plain): answered rightly
+  asked 3 (again): answered rightly
+  asked 4 (plain): answered rightly
+  asked 5 (again): answered rightly
+  asked 6 (alive): answered rightly
+  asked 7 (pumped): answered rightly
+  asked 8 (plain): answered rightly
+  asked 9 (again): answered rightly
+  asked 10 (plain): answered rightly
+  asked 11 (again): answered rightly
+  asked 12 (alive): answered rightly
+  asked 13 (pumped): answered rightly
+  asked 14 (plain): answered rightly
+  asked 15 (again): answered rightly
+3 counts (abc) (price 28): apple: a+1 | wasp: if a>0: a-1 | crank: if a>0: a-1, b+1 | bottle: if b>=2: b-2, c+1 | shown: '{c}'; asked 15; the first machine that answers all heard after 1 s; 6 s
+20 100.0 %
+100 100.0 %
+500 100.0 %

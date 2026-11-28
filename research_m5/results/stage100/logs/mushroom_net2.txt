@@ -1,0 +1,19 @@
+layer parts 3, (2,), steps by k, number | every symbol a transition (level 2), but 0 said freely
+    parts 3, (2,), steps by k, number: price 18 + 2, 139 beginnings, 284k clauses, 0 wrong (3 s)
+  kept 2 counts (ab) (price 20): spawn: if a<2: a+2 | mist: a+1 | fan: nothing | pick: if a>=3: b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 19 + 2, 159 beginnings, 418k clauses, 0 wrong (9 s)
+  asked 1 (1 rival): answered wrongly; kept 2 counts (ab) (price 21): spawn: a+1 | mist: if a<3: a+3 | fan: nothing | pick: if a>=4: a-1, b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 22 + 2, 170 beginnings, 469k clauses, 0 wrong (20 s)
+  asked 2 (1 rival): answered wrongly; kept 2 counts (ab) (price 24): spawn: if a<3: a+3 | mist: a+1 | fan: nothing | pick: if a>=4 and b<3: a-4, b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 27 (or less) + 2, 191 beginnings, 619k clauses, 0 wrong (48 s)
+  asked 3 (1 rival): answered wrongly; kept 3 counts (abc) (price 29): spawn: if b<4: a+1, b+4 | mist: a+1 | fan: nothing | pick: if a>=2 and b>=3: a-2, b-2, c+1 | shown: '{c}'
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (109 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (169 s)
+    parts 3, (2,), steps by k, number: price 41 (or less) + 2, 285 beginnings, 2875k clauses, 0 wrong (289 s)
+  asked 4 (plain): answered wrongly; kept 3 counts (abc) (price 43): spawn: if c>=4: b+4; else if b<4: a+1, b+4 | mist: a+1 | fan: if b>0: b-1 | pick: if a>=2 and b>=4: a-2, b-2, c+1; else if b>=3: b+2 | shown: '{c}'
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (444 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (564 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (684 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (720 s)
+  asked 5 (plain): answered wrongly; kept None
+nothing found; asked 5; 720 s

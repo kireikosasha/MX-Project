@@ -1,0 +1,15 @@
+layer parts 3, (2,), steps by k, table | sketch (moves): kinds ['count', 'count', 'diff'], sizes [1], moves {'launch': [1], 'arrive': [1, 2], 'frost': [0], 'sun': [0]}, reads {'launch': [], 'arrive': [1, 4], 'frost': [5], 'sun': [0]}, sets {'launch': [], 'arrive': [], 'frost': [], 'sun': []}, display reads [2]
+    parts 3, (2,), steps by k, table: price 31 + 2, 139 beginnings, 283k clauses, 0 wrong (9 s)
+  kept 2 counts (ab), 1 difference (c) (price 33): launch: b+1 | arrive: if b>0: b+1, c+1 | frost: if a=0 and b<2: a+2 | sun: a+1 | shown: if c=0: 'even'; if a<2: 'slow'; else 'fast'
+    parts 3, (2,), steps by k, table: price 32 + 2, 140 beginnings, 285k clauses, 0 wrong (15 s)
+  asked 1 (1 rival): answered wrongly; kept 2 counts (ab), 1 difference (c) (price 34): launch: b+1 | arrive: if b>0: c+1 | frost: if a=0 and c=0 and a<4: a+4 | sun: a+1 | shown: if c<0: 'fast'; if c=0: 'even'; if a<4: 'slow'; else 'fast'
+    parts 3, (2,), steps by k, table: price 33 + 2, 144 beginnings, 296k clauses, 0 wrong (26 s)
+  asked 2 (1 rival): answered wrongly; kept 2 counts (ab), 1 difference (c) (price 35): launch: b+1 | arrive: if b=0: nothing; else if a>=3: c-1; else c+3 | frost: if a=0 and a<4: a+4 | sun: a+1 | shown: if c<0: 'fast'; if c=0: 'even'; else 'slow'
+    parts 3, (2,), steps by k, table: price 38 (or less) + 2, 176 beginnings, 481k clauses, 0 wrong (50 s)
+  asked 3 (1 rival): answered wrongly; kept 2 counts (ab), 1 difference (c) (price 40): launch: b+1 | arrive: if b>0 and a>=2 and a<4: c-4; else if b>0: b-1, c+2 | frost: if a>=3: a-1; else a+3 | sun: a+1 | shown: if c<0: 'fast'; if c=0: 'even'; else 'slow'
+    parts 3, (2,), steps by k, table: price 41 (or less) + 2, 206 beginnings, 684k clauses, 0 wrong (110 s)
+  asked 4 (1 rival): answered wrongly; kept 2 counts (ab), 1 difference (c) (price 43): launch: b+1 | arrive: if b>0 and a>=2 and a<4: b-1, c-1; else if b>0: b-1, c+1 | frost: if a>=3: a-1; else if a=0: a+3 | sun: a+1 | shown: if c<0: 'fast'; if c=0: 'even'; else 'slow'
+  asked 5 (1 rival): answered rightly
+  asked 6 (plain): answered rightly
+  asked 7 (again): answered rightly
+  asked 8 (plain): answered rightly

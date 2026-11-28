@@ -1,0 +1,14 @@
+layer all | every symbol a transition (level 1), but 0 said freely
+    parts 2, (2,), number: price 3 + 0, 139 beginnings, 48k clauses, 0 wrong (0 s)
+    parts 2, (2,), table: price 0 + 0, 139 beginnings, 47k clauses, 0 wrong (0 s)
+  kept nothing kept (price 0): wick: nothing | heat: nothing | dip: nothing | pack: nothing | shown: '0'
+    parts 3, (2,), steps by k, number: price 19 (or less) + 2, 195 beginnings, 1118k clauses, 0 wrong (64 s)
+  asked 1 (plain): answered wrongly; kept 2 counts (ab) (price 21): wick: nothing | heat: a+1 | dip: if b>=2: a+2 | pack: if a>=3: a-3, b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 21 + 2, 203 beginnings, 1149k clauses, 0 wrong (118 s)
+    parts 3, (2,), steps by k, table: out of time, at least 19 + 2 (138 s)
+  asked 2 (1 rival): answered wrongly; kept 2 counts (ab) (price 23): wick: nothing | heat: if b>0: a+1 | dip: a+1 | pack: if a>=2 and a>=4: a-2, b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 26 + 2, 216 beginnings, 1375k clauses, 0 wrong (209 s)
+    parts 3, (2,), compared, table: out of time, at least 24 + 0 (268 s)
+    parts 3, (2,), steps by k, table: out of time, at least 19 + 2 (313 s)
+  asked 3 (1 rival): answered wrongly; kept 3 counts (abc) (price 28): wick: a+1 | heat: if b>0: b+1 | dip: if a>=2: b+2 | pack: if b>=3: b-3, c+1 | shown: '{c}'
+    parts 3, (2,), table: out of time, at least 28 + 0 (386 s)

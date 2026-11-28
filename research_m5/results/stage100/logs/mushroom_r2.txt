@@ -1,0 +1,20 @@
+layer parts 3, (2,), steps by k, number | every symbol a transition (level 2), but 0 said freely
+    parts 3, (2,), steps by k, number: price 18 + 2, 139 beginnings, 249k clauses, 0 wrong (1 s)
+  kept 2 counts (ab) (price 20): spawn: if a<2: a+2 | mist: a+1 | fan: nothing | pick: if a>=3: b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 19 + 2, 159 beginnings, 378k clauses, 0 wrong (8 s)
+  asked 1 (1 rival): answered wrongly; kept 2 counts (ab) (price 21): spawn: a+1 | mist: if a<2: a+2 | fan: nothing | pick: if a>=3: a-1, b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 22 + 2, 170 beginnings, 427k clauses, 0 wrong (17 s)
+  asked 2 (1 rival): answered wrongly; kept 2 counts (ab) (price 24): spawn: if a<3: a+3 | mist: a+1 | fan: nothing | pick: if a>=4 and b<3: a-4, b+1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (44 s)
+    parts 3, (2,), steps by k, number: price 32 (or less) + 2, 219 beginnings, 1089k clauses, 0 wrong (74 s)
+  asked 3 (plain): answered wrongly; kept 3 counts (abc), switch x of 2 (price 34): spawn: a+1 | mist: x=1 | fan: if c>=3: c-3; else x=0 | pick: if a>0 and x=1: a-1, b+1, c+1, x=1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (165 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (285 s)
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (405 s)
+    parts 3, (2,), steps by k, number: price 51 (or less) + 2, 333 beginnings, 4133k clauses, 0 wrong (526 s)
+  asked 4 (plain): answered wrongly; kept 3 counts (abc), switch x of 2 (price 53): spawn: if c>0: nothing; else a+1 | mist: if x=0: x on; else if a>=2 and c<3: c+3 | fan: if c>=3: c-3; else x=0 | pick: if c>0 and a<3: a+1; else if a>0 and x=1: a-1, b+1, x=1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: price 56 (or less) + 2, 360 beginnings, 4362k clauses, 0 wrong (682 s)
+  asked 5 (plain): answered wrongly; kept 3 counts (abc), switch x of 2 (price 58): spawn: if c>0: nothing; else a+1 | mist: if x=0: x on; else if a>=2 and c<3: c+3 | fan: if c>=3: c-3; else x=0 | pick: if a<3 and b>=2 and c>=3: a+1, c-3; else if a>0 and x=1: a-1, b+1, x=1 | shown: '{b}'
+    parts 3, (2,), steps by k, number: out of time, at least 22 + 2 (720 s)
+  asked 6 (plain): answered wrongly; kept None
+nothing found; asked 6; 720 s

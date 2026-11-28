@@ -1,0 +1,13 @@
+layer all | every symbol a transition (level 2), but 0 said freely
+    parts 2, (2,), whole of the first kind, steps by k, number: price 20 + 5, 139 beginnings, 358k clauses, 0 wrong (16 s)
+    parts 2, (2,), whole of the first kind, steps by k, table: price 19 + 5, 139 beginnings, 357k clauses, 0 wrong (21 s)
+  kept 2 counts (ab) (price 24): spawn: if a<2: a+2 | mist: a+1 | fan: nothing | pick: pour a into b | shown: if b<3: '0'; else '1'
+    parts 2, (2,), whole of the first kind, steps by k, table: out of time, at least 19 + 5 (40 s)
+    parts 3, (2,), whole of the first kind, steps by k, number: out of time, at least 19 + 5 (55 s)
+    parts 3, (2,), whole of the first kind, steps by k, table: out of time, at least 19 + 5 (77 s)
+    parts 2, (2,), whole of the first kind, steps by k, number: price 21 + 5, 159 beginnings, 1094k clauses, 0 wrong (83 s)
+  asked 1 (1 rival): answered wrongly; kept 2 counts (ab) (price 26): spawn: a+1 | mist: if a<2: empty b, a+2 | fan: nothing | pick: if a>=3: a-1, b+1 | shown: '{b}'
+    parts 2, (2,), whole of the first kind, steps by k, number: price 22 + 5, 170 beginnings, 1272k clauses, 0 wrong (100 s)
+  asked 2 (1 rival): answered wrongly; kept 2 counts (ab) (price 27): spawn: a+1 | mist: if a<3: a+3 | fan: empty a | pick: if a>=4: a-1, b+1 | shown: '{b}'
+    parts 2, (2,), whole of the first kind, steps by k, number: price 25 + 5, 183 beginnings, 1532k clauses, 0 wrong (131 s)
+  asked 3 (1 rival): answered wrongly; kept 2 counts (ab) (price 30): spawn: if a<3: a+3 | mist: a+1 | fan: if b>=3: empty a | pick: if a>=4: a-4, b+1 | shown: '{b}'
