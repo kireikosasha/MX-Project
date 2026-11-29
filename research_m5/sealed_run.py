@@ -19,6 +19,75 @@ def load(path):
     return list(mod.ALPHABET), mod.answer
 
 
+APART = (2000, 40)  # (stage 102) random stories looked over for one on which two machines part, of at most so many symbols
+
+
+def step(m, st, a):
+    """The state after symbol a and what is shown, for a machine of parts.py or of guarded.py / lists.py."""
+    if hasattr(m, "summed"):  # (parts.py: the state holds the number shown, or the index of the label)
+        st, _ = m.next(st, a)
+        return st, str(st[1]) if m.summed else m.names[st[1]]
+    return m.next(st, a)
+
+
+def misses(m, H):
+    """Whether m shows something else than was heard after some beginning heard."""
+    st = [None] * len(H.parent)
+    st[0] = m.start()
+    for n in range(1, len(H.parent)):
+        st[n], y = step(m, st[H.parent[n]], H.sym[n])
+        if y != H.shown[n]:
+            return True
+    return False
+
+
+def apart(m, n, syms, rng):
+    """The shortest beginning, among random stories, after which m and n show different things (None: none found)."""
+    best = None
+    for _ in range(APART[0]):
+        w = [rng.choice(syms) for _ in range(rng.randint(1, APART[1]))]
+        s, t = m.start(), n.start()
+        for i, x in enumerate(w):
+            s, y = step(m, s, syms.index(x))
+            t, z = step(n, t, syms.index(x))
+            if y != z:
+                if best is None or i + 1 < len(best):
+                    best = w[:i + 1]
+                break
+    return best
+
+
+def crossed(m, syms, oracle, data, rng, H, a, spent, t0, name):
+    """Stage 102. parts.py is sure of m. One learner's being sure is no proof: here the nets look, on everything heard,
+    for a machine of their own. While one answers everything heard and shows something else than m after some story,
+    that story is asked (it counts once); m stays sure only if it answers every such story rightly."""
+    import nets
+    if m.start()[1] is None:
+        return m, spent, None
+    end, asked, said, n = min(t0 + a.minutes * 60 * a.guarded, time.time() + a.cross), 0, "agreed", None
+    while time.time() + 20 < end and spent < a.asks - a.keep_asks:
+        n, k, _, _ = nets.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks), end, H, cap=a.cap)
+        spent, asked = spent + k, asked + k
+        if misses(m, H):  # (what the nets asked, m answered wrongly)
+            m.sure, said = False, "parts.py wrong"
+            break
+        if n is None or misses(n, H):
+            said = "no net" if n is None else "agreed"
+            break
+        w = apart(m, n, syms, random.Random(spent))
+        if w is None:
+            break
+        H.add(list(w), [oracle(list(w[:i])) for i in range(1, len(w) + 1)])
+        spent, asked = spent + 1, asked + 1
+        if misses(m, H):
+            m.sure, said = False, "parts.py wrong"
+            break
+        said = "the net wrong"
+    print(f"{name}: parts.py sure; crossed by nets.py, asked {asked} ({said}, {time.time() - t0:.0f} s)", file=sys.stderr,
+          flush=True)
+    return m, spent, (n if not m.sure and n is not None and not misses(n, H) else None)
+
+
 def one(path, out, a):
     syms, answer = load(path)
     oracle = lambda w: str(answer(list(w)))
@@ -39,6 +108,10 @@ def one(path, out, a):
             own = a.asks - a.keep_asks - a.share if a.guarded and a.share else a.asks  # (--share: what parts may ask)
             m, spent, H, whole = parts.learn(syms, oracle, data, rng, own, quiet=True, give_up=a.asks // 2,
                                              deadline=time.time() + a.minutes * 60 * 0.2)
+            pre = None  # (stage 102: the net that showed parts.py wrong, if it answers everything heard)
+            if m.sure and a.cross and a.guarded and a.nets:  # (stage 102: sure only if the nets do not say otherwise)
+                m, spent, pre = crossed(m, syms, oracle, data, rng, H, a, spent, t0,
+                                        os.path.basename(os.path.dirname(path)))
             if m.sure:
                 taken = m
             else:
@@ -50,7 +123,10 @@ def one(path, out, a):
                     import lists
                     family = lists.LISTS
                 n, n_asked, said = None, 0, ""
-                if a.nets:  # (stage 101: first the machine as a net of transitions, level by level, nets.py)
+                if a.nets and pre is not None:
+                    n, level = pre, pre.level
+                    said = f"nets.py 0 (the net of the cross, {'sure' if n.sure else 'found'}, level {level}), "
+                elif a.nets:  # (stage 101: first the machine as a net of transitions, level by level, nets.py)
                     import nets
                     n, n_asked, _, level = nets.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
                                                       t0 + a.minutes * 60 * a.guarded, H, cap=a.cap)
@@ -188,6 +264,7 @@ def main():
                     "(besides --keep-asks): one learner does not spend the questions of the next")
     ap.add_argument("--lists", action="store_true", help="with --guarded: the machine of parts is said as lists of guarded commands (lists.py), not as one table")
     ap.add_argument("--nets", action="store_true", help="with --guarded: first the machine is looked for as a net of transitions (nets.py), level by level; lists.py or the table goes on with the time left")
+    ap.add_argument("--cross", type=float, default=0, help="with --nets: when parts.py is sure, nets.py looks for a machine of its own for at most so many seconds; a story after which the two show different things is asked, and parts.py stays sure only if it answers every such story rightly")
     ap.add_argument("--cap", type=int, default=0, help="with --guarded: it gives up when the cheapest machine costs more")
     ap.add_argument("--sum", action="store_true", help="with --watch, when every answer is a whole number that never goes down in the stories heard (a count): the machine is looked for that answers what each symbol adds to the number shown (the answer of the last move, as with --mealy), and the number is told as the sum")
     ap.add_argument("--pairs", action="store_true", help="with --watch: stories are asked through the pairs of moves of the kept machine that no story has made, and a machine is sure only when none is left")
