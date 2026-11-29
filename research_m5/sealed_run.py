@@ -88,6 +88,47 @@ def crossed(m, syms, oracle, data, rng, H, a, spent, t0, name):
     return m, spent, (n if not m.sure and n is not None and not misses(n, H) else None)
 
 
+def taught(syms, oracle, data):
+    """The stories taught on, as parts.Heard (what guarded.py starts from when told nothing else)."""
+    import parts
+    H = parts.Heard(syms, oracle([]))
+    for w, _ in data:
+        H.add(list(w), [oracle(list(w[:i])) for i in range(1, len(w) + 1)])
+    return H
+
+
+def first_miss(m, H):
+    """The shortest beginning heard after which m shows something else than was heard (None: none), as a story."""
+    st, best = [None] * len(H.parent), None
+    st[0] = m.start()
+    depth = [0] * len(H.parent)
+    for n in range(1, len(H.parent)):
+        p = H.parent[n]
+        depth[n] = depth[p] + 1
+        if st[p] is None or (best is not None and depth[n] >= depth[best]):
+            continue
+        st[n], y = step(m, st[p], H.sym[n])
+        if y != H.shown[n]:
+            best, st[n] = n, None
+    if best is None:
+        return None
+    w = []
+    while best:
+        w.append(H.syms[H.sym[best]])
+        best = H.parent[best]
+    return w[::-1]
+
+
+def merge(H, G):
+    """Everything G heard put into H."""
+    kids = set(G.parent[1:])
+    back = {n: w for w, n in G.index.items()}
+    for n in range(1, len(G.parent)):
+        if n not in kids:
+            w = back[n]
+            H.add(list(w), [G.shown[G.index[w[:i]]] for i in range(1, len(w) + 1)])
+
+
 def one(path, out, a):
     syms, answer = load(path)
     oracle = lambda w: str(answer(list(w)))
@@ -123,22 +164,40 @@ def one(path, out, a):
                     import lists
                     family = lists.LISTS
                 n, n_asked, said = None, 0, ""
+                Hl = taught(syms, oracle, data) if a.fresh else H  # (stage 102, --fresh: the nets and the lists start
+                # from the stories taught on; what parts.py asked, long stories, they are checked on afterwards)
                 if a.nets and pre is not None:
                     n, level = pre, pre.level
                     said = f"nets.py 0 (the net of the cross, {'sure' if n.sure else 'found'}, level {level}), "
                 elif a.nets:  # (stage 101: first the machine as a net of transitions, level by level, nets.py)
                     import nets
                     n, n_asked, _, level = nets.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
-                                                      t0 + a.minutes * 60 * a.guarded, H, cap=a.cap)
+                                                      t0 + a.minutes * 60 * a.guarded, Hl, cap=a.cap)
                     spent += n_asked
                     said = (f"nets.py {n_asked} ({'nothing' if n is None else ('sure' if n.sure else 'found') + f', level {level}'}, "
                             f"{time.time() - t0:.0f} s), ")
                 g, g_asked = (n, 0) if n is not None and n.sure else \
                     guarded.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
-                                  t0 + a.minutes * 60 * a.guarded, H, cap=a.cap, family=family)[:2]
+                                  t0 + a.minutes * 60 * a.guarded, Hl, cap=a.cap, family=family)[:2]
                 spent += g_asked
-                if n is not None and not n.sure and (g is None or not g.sure) and not guarded.wrong(n, H):
+                if n is not None and not n.sure and (g is None or not g.sure) and not guarded.wrong(n, Hl) and \
+                        first_miss(n, H) is None:
                     g = n  # (neither sure: the net answered rightly what lists.py went on to ask)
+                while a.fresh and g is not None and time.time() + 20 < t0 + a.minutes * 60 * a.guarded:
+                    w = first_miss(g, H)  # (the shortest beginning parts.py heard that the machine answers wrongly is
+                    if w is None:          # taught on, and the lists look again)
+                        break
+                    Hl.add(w, [H.shown[H.index[tuple(w[:i])]] for i in range(1, len(w) + 1)])
+                    g, k = guarded.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
+                                         t0 + a.minutes * 60 * a.guarded, Hl, cap=a.cap, family=family)[:2]
+                    g_asked, spent = g_asked + k, spent + k
+                if a.fresh:
+                    if g is not None and first_miss(g, H) is not None:
+                        g.sure = False
+                    for sp in getattr(Hl, "spaces", {}).values():
+                        sp.delete()
+                    Hl.spaces = {}
+                    merge(H, Hl)  # (what the nets and the lists asked is heard by all that follow)
                 print(f"{os.path.basename(os.path.dirname(path))}: parts.py asked {spent - g_asked - n_asked}, {said}guarded.py "
                       f"{g_asked} ({'sure' if g is not None and g.sure else 'found' if g is not None else 'nothing'}, "
                       f"{time.time() - t0:.0f} s)", file=sys.stderr, flush=True)
@@ -264,6 +323,7 @@ def main():
                     "(besides --keep-asks): one learner does not spend the questions of the next")
     ap.add_argument("--lists", action="store_true", help="with --guarded: the machine of parts is said as lists of guarded commands (lists.py), not as one table")
     ap.add_argument("--nets", action="store_true", help="with --guarded: first the machine is looked for as a net of transitions (nets.py), level by level; lists.py or the table goes on with the time left")
+    ap.add_argument("--fresh", action="store_true", help="with --guarded: nets.py and lists.py start from the stories taught on, not from all parts.py heard; their machine is checked on what parts.py heard, and the shortest beginning it answers wrongly is taught on")
     ap.add_argument("--cross", type=float, default=0, help="with --nets: when parts.py is sure, nets.py looks for a machine of its own for at most so many seconds; a story after which the two show different things is asked, and parts.py stays sure only if it answers every such story rightly")
     ap.add_argument("--cap", type=int, default=0, help="with --guarded: it gives up when the cheapest machine costs more")
     ap.add_argument("--sum", action="store_true", help="with --watch, when every answer is a whole number that never goes down in the stories heard (a count): the machine is looked for that answers what each symbol adds to the number shown (the answer of the last move, as with --mealy), and the number is told as the sum")
