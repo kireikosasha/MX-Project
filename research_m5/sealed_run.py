@@ -171,29 +171,40 @@ def one(path, out, a):
                     said = f"nets.py 0 (the net of the cross, {'sure' if n.sure else 'found'}, level {level}), "
                 elif a.nets:  # (stage 101: first the machine as a net of transitions, level by level, nets.py)
                     import nets
+                    n_end = min(t0 + a.minutes * 60 * a.guarded, time.time() + sum(nets.TIME))
                     n, n_asked, _, level = nets.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
                                                       t0 + a.minutes * 60 * a.guarded, Hl, cap=a.cap)
                     spent += n_asked
+                    while a.fresh and n is not None and time.time() + 20 < n_end:
+                        w = first_miss(n, H)  # (--fresh: the shortest beginning parts.py heard that the net answers
+                        if w is None:          # wrongly is taught on, and the nets look again in the time they had)
+                            break
+                        Hl.add(w, [H.shown[H.index[tuple(w[:i])]] for i in range(1, len(w) + 1)])
+                        n, k, _, level = nets.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
+                                                    n_end, Hl, cap=a.cap)
+                        n_asked, spent = n_asked + k, spent + k
+                    if a.fresh and n is not None and first_miss(n, H) is not None:
+                        n = None  # (a net that answers wrongly what parts.py heard is no answer)
                     said = (f"nets.py {n_asked} ({'nothing' if n is None else ('sure' if n.sure else 'found') + f', level {level}'}, "
                             f"{time.time() - t0:.0f} s), ")
                 g, g_asked = (n, 0) if n is not None and n.sure else \
                     guarded.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
                                   t0 + a.minutes * 60 * a.guarded, Hl, cap=a.cap, family=family)[:2]
                 spent += g_asked
-                if n is not None and not n.sure and (g is None or not g.sure) and not guarded.wrong(n, Hl) and \
-                        first_miss(n, H) is None:
-                    g = n  # (neither sure: the net answered rightly what lists.py went on to ask)
-                while a.fresh and g is not None and time.time() + 20 < t0 + a.minutes * 60 * a.guarded:
-                    w = first_miss(g, H)  # (the shortest beginning parts.py heard that the machine answers wrongly is
-                    if w is None:          # taught on, and the lists look again)
+                while a.fresh and g is not None and g is not n and time.time() + 20 < t0 + a.minutes * 60 * a.guarded:
+                    w = first_miss(g, H)  # (the same for the machine of the lists)
+                    if w is None:
                         break
                     Hl.add(w, [H.shown[H.index[tuple(w[:i])]] for i in range(1, len(w) + 1)])
                     g, k = guarded.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
                                          t0 + a.minutes * 60 * a.guarded, Hl, cap=a.cap, family=family)[:2]
                     g_asked, spent = g_asked + k, spent + k
+                if a.fresh and g is not None and first_miss(g, H) is not None:
+                    g = None  # (time ran out before the lists answered what parts.py heard)
+                if n is not None and not n.sure and (g is None or not g.sure) and not guarded.wrong(n, Hl) and \
+                        first_miss(n, H) is None:
+                    g = n  # (neither sure: the net answered rightly what lists.py went on to ask)
                 if a.fresh:
-                    if g is not None and first_miss(g, H) is not None:
-                        g.sure = False
                     for sp in getattr(Hl, "spaces", {}).values():
                         sp.delete()
                     Hl.spaces = {}
