@@ -14,3 +14,8 @@ logs_prototype/   runs of the prototype on cider press, candle factory, mushroom
                   _all = over all 22 layers (else the layer of the right machine only), the digit = the level;
                   _any = --any (the first machine of a layer at any price), _t = --tight ('at least k' only where k
                   are taken), _u = --any --tight --round 30 --numeric --one2 (all of it, as in nets.py), _r = --rows
+blind100/         the blind pool 100 (sealed/stage100_families): one run of 9619a94 with --lists --nets, then edcb7ff and
+                  1004ef4 on the same pool (code_commit.txt), the strict check (blind_strict.txt); after/ - made after the
+                  rules were opened: machines built by hand in the language of lists.py and checked on the rules
+                  (hand100.py, hand100.txt; the price it prints is that of the layer only), and lists.py / nets.py alone on
+                  the cobbler stall, the locksmith and the fireworks stand (python lists.py FAMILY --minutes 21)
