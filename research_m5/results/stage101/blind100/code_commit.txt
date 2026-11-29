@@ -1,0 +1,13 @@
+code: commit 9619a94 (nets.py of stage 101: the search of nets of transitions, levels 0, 1, 2, before lists.py;
+sealed_run.py --nets; lists.py, guarded.py, cells.py and parts.py as in 1004ef4)
+flags: --minutes 30 --workers 1 --seconds 3 --shorten --reserve 21 --explore --frugal --slack 16 --guards --build 12 --flags --cascades --keep --deadline --watch --warm --patience 30 --part 100000 --tour 24 --anchor 65 --far 100 --sum --parts --guarded 0.7 --keep-asks 10 --cap 60 --lists --nets
+
+blind_results.txt: the blind pool 100 (sealed/stage100_families, committed in 214a428 before any run), one run of the code
+9619a94 with the flags above, as named in README (32b1156). Four groups of three rules on four cores (01 05 09, 02 06 10,
+03 07 11, 04 08 12), nothing else on the machine. blind_results_asks.txt: what each learner asked (stderr of that run,
+group by group).
+blind_results_code_edcb7ff.txt: the same pool, groups and flags of stage 93 with --cap 60 (no --lists, no --nets), the
+code edcb7ff (stage 96), run after it.
+blind_results_code_1004ef4.txt: the same pool, groups and flags with --lists (no --nets), the code 1004ef4 (stage 99),
+run after that; blind_results_code_1004ef4_asks.txt: its stderr.
+blind_strict.txt: worlds/strict.py on the machines kept by each of the three runs (each with its own code).
