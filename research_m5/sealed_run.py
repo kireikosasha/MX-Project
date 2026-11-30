@@ -177,7 +177,18 @@ def one(path, out, a):
                     spent += n_asked
                     said = (f"nets.py {n_asked} ({'nothing' if n is None else ('sure' if n.sure else 'found') + f', level {level}'}, "
                             f"{time.time() - t0:.0f} s), ")
-                g, g_asked = (n, 0) if n is not None and n.sure else \
+                pr, p_asked = None, 0
+                if a.progs and not (n is not None and n.sure):  # (stage 103: the rule as a short program over a few
+                    import progs  # whole numbers, progs.py, for at most a.progs seconds, on everything heard)
+                    pr, p_asked, _ = progs.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
+                                                 min(t0 + a.minutes * 60 * a.guarded, time.time() + a.progs), H, cap=a.cap)
+                    spent += p_asked
+                    said += (f"progs.py {p_asked} ({'nothing' if pr is None else 'sure' if pr.sure else 'found'}, "
+                             f"{time.time() - t0:.0f} s), ")
+                    for sk in getattr(H, "psk", {}).values():
+                        sk.s.delete()  # (the solvers' memory)
+                    H.psk, H.ptmpls = {}, None
+                g, g_asked = (n, 0) if n is not None and n.sure else (pr, 0) if pr is not None and pr.sure else \
                     guarded.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
                                   t0 + a.minutes * 60 * a.guarded, Hl, cap=a.cap, family=family)[:2]
                 spent += g_asked
@@ -194,12 +205,14 @@ def one(path, out, a):
                 if n is not None and not n.sure and (g is None or not g.sure) and not guarded.wrong(n, Hl) and \
                         not guarded.wrong(n, H):
                     g = n  # (neither sure: the net answered rightly what lists.py went on to ask)
+                if g is None and pr is not None and not guarded.wrong(pr, H):
+                    g = pr  # (the lists found nothing: the program answers everything heard)
                 if a.fresh:
                     for sp in getattr(Hl, "spaces", {}).values():
                         sp.delete()
                     Hl.spaces = {}
                     merge(H, Hl)  # (what the lists asked is heard by all that follow)
-                print(f"{os.path.basename(os.path.dirname(path))}: parts.py asked {spent - g_asked - n_asked}, {said}guarded.py "
+                print(f"{os.path.basename(os.path.dirname(path))}: parts.py asked {spent - g_asked - n_asked - p_asked}, {said}guarded.py "
                       f"{g_asked} ({'sure' if g is not None and g.sure else 'found' if g is not None else 'nothing'}, "
                       f"{time.time() - t0:.0f} s)", file=sys.stderr, flush=True)
                 for sp in getattr(H, "spaces", {}).values():
@@ -324,6 +337,7 @@ def main():
                     "(besides --keep-asks): one learner does not spend the questions of the next")
     ap.add_argument("--lists", action="store_true", help="with --guarded: the machine of parts is said as lists of guarded commands (lists.py), not as one table")
     ap.add_argument("--nets", action="store_true", help="with --guarded: first the machine is looked for as a net of transitions (nets.py), level by level; lists.py or the table goes on with the time left")
+    ap.add_argument("--progs", type=float, default=0, help="with --guarded: after the nets, the rule is looked for as a short program over a few whole numbers (progs.py) for at most so many seconds, with questions; lists.py or the table goes on with the time left")
     ap.add_argument("--fresh", action="store_true", help="with --guarded: lists.py starts from the stories taught on, not from all parts.py and nets.py heard; its machine is checked on what they heard, and the shortest beginning it answers wrongly is taught on")
     ap.add_argument("--cross", type=float, default=0, help="with --nets: when parts.py is sure, nets.py looks for a machine of its own for at most so many seconds; a story after which the two show different things is asked, and parts.py stays sure only if it answers every such story rightly")
     ap.add_argument("--cap", type=int, default=0, help="with --guarded: it gives up when the cheapest machine costs more")
