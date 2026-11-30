@@ -6,3 +6,8 @@ twice, the last, 0.8, holds).
 rules: sealed/stage101_families, committed with their hashes and the mechanical check in 34a7bc1, before any run.
 blind_results.txt: one run, four groups of three rules on four cores (01 05 09 | 02 06 10 | 03 07 11 | 04 08 12), nothing
 else on the machine; blind_results_asks.txt: what each learner asked (stderr).
+blind_results_code_edcb7ff.txt: the same pool and groups, the code edcb7ff (stage 96, the tables; flags_edcb7ff.txt,
+stage 93 and --cap 60), run after it (its learners print no lines of what they asked).
+blind_results_noprogs.txt: the code 2578b65 without progs.py (flags_noprogs.txt: --lists --nets --cross 300, --guarded
+0.7), run third; blind_results_noprogs_asks.txt.
+blind_strict.txt: worlds/strict.py on the machines kept by each of the three runs.
