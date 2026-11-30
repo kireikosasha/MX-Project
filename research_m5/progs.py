@@ -44,6 +44,7 @@ KEEP = 3  # the price of a number kept
 START = 2  # of a number that starts above 0
 BRANCH = 1  # of a branch that moves something, and of every branch of the display that reads a test
 SHORT = 2  # beginnings of at most so many symbols are in the formulas from the start
+SEE = 3  # tests the display reads at most
 ENGINE = "glucose4"  # (stopped from outside at the deadline, so one solver of a shape is kept all along)
 TOP = 100  # the largest ceiling the totalizer can say
 
@@ -126,20 +127,18 @@ class Prog:
             for g, term, ops in rows:
                 p += sum(A[self.A[k]] for k, _ in g) + sum(OPCOST[o] for o in ops) + BRANCH * any(ops)
                 p += T[self.T[term]] if any(o in WITH_T for o in ops) else 0
-        for g, t in self.disp:
-            p += sum(A[self.A[k]] for k, _ in g) + BRANCH * bool(g)
+        p += sum(A[self.A[k]] + BRANCH for k in self.disp[1])
         return p + sum(bool(c) for t in self.coef for cs in t for c in cs)
 
     def show(self, v):
-        for g, t in self.disp:
-            if all(test(self.A[k], v) != neg for k, neg in g):
-                y = self.tmpls[t]
-                if "\0" not in y:
-                    return y
-                vals = [str(sum(c * x for c, x in zip(cs, v))) for cs in self.coef[t]]
-                p = y.split("\0")
-                return "".join(x + z for x, z in zip(p, vals + [""]))
-        return self.tmpls[self.disp[-1][1]]
+        _, tests, cells = self.disp
+        t = cells[sum(1 << j for j, k in enumerate(tests) if test(self.A[k], v))]
+        y = self.tmpls[t]
+        if "\0" not in y:
+            return y
+        vals = [str(sum(c * x for c, x in zip(cs, v))) for cs in self.coef[t]]
+        p = y.split("\0")
+        return "".join(x + z for x, z in zip(p, vals + [""]))
 
     def step(self, v, a):
         for g, term, ops in self.blocks[a]:
@@ -182,17 +181,16 @@ class Prog:
             else:
                 words.append(f"{s}: " + "; else ".join((f"if {c}: {m}" if c else m) for c, m in rows))
         sh = []
-        for g, t in self.disp:
+        _, tests, cells = self.disp
+        for c, t in enumerate(cells):
             y = self.tmpls[t]
             if "\0" in y:
                 vals = ["{" + ("+".join(("-" if c < 0 else "") + NAMES[i] for i, c in enumerate(cs) if c).replace("+-", "-")
                                or "0") + "}" for cs in self.coef[t]]
                 p = y.split("\0")
                 y = "".join(x + z for x, z in zip(p, vals + [""]))
-            cond = " and ".join(say_test(self.A[k], neg) for k, neg in g)
+            cond = " and ".join(say_test(self.A[k], not c >> j & 1) for j, k in enumerate(tests))
             sh.append(f"if {cond}: {y!r}" if cond else repr(y))
-            if not g:
-                break
         st = ", ".join(f"{NAMES[i]}={x}" for i, x in enumerate(self.init) if x)
         return (f"a program of {self.K} number{'s' * (self.K > 1)} (price {self.total}): " + " | ".join(words) +
                 " | shown: " + "; else ".join(sh) + (f" | start {st}" if st else ""))
@@ -388,16 +386,18 @@ class Space:
                     f.add([-q, self.G[a][b][0][0]])
                     for o in self.O[a][b]:
                         f.add([-q, o[0]])
-        self.DG = [[group(2 * nA + 1, acost) for _ in range(2)] for _ in range(self.D)]
-        self.DT = [group(len(tmpls)) for _ in range(self.D)]
-        for d in range(self.D):
-            ordered(*self.DG[d])
-            pay(-self.DG[d][0][0], BRANCH)
-            if d:
-                q = self.DG[d - 1][0][0]
-                f.add([-q, self.DG[d][0][0]])
-                f.add([-q, self.DT[d][0]])
-        f.add([self.DG[self.D - 1][0][0]])  # (the last branch of the display holds always)
+        # what is shown: a table over at most SEE tests (as guarded.py): the tests in the order of their index, and
+        # the words of every row of the table (a row of a test not read is not looked at)
+        self.TG = [group(nA + 1, [0] + [c for _, c in self.A]) for _ in range(SEE)]
+        for t in range(SEE):
+            pay(-self.TG[t][0], BRANCH)
+            if t:
+                ordered(self.TG[t - 1], self.TG[t])
+        self.TB = [group(len(tmpls)) for _ in range(2 ** SEE)]
+        for t in range(SEE):
+            for c in range(2 ** SEE):
+                if c >> t & 1:
+                    f.add([-self.TG[t][0], self.TB[c][0]])
         nslots = [y.count("\0") for y in tmpls]
         self.CO = [[group(len(self.C), [len(c) for c in self.C]) for _ in range(nslots[t])] for t in range(len(tmpls))]
         # numbers kept: one that nothing moves and that starts at 0 is not paid for; kept ones come first
@@ -452,8 +452,7 @@ class Space:
         for a in range(len(self.H.syms)):
             for b in range(self.B):
                 out += self.G[a][b] + [self.TT[a][b]] + self.O[a][b]
-        for d in range(self.D):
-            out += self.DG[d] + [self.DT[d]]
+        out += self.TG + self.TB
         for t in self.CO:
             out += t
         return out
@@ -509,9 +508,16 @@ class Space:
             f.add([])
             return
         t = self.tmpls.index(tmpl)
-        fires, _ = self._fire([f.AND([self._test(g, at) for g in self.DG[d]]) for d in range(self.D)])
-        for d in range(self.D):
-            f.add([-fires[d], self.DT[d][t]])
+        lits = []
+        for g in self.TG:
+            u = f.var()
+            f.add([-g[0], -u])
+            for k, x in enumerate(at):
+                f.add([-g[k + 1], -x, u])
+                f.add([-g[k + 1], x, -u])
+            lits.append(u)
+        for c in range(2 ** SEE):
+            f.add([-f.AND([lits[j] if c >> j & 1 else -lits[j] for j in range(SEE)]), self.TB[c][t]])
         for s, x in enumerate(nums):
             w = max(len(X[0]), abs(x).bit_length() + 3)
             V = [ext(v, w) for v in X]
@@ -641,7 +647,8 @@ class Space:
         guard = lambda grps: [((k - 1) // 2, bool((k - 1) % 2)) for k in map(pick, grps) if k]
         blocks = [[(guard(self.G[a][b]), pick(self.TT[a][b]), [pick(o) for o in self.O[a][b]]) for b in range(self.B)]
                   for a in range(len(self.H.syms))]
-        disp = [(guard(self.DG[d]), pick(self.DT[d])) for d in range(self.D)]
+        tests = [pick(g) - 1 for g in self.TG if pick(g)]
+        disp = ("table", tests, [pick(self.TB[c]) for c in range(2 ** len(tests))])
         coef = []
         for t in range(len(self.tmpls)):
             cs = []
@@ -672,7 +679,7 @@ def wrong(m, H):
 
 KS = (1, 2, 3, 4)  # numbers a program keeps, at most
 STEP = 4  # the ceiling of the price rises by so much when there is nothing under it
-PEN, HINT = 4, 6  # (see key)
+PEN, HINT, LATE = 4, 10, 2  # (see key)
 PER = 30  # seconds a shape is given at a time (twice as long every time it runs out, up to 8 PER)
 NEED = 14  # sure after so many checks in a row answered rightly (as guarded.py)
 SLACK = 6  # a rival costs at most so much more than the program kept
@@ -705,8 +712,8 @@ def space(H, sh, dep, short=SHORT):
 
 def shapes(H):
     """The shapes searched: K numbers, and for a rule that shows one number, also with the hint 'it is a'."""
-    hint = H.ptmpls == ["\0"]
-    return [(K, h) for K in KS for h in ((True, False) if hint else (False,))]
+    hint = H.ptmpls == ["\0"]  # (with the hint, four numbers are looked for only with it: the slowest shape)
+    return [(K, h) for K in KS for h in ((True, False) if hint else (False,)) if not (hint and K == KS[-1] and not h)]
 
 
 def bound(H, sh):
@@ -717,8 +724,8 @@ def key(H, sh):
     """The order of the search: by the bound, but a shape with more numbers waits PEN a number (its proofs that there
     is nothing under a price are slow, and a program of fewer numbers is found sooner), one with the hint waits HINT
     less (a rule that shows a number most often shows one of its numbers, and the proofs with the hint are quick), and
-    one whose time ran out waits STEP more every time (its solver goes on from where it stopped when its turn comes)."""
-    return bound(H, sh) + PEN * sh[0] - HINT * sh[1] + STEP * H.pslow.get(sh, 0)
+    one whose time ran out waits LATE more every time (its solver goes on from where it stopped when its turn comes)."""
+    return bound(H, sh) + PEN * sh[0] - HINT * sh[1] + LATE * H.pslow.get(sh, 0)
 
 
 def climb(H, sh, stop, cap, deadline, dep, short):

@@ -177,20 +177,9 @@ def one(path, out, a):
                     spent += n_asked
                     said = (f"nets.py {n_asked} ({'nothing' if n is None else ('sure' if n.sure else 'found') + f', level {level}'}, "
                             f"{time.time() - t0:.0f} s), ")
-                pr, p_asked = None, 0
-                if a.progs and not (n is not None and n.sure):  # (stage 103: the rule as a short program over a few
-                    import progs  # whole numbers, progs.py, for at most a.progs seconds, on everything heard)
-                    pr, p_asked, _ = progs.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
-                                                 min(t0 + a.minutes * 60 * a.guarded, time.time() + a.progs), H, cap=a.cap)
-                    spent += p_asked
-                    said += (f"progs.py {p_asked} ({'nothing' if pr is None else 'sure' if pr.sure else 'found'}, "
-                             f"{time.time() - t0:.0f} s), ")
-                    for sk in getattr(H, "psk", {}).values():
-                        sk.s.delete()  # (the solvers' memory)
-                    H.psk, H.ptmpls = {}, None
-                g, g_asked = (n, 0) if n is not None and n.sure else (pr, 0) if pr is not None and pr.sure else \
+                g, g_asked = (n, 0) if n is not None and n.sure else \
                     guarded.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
-                                  t0 + a.minutes * 60 * a.guarded, Hl, cap=a.cap, family=family)[:2]
+                                  t0 + a.minutes * 60 * a.guarded - a.progs, Hl, cap=a.cap, family=family)[:2]
                 spent += g_asked
                 while a.fresh and g is not None and g is not n and time.time() + 20 < t0 + a.minutes * 60 * a.guarded:
                     w = first_miss(g, H)  # (the same for the machine of the lists)
@@ -205,8 +194,22 @@ def one(path, out, a):
                 if n is not None and not n.sure and (g is None or not g.sure) and not guarded.wrong(n, Hl) and \
                         not guarded.wrong(n, H):
                     g = n  # (neither sure: the net answered rightly what lists.py went on to ask)
-                if g is None and pr is not None and not guarded.wrong(pr, H):
-                    g = pr  # (the lists found nothing: the program answers everything heard)
+                pr, p_asked = None, 0
+                if a.progs and not (g is not None and g.sure):  # (stage 103: the rule as a short program over a few
+                    import progs  # whole numbers, progs.py, in the last a.progs seconds of the time of these learners)
+                    for sp in getattr(H, "spaces", {}).values():
+                        sp.delete()  # (the memory of the solvers of the lists)
+                    H.spaces = {}
+                    pr, p_asked, _ = progs.learn(syms, oracle, data, rng, max(0, a.asks - spent - a.keep_asks),
+                                                 t0 + a.minutes * 60 * a.guarded, H, cap=a.cap)
+                    spent += p_asked
+                    said += (f"progs.py {p_asked} ({'nothing' if pr is None else 'sure' if pr.sure else 'found'}, "
+                             f"{time.time() - t0:.0f} s), ")
+                    for sk in getattr(H, "psk", {}).values():
+                        sk.s.delete()  # (the memory of its solvers)
+                    H.psk, H.ptmpls = {}, None
+                    if pr is not None and (pr.sure or g is None) and not guarded.wrong(pr, H):
+                        g = pr  # (sure; or the lists found nothing and the program answers everything heard)
                 if a.fresh:
                     for sp in getattr(Hl, "spaces", {}).values():
                         sp.delete()
