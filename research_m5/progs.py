@@ -31,6 +31,7 @@ with all it learnt from one ceiling to the next (glucose, stopped from outside a
     python progs.py FAMILY/family.py [--minutes 10] [--ask 0] [--long 10]
 """
 import argparse, importlib.util, itertools, random, re, threading, time
+import numpy as np
 from array import array
 from pysat.card import ITotalizer
 from pysat.solvers import Solver
@@ -680,6 +681,8 @@ def wrong(m, H):
 KS = (1, 2, 3, 4)  # numbers a program keeps, at most
 STEP = 4  # the ceiling of the price rises by so much when there is nothing under it
 PEN, HINT, LATE = 4, 10, 2  # (see key)
+GUIDE = 16  # a shape within the sketch of the intuition goes so much ahead (stage 104)
+TOUCH, MOVE = 0.15, 0.04  # a symbol is taken to leave a number below this chance of moving it; a move below this is ruled out
 PER = 30  # seconds a shape is given at a time (twice as long every time it runs out, up to 8 PER)
 NEED = 14  # sure after so many checks in a row answered rightly (as guarded.py)
 SLACK = 6  # a rival costs at most so much more than the program kept
@@ -714,7 +717,28 @@ def space(H, sh, dep, short=SHORT):
 def shapes(H):
     """The shapes searched: K numbers, and for a rule that shows one number, also with the hint 'it is a'."""
     hint = H.ptmpls == ["\0"]  # (with the hint, four numbers are looked for only with it: the slowest shape)
-    return [(K, h) for K in KS for h in ((True, False) if hint else (False,)) if not (hint and K == KS[-1] and not h)]
+    out = [(K, h) for K in KS for h in ((True, False) if hint else (False,)) if not (hint and K == KS[-1] and not h)]
+    sk = getattr(H, "sketch", None)  # (stage 104: the sketch said by the intuition, intuit.py: a shape of its own)
+    if sk is not None:
+        out = [(K, hint, True) for K in sk["K"]] + out
+    return out
+
+
+def guide(H, sh, sk):
+    """The assumptions of a shape searched within the sketch: a symbol does not move a number the sketch says it
+    leaves (in any branch), nor by a move the sketch finds unlikely."""
+    if len(sh) < 3:
+        return []
+    p, out = H.sketch["ops"], []
+    for a in range(len(H.syms)):
+        for i in range(sk.K):
+            touch = 1 - np.prod(1 - p[a, i, 1:]) if a < p.shape[0] and i < p.shape[1] else 0.0
+            for b in range(sk.B):
+                if touch < TOUCH:
+                    out.append(sk.O[a][b][i][0])
+                else:
+                    out += [-sk.O[a][b][i][k] for k in range(1, len(OPS)) if p[a, i, k] < MOVE]
+    return out
 
 
 def bound(H, sh):
@@ -726,7 +750,7 @@ def key(H, sh):
     is nothing under a price are slow, and a program of fewer numbers is found sooner), one with the hint waits HINT
     less (a rule that shows a number most often shows one of its numbers, and the proofs with the hint are quick), and
     one whose time ran out waits LATE more every time (its solver goes on from where it stopped when its turn comes)."""
-    return bound(H, sh) + PEN * sh[0] - HINT * sh[1] + LATE * H.pslow.get(sh, 0)
+    return bound(H, sh) + PEN * sh[0] - HINT * sh[1] - GUIDE * (len(sh) > 2) + LATE * H.pslow.get(sh, 0)
 
 
 def climb(H, sh, stop, cap, deadline, dep, short):
@@ -736,7 +760,7 @@ def climb(H, sh, stop, cap, deadline, dep, short):
     the beginnings up to its first wrong answers go into the formulas of the shape (H.pactive: every shape has its own,
 as a proof that there is nothing under a price is harder the more beginnings it is over). Nothing under c without the hint is
     nothing under c for every shape with as many numbers or fewer, with the hint or not."""
-    K, hint = sh
+    K, hint = sh[:2]
     sk = space(H, sh, dep, short)
     found = None
     while True:
@@ -745,13 +769,13 @@ as a proof that there is nothing under a price is harder the more beginnings it 
         ceil = min(bound(H, sh) + STEP - 1, cap, TOP) if found is None else found.total - 1
         if ceil < bound(H, sh):
             return found
-        m = sk.solve(ceil, deadline, sk.mode(hint))
+        m = sk.solve(ceil, deadline, sk.mode(hint) + guide(H, sh, sk))
         if m is None:
             H.pslow[sh] = H.pslow.get(sh, 0) + 1
             return found
         if m == "none":
             for o in shapes(H):
-                if o == sh or (not hint and o[0] <= K):
+                if o == sh or (not hint and len(sh) < 3 and len(o) < 3 and o[0] <= K):
                     H.plow[o] = max(bound(H, o), ceil + 1)
             if found is not None or ceil >= TOP:
                 return found
@@ -761,7 +785,7 @@ as a proof that there is nothing under a price is harder the more beginnings it 
             H.pactive.setdefault(sh, set()).update(sorted(bad, key=lambda n: dep[n])[:10])
             sk.add(sorted(H.pactive[sh]))
             continue
-        found, m.key, m.hint = m, K, hint
+        found, m.key, m.hint, m.shape = m, K, hint, sh
 
 
 def explain(H, deadline, log=lambda *a: None, short=SHORT):
@@ -785,7 +809,7 @@ def explain(H, deadline, log=lambda *a: None, short=SHORT):
         lo = bound(H, sh)
         m = climb(H, sh, stop, cap, min(end, time.time() + PER * 2 ** min(H.pslow.get(sh, 0), 3)), dep, short)
         sk = H.psk[sh]
-        log(f"    K={sh[0]}{' hint' if sh[1] else ''}: from {lo} to {bound(H, sh)}" + (f", price {m.total}" if m else "") +
+        log(f"    K={sh[0]}{' hint' if sh[1] else ''}{' sketch' if len(sh) > 2 else ''}: from {lo} to {bound(H, sh)}" + (f", price {m.total}" if m else "") +
             f", {len(sk.X)} beginnings, {sk.size} clauses ({time.time() - t0:.0f} s)")
         if m is not None and (best is None or m.total < best.total):
             if best is None:  # (a cheaper one is looked for no longer than it took to find this one: a rival that
@@ -798,7 +822,7 @@ def rival(m, H, deadline, log=lambda *a: None, tries=4):
     """A program that answers everything heard, costs at most SLACK more than m and parts from it after some story of
     at most 10 symbols: (the program, the story), or None."""
     import guarded
-    sh = (getattr(m, "key", None), getattr(m, "hint", False))
+    sh = getattr(m, "shape", (getattr(m, "key", None), getattr(m, "hint", False)))
     sk = H.psk.get(sh)
     if sk is None or sk is not getattr(m, "sk", None) or not hasattr(m, "vals"):  # (the formulas were made anew)
         return None
@@ -808,7 +832,7 @@ def rival(m, H, deadline, log=lambda *a: None, tries=4):
         sk.s.add_clause([-q] + [-x for x in vals])
         lits.append(q)
         while True:
-            o = sk.solve(min(m.total + SLACK, TOP), deadline, sk.mode(m.hint) + lits)
+            o = sk.solve(min(m.total + SLACK, TOP), deadline, sk.mode(m.hint) + lits)  # (a rival: not within the sketch)
             if not isinstance(o, Prog):
                 return None
             bad = wrong(o, H)
@@ -878,6 +902,7 @@ def main():
     ap.add_argument("--ask", type=int, default=0, help="questions asked (0: only what was heard is explained)")
     ap.add_argument("--long", type=int, default=10, help="random stories of 60-120 symbols heard besides the 300 short ones")
     ap.add_argument("--short", type=int, default=SHORT, help="beginnings of at most so many symbols in the formulas at first")
+    ap.add_argument("--intuit", default="", help="the network of intuit.py: its sketch is searched first (stage 104)")
     a = ap.parse_args()
     spec = importlib.util.spec_from_file_location("fam", a.family)
     fam = importlib.util.module_from_spec(spec)
@@ -894,6 +919,14 @@ def main():
         w = [rng.choice(syms) for _ in range(rng.randint(60, 120))]
         H.add(w, [oracle(w[:i]) for i in range(1, len(w) + 1)])
     t0 = time.time()
+    if a.intuit:
+        import intuit
+        H.sketch = intuit.sketch(intuit.load(a.intuit), H, random.Random(a.seed))
+        if H.sketch is not None:
+            p = H.sketch["ops"]
+            print("sketch: K", H.sketch["K"], "| " + " | ".join(
+                f"{x}: " + ", ".join(f"{NAMES[i]}{OPS[k]}:{p[q, i, k]:.2f}" for i in range(4) for k in range(1, len(OPS))
+                                     if p[q, i, k] >= 0.2) for q, x in enumerate(syms)), f"({time.time() - t0:.1f} s)", flush=True)
     if a.ask:
         m = learn(syms, oracle, [], rng, asks=a.ask, deadline=t0 + a.minutes * 60, H=H,
                   log=lambda *x: print(*x, flush=True), short=a.short)[0]
