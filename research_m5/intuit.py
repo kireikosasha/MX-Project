@@ -219,12 +219,53 @@ def labels(m, S):
     return len(used), ops
 
 
+def behaviour(syms, K, init, blocks, disp, ws):
+    m, _ = build(syms, K, init, blocks, disp)
+    out = []
+    for w in ws:
+        v = m.init
+        ys = [m.show(v)]
+        for a in w:
+            v = m.step(v, syms.index(a))
+            ys.append(m.show(v))
+        out.append(ys)
+    return out
+
+
+def prune(rng, syms, K, init, blocks, disp):
+    """The moves that change nothing shown are taken out (stage 105): a dream is taught as the least program that
+    behaves as it does on many stories (long random ones and runs of one symbol after another), so the network is
+    never asked for a move no story could show. About half of the numbers a random program moves and does not show
+    are never read: before this they were lessons of pure noise."""
+    ws = stories(rng, syms, 40, 16) + [[a] * rng.randint(2, 7) + [b] * rng.randint(2, 7) for a in syms for b in syms]
+    base = behaviour(syms, K, init, blocks, disp, ws)
+
+    def without(cells):
+        return [[(g, t, [0 if (a, b, i) in cells else o for i, o in enumerate(ops)]) for b, (g, t, ops) in enumerate(rows)]
+                for a, rows in enumerate(blocks)]
+    for i in range(K):
+        cells = {(a, b, i) for a, rows in enumerate(blocks) for b, (_, _, ops) in enumerate(rows) if ops[i]}
+        if cells and behaviour(syms, K, init, without(cells), disp, ws) == base:
+            blocks = without(cells)
+    for a, rows in enumerate(blocks):
+        for b, (_, _, ops) in enumerate(rows):
+            for i, o in enumerate(ops):
+                if o and behaviour(syms, K, init, without({(a, b, i)}), disp, ws) == base:
+                    blocks = without({(a, b, i)})
+    return blocks
+
+
+CLEAN = True  # (stage 105: dreams taught as their least program)
+
+
 def dream(rng, tries=50):
     """One dream: (the stories read, numeric, K, moves), or None."""
     for _ in range(tries):
         S = rng.randint(2, 6)
         syms = [f"s{i}" for i in range(S)]
         K, init, blocks, disp = draw(rng, S)
+        if CLEAN:
+            blocks = prune(rng, syms, K, init, blocks, disp)
         m, hint = build(syms, K, init, blocks, disp)
         ans = lambda w: m.run(list(w))
         test = [[rng.choice(syms) for _ in range(20)] for _ in range(30)]
@@ -275,7 +316,7 @@ def make(n, seed, out):
     np.savez_compressed(out, x=X, num=NUM, k=KS, ops=OPSA, tr=TR)
 
 
-def network(h=96):
+def network(h=96, kind="once"):
     import torch
     import torch.nn as nn
 
@@ -319,13 +360,70 @@ def network(h=96):
             tr = self.trace(torch.cat([hs, whole.view(B, 1, 1, -1).expand(B, N, L, whole.shape[-1])], -1))
             return ops.view(B, SMAX, KMAX, NOPS), self.k(whole), tr.view(B, N, L, KMAX, NV)
 
-    return Intuit()
+    class Twice(nn.Module):
+        """Stage 105: every story is read both ways, so a step knows what came of it later (a symbol that moves a
+        number nobody sees is known only by what other symbols do after it); then read again with the whole in mind
+        (the first guess of the program), as a person rereads the stories once a rule has occurred to them. The
+        numbers behind a step are said from both sides of it."""
+
+        def __init__(self):
+            super().__init__()
+            self.sym = nn.Embedding(SMAX + 1, 24)
+            self.num = nn.Embedding(VMAX - VMIN + 4, 24)
+            self.word = nn.Embedding(WORDS + 1, 24)
+            self.ch = nn.Embedding(20, 16)
+            self.gru1 = nn.GRU(64, h, batch_first=True, bidirectional=True)
+            self.step1 = nn.Sequential(nn.Linear(3 * h + 40, h), nn.ReLU())
+            self.whole1 = nn.Sequential(nn.Linear(h + 2 * h, h), nn.ReLU())
+            self.hint = nn.Linear(h, 32)
+            self.gru2 = nn.GRU(64 + 32 + h, h, batch_first=True, bidirectional=True)
+            self.step2 = nn.Sequential(nn.Linear(3 * h + 40, h), nn.ReLU())
+            self.whole2 = nn.Sequential(nn.Linear(h + 2 * h + h, h), nn.ReLU())
+            self.head = nn.Sequential(nn.Linear(3 * h, 2 * h), nn.ReLU(), nn.Linear(2 * h, KMAX * NOPS))
+            self.k = nn.Linear(h, KMAX)
+            self.trace = nn.Sequential(nn.Linear(3 * h, 2 * h), nn.ReLU(), nn.Linear(2 * h, KMAX * NV))
+
+        def read(self, gru, step, inp, ch, val, B, N, L):
+            hs, _ = gru(inp.view(B * N, L, -1))
+            hs = hs.view(B, N, L, 2, -1)
+            fw, bw = hs[..., 0, :], hs[..., 1, :]
+            prev = torch.cat([torch.zeros_like(fw[:, :, :1]), fw[:, :, :-1]], 2)
+            later = torch.cat([bw[:, :, 1:], torch.zeros_like(bw[:, :, :1])], 2)  # (what came after this step)
+            return fw, later, step(torch.cat([prev, fw, later, ch, val], -1))
+
+        def forward(self, x, numeric):
+            B, N, L, _ = x.shape
+            x = x.long()
+            num = numeric.long().view(B, 1, 1).expand(B, N, L)
+            nm = num.unsqueeze(-1).float()
+            val = self.num(x[..., 1]) * nm + self.word(x[..., 1].clamp(max=WORDS)) * (1 - nm)
+            ch = self.ch(x[..., 2] + 10 * (1 - num))
+            sy = self.sym(x[..., 0])
+            seq = torch.cat([sy, val, ch], -1)
+            occ = torch.nn.functional.one_hot(x[..., 0], SMAX + 1)[..., 1:].float()  # (B, N, L, SMAX)
+            cnt = occ.sum((1, 2)).clamp(min=1).unsqueeze(-1)
+            valid = (x[..., 0] > 0).float().unsqueeze(-1)
+            nv = valid.sum((1, 2)).clamp(min=1)
+            fw, later, f = self.read(self.gru1, self.step1, seq, ch, val, B, N, L)
+            per = torch.einsum("bnls,bnlh->bsh", occ, f) / cnt
+            whole = self.whole1(torch.cat([(f * valid).sum((1, 2)) / nv, fw[:, :, -1].mean(1), later[:, :, 0].mean(1)], -1))
+            # the second reading: every step also sees the first guess of the whole and of its own symbol
+            mine = torch.einsum("bnls,bsh->bnlh", occ, per)
+            seq2 = torch.cat([seq, self.hint(whole).view(B, 1, 1, -1).expand(B, N, L, 32), mine], -1)
+            fw, later, f = self.read(self.gru2, self.step2, seq2, ch, val, B, N, L)
+            per = torch.einsum("bnls,bnlh->bsh", occ, f) / cnt
+            whole = self.whole2(torch.cat([(f * valid).sum((1, 2)) / nv, fw[:, :, -1].mean(1), later[:, :, 0].mean(1), whole], -1))
+            ops = self.head(torch.cat([per, f.new_zeros(per.shape) + whole.unsqueeze(1), per * whole.unsqueeze(1)], -1))
+            tr = self.trace(torch.cat([fw, later, whole.view(B, 1, 1, -1).expand(B, N, L, whole.shape[-1])], -1))
+            return ops.view(B, SMAX, KMAX, NOPS), self.k(whole), tr.view(B, N, L, KMAX, NV)
+
+    return Twice() if kind == "twice" else Intuit()
 
 
 def load(path):
     import torch
     d = torch.load(path, map_location="cpu")
-    net = network(d["h"])
+    net = network(d["h"], d.get("kind", "once"))
     net.load_state_dict(d["state"])
     net.eval()
     return net
@@ -420,14 +518,14 @@ def load_data(paths):
     return {k: np.concatenate([q[k] for q in parts]) for k in ("x", "num", "k", "ops", "tr") if k in parts[0]}
 
 
-def teach(paths, out, epochs=3, batch=64, lr=1e-3, h=96, log=print, seconds=None, device="cpu"):
+def teach(paths, out, epochs=3, batch=64, lr=1e-3, h=96, log=print, seconds=None, device="cpu", kind="once"):
     import torch
     torch.manual_seed(0)
     d = load_data(paths)
     n = len(d["k"])
     val = np.arange(n - 2000, n)
     tr = np.arange(n - 2000)
-    net = network(h).to(device)
+    net = network(h, kind).to(device)
     opt = torch.optim.Adam(net.parameters(), lr=lr)
     bce = torch.nn.BCEWithLogitsLoss(reduction="none")
     t0 = time.time()
@@ -473,7 +571,7 @@ def teach(paths, out, epochs=3, batch=64, lr=1e-3, h=96, log=print, seconds=None
         with torch.no_grad():
             acc = evaluate(net, d, val, run)
         log(f"epoch {ep}: held out {acc}")
-        torch.save({"state": {k: v.cpu() for k, v in net.state_dict().items()}, "h": h}, out)
+        torch.save({"state": {k: v.cpu() for k, v in net.state_dict().items()}, "h": h, "kind": kind}, out)
         if seconds and time.time() - t0 > seconds:
             break
     return net
@@ -577,12 +675,13 @@ def main():
     t.add_argument("--batch", type=int, default=64)
     t.add_argument("--lr", type=float, default=1e-3)
     t.add_argument("--device", default="cpu")
+    t.add_argument("--kind", default="once", choices=["once", "twice"])
     a = ap.parse_args()
     if a.cmd == "dream":
         make(a.n, a.seed, a.out)
     elif a.cmd == "teach":
         teach(a.data, a.out, a.epochs, batch=a.batch, lr=a.lr, h=a.hidden, log=lambda *x: print(*x, flush=True),
-              seconds=a.seconds or None, device=a.device)
+              seconds=a.seconds or None, device=a.device, kind=a.kind)
 
 
 if __name__ == "__main__":
