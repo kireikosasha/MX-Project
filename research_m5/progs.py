@@ -683,6 +683,7 @@ PEN, HINT, LATE = 4, 10, 2  # (see key)
 PER = 30  # seconds a shape is given at a time (twice as long every time it runs out, up to 8 PER)
 NEED = 14  # sure after so many checks in a row answered rightly (as guarded.py)
 SLACK = 6  # a rival costs at most so much more than the program kept
+LAST = 3  # rivals asked about at most once the checks are passed (stage 65: sure only on the final data)
 
 
 def ready(H, log=lambda *a: None):
@@ -835,12 +836,20 @@ def learn(syms, oracle, data, rng, asks=40, deadline=None, H=None, log=lambda *a
     m = explain(H, deadline, log, short=short)
     asked, row = 0, 0
     log(f"  kept {m}")
-    while m is not None and asked < asks and row < NEED and time.time() < deadline and not (cap and m.total > cap):
+    done = 0  # (once the checks are passed, rivals are looked for on everything heard: sure only when there is none)
+    while m is not None and asked < asks and time.time() < deadline and not (cap and m.total > cap):
         kind, w = "a check", None
-        rv = rival(m, H, min(deadline, time.time() + 60), log) if row < 4 else None
-        if rv is not None:
-            kind = "a rival"
-            w = rv[1] + parts.story(syms, rng, max(0, 24 - len(rv[1])))
+        if row >= NEED:
+            rv = rival(m, H, min(deadline, time.time() + 60), log) if done < LAST else None
+            if rv is None:  # (none left, or LAST of them answered rightly: sure, unless the time ran out first)
+                done = LAST + 1 if done == LAST or time.time() < deadline else done
+                break
+            kind, w, done = "a last rival", rv[1] + parts.story(syms, rng, max(0, 24 - len(rv[1]))), done + 1
+        else:
+            rv = rival(m, H, min(deadline, time.time() + 60), log) if row < 4 else None
+            if rv is not None:
+                kind = "a rival"
+                w = rv[1] + parts.story(syms, rng, max(0, 24 - len(rv[1])))
         if w is None:
             kind = ("plain", "again", "plain", "again", "alive", "pumped")[row % 6] if row >= 4 else ("plain", "again")[row % 2]
             w = parts.alive(m, syms, rng, rng.randint(*parts.LONG)) if kind == "alive" else \
@@ -850,14 +859,14 @@ def learn(syms, oracle, data, rng, asks=40, deadline=None, H=None, log=lambda *a
         asked += 1
         H.add(w, [oracle(w[:i]) for i in range(1, len(w) + 1)])
         if all(m.run(w[:i]) == H.shown[H.index[tuple(w[:i])]] for i in range(1, len(w) + 1)):
-            row += kind != "a rival"
+            row += kind not in ("a rival", "a last rival")
             log(f"  asked {asked} ({kind}): answered rightly")
             continue
-        row = 0
+        row, done = 0, 0
         m = explain(H, deadline, log, short=short)
         log(f"  asked {asked} ({kind}): answered wrongly; kept {m}")
     if m is not None:
-        m.sure = row >= NEED
+        m.sure = row >= NEED and done > LAST  # (the checks passed, and no rival left, or LAST of them answered)
     return m, asked, H
 
 
