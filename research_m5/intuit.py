@@ -28,6 +28,8 @@ from progs import Prog, atoms, terms, OPS
 
 SMAX, KMAX, NOPS = 8, 4, len(OPS)
 STORIES, LONGEST = 32, 10  # what the network reads: so many random stories of 1..LONGEST symbols, the answer after each
+LONGS, LONGLEN = 4, 64  # and (stage 106) so many long ones of 30..LONGLEN symbols, as the solver hears long stories too
+FIXP = 0.95  # a value of a number behind a step of a long story the network is this sure of is given to the solver
 VMIN, VMAX = -8, 31  # numbers shown are read as one of these (or as beyond them)
 NV = VMAX - VMIN + 4  # the classes of a number: beyond below, VMIN..VMAX, beyond above (0: no step)
 WORDS = 8  # words shown are read by the order they first appear in, at most so many
@@ -184,10 +186,12 @@ def encode(syms, ws, answer):
     return encode_shown(syms, ws, [[answer(w[:i]) for i in range(len(w) + 1)] for w in ws])
 
 
-def encode_shown(syms, ws, shown):
-    numeric = all(y.lstrip("-").isdigit() for ys in shown for y in ys)
-    words = {}
-    x = np.zeros((len(ws), LONGEST + 1, 3), np.int16)
+def encode_shown(syms, ws, shown, length=LONGEST, numeric=None, words=None):
+    """(With numeric and words given, long stories are read as the short ones of the same rule were.)"""
+    if numeric is None:
+        numeric = all(y.lstrip("-").isdigit() for ys in shown for y in ys)
+    words = {} if words is None else words
+    x = np.zeros((len(ws), length + 1, 3), np.int16)
     for s, (w, ys) in enumerate(zip(ws, shown)):
         prev = None
         for i, y in enumerate(ys):
@@ -201,9 +205,12 @@ def encode_shown(syms, ws, shown):
                 code = min(k, WORDS - 1) + 1
                 ch = 0 if prev is None else (1 if y == prev else 2)
                 prev = y
+            if i > length:
+                break
             x[s, i, 0] = 0 if i == 0 else syms.index(w[i - 1]) + 1
             x[s, i, 1] = code
             x[s, i, 2] = ch
+    encode_shown.words = words
     return x, numeric
 
 
@@ -279,8 +286,19 @@ def dream(rng, tries=50):
             continue
         ws = stories(rng, syms)
         x, numeric = encode(syms, ws, ans)
+        words = encode_shown.words
         k, ops = labels(m, S)
-        return x, numeric, k, ops, hint, m, trace(m, syms, ws)
+        wl = [[rng.choice(syms) for _ in range(rng.randint(30, LONGLEN))] for _ in range(LONGS)]
+        shown = []
+        for w in wl:  # (stepped, not run from the start for every beginning)
+            v = m.init
+            ys = [m.show(v)]
+            for a in w:
+                v = m.step(v, syms.index(a))
+                ys.append(m.show(v))
+            shown.append(ys)
+        xl, _ = encode_shown(syms, wl, shown, LONGLEN, numeric, words)
+        return x, numeric, k, ops, hint, m, trace(m, syms, ws), xl, trace(m, syms, wl, LONGLEN)
     return None
 
 
@@ -288,9 +306,9 @@ def code(v):
     return min(max(v, VMIN - 1), VMAX + 1) - VMIN + 2
 
 
-def trace(m, syms, ws):
+def trace(m, syms, ws, length=LONGEST):
     """The numbers of the program (in their order) before and after every symbol of every story, as classes."""
-    tr = np.zeros((len(ws), LONGEST + 1, KMAX), np.int8)
+    tr = np.zeros((len(ws), length + 1, KMAX), np.int8)
     for s, w in enumerate(ws):
         v = m.init
         tr[s, :len(w) + 1, m.K:] = code(0)  # (a number the program does not keep stays 0, as the solver sees it)
@@ -308,16 +326,18 @@ def make(n, seed, out):
     KS = np.zeros(n, np.uint8)
     OPSA = np.zeros((n, SMAX, KMAX, NOPS), np.uint8)
     TR = np.zeros((n, STORIES, LONGEST + 1, KMAX), np.int8)
+    XL = np.zeros((n, LONGS, LONGLEN + 1, 3), np.int16)
+    TRL = np.zeros((n, LONGS, LONGLEN + 1, KMAX), np.int8)
     t0, i = time.time(), 0
     while i < n:
         d = dream(rng)
         if d is None:
             continue
-        X[i], NUM[i], KS[i], OPSA[i], TR[i] = d[0], d[1], d[2], d[3], d[6]
+        X[i], NUM[i], KS[i], OPSA[i], TR[i], XL[i], TRL[i] = d[0], d[1], d[2], d[3], d[6], d[7], d[8]
         i += 1
         if i % 20000 == 0:
             print(i, f"{time.time() - t0:.0f} s", flush=True)
-    np.savez_compressed(out, x=X, num=NUM, k=KS, ops=OPSA, tr=TR)
+    np.savez_compressed(out, x=X, num=NUM, k=KS, ops=OPSA, tr=TR, xl=XL, trl=TRL)
 
 
 def network(h=96, kind="once"):
@@ -395,7 +415,7 @@ def network(h=96, kind="once"):
             later = torch.cat([bw[:, :, 1:], torch.zeros_like(bw[:, :, :1])], 2)  # (what came after this step)
             return fw, later, step(torch.cat([prev, fw, later, ch, val], -1))
 
-        def forward(self, x, numeric):
+        def embed(self, x, numeric):
             B, N, L, _ = x.shape
             x = x.long()
             num = numeric.long().view(B, 1, 1).expand(B, N, L)
@@ -403,23 +423,39 @@ def network(h=96, kind="once"):
             val = self.num(x[..., 1]) * nm + self.word(x[..., 1].clamp(max=WORDS)) * (1 - nm)
             ch = self.ch(x[..., 2] + 10 * (1 - num))
             sy = self.sym(x[..., 0])
-            seq = torch.cat([sy, val, ch], -1)
             occ = torch.nn.functional.one_hot(x[..., 0], SMAX + 1)[..., 1:].float()  # (B, N, L, SMAX)
-            cnt = occ.sum((1, 2)).clamp(min=1).unsqueeze(-1)
-            valid = (x[..., 0] > 0).float().unsqueeze(-1)
-            nv = valid.sum((1, 2)).clamp(min=1)
-            fw, later, f = self.read(self.gru1, self.step1, seq, ch, val, B, N, L)
-            per = torch.einsum("bnls,bnlh->bsh", occ, f) / cnt
-            whole = self.whole1(torch.cat([(f * valid).sum((1, 2)) / nv, fw[:, :, -1].mean(1), later[:, :, 0].mean(1)], -1))
-            # the second reading: every step also sees the first guess of the whole and of its own symbol
-            mine = torch.einsum("bnls,bsh->bnlh", occ, per)
-            seq2 = torch.cat([seq, self.hint(whole).view(B, 1, 1, -1).expand(B, N, L, 32), mine], -1)
-            fw, later, f = self.read(self.gru2, self.step2, seq2, ch, val, B, N, L)
-            per = torch.einsum("bnls,bnlh->bsh", occ, f) / cnt
-            whole = self.whole2(torch.cat([(f * valid).sum((1, 2)) / nv, fw[:, :, -1].mean(1), later[:, :, 0].mean(1), whole], -1))
+            return torch.cat([sy, val, ch], -1), ch, val, occ, (x[..., 0] > 0).float().unsqueeze(-1)
+
+        def forward(self, x, numeric, xl=None):
+            """With xl (stage 106), long stories are read too: every step of them counts for its symbol as the steps
+            of the short ones do, and the numbers behind every step of them are said."""
+            B = x.shape[0]
+            parts = [self.embed(x, numeric)] + ([self.embed(xl, numeric)] if xl is not None else [])
+            cnt = sum(p[3].sum((1, 2)) for p in parts).clamp(min=1).unsqueeze(-1)
+            nv = sum(p[4].sum((1, 2)) for p in parts).clamp(min=1)
+            whole = None
+            for gru, step, ws in ((self.gru1, self.step1, self.whole1), (self.gru2, self.step2, self.whole2)):
+                outs = []
+                for seq, ch, val, occ, valid in parts:
+                    _, N, L, _ = seq.shape
+                    if whole is not None:  # (the second reading: every step also sees the first guess of the whole and
+                        mine = torch.einsum("bnls,bsh->bnlh", occ, per)  # of its own symbol)
+                        seq = torch.cat([seq, self.hint(whole).view(B, 1, 1, -1).expand(B, N, L, 32), mine], -1)
+                    outs.append(self.read(gru, step, seq, ch, val, B, N, L))
+                per = sum(torch.einsum("bnls,bnlh->bsh", p[3], o[2]) for p, o in zip(parts, outs)) / cnt
+                mean = sum((o[2] * p[4]).sum((1, 2)) for p, o in zip(parts, outs)) / nv
+                fw, later = outs[0][0], outs[0][1]
+                summ = [mean, fw[:, :, -1].mean(1), later[:, :, 0].mean(1)] + ([whole] if whole is not None else [])
+                whole = ws(torch.cat(summ, -1))
+            f = outs[0][2]
             ops = self.head(torch.cat([per, f.new_zeros(per.shape) + whole.unsqueeze(1), per * whole.unsqueeze(1)], -1))
-            tr = self.trace(torch.cat([fw, later, whole.view(B, 1, 1, -1).expand(B, N, L, whole.shape[-1])], -1))
-            return ops.view(B, SMAX, KMAX, NOPS), self.k(whole), tr.view(B, N, L, KMAX, NV)
+            trs = []
+            for o in outs:
+                fw, later, f = o
+                _, N, L, _ = fw.shape
+                trs.append(self.trace(torch.cat([fw, later, whole.view(B, 1, 1, -1).expand(B, N, L, whole.shape[-1])], -1)).view(B, N, L, KMAX, NV))
+            out = (ops.view(B, SMAX, KMAX, NOPS), self.k(whole), trs[0])
+            return out + (trs[1],) if xl is not None else out
 
     return Twice() if kind == "twice" else Intuit()
 
@@ -453,6 +489,27 @@ def heard_stories(H, rng, n=STORIES):
     return ws, shown
 
 
+def long_heard(H, n=10, least=30):
+    """The long stories heard (to the deepest ends of at least `least` symbols), cut at LONGLEN: the stories, what was
+    shown along them, and their nodes."""
+    dep = [0] * len(H.parent)
+    for i in range(1, len(H.parent)):
+        dep[i] = dep[H.parent[i]] + 1
+    kids = set(H.parent[1:])
+    ends = sorted((i for i in range(1, len(H.parent)) if i not in kids and dep[i] >= least), key=lambda i: -dep[i])[:n]
+    ws, shown, nodes = [], [], []
+    for i in ends:
+        path = []
+        while i:
+            path.append(i)
+            i = H.parent[i]
+        path = path[::-1][:LONGLEN]
+        ws.append([H.syms[H.sym[j]] for j in path])
+        shown.append([H.shown[0]] + [H.shown[j] for j in path])
+        nodes.append([0] + path)
+    return ws, shown, nodes
+
+
 def sketch(net, H, rng, looks=6, keep=0.2):
     """The sketch the network says of what was heard, averaged over a few draws of stories: the chance of every move
     of every symbol on every number (in the order of the numbers of the solver), and the numbers it likely needs."""
@@ -460,20 +517,36 @@ def sketch(net, H, rng, looks=6, keep=0.2):
     syms = list(H.syms)
     if len(syms) > SMAX:
         return None
-    xs, nums = [], []
+    xs, nums, xls = [], [], []
+    wl, sl, nl = long_heard(H) if getattr(net, "embed", None) else ([], [], [])
     for _ in range(looks):
         ws, shown = heard_stories(H, rng)
         x, numeric = encode_shown(syms, ws, shown)
         xs.append(x)
         nums.append(numeric)
+        if wl:
+            xls.append(encode_shown(syms, wl, sl, LONGLEN, numeric, encode_shown.words)[0])
     with torch.no_grad():
-        po, pk, _ = net(torch.from_numpy(np.stack(xs)), torch.tensor(nums, dtype=torch.uint8))
+        if wl:  # (stage 106: the long stories heard are read too, and the numbers behind their steps are said)
+            po, pk, _, ptl = net(torch.from_numpy(np.stack(xs)), torch.tensor(nums, dtype=torch.uint8), torch.from_numpy(np.stack(xls)))
+        else:
+            po, pk, _ = net(torch.from_numpy(np.stack(xs)), torch.tensor(nums, dtype=torch.uint8))
     p = torch.sigmoid(po).mean(0).numpy()
     q = torch.softmax(pk, -1).mean(0).numpy()
     Ks = [int(k) + 1 for k in np.argsort(-q) if q[k] >= keep][:2] or [int(q.argmax()) + 1]
     order = canonical(p, sum(nums) * 2 > len(nums))  # (the numbers of the network have no names: the solver's order)
     tr = {n: {order.index(i): v for i, v in d.items()} for n, d in traces(net, H, rng).items()}
-    return {"ops": p[:, order], "K": Ks, "pK": q, "trace": tr}
+    fix = {}
+    if wl:  # (the values it is sure of, FIXP or more, become known values within the sketch: a wrong one costs the
+        pr = torch.softmax(ptl, -1).mean(0).numpy()  # sketch shape only)
+        numeric = sum(nums) * 2 > len(nums)
+        for s_, nodes in enumerate(nl):
+            for t, n in enumerate(nodes):
+                for i in range(1 if numeric else 0, KMAX):
+                    c = int(pr[s_, t, i].argmax())
+                    if pr[s_, t, i, c] >= FIXP and 1 < c < NV - 1:
+                        fix.setdefault(n, {})[order.index(i)] = c + VMIN - 2
+    return {"ops": p[:, order], "K": Ks, "pK": q, "trace": tr, "fix": fix}
 
 
 def traces(net, H, rng, deep=4, sure=0.5):
@@ -519,7 +592,7 @@ def traces(net, H, rng, deep=4, sure=0.5):
 
 def load_data(paths):
     parts = [np.load(p) for p in paths]
-    return {k: np.concatenate([q[k] for q in parts]) for k in ("x", "num", "k", "ops", "tr") if k in parts[0]}
+    return {k: np.concatenate([q[k] for q in parts]) for k in ("x", "num", "k", "ops", "tr", "xl", "trl") if k in parts[0]}
 
 
 def teach(paths, out, epochs=3, batch=64, lr=1e-3, h=96, log=print, seconds=None, device="cpu", kind="once"):
@@ -543,18 +616,31 @@ def teach(paths, out, epochs=3, batch=64, lr=1e-3, h=96, log=print, seconds=None
         ops = torch.from_numpy(d["ops"][idx]).float().to(device)
         k = torch.from_numpy(d["k"][idx]).long().to(device) - 1
         S = torch.from_numpy((d["x"][idx][..., 0].max((1, 2)))).long().to(device)  # symbols present
-        po, pk, pt = net(x, num)
+        long = "xl" in d and kind == "twice"
+        if long:  # (stage 106: the long stories too, and the numbers behind every step of them)
+            xl = torch.from_numpy(d["xl"][idx]).to(device)
+            po, pk, pt, ptl = net(x, num, xl)
+            trl = torch.from_numpy(d["trl"][idx]).long().to(device)
+            validl = ((xl[..., 0] > 0) | (torch.arange(xl.shape[2], device=device).view(1, 1, -1) == 0)).float()
+        else:
+            po, pk, pt = net(x, num)
         mask = (torch.arange(SMAX, device=device).view(1, SMAX) < S.view(-1, 1)).float().view(-1, SMAX, 1, 1)
         if "tr" in d:  # (the numbers not shown have no names of their own: the lesson is given in the order of them
             tr = torch.from_numpy(d["tr"][idx]).long().to(device)  # that fits the network best, as DETR does)
             valid = ((x[..., 0] > 0) | (torch.arange(x.shape[2], device=device).view(1, 1, -1) == 0)).float()
-            ops, tr = matched(po, pt, ops, tr, valid, mask, num)
+            if long:
+                ops, tr, trl = matched(po, pt, ops, tr, valid, mask, num, ptl, trl, validl)
+            else:
+                ops, tr = matched(po, pt, ops, tr, valid, mask, num)
         lo = (bce(po[..., 1:], ops[..., 1:]) * mask).sum() / mask.sum() / (NOPS - 1) / KMAX
         lk = torch.nn.functional.cross_entropy(pk, k)
         loss = lo + 0.3 * lk
         if "tr" in d:  # (stage 104, round two: the numbers behind every step, a lesson at every step)
             ce = torch.nn.functional.cross_entropy(pt.reshape(-1, NV), tr.view(-1), reduction="none").view(tr.shape)
             loss = loss + 0.5 * (ce * valid.unsqueeze(-1)).sum() / valid.sum() / KMAX
+            if long:
+                cl = torch.nn.functional.cross_entropy(ptl.reshape(-1, NV), trl.reshape(-1), reduction="none").view(trl.shape)
+                loss = loss + 0.5 * (cl * validl.unsqueeze(-1)).sum() / validl.sum() / KMAX
         return loss, po, pk, ops
     step = 0
     for ep in range(epochs):
@@ -584,7 +670,7 @@ def teach(paths, out, epochs=3, batch=64, lr=1e-3, h=96, log=print, seconds=None
 PERMS = list(itertools.permutations(range(KMAX)))
 
 
-def matched(po, pt, ops, tr, valid, mask, num):
+def matched(po, pt, ops, tr, valid, mask, num, ptl=None, trl=None, validl=None):
     """The lessons with their numbers put in the order that costs the network least: of a rule that shows one number
     the first stays first (it has a name: the one shown), the others in any order."""
     import torch
@@ -600,6 +686,12 @@ def matched(po, pt, ops, tr, valid, mask, num):
         c_tr = -torch.stack([torch.gather(lp, -1, tt[..., j].unsqueeze(-1).unsqueeze(-1).expand(-1, -1, -1, KMAX, 1)).squeeze(-1)
                              for j in range(KMAX)], -1)  # (B, N, L, Kp, Kt)
         c_tr = (c_tr * valid.unsqueeze(-1).unsqueeze(-1)).sum((1, 2))
+        if ptl is not None:  # (the long stories weigh in the order too)
+            lp = torch.log_softmax(ptl, -1)
+            tt = trl.clamp(min=0)
+            cl = -torch.stack([torch.gather(lp, -1, tt[..., j].unsqueeze(-1).unsqueeze(-1).expand(-1, -1, -1, KMAX, 1)).squeeze(-1)
+                               for j in range(KMAX)], -1)
+            c_tr = c_tr + (cl * validl.unsqueeze(-1).unsqueeze(-1)).sum((1, 2))
         C = c_ops + 0.5 * c_tr
         P = torch.tensor(PERMS, device=po.device)  # (Q, K): prediction i is taught true number P[q, i]
         cost = C[:, torch.arange(KMAX, device=po.device).unsqueeze(0).expand(len(PERMS), -1), P].sum(-1)  # (B, Q)
@@ -608,6 +700,8 @@ def matched(po, pt, ops, tr, valid, mask, num):
         best = P[cost.argmin(1)]  # (B, K)
     ops2 = torch.stack([ops[b][:, best[b]] for b in range(B)])
     tr2 = torch.stack([tr[b][..., best[b]] for b in range(B)])
+    if trl is not None:
+        return ops2, tr2, torch.stack([trl[b][..., best[b]] for b in range(B)])
     return ops2, tr2
 
 
@@ -633,7 +727,7 @@ def evaluate(net, d, idx, run):
         if "tr" in d:
             xj = torch.from_numpy(d["x"][j]).to(po.device)
             nj = torch.from_numpy(d["num"][j]).to(po.device)
-            _, _, pt = net(xj, nj)
+            pt = net(xj, nj, torch.from_numpy(d["xl"][j]).to(po.device))[2] if ("xl" in d and getattr(net, "embed", None)) else net(xj, nj)[2]
             vj = ((xj[..., 0] > 0) | (torch.arange(xj.shape[2], device=po.device).view(1, 1, -1) == 0)).float()
             Sj = torch.from_numpy(d["x"][j][..., 0].max((1, 2))).long().to(po.device)
             mj = (torch.arange(SMAX, device=po.device).view(1, SMAX) < Sj.view(-1, 1)).float().view(-1, SMAX, 1, 1)
