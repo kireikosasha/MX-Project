@@ -447,6 +447,33 @@ class Space:
         self.s = Solver(name=ENGINE, bootstrap_with=f.cl)
         self.size = len(f.cl)
         f.cl = []
+        self.lean([0], moves=True)
+
+    def lean(self, nodes, moves=False):
+        """Stage 104: what the intuition imagines (H.sketch, intuit.py), given to the solver as the side it tries first
+        of every choice it makes (its phases), never as a constraint: the numbers it sees behind the beginnings, and
+        for every symbol the likeliest move on every number in the first branch."""
+        sk = getattr(self.H, "sketch", None)
+        if not sk:
+            return
+        lits, T = [], self.f.T
+        tr = sk.get("trace") or {}
+        for n in nodes:
+            for i, v in (tr.get(n) or {}).items():
+                if i < self.K and n in self.X:
+                    X = self.X[n][i]
+                    for j, x in enumerate(X):
+                        if x not in (T, -T):
+                            lits.append(x if (v >> j) & 1 else -x)
+        if moves:
+            p = sk["ops"]
+            for a in range(min(len(self.H.syms), p.shape[0])):
+                for i in range(min(self.K, p.shape[1])):
+                    keep = np.prod(1 - p[a, i, 1:])
+                    k = 0 if keep >= p[a, i, 1:].max() else int(p[a, i, 1:].argmax()) + 1
+                    lits.append(self.O[a][0][i][k])
+        if lits:
+            self.s.set_phases(lits)
 
     def selector_groups(self):
         out = list(self.I)
@@ -607,6 +634,7 @@ class Space:
             self.s.add_clause(c)
         self.size += len(f.cl)
         f.cl = []
+        self.lean(new)
 
     def depth(self, n):
         d = 0
@@ -681,8 +709,9 @@ def wrong(m, H):
 KS = (1, 2, 3, 4)  # numbers a program keeps, at most
 STEP = 4  # the ceiling of the price rises by so much when there is nothing under it
 PEN, HINT, LATE = 4, 10, 2  # (see key)
-GUIDE = 16  # a shape within the sketch of the intuition goes so much ahead (stage 104)
-TOUCH, MOVE = 0.15, 0.04  # a symbol is taken to leave a number below this chance of moving it; a move below this is ruled out
+GUIDE = 6  # a shape within the sketch of the intuition goes so much ahead (stage 104)
+TOUCH, MOVE = 0.1, 0.0  # a symbol is taken to leave a number below this chance of moving it; a move below this is ruled
+# out (none: on the CPU-taught network a rare move, halving, fell below 0.04 where it was needed)
 PER = 30  # seconds a shape is given at a time (twice as long every time it runs out, up to 8 PER)
 NEED = 14  # sure after so many checks in a row answered rightly (as guarded.py)
 SLACK = 6  # a rival costs at most so much more than the program kept
