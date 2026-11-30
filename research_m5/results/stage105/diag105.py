@@ -34,6 +34,15 @@ for kind, sel in (("numeric", num == 1), ("words", num == 0)):
         for q in np.nonzero(sel & (ks > i))[0]:
             ps += list(touchP[q, :S[q], i]); ts += list(touchT[q, :S[q], i])
     print(f"{kind}: numbers {'not shown' if kind == 'numeric' else 'all'}, pooled touch AUC {auc(ps, ts):.3f} over {len(ps)} cells")
+    num_, den_ = 0.0, 0
+    for i in range(1 if kind == "numeric" else 0, 4):
+        ps1, ts1 = [], []
+        for q in np.nonzero(sel & (ks > i))[0]:
+            ps1 += list(touchP[q, :S[q], i]); ts1 += list(touchT[q, :S[q], i])
+        a1 = auc(ps1, ts1)
+        if a1 == a1:
+            num_ += a1 * len(ps1); den_ += len(ps1)
+    print(f"{kind}: within-slot touch AUC, weighted by cells {num_ / den_:.3f}")
     for i in range(4):
         ps, ts = [], []
         for q in np.nonzero(sel & (ks > i))[0]:
