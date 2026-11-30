@@ -139,6 +139,7 @@ def one(path, out, a):
         data.append((w, oracle(w)))
     t0 = time.time()
     begin, known, spent, taken, H, later, first, whole, second = None, [], 0, None, None, set(), None, False, None
+    third = None  # (stage 103: the program of progs.py, when the machine kept after the lists is another one)
     if a.parts and a.watch:  # first the rule as a few small parts (parts.py); if it is not sure of one, the machine as a
         import parts            # table (cells.py), with the questions left and the stories already heard
         try:
@@ -210,6 +211,8 @@ def one(path, out, a):
                     H.psk, H.ptmpls = {}, None
                     if pr is not None and (pr.sure or g is None) and not guarded.wrong(pr, H):
                         g = pr  # (sure; or the lists found nothing and the program answers everything heard)
+                    elif pr is not None and not guarded.wrong(pr, H):
+                        third = pr  # (not sure, and the lists found a machine of their own: both go on as candidates)
                 if a.fresh:
                     for sp in getattr(Hl, "spaces", {}).values():
                         sp.delete()
@@ -272,7 +275,7 @@ def one(path, out, a):
                     m = mp
             if m is not None:
                 m.sure = False
-    if taken is None and second is not None and (m is None or not m.sure):
+    if taken is None and (second is not None or third is not None) and (m is None or not m.sure):
         # the machine of quantities found together, not sure, is told when it answers everything heard by all the
         # learners and what is told otherwise does not; and (--foretold, stage 98) when it answered rightly the stories
         # the table went on to ask after it (five at least) and what is told otherwise was fitted to them: of two
@@ -281,8 +284,10 @@ def one(path, out, a):
         heard = known + [w for w in later if w]
         ok = lambda x: x is not None and all(x.run(list(w[:i])) == oracle(list(w[:i])) for w in heard for i in range(1, len(w) + 1))
         foretold = a.foretold and len(asked_later) >= 5 and not stood
-        if ok(second) and (not ok(m) or foretold):
-            m = second
+        for x in (second, third):  # (the machine kept after the lists, then the program of progs.py)
+            if x is not None and ok(x) and (not ok(m) or foretold):
+                m = x
+                break
     if a.save and m is not None and hasattr(m, "table"):  # (the rule in words)
         os.makedirs(a.save, exist_ok=True)
         open(os.path.join(a.save, os.path.basename(os.path.dirname(path)) + ".txt"), "w").write(str(m) + "\n" + m.table() + "\n")
