@@ -24,6 +24,17 @@ if a.mode == "oracle":
     m0 = pickle.load(open(os.path.join(a.family, "prog.pkl"), "rb"))
     k, ops = intuit.labels(m0, len(syms))
     H.sketch = {"ops": ops.astype(float), "K": [max(1, k)], "pK": None, "trace": {}}
+elif a.mode.startswith("otrace"):  # (the true moves, K, and the true numbers behind every beginning heard: otraceD only
+    # behind those of at most D symbols)
+    m0 = pickle.load(open(os.path.join(a.family, "prog.pkl"), "rb"))
+    k, ops = intuit.labels(m0, len(syms))
+    vals, dep = {0: m0.init}, {0: 0}
+    deep = int(a.mode[6:] or 10 ** 6)
+    for n in range(1, len(H.parent)):
+        vals[n] = m0.step(vals[H.parent[n]], H.sym[n])
+        dep[n] = dep[H.parent[n]] + 1
+    H.sketch = {"ops": ops.astype(float), "K": [max(1, k)], "pK": None, "trace": {},
+                "fix": {n: {i: v[i] for i in range(k)} for n, v in vals.items() if dep[n] <= deep}}
 elif a.mode.startswith("net:"):
     H.sketch = intuit.sketch(intuit.load(a.mode[4:]), H, random.Random(a.seed))
 if getattr(H, "sketch", None) is not None:

@@ -29,6 +29,11 @@ touchP = 1 - np.prod(1 - P[..., 1:], -1)
 touchT = TO[..., 1:].any(-1)
 valid = x[..., 0] > 0
 for kind, sel in (("numeric", num == 1), ("words", num == 0)):
+    ps, ts = [], []
+    for i in range(1 if kind == "numeric" else 0, 4):
+        for q in np.nonzero(sel & (ks > i))[0]:
+            ps += list(touchP[q, :S[q], i]); ts += list(touchT[q, :S[q], i])
+    print(f"{kind}: numbers {'not shown' if kind == 'numeric' else 'all'}, pooled touch AUC {auc(ps, ts):.3f} over {len(ps)} cells")
     for i in range(4):
         ps, ts = [], []
         for q in np.nonzero(sel & (ks > i))[0]:
