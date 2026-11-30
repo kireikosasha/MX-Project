@@ -1,0 +1,8 @@
+code: commit 2578b65 (the pre-registration: progs.py of stage 103 with the last rival search, sealed_run.py --progs after
+the lists and the program of progs.py kept as a further candidate of the choice; lists.py, nets.py, guarded.py, cells.py,
+parts.py as in 9619a94), exported with git archive.
+flags: flags.txt (stage 93, --cap 60 --lists --nets --cross 300 --guarded 0.8 --progs 360 --foretold; --guarded is given
+twice, the last, 0.8, holds).
+rules: sealed/stage101_families, committed with their hashes and the mechanical check in 34a7bc1, before any run.
+blind_results.txt: one run, four groups of three rules on four cores (01 05 09 | 02 06 10 | 03 07 11 | 04 08 12), nothing
+else on the machine; blind_results_asks.txt: what each learner asked (stderr).
