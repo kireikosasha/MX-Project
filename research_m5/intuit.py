@@ -219,17 +219,21 @@ def labels(m, S):
     return len(used), ops
 
 
-def behaviour(syms, K, init, blocks, disp, ws):
+def behaviour(syms, K, init, blocks, disp, ws, base=None):
+    """The answers after every symbol of every story; with base, only whether they are all the same as base (it stops
+    at the first that is not)."""
     m, _ = build(syms, K, init, blocks, disp)
     out = []
-    for w in ws:
+    for s, w in enumerate(ws):
         v = m.init
         ys = [m.show(v)]
         for a in w:
             v = m.step(v, syms.index(a))
             ys.append(m.show(v))
+            if base is not None and ys[-1] != base[s][len(ys) - 1]:
+                return False
         out.append(ys)
-    return out
+    return True if base is not None else out
 
 
 def prune(rng, syms, K, init, blocks, disp):
@@ -245,12 +249,12 @@ def prune(rng, syms, K, init, blocks, disp):
                 for a, rows in enumerate(blocks)]
     for i in range(K):
         cells = {(a, b, i) for a, rows in enumerate(blocks) for b, (_, _, ops) in enumerate(rows) if ops[i]}
-        if cells and behaviour(syms, K, init, without(cells), disp, ws) == base:
+        if cells and behaviour(syms, K, init, without(cells), disp, ws, base):
             blocks = without(cells)
     for a, rows in enumerate(blocks):
         for b, (_, _, ops) in enumerate(rows):
             for i, o in enumerate(ops):
-                if o and behaviour(syms, K, init, without({(a, b, i)}), disp, ws) == base:
+                if o and behaviour(syms, K, init, without({(a, b, i)}), disp, ws, base):
                     blocks = without({(a, b, i)})
     return blocks
 

@@ -710,6 +710,9 @@ KS = (1, 2, 3, 4)  # numbers a program keeps, at most
 STEP = 4  # the ceiling of the price rises by so much when there is nothing under it
 PEN, HINT, LATE = 4, 10, 2  # (see key)
 GUIDE = 6  # a shape within the sketch of the intuition goes so much ahead (stage 104)
+DESCEND = False  # within the sketch the ceiling starts at the top and falls (stage 105: a person takes the first rule
+# that fits the structure seen and then makes it simpler, and does not prove first that no simpler rule exists; off:
+# with the true sketch it found none of the seven held-out dream programs the search missed, see README stage 105)
 TOUCH, MOVE = 0.1, 0.0  # a symbol is taken to leave a number below this chance of moving it; a move below this is ruled
 # out (none: on the CPU-taught network a rare move, halving, fell below 0.04 where it was needed)
 PER = 30  # seconds a shape is given at a time (twice as long every time it runs out, up to 8 PER)
@@ -767,6 +770,12 @@ def guide(H, sh, sk):
                     out.append(sk.O[a][b][i][0])
                 else:
                     out += [-sk.O[a][b][i][k] for k in range(1, len(OPS)) if p[a, i, k] < MOVE]
+    fix = H.sketch.get("fix") or {}  # (stage 105: values of the numbers behind beginnings taken as known)
+    for n, vals in fix.items():
+        if n in sk.X:
+            for i, v in vals.items():
+                if i < sk.K:
+                    out += [x if (v >> j) & 1 else -x for j, x in enumerate(sk.X[n][i]) if x not in (sk.f.T, -sk.f.T)]
     return out
 
 
@@ -796,6 +805,8 @@ as a proof that there is nothing under a price is harder the more beginnings it 
         if found is None and (bound(H, sh) > stop or bound(H, sh) > cap):
             return None
         ceil = min(bound(H, sh) + STEP - 1, cap, TOP) if found is None else found.total - 1
+        if found is None and DESCEND and len(sh) > 2:  # (stage 105: within the sketch, any program first, then
+            ceil = min(cap, TOP)  # cheaper ones: no proof that nothing is cheaper before something is found)
         if ceil < bound(H, sh):
             return found
         m = sk.solve(ceil, deadline, sk.mode(hint) + guide(H, sh, sk))
