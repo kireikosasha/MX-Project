@@ -1,0 +1,8 @@
+sketch: K [2] | s0: a-1:1.00, a=2:1.00, b+1:1.00, b-2:1.00 | s1:  | s2: b//2:1.00 | s3:  | s4: b-1:1.00 | s5:  (0.0 s)
+    K=1 hint: from 3 to 7, 43 beginnings, 69618 clauses (0 s)
+    K=2 hint sketch: from 6 to 6, 398 beginnings, 2020401 clauses (30 s)
+    K=2 hint sketch: from 6 to 6, 398 beginnings, 2020401 clauses (90 s)
+    K=1 hint: from 7 to 11, 56 beginnings, 87096 clauses (90 s)
+    K=2 hint sketch: from 6 to 6, price 86, 433 beginnings, 2229401 clauses (180 s)
+a program of 2 numbers (price 86): s0: if a!=0 and a=b: a=1, b=0; else if a>0 and a<2: a=2, b-a; else a=2, b+1 | s1: nothing | s2: if b<=0 and a<=b: b-a; else if b>0 and b<0: b-a; else if b>0: b//2 | s3: nothing | s4: if b>=2: nothing; else if a>=2 and b>0: b-b; else if a>=2 and a!=b: b-1 | s5: nothing | shown: '{a}'
+RESULT 17-dream otrace4 time 180 first 180 price 86 acc100 95.0

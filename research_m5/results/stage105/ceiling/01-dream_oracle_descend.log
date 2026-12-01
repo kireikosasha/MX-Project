@@ -1,0 +1,6 @@
+sketch: K [2] | s0: a-1:1.00 | s1: a-2:1.00 | s2: a+1:1.00, b+1:1.00 (0.0 s)
+    K=1: from 3 to 7, 13 beginnings, 22437 clauses (0 s)
+    K=2 sketch: from 6 to 6, price 38, 127 beginnings, 531917 clauses (30 s)
+    K=2 sketch: from 6 to 6, price 23, 127 beginnings, 531917 clauses (60 s)
+a program of 2 numbers (price 23): s0: if a<=0: a=0 | s1: a=1 | s2: if a>0: b+1; else a-1 | shown: if a>=b: 'full'; else if a<b: 'even'
+RESULT 01-dream oracle time 60 first 30 price 23 acc100 100.0

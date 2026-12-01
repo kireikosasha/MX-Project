@@ -1,0 +1,14 @@
+sketch: K [3] | s0: a-1:1.00, b+1:1.00, c+1:1.00 | s1: b+t:1.00, c=1:1.00 | s2: c+1:1.00 | s3: c+1:1.00 | s4: c-1:1.00 | s5: b+1:1.00 (0.0 s)
+    K=1: from 3 to 11, 43 beginnings, 68919 clauses (0 s)
+    K=2: from 6 to 10, 43 beginnings, 188618 clauses (0 s)
+    K=1: from 11 to 15, 79 beginnings, 117195 clauses (0 s)
+    K=3 sketch: from 9 to 40, price 40, 437 beginnings, 3550738 clauses (6 s)
+    K=2: from 10 to 14, 92 beginnings, 390930 clauses (7 s)
+    K=1: from 15 to 19, 79 beginnings, 117195 clauses (7 s)
+    K=3: from 9 to 13, 79 beginnings, 562512 clauses (8 s)
+    K=2: from 14 to 18, 92 beginnings, 390930 clauses (12 s)
+    K=1: from 19 to 23, 92 beginnings, 132720 clauses (15 s)
+    K=3: from 13 to 17, 79 beginnings, 562512 clauses (19 s)
+    K=2: from 18 to 18, 92 beginnings, 390930 clauses (36 s)
+a program of 3 numbers (price 40): s0: if b>c: a-1; else b+1, c+1 | s1: b+a, c=1 | s2: c+1 | s3: if c!=0: nothing; else c+1 | s4: if c<=0: nothing; else c-1 | s5: b+1 | shown: if b<2: 'busy'; else if b>=2: 'even' | start c=3
+RESULT 20-dream otrace time 36 first 6 price 40 acc100 100.0

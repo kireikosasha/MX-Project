@@ -1,0 +1,17 @@
+sketch: K [3] | s0:  | s1: a+1:1.00, b+1:1.00 | s2: a-1:1.00, c=t:1.00 | s3: a=t:1.00, c+1:1.00 | s4: c=t:1.00 | s5: b-2:1.00, c+1:1.00 (0.0 s)
+    K=1: from 3 to 11, 94 beginnings, 141810 clauses (0 s)
+    K=2: from 6 to 10, 94 beginnings, 419851 clauses (1 s)
+    K=1: from 11 to 15, 94 beginnings, 141810 clauses (1 s)
+    K=3 sketch: from 9 to 43, price 43, 370 beginnings, 2980485 clauses (7 s)
+    K=2: from 10 to 14, 94 beginnings, 419851 clauses (7 s)
+    K=1: from 15 to 19, 94 beginnings, 141810 clauses (7 s)
+    K=3: from 9 to 13, 94 beginnings, 691647 clauses (9 s)
+    K=2: from 14 to 18, 94 beginnings, 419851 clauses (11 s)
+    K=1: from 19 to 23, 94 beginnings, 141810 clauses (12 s)
+    K=3: from 13 to 17, 94 beginnings, 691647 clauses (17 s)
+    K=2: from 18 to 22, 94 beginnings, 419851 clauses (25 s)
+    K=1: from 23 to 27, 94 beginnings, 141810 clauses (28 s)
+    K=4: from 12 to 16, 94 beginnings, 1010064 clauses (36 s)
+    K=3: from 17 to 17, 94 beginnings, 691647 clauses (37 s)
+a program of 3 numbers (price 43): s0: nothing | s1: a+1, b+1 | s2: a-1, c=min(a,b) | s3: a=c, c+1 | s4: c=a | s5: if a>=2: c+1; else if a<=0: nothing; else b-2 | shown: if b<2 and b!=c: 'cold'; else if b>=2 and b!=c: 'cold'; else if b<2 and b=c: 'cold'; else if b>=2 and b=c: 'behind'
+RESULT 21-dream otrace time 37 first 7 price 43 acc100 100.0

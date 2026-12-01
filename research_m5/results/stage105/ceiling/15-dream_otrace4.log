@@ -1,0 +1,6 @@
+sketch: K [2] | s0: a+2:1.00 | s1: b+t:1.00 | s2: a+t:1.00, b-1:1.00 | s3: a-1:1.00, b+1:1.00 | s4: a+1:1.00 (0.0 s)
+    K=1: from 3 to 7, 31 beginnings, 51100 clauses (0 s)
+    K=2 sketch: from 6 to 6, price 82, 161 beginnings, 747200 clauses (30 s)
+    K=2 sketch: from 6 to 6, 201 beginnings, 950440 clauses (60 s)
+a program of 2 numbers (price 82): s0: if a<=0 and a=b: a=2; else a+2 | s1: if a<=0 and a>b: b+a; else if a>=0 and a!=b: b+a | s2: if a<b and a>=b: nothing; else if a>0 and a<b: nothing; else a+b, b-1 | s3: if a<=b: a-1, b+1; else if a<2: a=b, b=0; else a-1, b+1 | s4: if a>0: a+1 | shown: if a!=0 and a<=0 and a<=b: 'busy'; else if a=0 and a<=0 and a<=b: 'busy'; else if a!=0 and a>0 and a<=b: 'shut'; else if a=0 and a>0 and a<=b: 'shut'; else if a!=0 and a<=0 and a>b: 'busy'; else if a=0 and a<=0 and a>b: 'busy'; else if a!=0 and a>0 and a>b: 'shut'; else if a=0 and a>0 and a>b: 'shut'
+RESULT 15-dream otrace4 time 60 first 30 price 82 acc100 92.66666666666667

@@ -1,0 +1,20 @@
+fix: 1252 values on 626 beginnings, 0 not 0; equal to the program's own (same order) 626
+sketch: K [1, 2] | s0: a+1:0.38 | s1: a=0:0.34 | s2:  (0.9 s)
+    K=1 sketch: from 3 to 11, 28 beginnings, 41004 clauses (0 s)
+    K=1: from 3 to 7, 13 beginnings, 22437 clauses (0 s)
+    K=2 sketch: from 6 to 10, 28 beginnings, 118845 clauses (0 s)
+    K=1 sketch: from 11 to 15, 64 beginnings, 88272 clauses (0 s)
+    K=1: from 7 to 11, 28 beginnings, 41004 clauses (0 s)
+    K=2 sketch: from 10 to 14, 64 beginnings, 268091 clauses (1 s)
+    K=1 sketch: from 15 to 19, 127 beginnings, 174951 clauses (1 s)
+    K=2: from 6 to 10, 28 beginnings, 118845 clauses (2 s)
+    K=1: from 11 to 15, 64 beginnings, 88272 clauses (2 s)
+    K=2 sketch: from 14 to 16, price 16, 127 beginnings, 542499 clauses (4 s)
+    K=2: from 10 to 14, 64 beginnings, 268091 clauses (5 s)
+    K=1: from 15 to 16, 64 beginnings, 88272 clauses (5 s)
+    K=3: from 9 to 13, 28 beginnings, 197367 clauses (5 s)
+    K=2: from 14 to 16, 64 beginnings, 268091 clauses (6 s)
+    K=3: from 13 to 16, 64 beginnings, 442839 clauses (10 s)
+    K=4: from 12 to 16, 64 beginnings, 647139 clauses (16 s)
+a program of 2 numbers (price 16): s0: a=1 | s1: a+b, b-1 | s2: nothing | shown: if a<=0: 'open'; else if a>0: 'storm'
+RESULT 14-dream twice.pt/long time 17 first 5 price 16 acc100 100.0

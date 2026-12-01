@@ -1,0 +1,23 @@
+    K=1: from 3 to 11, 13 beginnings, 22453 clauses (0 s)
+    K=2: from 6 to 10, 13 beginnings, 60443 clauses (0 s)
+    K=1: from 11 to 15, 13 beginnings, 22453 clauses (0 s)
+    K=2: from 10 to 14, 13 beginnings, 60443 clauses (0 s)
+    K=1: from 15 to 19, 26 beginnings, 38554 clauses (0 s)
+    K=3: from 9 to 13, 13 beginnings, 101260 clauses (0 s)
+    K=2: from 14 to 18, 26 beginnings, 111104 clauses (1 s)
+    K=1: from 19 to 23, 26 beginnings, 38554 clauses (1 s)
+    K=3: from 13 to 17, 28 beginnings, 198169 clauses (1 s)
+    K=2: from 18 to 22, 67 beginnings, 283350 clauses (6 s)
+    K=1: from 23 to 27, 114 beginnings, 161602 clauses (7 s)
+    K=4: from 12 to 16, 26 beginnings, 270511 clauses (8 s)
+    K=3: from 17 to 21, 28 beginnings, 198169 clauses (13 s)
+    K=2: from 22 to 22, 113 beginnings, 495912 clauses (43 s)
+    K=1: from 27 to 31, 114 beginnings, 161602 clauses (45 s)
+    K=2: from 22 to 25, price 25, 113 beginnings, 495912 clauses (74 s)
+    K=4: from 16 to 20, 26 beginnings, 270511 clauses (78 s)
+    K=3: from 21 to 21, 114 beginnings, 824049 clauses (108 s)
+    K=3: from 21 to 21, 114 beginnings, 824049 clauses (149 s)
+a program of 2 numbers (price 25): basket: a-1 | grind: if a!=0: a+1, b-1 | buyer: if b<0: b+1 | shown: if a>=b and a<=b: 'even'; else if a<b and a<=b: 'olives'; else if a>=b and a>b: 'oil'; else if a<b and a>b: 'even' (149 s) 
+20 100.0
+100 100.0
+500 100.0

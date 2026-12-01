@@ -1,0 +1,17 @@
+sketch: K [3] | s0: a+t:1.00 | s1: b-1:1.00 | s2: a+1:1.00, b+1:1.00 | s3: a+1:1.00, b=t:1.00 | s4: b-1:1.00, c=1:1.00 (0.0 s)
+    K=1: from 3 to 11, 31 beginnings, 51100 clauses (0 s)
+    K=2: from 6 to 10, 31 beginnings, 138618 clauses (0 s)
+    K=1: from 11 to 15, 31 beginnings, 51100 clauses (0 s)
+    K=3 sketch: from 9 to 34, price 34, 160 beginnings, 1156877 clauses (2 s)
+    K=2: from 10 to 14, 31 beginnings, 138618 clauses (2 s)
+    K=1: from 15 to 19, 46 beginnings, 69667 clauses (2 s)
+    K=3: from 9 to 13, 31 beginnings, 229454 clauses (3 s)
+    K=2: from 14 to 18, 46 beginnings, 196074 clauses (4 s)
+    K=1: from 19 to 23, 46 beginnings, 69667 clauses (4 s)
+    K=3: from 13 to 17, 46 beginnings, 324791 clauses (6 s)
+    K=2: from 18 to 22, 46 beginnings, 196074 clauses (17 s)
+    K=1: from 23 to 27, 46 beginnings, 69667 clauses (19 s)
+    K=4: from 12 to 16, 31 beginnings, 337827 clauses (20 s)
+    K=3: from 17 to 17, 46 beginnings, 324791 clauses (32 s)
+a program of 3 numbers (price 34): s0: a+c | s1: if b>0: b-1 | s2: a+1, b+1 | s3: a+1, b=min(a,c) | s4: if b>0: nothing; else b-1, c=1 | shown: if b<=0: 'busy'; else if b>0: 'full'
+RESULT 12-dream otrace time 32 first 2 price 34 acc100 100.0

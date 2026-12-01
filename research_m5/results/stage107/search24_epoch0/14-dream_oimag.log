@@ -1,0 +1,17 @@
+fix: 131 values on 131 beginnings, 0 not 0; right 131
+sketch: K [2] | s0: a=0:1.00 | s1: a+t:1.00, b+1:1.00 | s2:  (1.0 s)
+    K=1: from 3 to 7, 13 beginnings, 22437 clauses (0 s)
+    K=2 sketch: from 6 to 10, 13 beginnings, 60427 clauses (0 s)
+    K=1: from 7 to 11, 28 beginnings, 41004 clauses (0 s)
+    K=2 sketch: from 10 to 14, 28 beginnings, 118845 clauses (0 s)
+    K=2: from 6 to 10, 28 beginnings, 118845 clauses (0 s)
+    K=1: from 11 to 15, 64 beginnings, 88272 clauses (1 s)
+    K=2 sketch: from 14 to 17, price 17, 28 beginnings, 118845 clauses (1 s)
+    K=2: from 10 to 14, 64 beginnings, 268091 clauses (1 s)
+    K=1: from 15 to 17, 127 beginnings, 174951 clauses (2 s)
+    K=3: from 9 to 13, 28 beginnings, 197367 clauses (2 s)
+    K=2: from 14 to 16, price 16, 127 beginnings, 542499 clauses (6 s)
+    K=3: from 13 to 16, 64 beginnings, 442839 clauses (10 s)
+    K=4: from 12 to 16, 64 beginnings, 647139 clauses (17 s)
+a program of 2 numbers (price 16): s0: a=1 | s1: a+b, b-1 | s2: nothing | shown: if a<=0: 'open'; else if a>0: 'storm'
+RESULT 14-dream imagine_ep0.pt/long time 18 first 2 price 16 acc100 100.0

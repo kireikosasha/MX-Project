@@ -1,0 +1,18 @@
+fix: 512 values on 511 beginnings, 0 not 0; equal to the program's own (same order) 1
+sketch: K [2, 3] | s0:  | s1:  | s2:  | s3: a+1:0.36 (1.0 s)
+    K=1: from 3 to 7, 66 beginnings, 96207 clauses (0 s)
+    K=2 sketch: from 6 to 10, 66 beginnings, 287493 clauses (0 s)
+    K=1: from 7 to 11, 66 beginnings, 96207 clauses (0 s)
+    K=2 sketch: from 10 to 14, 83 beginnings, 353187 clauses (2 s)
+    K=2: from 6 to 10, 66 beginnings, 287493 clauses (2 s)
+    K=1: from 11 to 15, 83 beginnings, 117096 clauses (2 s)
+    K=3 sketch: from 9 to 13, 66 beginnings, 474460 clauses (4 s)
+    K=2 sketch: from 14 to 15, price 15, 110 beginnings, 474501 clauses (10 s)
+    K=2: from 10 to 14, 83 beginnings, 353187 clauses (11 s)
+    K=3 sketch: from 13 to 15, 83 beginnings, 584919 clauses (16 s)
+    K=3: from 9 to 13, 66 beginnings, 474460 clauses (19 s)
+    K=2: from 14 to 15, 83 beginnings, 353187 clauses (21 s)
+    K=3: from 13 to 15, 83 beginnings, 582561 clauses (26 s)
+    K=4: from 12 to 15, 83 beginnings, 850734 clauses (35 s)
+a program of 2 numbers (price 15): s0: nothing | s1: a+1 | s2: nothing | s3: b=a | shown: if b<3: 'even'; else if b>=3: 'ahead'
+RESULT 07-dream twice.pt/long time 36 first 11 price 15 acc100 100.0
