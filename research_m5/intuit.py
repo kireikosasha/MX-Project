@@ -269,6 +269,22 @@ def prune(rng, syms, K, init, blocks, disp):
 CLEAN = True  # (stage 105: dreams taught as their least program)
 
 
+def terms_of(m, S):
+    """What a move with a term takes (stage 108): for every symbol and number moved by adding, taking or setting a
+    term, the numbers the term reads (two of them for the smaller of two, and then the last place set too)."""
+    tm = np.zeros((SMAX, KMAX, KMAX + 1), np.uint8)
+    for a, rows in enumerate(m.blocks[:S]):
+        for g, t, o in rows:
+            for i, k in enumerate(o):
+                if k in progs.WITH_T:
+                    tt = m.T[t]
+                    for j in tt:
+                        tm[a, i, j] = 1
+                    if len(tt) == 2:
+                        tm[a, i, KMAX] = 1
+    return tm
+
+
 def dream(rng, tries=50):
     """One dream: (the stories read, numeric, K, moves), or None."""
     for _ in range(tries):
@@ -298,7 +314,7 @@ def dream(rng, tries=50):
                 ys.append(m.show(v))
             shown.append(ys)
         xl, _ = encode_shown(syms, wl, shown, LONGLEN, numeric, words)
-        return x, numeric, k, ops, hint, m, trace(m, syms, ws), xl, trace(m, syms, wl, LONGLEN)
+        return x, numeric, k, ops, hint, m, trace(m, syms, ws), xl, trace(m, syms, wl, LONGLEN), terms_of(m, S)
     return None
 
 
@@ -328,16 +344,17 @@ def make(n, seed, out):
     TR = np.zeros((n, STORIES, LONGEST + 1, KMAX), np.int8)
     XL = np.zeros((n, LONGS, LONGLEN + 1, 3), np.int16)
     TRL = np.zeros((n, LONGS, LONGLEN + 1, KMAX), np.int8)
+    TM = np.zeros((n, SMAX, KMAX, KMAX + 1), np.uint8)
     t0, i = time.time(), 0
     while i < n:
         d = dream(rng)
         if d is None:
             continue
-        X[i], NUM[i], KS[i], OPSA[i], TR[i], XL[i], TRL[i] = d[0], d[1], d[2], d[3], d[6], d[7], d[8]
+        X[i], NUM[i], KS[i], OPSA[i], TR[i], XL[i], TRL[i], TM[i] = d[0], d[1], d[2], d[3], d[6], d[7], d[8], d[9]
         i += 1
         if i % 20000 == 0:
             print(i, f"{time.time() - t0:.0f} s", flush=True)
-    np.savez_compressed(out, x=X, num=NUM, k=KS, ops=OPSA, tr=TR, xl=XL, trl=TRL)
+    np.savez_compressed(out, x=X, num=NUM, k=KS, ops=OPSA, tr=TR, xl=XL, trl=TRL, tm=TM)
 
 
 def network(h=96, kind="once"):
@@ -592,7 +609,7 @@ def traces(net, H, rng, deep=4, sure=0.5):
 
 def load_data(paths):
     parts = [np.load(p) for p in paths]
-    return {k: np.concatenate([q[k] for q in parts]) for k in ("x", "num", "k", "ops", "tr", "xl", "trl") if k in parts[0]}
+    return {k: np.concatenate([q[k] for q in parts]) for k in ("x", "num", "k", "ops", "tr", "xl", "trl", "tm") if k in parts[0]}
 
 
 def teach(paths, out, epochs=3, batch=64, lr=1e-3, h=96, log=print, seconds=None, device="cpu", kind="once"):

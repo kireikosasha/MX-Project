@@ -36,20 +36,24 @@ def network(h=128):
             self.num = nn.Embedding(VMAX - VMIN + 4, 24)
             self.word = nn.Embedding(WORDS + 1, 24)
             self.ch = nn.Embedding(20, 16)
-            self.row = nn.Linear(KMAX * NOPS, 48)
+            self.row = nn.Linear(KMAX * NOPS + KMAX * (KMAX + 1), 48)  # (the moves, and what a term reads: stage 108)
             self.gru = nn.GRU(16 + 24 + 16 + 48 + 1, h, num_layers=2, batch_first=True, bidirectional=True)
             self.out = nn.Sequential(nn.Linear(2 * h, h), nn.ReLU(), nn.Linear(h, KMAX * NV))
 
-        def forward(self, x, numeric, sk):
-            """x: (B, N, L, 3) stories; numeric: (B,); sk: (B, SMAX, KMAX, NOPS) the moves given (0..1)."""
+        def forward(self, x, numeric, sk, tm=None):
+            """x: (B, N, L, 3) stories; numeric: (B,); sk: (B, SMAX, KMAX, NOPS) the moves given (0..1); tm: (B, SMAX,
+            KMAX, KMAX + 1) the numbers a term reads (intuit.terms_of), or none given."""
             B, N, L, _ = x.shape
             x = x.long()
             num = numeric.long().view(B, 1, 1).expand(B, N, L)
             nm = num.unsqueeze(-1).float()
             val = self.num(x[..., 1]) * nm + self.word(x[..., 1].clamp(max=WORDS)) * (1 - nm)
             ch = self.ch(x[..., 2] + 10 * (1 - num))
-            rows = torch.cat([sk.new_zeros(B, 1, KMAX * NOPS), sk.reshape(B, SMAX, KMAX * NOPS)], 1)  # (symbol 0: none)
-            r = self.row(torch.gather(rows, 1, x[..., 0].view(B, N * L, 1).expand(-1, -1, KMAX * NOPS)).view(B, N, L, -1))
+            tm = sk.new_zeros(B, SMAX, KMAX, KMAX + 1) if tm is None else tm
+            W = KMAX * NOPS + KMAX * (KMAX + 1)
+            rows = torch.cat([sk.reshape(B, SMAX, -1), tm.reshape(B, SMAX, -1)], -1)
+            rows = torch.cat([sk.new_zeros(B, 1, W), rows], 1)  # (symbol 0: none)
+            r = self.row(torch.gather(rows, 1, x[..., 0].view(B, N * L, 1).expand(-1, -1, W)).view(B, N, L, -1))
             seq = torch.cat([self.sym(x[..., 0]), val, ch, r, nm], -1).view(B * N, L, -1)
             hs, _ = self.gru(seq)
             return self.out(hs).view(B, N, L, KMAX, NV)
@@ -89,7 +93,8 @@ def teach(paths, out, epochs=2, batch=64, lr=2e-3, h=128, log=print, device="cpu
             flip = (torch.rand_like(sk) < noise).float()
             sk = sk * (1 - flip) + (1 - sk) * flip
         trl = torch.from_numpy(d["trl"][idx]).long().to(device)
-        p = net(xl, num, sk)
+        tm = torch.from_numpy(d["tm"][idx]).float().to(device) if "tm" in d else None
+        p = net(xl, num, sk, tm)
         valid = ((xl[..., 0] > 0) | (torch.arange(xl.shape[2], device=device).view(1, 1, -1) == 0)).float()
         ce = torch.nn.functional.cross_entropy(p.reshape(-1, NV), trl.reshape(-1), reduction="none").view(trl.shape)
         return (ce * valid.unsqueeze(-1)).sum() / valid.sum() / KMAX, p, trl, valid
