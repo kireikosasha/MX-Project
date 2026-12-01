@@ -47,6 +47,35 @@ elif a.mode.startswith("otrace"):  # (the true moves, K, and the true numbers be
     H.sketch = {"ops": ops.astype(float), "K": [max(1, k)], "pK": None, "trace": {},
                 "fix": {n: {i: v[i] for i in range(k)} for n, v in vals.items() if dep[n] <= deep
                         and (not every or dep[n] % every == 0) and (not ends or n not in set(H.parent))}}
+elif a.mode.startswith("oimag:"):  # (stage 107: the true sketch, and the values the imagination network says along the
+    # long stories heard when given that sketch, where it is sure)
+    import torch, imagine
+    torch.set_num_threads(1)
+    m0 = pickle.load(open(os.path.join(a.family, "prog.pkl"), "rb"))
+    k, ops = intuit.labels(m0, len(syms))
+    net = imagine.load(a.mode[6:])
+    ws, shown = intuit.heard_stories(H, random.Random(a.seed))
+    _, numeric = intuit.encode_shown(syms, ws, shown)
+    wl, sl, nl = intuit.long_heard(H)
+    xl, _ = intuit.encode_shown(syms, wl, sl, intuit.LONGLEN, numeric, intuit.encode_shown.words)
+    with torch.no_grad():
+        pr = torch.softmax(net(torch.from_numpy(xl[None]), torch.tensor([numeric], dtype=torch.uint8),
+                               torch.from_numpy(ops[None]).float()), -1)[0].numpy()
+    fix = {}
+    for s_, nodes in enumerate(nl):
+        for t, n in enumerate(nodes):
+            for i in range(k):
+                c = int(pr[s_, t, i].argmax())
+                if pr[s_, t, i, c] >= intuit.FIXP and 1 < c < intuit.NV - 1:
+                    fix.setdefault(n, {})[i] = c + intuit.VMIN - 2
+    vals = {0: m0.init}
+    for n in range(1, len(H.parent)):
+        vals[n] = m0.step(vals[H.parent[n]], H.sym[n])
+    tot = sum(len(d) for d in fix.values())
+    good = sum(1 for n, d in fix.items() for i, v in d.items() if vals[n][i] == v)
+    print(f"fix: {tot} values on {len(fix)} beginnings, {sum(1 for d in fix.values() for v in d.values() if v != 0)} not 0; "
+          f"right {good}", flush=True)
+    H.sketch = {"ops": ops.astype(float), "K": [max(1, k)], "pK": None, "trace": {}, "fix": fix}
 elif a.mode.startswith("net:"):
     H.sketch = intuit.sketch(intuit.load(a.mode[4:]), H, random.Random(a.seed))
     fx = (H.sketch or {}).get("fix") or {}
