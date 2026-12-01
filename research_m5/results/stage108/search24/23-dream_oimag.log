@@ -1,0 +1,20 @@
+fix: 261 values on 259 beginnings, 2 not 0; right 261
+sketch: K [2] | s0: a+1:1.00, b=0:1.00 | s1:  | s2: a-1:1.00, b-3:1.00 (1.1 s)
+    K=1: from 3 to 7, 13 beginnings, 22437 clauses (0 s)
+    K=2 sketch: from 6 to 10, 13 beginnings, 60427 clauses (0 s)
+    K=1: from 7 to 11, 13 beginnings, 22437 clauses (0 s)
+    K=2 sketch: from 10 to 14, 43 beginnings, 181111 clauses (0 s)
+    K=2: from 6 to 10, 13 beginnings, 60427 clauses (0 s)
+    K=1: from 11 to 15, 53 beginnings, 72909 clauses (0 s)
+    K=2 sketch: from 14 to 18, 74 beginnings, 316015 clauses (1 s)
+    K=2: from 10 to 14, 53 beginnings, 219415 clauses (1 s)
+    K=1: from 15 to 19, 53 beginnings, 72909 clauses (2 s)
+    K=2 sketch: from 18 to 18, price 18, 74 beginnings, 316015 clauses (3 s)
+    K=3: from 9 to 13, 38 beginnings, 264331 clauses (3 s)
+    K=2: from 14 to 18, 82 beginnings, 346081 clauses (7 s)
+    K=3: from 13 to 17, 38 beginnings, 264331 clauses (10 s)
+    K=4: from 12 to 16, 38 beginnings, 387585 clauses (13 s)
+    K=3: from 17 to 18, 70 beginnings, 492135 clauses (17 s)
+    K=4: from 16 to 18, 70 beginnings, 718725 clauses (24 s)
+a program of 2 numbers (price 18): s0: a+1, b=0 | s1: nothing | s2: a-1, b-3 | shown: if a<=b: 'open'; else if a>b: 'behind'
+RESULT 23-dream imagine.pt/long time 25 first 4 price 18 acc100 100.0
