@@ -1,4 +1,4 @@
-"""The Dream Machine cell: a sequence model whose only memory is exact parts (stage 109).
+"""The Dream Machine cell: a sequence model whose only memory is exact parts (stages 109 and 110).
 
 Stages 104-108 asked a network to do the logic of a rule: to guess what it is made of, to imagine the values of its
 hidden numbers. Five times it saw the hidden state only where a solver needed no help. The Dream Machine (Kireiko 2026,
@@ -31,9 +31,15 @@ Here the same order of authority is made into a cell for sequences, taught from 
     the way to the answer was used on the stories taught on. A row never seen is the network guessing, and is said to
     be so; a machine that does not explain what it was taught is sure of nothing.
 
-The rivals are an LSTM and a causal transformer taught on the same stories with the same answers after every symbol.
+Stage 110. On the test of stage 109 the gradient was the weak place: the machine was in the bank and was not found, or
+was found smeared over thousands of rows. So the machine is first searched for without a gradient (exact.py: the
+control by merging states, the parts by plans gone through one by one, counters by linear algebra); only when that
+search finds no machine is the cell taught as above. --no-search is the cell of stage 109.
 
-    python dmcell.py FOLDER [NAMES ...] [--kinds dm lstm transformer] [--stories 2000] [--longest 24] [--seeds 2]
+The rivals are an LSTM, an LSTM with a stack and a causal transformer taught on the same stories with the same answers
+after every symbol.
+
+    python dmcell.py FOLDER [NAMES ...] [--kinds dm lstm stack transformer] [--stories 2000] [--longest 24] [--seeds 2]
 """
 import argparse, itertools, os, random, sys, time
 import numpy as np
@@ -42,6 +48,7 @@ import torch.nn as nn
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from worlds import strict
+import exact
 
 COUNTERS = 6
 LEVELS = (2, 2, 2, 2, 3, 4, 5, 6, 7)
@@ -207,8 +214,14 @@ class Cell(nn.Module):
         return torch.stack(outs, 1), gini, (torch.stack(seen, 1) if rows else None)
 
 
+STACK = 8  # (of the rival with a stack: the size of what it puts on it)
+SURE = 0.99  # (a rival has no word 'sure': it is taken to be sure of an answer it gives with at least this probability)
+
+
 class Rival(nn.Module):
-    """An LSTM, or a causal transformer with sinusoidal places, saying the answer after every symbol."""
+    """An LSTM, a causal transformer with sinusoidal places, or an LSTM with a stack it can put a vector on, take the
+    top one from, or leave (Joulin, Mikolov 2015; the Stack-RNN of Deletang et al. 2022, with an LSTM as its core),
+    saying the answer after every symbol."""
 
     def __init__(self, kind, nsym, nlab, width, layers):
         super().__init__()
@@ -216,6 +229,9 @@ class Rival(nn.Module):
         self.emb = nn.Embedding(nsym + 1, width)  # (the last one stands before the first symbol)
         if kind == "lstm":
             self.body = nn.LSTM(width, width, num_layers=layers, batch_first=True)
+        elif kind == "stack":
+            self.body = nn.LSTMCell(width + STACK, width)
+            self.act, self.val = nn.Linear(width, 3), nn.Linear(width, STACK)
         else:
             layer = nn.TransformerEncoderLayer(width, 4, 4 * width, dropout=0.0, batch_first=True, norm_first=True)
             self.body = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
@@ -227,6 +243,17 @@ class Rival(nn.Module):
         h = self.emb(x)
         if self.kind == "lstm":
             h, _ = self.body(h)
+        elif self.kind == "stack":
+            st = torch.zeros(B, L + 2, STACK, device=x.device)
+            hc = (torch.zeros(B, self.width, device=x.device), torch.zeros(B, self.width, device=x.device))
+            zero, hs = st[:, :1], []
+            for t in range(L + 1):
+                hc = self.body(torch.cat([h[:, t], st[:, 0]], 1), hc)
+                a = torch.softmax(self.act(hc[0]), -1)[:, :, None, None]  # (put on top, take the top away, leave)
+                st = a[:, 0] * torch.cat([torch.tanh(self.val(hc[0]))[:, None], st[:, :-1]], 1) + \
+                    a[:, 1] * torch.cat([st[:, 1:], zero], 1) + a[:, 2] * st
+                hs.append(hc[0])
+            h = torch.stack(hs, 1)
         else:
             p = torch.arange(L + 1, device=x.device).float()[:, None]
             i = torch.arange(0, self.width, 2, device=x.device).float()
@@ -307,7 +334,8 @@ def table(model, X, Y):
 def answers(model, X, Y, tab=None, part=200, whole=True):
     """Of the hardened machine: the share of the last answers right, of all answers right, and (with its table) the
     share of last answers that are sure, and of those sure, the share right. A machine that does not explain the WHOLE
-    of what it was taught is sure of nothing."""
+    of what it was taught is sure of nothing. Of a rival, in the third place: how many last answers it gives with a
+    probability of at least 0.99, and how many of those are wrong."""
     last = every = total = sure = sure_right = 0
     model.eval()
     with torch.no_grad():
@@ -338,7 +366,13 @@ def answers(model, X, Y, tab=None, part=200, whole=True):
                     s = whole and all((int(x[i, t]), k[i, t].tobytes()) in tab[0] for t in range(m)) and k[i, m].tobytes() in tab[1]
                     sure += s
                     sure_right += s and bool(hit[i])
-    return 100 * last / len(X), 100 * every / total, (100 * sure / len(X), 100 * sure_right / max(1, sure)) if tab is not None else None
+            elif not isinstance(model, Cell):  # (a rival is 'sure' of an answer it gives with a probability of at least 0.99)
+                s = torch.softmax(out.double(), -1)[idx, n].max(-1).values >= SURE
+                sure += int(s.sum())
+                sure_right += int((s & hit).sum())
+    if tab is None:
+        return 100 * last / len(X), 100 * every / total, None if isinstance(model, Cell) else (sure, sure - sure_right)
+    return 100 * last / len(X), 100 * every / total, (100 * sure / len(X), 100 * sure_right / max(1, sure))
 
 
 def missed(model, X, Y, part=1000):
@@ -460,8 +494,8 @@ def repair(model, X, Y, moving, rounds=24, top=8, log=None):
     are taken; in each, each moving part is given each of its actions in turn; the change after which the readings
     explain most is kept, if they explain more than before. Until everything is explained or nothing helps."""
     share, wrong, K, _ = explained(model, X, Y)
-    rng, n, t0 = random.Random(0), len(X), time.time()
-    while share < 100.0 and rounds and time.time() - t0 < PATIENCE:
+    rng, n, t0 = random.Random(0), len(X), time.process_time()  # (the time of this process: a busy machine does not cut the mending short)
+    while share < 100.0 and rounds and time.process_time() - t0 < PATIENCE:
         rounds -= 1
         bad = torch.nonzero(wrong.any(1)).flatten().tolist()
         seen = {}
@@ -520,7 +554,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("names", nargs="*")
-    ap.add_argument("--kinds", nargs="*", default=["dm", "lstm", "transformer"])
+    ap.add_argument("--kinds", nargs="*", default=["dm", "lstm", "stack", "transformer"])
+    ap.add_argument("--no-search", action="store_true", help="the cell as in stage 109: taught by the gradient alone")
+    ap.add_argument("--search-only", action="store_true", help="no gradient when the search finds no machine")
     ap.add_argument("--stories", type=int, default=2000)
     ap.add_argument("--longest", type=int, default=24)
     ap.add_argument("--epochs", type=int, default=60)
@@ -557,6 +593,23 @@ def main():
             return [(k,) + answers(model, Xt, Yt, tab, 2000 if k.startswith("every") else 60, whole)[::2] for k, (Xt, Yt) in T.items()]
 
         for kind in a.kinds:
+            if kind == "dm" and not a.no_search:
+                t1 = time.time()
+                found = exact.search(data, syms, log=log)
+                if found is not None:
+                    bits, how, plan, m = found
+                    cells = []
+                    for k, ws in tests.items():
+                        got = [exact.run(m, how, plan, w) + (y,) for w, y in ws]
+                        right, sure = sum(g == y for g, _, y in got), sum(s for _, s, _ in got)
+                        cells.append(f"{k} {100 * right / len(ws):.2f} sure {100 * sure / len(ws):.1f} sure-right {100 * sum(s and g == y for g, s, y in got) / max(1, sure):.2f}")
+                    log(f"    dm search: {exact.words(how, plan, syms)}; a control of {len(m[1])} states and {len(m[0])} transitions, {bits:.0f} bits ({time.time() - t1:.0f} s)")
+                    log(f"RESULT {name} dm weights 0 bank search-{how} seed 0 taught 100.000 rows {len(m[0])} parts {len(m[1])} mended 0 | " + " | ".join(cells))
+                    continue
+                log(f"    dm search: no machine ({time.time() - t1:.0f} s)" + ("" if a.search_only else "; the cell is taught by the gradient"))
+                if a.search_only:
+                    log(f"RESULT {name} dm weights 0 bank none seed 0 taught 0.000 rows 0 parts 0 mended 0 | " + " | ".join(f"{k} 0.00 sure 0.0 sure-right 0.00" for k in tests))
+                    continue
             if kind == "dm":
                 best, until = None, None
                 for b, bank in enumerate(a.banks):
@@ -595,7 +648,8 @@ def main():
                         _, ev, _ = answers(model, X, Y)
                         sc = score(model)
                         params = sum(p.numel() for p in model.parameters())
-                        log(f"RESULT {name} {kind}-{width} weights {params} seed {seed} taught {ev:.3f} | " + " | ".join(f"{k} {v:.2f}" for k, v, _ in sc))
+                        log(f"RESULT {name} {kind}-{width} weights {params} seed {seed} taught {ev:.3f} | " +
+                            " | ".join(f"{k} {v:.2f} sure99 {s[0]} wrong {s[1]}" for k, v, s in sc))
 
 
 if __name__ == "__main__":

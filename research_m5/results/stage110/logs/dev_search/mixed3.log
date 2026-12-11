@@ -1,0 +1,10 @@
+01-mixed-3-kinds: 6 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (432 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 602 plans, 513 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    stack: 602 plans, 522 with a small control on 200 stories, 0 right on the longer stories, none kept (4 s)
+    queue: 602 plans, 520 with a small control on 200 stories, 0 right on the longer stories, none kept (4 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 24 with a small control on 200 stories, 2 right on the longer stories, the best: 3 states, 33 transitions, 81 bits (2 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: read as 'taken from an empty one' and 'all at zero'; a counter: a +1, b -1; a counter: c +1, d -1; a counter: e +1, f -1; a control of 3 states and 33 transitions, 81 bits (17 s)
+RESULT 01-mixed-3-kinds dm weights 0 bank search-zero seed 0 taught 100.000 rows 33 parts 3 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00

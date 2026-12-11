@@ -1,0 +1,100 @@
+21-order-stack-2-kinds-5-letters-empty: 5 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (53 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 180 plans, 180 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    stack: 180 plans, 180 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 76 transitions, 128 bits (1 s)
+    queue: 180 plans, 180 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    counters: more than 7000 plans, not searched
+    zero: 6 plans, 6 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 400 plans, 400 with a small control on 200 stories, 0 right on the longer stories, none kept (271 s)
+    dm search: a stack: a out, b in, c in, d in, e out; a control of 3 states and 76 transitions, 128 bits (275 s)
+RESULT 21-order-stack-2-kinds-5-letters-empty dm weights 0 bank search-stack seed 0 taught 100.000 rows 76 parts 3 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+22-order-stack-3-kinds-6-letters-empty: 6 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (94 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 602 plans, 601 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    stack: 602 plans, 601 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 102 transitions, 171 bits (3 s)
+    queue: 602 plans, 601 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 24 with a small control on 200 stories, 0 right on the longer stories, none kept (2 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a stack: a out, b out, c in, d out, e in, f in; a control of 3 states and 102 transitions, 171 bits (11 s)
+RESULT 22-order-stack-3-kinds-6-letters-empty dm weights 0 bank search-stack seed 0 taught 100.000 rows 102 parts 3 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+23-order-queue-2-kinds-4-letters-empty: 4 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (47 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 50 plans, 43 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    stack: 50 plans, 43 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    queue: 50 plans, 43 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 40 transitions, 70 bits (1 s)
+    counters: 2080 plans, 2058 with a small control on 200 stories, 0 right on the longer stories, none kept (13 s)
+    zero: 6 plans, 6 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 400 plans, 400 with a small control on 200 stories, 0 right on the longer stories, none kept (38 s)
+    dm search: a queue: a out, b in, c out, d in; a control of 3 states and 40 transitions, 70 bits (53 s)
+RESULT 23-order-queue-2-kinds-4-letters-empty dm weights 0 bank search-queue seed 0 taught 100.000 rows 40 parts 3 mended 0 | every<=8 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+24-order-queue-3-kinds-6-letters-empty: 6 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (91 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 602 plans, 548 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    stack: 602 plans, 548 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    queue: 602 plans, 553 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 102 transitions, 171 bits (3 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 24 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a queue: a out, b in, c in, d out, e in, f out; a control of 3 states and 102 transitions, 171 bits (12 s)
+RESULT 24-order-queue-3-kinds-6-letters-empty dm weights 0 bank search-queue seed 0 taught 100.000 rows 102 parts 3 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+25-order-stack-2-kinds-5-letters-next: 5 symbols, answers ['A', 'B', 'no', 'none'], 2000 stories of up to 24 symbols (47 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 180 plans, 105 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    stack: 180 plans, 83 with a small control on 200 stories, 1 right on the longer stories, the best: 4 states, 76 transitions, 160 bits (1 s)
+    queue: 180 plans, 74 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    counters: more than 7000 plans, not searched
+    zero: 6 plans, 6 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 400 plans, 344 with a small control on 200 stories, 0 right on the longer stories, none kept (198 s)
+    dm search: a stack: a out, b out, c in, d in, e in; a control of 4 states and 76 transitions, 160 bits (202 s)
+RESULT 25-order-stack-2-kinds-5-letters-next dm weights 0 bank search-stack seed 0 taught 100.000 rows 76 parts 4 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+26-order-stack-3-kinds-6-letters-next: 6 symbols, answers ['A', 'B', 'C', 'no', 'none'], 2000 stories of up to 24 symbols (88 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 602 plans, 3 with a small control on 200 stories, 0 right on the longer stories, none kept (2 s)
+    stack: 602 plans, 10 with a small control on 200 stories, 1 right on the longer stories, the best: 5 states, 102 transitions, 246 bits (2 s)
+    queue: 602 plans, 10 with a small control on 200 stories, 0 right on the longer stories, none kept (2 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 5 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a stack: a in, b in, c out, d out, e out, f in; a control of 5 states and 102 transitions, 246 bits (7 s)
+RESULT 26-order-stack-3-kinds-6-letters-next dm weights 0 bank search-stack seed 0 taught 100.000 rows 102 parts 5 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+27-order-queue-2-kinds-6-letters-next: 6 symbols, answers ['A', 'B', 'no', 'none'], 2000 stories of up to 24 symbols (86 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 602 plans, 62 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    stack: 602 plans, 84 with a small control on 200 stories, 0 right on the longer stories, none kept (4 s)
+    queue: 602 plans, 59 with a small control on 200 stories, 1 right on the longer stories, the best: 4 states, 102 transitions, 214 bits (4 s)
+    counters: more than 7000 plans, not searched
+    zero: 6 plans, 2 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a queue: a out, b in, c out, d in, e out, f in; a control of 4 states and 102 transitions, 214 bits (12 s)
+RESULT 27-order-queue-2-kinds-6-letters-next dm weights 0 bank search-queue seed 0 taught 100.000 rows 102 parts 4 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+28-order-queue-3-kinds-7-letters-next: 7 symbols, answers ['A', 'B', 'C', 'no', 'none'], 2000 stories of up to 24 symbols (139 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 1932 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (7 s)
+    stack: 1932 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (7 s)
+    queue: 1932 plans, 1 with a small control on 200 stories, 1 right on the longer stories, the best: 5 states, 128 transitions, 308 bits (7 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a queue: a in, b in, c in, d out, e out, f out, g out; a control of 5 states and 128 transitions, 308 bits (22 s)
+RESULT 28-order-queue-3-kinds-7-letters-next dm weights 0 bank search-queue seed 0 taught 100.000 rows 128 parts 5 mended 0 | every<=6 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+29-order-stack-2-kinds-6-letters-empty: 6 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (94 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 602 plans, 567 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    stack: 602 plans, 568 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 102 transitions, 171 bits (3 s)
+    queue: 602 plans, 568 with a small control on 200 stories, 0 right on the longer stories, none kept (5 s)
+    counters: more than 7000 plans, not searched
+    zero: 6 plans, 6 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a stack: a out, b in, c in, d in, e out, f out; a control of 3 states and 102 transitions, 171 bits (13 s)
+RESULT 29-order-stack-2-kinds-6-letters-empty dm weights 0 bank search-stack seed 0 taught 100.000 rows 102 parts 3 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+30-order-stack-3-kinds-6-letters-empty: 6 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (101 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 602 plans, 601 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    stack: 602 plans, 601 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 102 transitions, 171 bits (3 s)
+    queue: 602 plans, 601 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 24 with a small control on 200 stories, 0 right on the longer stories, none kept (2 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a stack: a out, b out, c in, d out, e in, f in; a control of 3 states and 102 transitions, 171 bits (13 s)
+RESULT 30-order-stack-3-kinds-6-letters-empty dm weights 0 bank search-stack seed 0 taught 100.000 rows 102 parts 3 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
