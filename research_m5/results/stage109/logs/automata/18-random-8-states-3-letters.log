@@ -1,0 +1,10 @@
+18-random-8-states-3-letters: 3 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (5 s)
+    dm finite seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 629 rows and 248 readings shown, moving: level of 2, level of 2, level of 3, level of 5, level of 7, circle of 2, circle of 6, circle of 12, state of 4, state of 8 (94 s)
+    dm finite seed 1: every answer taught 99.908 % (before the table was mended: 99.842 %, rows mended: 4), table of 1729 rows and 834 readings shown, moving: level of 2, level of 4, level of 5, level of 6, level of 7, circle of 4, circle of 5, circle of 12, state of 8 (556 s)
+    dm count seed 0: every answer taught 66.335 % (before the table was mended: 66.335 %, rows mended: 0), table of 24 rows and 8 readings shown, moving: counter, level of 2, level of 2 (170 s)
+    dm count seed 1: every answer taught 76.383 % (before the table was mended: 76.383 %, rows mended: 0), table of 120 rows and 40 readings shown, moving: counter, counter, counter, level of 2, level of 2, level of 2, level of 2 (170 s)
+RESULT 18-random-8-states-3-letters dm weights 29996 bank finite seed 0 taught 100.000 rows 629 parts 10 mended 0 | every<=9 100.00 sure 99.1 sure-right 100.00 | alive100 100.00 sure 61.7 sure-right 100.00 | alive500 100.00 sure 3.3 sure-right 100.00
+RESULT 18-random-8-states-3-letters lstm-48 weights 37922 seed 0 taught 100.000 | every<=9 99.99 | alive100 100.00 | alive500 98.33
+RESULT 18-random-8-states-3-letters lstm-128 weights 264962 seed 0 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 18-random-8-states-3-letters transformer-48 weights 56834 seed 0 taught 83.188 | every<=9 67.90 | alive100 51.67 | alive500 45.00
+RESULT 18-random-8-states-3-letters transformer-128 weights 397314 seed 0 taught 89.783 | every<=9 74.35 | alive100 48.33 | alive500 58.33

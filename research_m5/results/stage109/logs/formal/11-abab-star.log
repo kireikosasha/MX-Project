@@ -1,0 +1,8 @@
+11-abab-star: 2 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (20 s)
+    dm finite seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 32 rows and 16 readings shown, moving: level of 6, level of 7, circle of 6, circle of 7, state of 8 (86 s)
+    dm finite seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 322 rows and 177 readings shown, moving: level of 7, circle of 2, circle of 4, circle of 5, circle of 6, circle of 12 (87 s)
+RESULT 11-abab-star dm weights 29437 bank finite seed 0 taught 100.000 rows 32 parts 5 mended 0 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 11-abab-star lstm-48 weights 37923 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 11-abab-star lstm-128 weights 264963 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 11-abab-star transformer-48 weights 56835 seed 0 taught 100.000 | every<=14 99.88 | alive100 0.00 | alive500 0.00
+RESULT 11-abab-star transformer-128 weights 397315 seed 0 taught 99.993 | every<=14 99.69 | alive100 0.00 | alive500 0.00

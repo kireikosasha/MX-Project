@@ -1,0 +1,8 @@
+01-random-3-states-2-letters: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (3 s)
+    dm finite seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 25 rows and 13 readings shown, moving: level of 4, circle of 4, circle of 5 (84 s)
+    dm finite seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 6 rows and 3 readings shown, moving: level of 5 (83 s)
+RESULT 01-random-3-states-2-letters dm weights 29404 bank finite seed 1 taught 100.000 rows 6 parts 1 mended 0 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 01-random-3-states-2-letters lstm-48 weights 37874 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 01-random-3-states-2-letters lstm-128 weights 264834 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 01-random-3-states-2-letters transformer-48 weights 56786 seed 0 taught 99.464 | every<=14 98.99 | alive100 56.67 | alive500 40.00
+RESULT 01-random-3-states-2-letters transformer-128 weights 397186 seed 0 taught 99.787 | every<=14 99.51 | alive100 38.33 | alive500 31.67

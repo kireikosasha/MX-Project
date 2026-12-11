@@ -1,0 +1,16 @@
+12-random-8-states-3-letters: 3 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (4 s)
+    dm finite seed 0: every answer taught 99.600 % (before the table was mended: 99.424 %, rows mended: 4), table of 3159 rows and 1734 readings shown, moving: level of 2, level of 3, level of 4, level of 5, level of 7, circle of 3, circle of 5, circle of 6, circle of 7, circle of 12 (643 s)
+    dm finite seed 1: every answer taught 99.302 % (before the table was mended: 98.932 %, rows mended: 4), table of 1177 rows and 536 readings shown, moving: level of 4, level of 5, level of 6, circle of 3, circle of 5, circle of 6, circle of 7, state of 4 (524 s)
+    dm count seed 0: every answer taught 73.558 % (before the table was mended: 73.558 %, rows mended: 0), table of 27 rows and 9 readings shown, moving: counter, level of 2, level of 2, level of 2 (170 s)
+    dm count seed 1: every answer taught 85.039 % (before the table was mended: 85.039 %, rows mended: 0), table of 93 rows and 31 readings shown, moving: counter, counter, counter, counter, level of 2, level of 2, level of 2, level of 2 (174 s)
+    dm tape seed 0: every answer taught 80.611 % (before the table was mended: 80.611 %, rows mended: 0), table of 228 rows and 76 readings shown, moving: level of 2, level of 2, level of 2, level of 2, tape (249 s)
+    dm tape seed 1: every answer taught 80.677 % (before the table was mended: 80.677 %, rows mended: 0), table of 162 rows and 54 readings shown, moving: level of 2, level of 2, tape (266 s)
+    dm both seed 0: every answer taught 77.057 % (before the table was mended: 77.057 %, rows mended: 0), table of 105 rows and 35 readings shown, moving: counter, counter, level of 2, tape (255 s)
+    dm both seed 1: every answer taught 80.560 % (before the table was mended: 80.560 %, rows mended: 0), table of 185 rows and 62 readings shown, moving: counter, level of 2, level of 2, level of 2, tape (238 s)
+    dm all seed 0: every answer taught 99.996 % (before the table was mended: 99.996 %, rows mended: 0), table of 2595 rows and 1376 readings shown, moving: level of 2, level of 3, level of 4, level of 5, circle of 2, circle of 3, circle of 6, circle of 7, circle of 12, state of 4, state of 8 (302 s)
+    dm all seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 2738 rows and 1171 readings shown, moving: level of 2, level of 4, level of 6, level of 7, circle of 5, circle of 7, circle of 12, state of 8, tape (144 s)
+RESULT 12-random-8-states-3-letters dm weights 29996 bank all seed 1 taught 100.000 rows 2738 parts 9 mended 0 | every<=9 99.98 sure 92.5 sure-right 100.00 | alive100 100.00 sure 10.0 sure-right 100.00 | alive500 100.00 sure 0.0 sure-right 0.00
+RESULT 12-random-8-states-3-letters lstm-48 weights 37922 seed 0 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 12-random-8-states-3-letters lstm-128 weights 264962 seed 0 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 12-random-8-states-3-letters transformer-48 weights 56834 seed 0 taught 86.441 | every<=9 73.87 | alive100 63.33 | alive500 70.00
+RESULT 12-random-8-states-3-letters transformer-128 weights 397314 seed 0 taught 89.165 | every<=9 74.65 | alive100 56.67 | alive500 70.00

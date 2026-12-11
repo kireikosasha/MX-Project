@@ -1,0 +1,8 @@
+16-random-6-states-3-letters: 3 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (6 s)
+    dm finite seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 39 rows and 13 readings shown, moving: level of 7, circle of 3, state of 4, state of 8 (86 s)
+    dm finite seed 1: every answer taught 99.237 % (before the table was mended: 99.142 %, rows mended: 4), table of 384 rows and 163 readings shown, moving: level of 4, circle of 6, circle of 12 (406 s)
+RESULT 16-random-6-states-3-letters dm weights 29996 bank finite seed 0 taught 100.000 rows 39 parts 4 mended 0 | every<=9 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 16-random-6-states-3-letters lstm-48 weights 37922 seed 0 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 16-random-6-states-3-letters lstm-128 weights 264962 seed 0 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 16-random-6-states-3-letters transformer-48 weights 56834 seed 0 taught 97.105 | every<=9 94.26 | alive100 61.67 | alive500 73.33
+RESULT 16-random-6-states-3-letters transformer-128 weights 397314 seed 0 taught 97.700 | every<=9 93.97 | alive100 56.67 | alive500 73.33

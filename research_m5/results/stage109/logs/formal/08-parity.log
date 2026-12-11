@@ -1,0 +1,8 @@
+08-parity: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (2 s)
+    dm finite seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 8 rows and 4 readings shown, moving: circle of 12 (93 s)
+    dm finite seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 8 rows and 4 readings shown, moving: circle of 12 (89 s)
+RESULT 08-parity dm weights 29404 bank finite seed 0 taught 100.000 rows 8 parts 1 mended 0 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 08-parity lstm-48 weights 37874 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 08-parity lstm-128 weights 264834 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 08-parity transformer-48 weights 56786 seed 0 taught 98.189 | every<=14 99.64 | alive100 48.33 | alive500 35.00
+RESULT 08-parity transformer-128 weights 397186 seed 0 taught 95.431 | every<=14 98.12 | alive100 43.33 | alive500 35.00

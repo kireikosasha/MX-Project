@@ -1,0 +1,10 @@
+15-d12: 2 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (19 s)
+    dm finite seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 80 rows and 44 readings shown, moving: level of 3, circle of 3, circle of 4, circle of 5, circle of 6, circle of 7, state of 4, state of 8 (205 s)
+    dm finite seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 98 rows and 57 readings shown, moving: circle of 5, circle of 7, circle of 12 (191 s)
+    dm count seed 0: every answer taught 99.982 % (before the table was mended: 99.982 %, rows mended: 0), table of 10 rows and 5 readings shown, moving: counter, counter (166 s)
+    dm count seed 1: every answer taught 100.000 % (before the table was mended: 99.982 %, rows mended: 3), table of 28 rows and 16 readings shown, moving: counter, counter, counter, level of 2, level of 2, level of 2 (212 s)
+RESULT 15-d12 dm weights 29437 bank count seed 1 taught 100.000 rows 28 parts 6 mended 3 | every<=14 99.97 sure 100.0 sure-right 99.99 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 93.33 sure 98.3 sure-right 93.22
+RESULT 15-d12 lstm-48 weights 37923 seed 0 taught 99.982 | every<=14 99.99 | alive100 86.67 | alive500 18.33
+RESULT 15-d12 lstm-128 weights 264963 seed 0 taught 99.982 | every<=14 99.99 | alive100 100.00 | alive500 61.67
+RESULT 15-d12 transformer-48 weights 56835 seed 0 taught 100.000 | every<=14 99.99 | alive100 75.00 | alive500 13.33
+RESULT 15-d12 transformer-128 weights 397315 seed 0 taught 99.982 | every<=14 99.99 | alive100 16.67 | alive500 13.33

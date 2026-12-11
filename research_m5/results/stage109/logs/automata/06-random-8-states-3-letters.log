@@ -1,0 +1,10 @@
+06-random-8-states-3-letters: 3 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (5 s)
+    dm finite seed 0: every answer taught 99.875 % (before the table was mended: 99.822 %, rows mended: 3), table of 933 rows and 539 readings shown, moving: level of 2, level of 2, level of 2, level of 4, level of 5, circle of 3, circle of 6, circle of 7, circle of 12, state of 4 (660 s)
+    dm finite seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 483 rows and 187 readings shown, moving: level of 2, level of 3, level of 6, level of 7, circle of 2, circle of 3, circle of 4, circle of 5, state of 8 (142 s)
+    dm count seed 0: every answer taught 70.423 % (before the table was mended: 70.423 %, rows mended: 0), table of 62 rows and 22 readings shown, moving: counter, counter, counter, level of 2, level of 2 (172 s)
+    dm count seed 1: every answer taught 72.661 % (before the table was mended: 72.661 %, rows mended: 0), table of 172 rows and 59 readings shown, moving: counter, counter, counter, level of 2, level of 2 (193 s)
+RESULT 06-random-8-states-3-letters dm weights 29996 bank finite seed 1 taught 100.000 rows 483 parts 9 mended 0 | every<=9 99.98 sure 99.5 sure-right 100.00 | alive100 100.00 sure 80.0 sure-right 100.00 | alive500 100.00 sure 20.0 sure-right 100.00
+RESULT 06-random-8-states-3-letters lstm-48 weights 37922 seed 0 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 06-random-8-states-3-letters lstm-128 weights 264962 seed 0 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 06-random-8-states-3-letters transformer-48 weights 56834 seed 0 taught 86.520 | every<=9 72.67 | alive100 48.33 | alive500 46.67
+RESULT 06-random-8-states-3-letters transformer-128 weights 397314 seed 0 taught 90.200 | every<=9 74.31 | alive100 50.00 | alive500 58.33

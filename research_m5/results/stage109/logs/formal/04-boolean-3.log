@@ -1,0 +1,16 @@
+04-boolean-3: 5 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (11 s)
+    dm finite seed 0: every answer taught 92.630 % (before the table was mended: 92.630 %, rows mended: 0), table of 60 rows and 12 readings shown, moving: level of 5, circle of 2, circle of 5 (214 s)
+    dm finite seed 1: every answer taught 98.199 % (before the table was mended: 97.311 %, rows mended: 4), table of 414 rows and 103 readings shown, moving: level of 2, level of 5, circle of 2, circle of 7, circle of 12 (537 s)
+    dm count seed 0: every answer taught 81.659 % (before the table was mended: 81.659 %, rows mended: 0), table of 20 rows and 4 readings shown, moving: counter, counter (175 s)
+    dm count seed 1: every answer taught 81.298 % (before the table was mended: 81.298 %, rows mended: 0), table of 15 rows and 3 readings shown, moving: counter, counter (161 s)
+    dm tape seed 0: every answer taught 92.630 % (before the table was mended: 92.630 %, rows mended: 0), table of 20 rows and 4 readings shown, moving: level of 2, level of 2, level of 2 (251 s)
+    dm tape seed 1: every answer taught 79.031 % (before the table was mended: 79.031 %, rows mended: 0), table of 15 rows and 3 readings shown, moving: level of 2, level of 2 (255 s)
+    dm both seed 0: every answer taught 99.581 % (before the table was mended: 99.311 %, rows mended: 9), table of 2247 rows and 664 readings shown, moving: counter, counter, tape, tape (677 s)
+    dm both seed 1: every answer taught 83.821 % (before the table was mended: 83.821 %, rows mended: 0), table of 110 rows and 22 readings shown, moving: counter, level of 2, tape (243 s)
+    dm all seed 0: every answer taught 93.190 % (before the table was mended: 93.190 %, rows mended: 0), table of 55 rows and 11 readings shown, moving: counter, level of 6 (279 s)
+    dm all seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 40 rows and 8 readings shown, moving: counter, counter, tape, tape (142 s)
+RESULT 04-boolean-3 dm weights 31213 bank all seed 1 taught 100.000 rows 40 parts 4 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 04-boolean-3 lstm-48 weights 38067 seed 0 taught 100.000 | every<=7 100.00 | alive100 93.33 | alive500 100.00
+RESULT 04-boolean-3 lstm-128 weights 265347 seed 0 taught 100.000 | every<=7 100.00 | alive100 95.00 | alive500 100.00
+RESULT 04-boolean-3 transformer-48 weights 56979 seed 0 taught 100.000 | every<=7 100.00 | alive100 88.33 | alive500 95.00
+RESULT 04-boolean-3 transformer-128 weights 397699 seed 0 taught 100.000 | every<=7 100.00 | alive100 98.33 | alive500 96.67

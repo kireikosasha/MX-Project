@@ -1,0 +1,16 @@
+06-anbncn: 3 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (9 s)
+    dm finite seed 0: every answer taught 98.099 % (before the table was mended: 97.980 %, rows mended: 1), table of 72 rows and 24 readings shown, moving: level of 3, level of 7, circle of 2 (255 s)
+    dm finite seed 1: every answer taught 95.750 % (before the table was mended: 95.750 %, rows mended: 0), table of 24 rows and 8 readings shown, moving: level of 2, level of 7, circle of 5, circle of 6 (202 s)
+    dm count seed 0: every answer taught 94.692 % (before the table was mended: 94.692 %, rows mended: 0), table of 15 rows and 5 readings shown, moving: counter, counter (155 s)
+    dm count seed 1: every answer taught 90.653 % (before the table was mended: 90.653 %, rows mended: 0), table of 6 rows and 2 readings shown, moving: level of 2 (155 s)
+    dm tape seed 0: every answer taught 95.343 % (before the table was mended: 95.343 %, rows mended: 0), table of 246 rows and 82 readings shown, moving: level of 2, tape, tape (247 s)
+    dm tape seed 1: every answer taught 99.612 % (before the table was mended: 98.753 %, rows mended: 1), table of 95 rows and 32 readings shown, moving: level of 2, tape, tape (309 s)
+    dm both seed 0: every answer taught 89.421 % (before the table was mended: 89.421 %, rows mended: 0), table of 33 rows and 11 readings shown, moving: tape (252 s)
+    dm both seed 1: every answer taught 95.854 % (before the table was mended: 95.854 %, rows mended: 0), table of 324 rows and 109 readings shown, moving: counter, tape, tape (217 s)
+    dm all seed 0: every answer taught 99.330 % (before the table was mended: 98.065 %, rows mended: 2), table of 133 rows and 46 readings shown, moving: counter, circle of 4, tape (346 s)
+    dm all seed 1: every answer taught 96.001 % (before the table was mended: 96.001 %, rows mended: 0), table of 111 rows and 37 readings shown, moving: counter, tape, tape (260 s)
+RESULT 06-anbncn dm weights 30029 bank tape seed 1 taught 99.612 rows 95 parts 3 mended 1 | every<=9 99.80 sure 0.0 sure-right 0.00 | alive100 100.00 sure 0.0 sure-right 0.00 | alive500 100.00 sure 0.0 sure-right 0.00
+RESULT 06-anbncn lstm-48 weights 37971 seed 0 taught 99.989 | every<=9 99.98 | alive100 100.00 | alive500 100.00
+RESULT 06-anbncn lstm-128 weights 265091 seed 0 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 06-anbncn transformer-48 weights 56883 seed 0 taught 100.000 | every<=9 99.97 | alive100 100.00 | alive500 100.00
+RESULT 06-anbncn transformer-128 weights 397443 seed 0 taught 100.000 | every<=9 99.97 | alive100 100.00 | alive500 100.00

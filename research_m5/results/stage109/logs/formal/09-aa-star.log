@@ -1,0 +1,8 @@
+09-aa-star: 2 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (19 s)
+    dm finite seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 58 rows and 32 readings shown, moving: circle of 3, circle of 5, circle of 7 (79 s)
+    dm finite seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 8 rows and 4 readings shown, moving: circle of 4 (75 s)
+RESULT 09-aa-star dm weights 29437 bank finite seed 1 taught 100.000 rows 8 parts 1 mended 0 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 09-aa-star lstm-48 weights 37923 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 09-aa-star lstm-128 weights 264963 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 09-aa-star transformer-48 weights 56835 seed 0 taught 100.000 | every<=14 100.00 | alive100 0.00 | alive500 0.00
+RESULT 09-aa-star transformer-128 weights 397315 seed 0 taught 100.000 | every<=14 100.00 | alive100 0.00 | alive500 100.00

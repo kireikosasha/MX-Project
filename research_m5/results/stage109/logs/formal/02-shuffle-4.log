@@ -1,0 +1,16 @@
+02-shuffle-4: 8 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (525 s)
+    dm finite seed 0: every answer taught 94.460 % (before the table was mended: 94.460 %, rows mended: 0), table of 1108 rows and 196 readings shown, moving: level of 2, level of 7, circle of 4, circle of 5, circle of 6 (227 s)
+    dm finite seed 1: every answer taught 91.785 % (before the table was mended: 91.785 %, rows mended: 0), table of 296 rows and 37 readings shown, moving: level of 2, circle of 4, circle of 6, circle of 7, circle of 12 (213 s)
+    dm count seed 0: every answer taught 92.049 % (before the table was mended: 92.049 %, rows mended: 0), table of 64 rows and 8 readings shown, moving: counter, counter, level of 2 (172 s)
+    dm count seed 1: every answer taught 92.301 % (before the table was mended: 92.301 %, rows mended: 0), table of 136 rows and 17 readings shown, moving: counter, counter, counter, level of 2, level of 2 (170 s)
+    dm tape seed 0: every answer taught 98.108 % (before the table was mended: 97.607 %, rows mended: 6), table of 14720 rows and 7660 readings shown, moving: level of 2, level of 2, tape, tape (621 s)
+    dm tape seed 1: every answer taught 96.356 % (before the table was mended: 96.356 %, rows mended: 0), table of 14121 rows and 7898 readings shown, moving: level of 2, level of 2, tape, tape (250 s)
+    dm both seed 0: every answer taught 93.173 % (before the table was mended: 93.173 %, rows mended: 0), table of 8195 rows and 1665 readings shown, moving: counter, tape, tape (258 s)
+    dm both seed 1: every answer taught 95.970 % (before the table was mended: 95.970 %, rows mended: 0), table of 12386 rows and 5785 readings shown, moving: counter, level of 2, level of 2, level of 2, tape, tape (258 s)
+    dm all seed 0: every answer taught 99.072 % (before the table was mended: 98.920 %, rows mended: 4), table of 16368 rows and 9427 readings shown, moving: level of 7, circle of 2, circle of 5, circle of 6, circle of 7, tape, tape (591 s)
+    dm all seed 1: every answer taught 99.384 % (before the table was mended: 99.336 %, rows mended: 3), table of 17852 rows and 13415 readings shown, moving: counter, level of 2, level of 2, level of 3, level of 6, circle of 6, circle of 12, tape, tape (613 s)
+RESULT 02-shuffle-4 dm weights 32989 bank all seed 1 taught 99.384 rows 17852 parts 9 mended 3 | every<=6 93.32 sure 0.0 sure-right 0.00 | alive100 5.00 sure 0.0 sure-right 0.00 | alive500 0.00 sure 0.0 sure-right 0.00
+RESULT 02-shuffle-4 lstm-48 weights 38211 seed 0 taught 99.959 | every<=6 98.87 | alive100 58.33 | alive500 5.00
+RESULT 02-shuffle-4 lstm-128 weights 265731 seed 0 taught 100.000 | every<=6 99.33 | alive100 81.67 | alive500 6.67
+RESULT 02-shuffle-4 transformer-48 weights 57123 seed 0 taught 100.000 | every<=6 99.84 | alive100 100.00 | alive500 100.00
+RESULT 02-shuffle-4 transformer-128 weights 398083 seed 0 taught 100.000 | every<=6 99.98 | alive100 100.00 | alive500 100.00

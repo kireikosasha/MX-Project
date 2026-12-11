@@ -1,0 +1,16 @@
+03-random-5-states-2-letters: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (13 s)
+    dm finite seed 0: every answer taught 99.809 % (before the table was mended: 99.809 %, rows mended: 0), table of 472 rows and 261 readings shown, moving: level of 6, level of 7, circle of 4, circle of 6, circle of 7, state of 4 (294 s)
+    dm finite seed 1: every answer taught 98.431 % (before the table was mended: 98.289 %, rows mended: 1), table of 134 rows and 68 readings shown, moving: level of 7, circle of 3, circle of 5, circle of 6 (298 s)
+    dm count seed 0: every answer taught 90.800 % (before the table was mended: 90.800 %, rows mended: 0), table of 12 rows and 6 readings shown, moving: counter, level of 2, level of 2 (154 s)
+    dm count seed 1: every answer taught 90.512 % (before the table was mended: 90.512 %, rows mended: 0), table of 4 rows and 2 readings shown, moving: level of 2 (157 s)
+    dm tape seed 0: every answer taught 90.512 % (before the table was mended: 90.512 %, rows mended: 0), table of 22 rows and 11 readings shown, moving: tape (225 s)
+    dm tape seed 1: every answer taught 90.512 % (before the table was mended: 90.512 %, rows mended: 0), table of 22 rows and 11 readings shown, moving: tape (219 s)
+    dm both seed 0: every answer taught 90.512 % (before the table was mended: 90.512 %, rows mended: 0), table of 22 rows and 11 readings shown, moving: tape (224 s)
+    dm both seed 1: every answer taught 91.032 % (before the table was mended: 91.032 %, rows mended: 0), table of 24 rows and 12 readings shown, moving: level of 2, tape (238 s)
+    dm all seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 150 rows and 76 readings shown, moving: level of 4, level of 6, level of 7, circle of 2, circle of 4, circle of 6, circle of 7 (153 s)
+    dm all seed 1: every answer taught 98.397 % (before the table was mended: 97.521 %, rows mended: 3), table of 559 rows and 345 readings shown, moving: circle of 3, circle of 5, circle of 6, circle of 7, circle of 12 (622 s)
+RESULT 03-random-5-states-2-letters dm weights 29404 bank all seed 0 taught 100.000 rows 150 parts 7 mended 0 | every<=14 100.00 sure 99.9 sure-right 100.00 | alive100 100.00 sure 96.7 sure-right 100.00 | alive500 100.00 sure 83.3 sure-right 100.00
+RESULT 03-random-5-states-2-letters lstm-48 weights 37874 seed 0 taught 99.951 | every<=14 99.93 | alive100 96.67 | alive500 95.00
+RESULT 03-random-5-states-2-letters lstm-128 weights 264834 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 03-random-5-states-2-letters transformer-48 weights 56786 seed 0 taught 97.064 | every<=14 91.40 | alive100 83.33 | alive500 96.67
+RESULT 03-random-5-states-2-letters transformer-128 weights 397186 seed 0 taught 97.705 | every<=14 92.03 | alive100 91.67 | alive500 73.33

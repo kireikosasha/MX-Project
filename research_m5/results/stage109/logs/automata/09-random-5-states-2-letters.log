@@ -1,0 +1,16 @@
+09-random-5-states-2-letters: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (4 s)
+    dm finite seed 0: every answer taught 96.733 % (before the table was mended: 96.733 %, rows mended: 0), table of 8 rows and 4 readings shown, moving: level of 6 (187 s)
+    dm finite seed 1: every answer taught 99.060 % (before the table was mended: 97.855 %, rows mended: 1), table of 22 rows and 11 readings shown, moving: level of 6, circle of 3 (246 s)
+    dm count seed 0: every answer taught 92.310 % (before the table was mended: 92.310 %, rows mended: 0), table of 6 rows and 3 readings shown, moving: level of 2, level of 2 (160 s)
+    dm count seed 1: every answer taught 92.310 % (before the table was mended: 92.310 %, rows mended: 0), table of 4 rows and 2 readings shown, moving: level of 2 (163 s)
+    dm tape seed 0: every answer taught 95.681 % (before the table was mended: 95.681 %, rows mended: 0), table of 62 rows and 31 readings shown, moving: level of 2, level of 2, level of 2, tape, tape (235 s)
+    dm tape seed 1: every answer taught 94.711 % (before the table was mended: 94.711 %, rows mended: 0), table of 58 rows and 29 readings shown, moving: level of 2, tape, tape (233 s)
+    dm both seed 0: every answer taught 99.967 % (before the table was mended: 97.339 %, rows mended: 11), table of 38 rows and 19 readings shown, moving: counter, tape (482 s)
+    dm both seed 1: every answer taught 95.644 % (before the table was mended: 95.644 %, rows mended: 0), table of 58 rows and 29 readings shown, moving: level of 2, level of 2, tape, tape (274 s)
+    dm all seed 0: every answer taught 100.000 % (before the table was mended: 97.867 %, rows mended: 7), table of 48 rows and 24 readings shown, moving: level of 6, tape (437 s)
+    dm all seed 1: every answer taught 100.000 % (before the table was mended: 99.673 %, rows mended: 1), table of 10 rows and 5 readings shown, moving: circle of 3, state of 4 (388 s)
+RESULT 09-random-5-states-2-letters dm weights 29404 bank all seed 1 taught 100.000 rows 10 parts 2 mended 1 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 09-random-5-states-2-letters lstm-48 weights 37874 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 09-random-5-states-2-letters lstm-128 weights 264834 seed 0 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 09-random-5-states-2-letters transformer-48 weights 56786 seed 0 taught 99.112 | every<=14 97.09 | alive100 83.33 | alive500 80.00
+RESULT 09-random-5-states-2-letters transformer-128 weights 397186 seed 0 taught 99.283 | every<=14 97.60 | alive100 80.00 | alive500 75.00
