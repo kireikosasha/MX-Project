@@ -22,6 +22,20 @@ def read(folder):
     return rows
 
 
+def sizes(tests, name):
+    """How many stories each of the three tests of a task has: every story up to the short length, 60 and 60."""
+    import itertools
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    from worlds import strict
+    for folder in ("worlds", "formal", os.path.join("results", "stage109", "automata")):
+        f = os.path.join(sys.path[0], folder, name, "family.py")
+        if os.path.exists(f):
+            k = len(strict.load(f)[0])
+            short = {2: 14, 3: 9, 4: 8, 5: 7, 6: 7, 7: 6, 8: 6}.get(k, 5)
+            return [sum(k ** n for n in range(1, short + 1)), 60, 60]
+    return [0, 60, 60]
+
+
 def main():
     total = collections.Counter()
     for folder in sys.argv[1:]:
@@ -35,18 +49,24 @@ def main():
                 fam = kind.split("-")[0]
                 if exact:
                     count[fam, name] = 1
-                text = "/".join(f"{t:.0f}" if t == int(t) else f"{t:.1f}" for t in tests)
+                text = "/".join(f"{t:.0f}" if t == int(t) else f"{t:.2f}" for t in tests)
                 if kind == "dm":
                     false = sum(round(a * (100 - b) / 100, 3) for a, b in sure)
-                    text += f" [{extra.get('bank')}, {extra.get('rows')} rows, {extra.get('parts')} parts, sure {'/'.join(f'{a:.0f}' for a, _ in sure)}" + \
+                    text += f" [{extra.get('bank', '-')}, taught {extra.get('taught')}, {extra.get('rows')} rows, sure {'/'.join(f'{a:.0f}' for a, _ in sure)}" + \
                             (", SURE AND WRONG" if false > 0 else "") + "]"
+                    for (a, b), n in zip(sure, sizes(tests, name)):
+                        count["sure", name] += round(n * a / 100)
+                        count["sure and wrong", name] += round(n * a / 100 * (100 - b) / 100)
                 cells.append(f"{kind} {'EXACT' if exact else text}" if kind != "dm" else f"{kind} {'EXACT ' if exact else ''}{text}")
             print(f"  {name}: " + "; ".join(cells))
-        fams = sorted({k for k, _ in count} | {"dm", "lstm", "transformer"})
-        for fam in fams:
+        for fam in ("dm", "lstm", "transformer"):
             n = sum(v for (k, _), v in count.items() if k == fam)
             total[fam] += n
             print(f"  exact, {fam}: {n} of {len(rows)}")
+        sure, wrong = (sum(v for (k, _), v in count.items() if k == w) for w in ("sure", "sure and wrong"))
+        total["sure answers of dm"] += sure
+        total["of them wrong"] += wrong
+        print(f"  sure answers of dm: {sure}, of them wrong: {wrong}")
         total["tasks"] += len(rows)
     if len(sys.argv) > 2:
         print("\nall: " + ", ".join(f"{k} {v}" for k, v in sorted(total.items())))
