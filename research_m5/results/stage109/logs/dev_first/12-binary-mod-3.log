@@ -1,0 +1,14 @@
+12-binary-mod-3: 2 symbols, answers ['0', '1', '2'], 2000 stories of up to 24 symbols (4 s)
+      epoch 30: loss 0.1885, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 40: loss 0.1880, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 50: loss 0.1878, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 60: loss 0.1878, the exact run answers 100.000 % of what was taught (best 100.000)
+    dm seed 0: every answer taught 100.000 %, table of 6 rows and 3 readings shown (128 s)
+    dm seed 1: every answer taught 100.000 %, table of 184 rows and 101 readings shown (137 s)
+    dm seed 2: every answer taught 100.000 %, table of 8 rows and 4 readings shown (128 s)
+    dm seed 3: every answer taught 100.000 %, table of 12 rows and 6 readings shown (131 s)
+RESULT 12-binary-mod-3 dm weights 25251 seed 0 taught 100.000 rows 6 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 12-binary-mod-3 lstm-48 weights 37923 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 12-binary-mod-3 lstm-128 weights 264963 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 12-binary-mod-3 transformer-48 weights 56835 taught 73.234 | every<=14 35.73 | alive100 36.67 | alive500 28.33
+RESULT 12-binary-mod-3 transformer-128 weights 397315 taught 76.505 | every<=14 36.23 | alive100 26.67 | alive500 31.67

@@ -1,0 +1,14 @@
+10-majority: 3 symbols, answers ['a', 'b', 'tie'], 2000 stories of up to 24 symbols (9 s)
+      epoch 30: loss 0.2127, the exact run answers 86.587 % of what was taught (best 86.587)
+      epoch 40: loss 0.2538, the exact run answers 90.240 % of what was taught (best 90.240)
+      epoch 50: loss 0.2471, the exact run answers 93.780 % of what was taught (best 96.856)
+      epoch 60: loss 0.2305, the exact run answers 96.616 % of what was taught (best 96.856)
+    dm seed 0: every answer taught 99.960 %, table of 92 rows and 31 readings shown (132 s)
+    dm seed 1: every answer taught 88.764 %, table of 24 rows and 8 readings shown (145 s)
+    dm seed 2: every answer taught 98.699 %, table of 36 rows and 12 readings shown (132 s)
+    dm seed 3: every answer taught 100.000 %, table of 85 rows and 34 readings shown (137 s)
+RESULT 10-majority dm weights 25267 seed 3 taught 100.000 rows 85 | every<=9 100.00 sure 100.0 sure-right 100.00 | alive100 98.33 sure 96.7 sure-right 100.00 | alive500 80.00 sure 61.7 sure-right 100.00
+RESULT 10-majority lstm-48 weights 37971 taught 100.000 | every<=9 100.00 | alive100 90.00 | alive500 80.00
+RESULT 10-majority lstm-128 weights 265091 taught 100.000 | every<=9 100.00 | alive100 90.00 | alive500 76.67
+RESULT 10-majority transformer-48 weights 56883 taught 100.000 | every<=9 100.00 | alive100 51.67 | alive500 35.00
+RESULT 10-majority transformer-128 weights 397443 taught 100.000 | every<=9 100.00 | alive100 36.67 | alive500 41.67

@@ -1,0 +1,14 @@
+17-anbn: 2 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (9 s)
+      epoch 30: loss 0.4661, the exact run answers 92.725 % of what was taught (best 99.721)
+      epoch 40: loss 0.4618, the exact run answers 81.028 % of what was taught (best 99.721)
+      epoch 50: loss 0.6492, the exact run answers 90.350 % of what was taught (best 99.721)
+      epoch 60: loss 0.6418, the exact run answers 90.802 % of what was taught (best 99.721)
+    dm seed 0: every answer taught 99.941 %, table of 172 rows and 89 readings shown (131 s)
+    dm seed 1: every answer taught 96.868 %, table of 14 rows and 7 readings shown (123 s)
+    dm seed 2: every answer taught 100.000 %, table of 18 rows and 9 readings shown (123 s)
+    dm seed 3: every answer taught 100.000 %, table of 202 rows and 112 readings shown (127 s)
+RESULT 17-anbn dm weights 25251 seed 2 taught 100.000 rows 18 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 17-anbn lstm-48 weights 37923 taught 100.000 | every<=14 99.99 | alive100 100.00 | alive500 100.00
+RESULT 17-anbn lstm-128 weights 264963 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 17-anbn transformer-48 weights 56835 taught 100.000 | every<=14 99.98 | alive100 100.00 | alive500 100.00
+RESULT 17-anbn transformer-128 weights 397315 taught 100.000 | every<=14 99.97 | alive100 100.00 | alive500 100.00

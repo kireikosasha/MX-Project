@@ -1,0 +1,14 @@
+07-tomita-7: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (10 s)
+      epoch 30: loss 0.3385, the exact run answers 75.515 % of what was taught (best 75.515)
+      epoch 40: loss 0.4783, the exact run answers 75.515 % of what was taught (best 75.515)
+      epoch 50: loss 0.1658, the exact run answers 75.515 % of what was taught (best 75.515)
+      epoch 60: loss 0.6102, the exact run answers 75.515 % of what was taught (best 75.515)
+    dm seed 0: every answer taught 75.515 %, table of 4 rows and 2 readings shown (150 s)
+    dm seed 1: every answer taught 78.010 %, table of 8 rows and 4 readings shown (135 s)
+    dm seed 2: every answer taught 81.624 %, table of 8 rows and 4 readings shown (126 s)
+    dm seed 3: every answer taught 75.515 %, table of 2 rows and 1 readings shown (131 s)
+RESULT 07-tomita-7 dm weights 25218 seed 2 taught 81.624 rows 8 | every<=14 95.83 sure 100.0 sure-right 95.83 | alive100 50.00 sure 100.0 sure-right 50.00 | alive500 58.33 sure 100.0 sure-right 58.33
+RESULT 07-tomita-7 lstm-48 weights 37874 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 07-tomita-7 lstm-128 weights 264834 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 07-tomita-7 transformer-48 weights 56786 taught 100.000 | every<=14 99.52 | alive100 100.00 | alive500 100.00
+RESULT 07-tomita-7 transformer-128 weights 397186 taught 100.000 | every<=14 99.72 | alive100 100.00 | alive500 100.00

@@ -1,0 +1,14 @@
+18-quoted-brackets: 3 symbols, answers ['balanced', 'broken', 'open'], 2000 stories of up to 24 symbols (21 s)
+      epoch 30: loss 0.3737, the exact run answers 88.496 % of what was taught (best 89.866)
+      epoch 40: loss 0.4067, the exact run answers 92.699 % of what was taught (best 96.277)
+      epoch 50: loss 0.3935, the exact run answers 93.769 % of what was taught (best 96.277)
+      epoch 60: loss 0.3926, the exact run answers 93.769 % of what was taught (best 96.277)
+    dm seed 0: every answer taught 96.340 %, table of 119 rows and 45 readings shown (127 s)
+    dm seed 1: every answer taught 95.019 %, table of 102 rows and 36 readings shown (126 s)
+    dm seed 2: every answer taught 97.106 %, table of 125 rows and 45 readings shown (127 s)
+    dm seed 3: every answer taught 96.430 %, table of 724 rows and 306 readings shown (128 s)
+RESULT 18-quoted-brackets dm weights 25267 seed 2 taught 97.106 rows 125 | every<=9 97.75 sure 99.8 sure-right 97.76 | alive100 53.33 sure 93.3 sure-right 51.79 | alive500 40.00 sure 95.0 sure-right 40.35
+RESULT 18-quoted-brackets lstm-48 weights 37971 taught 100.000 | every<=9 100.00 | alive100 13.33 | alive500 0.00
+RESULT 18-quoted-brackets lstm-128 weights 265091 taught 100.000 | every<=9 100.00 | alive100 78.33 | alive500 36.67
+RESULT 18-quoted-brackets transformer-48 weights 56883 taught 88.372 | every<=9 85.65 | alive100 63.33 | alive500 65.00
+RESULT 18-quoted-brackets transformer-128 weights 397443 taught 96.078 | every<=9 96.87 | alive100 51.67 | alive500 56.67

@@ -1,0 +1,14 @@
+03-tomita-3: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (26 s)
+      epoch 30: loss 0.2473, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 40: loss 0.2438, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 50: loss 0.2437, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 60: loss 0.2437, the exact run answers 100.000 % of what was taught (best 100.000)
+    dm seed 0: every answer taught 100.000 %, table of 14 rows and 7 readings shown (131 s)
+    dm seed 1: every answer taught 100.000 %, table of 16 rows and 8 readings shown (126 s)
+    dm seed 2: every answer taught 100.000 %, table of 28 rows and 14 readings shown (129 s)
+    dm seed 3: every answer taught 95.034 %, table of 44 rows and 22 readings shown (129 s)
+RESULT 03-tomita-3 dm weights 25218 seed 0 taught 100.000 rows 14 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 03-tomita-3 lstm-48 weights 37874 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 03-tomita-3 lstm-128 weights 264834 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 03-tomita-3 transformer-48 weights 56786 taught 87.907 | every<=14 71.96 | alive100 58.33 | alive500 61.67
+RESULT 03-tomita-3 transformer-128 weights 397186 taught 91.979 | every<=14 77.35 | alive100 56.67 | alive500 33.33

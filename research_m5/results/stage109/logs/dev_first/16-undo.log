@@ -1,0 +1,14 @@
+16-undo: 3 symbols, answers ['empty', 'x', 'y'], 2000 stories of up to 24 symbols (3 s)
+      epoch 30: loss 0.3614, the exact run answers 75.773 % of what was taught (best 75.773)
+      epoch 40: loss 0.3868, the exact run answers 87.514 % of what was taught (best 87.514)
+      epoch 50: loss 0.3934, the exact run answers 87.529 % of what was taught (best 87.529)
+      epoch 60: loss 0.3715, the exact run answers 87.477 % of what was taught (best 87.529)
+    dm seed 0: every answer taught 87.537 %, table of 41 rows and 15 readings shown (128 s)
+    dm seed 1: every answer taught 89.063 %, table of 70 rows and 25 readings shown (144 s)
+    dm seed 2: every answer taught 94.597 %, table of 72 rows and 24 readings shown (135 s)
+    dm seed 3: every answer taught 88.786 %, table of 45 rows and 15 readings shown (130 s)
+RESULT 16-undo dm weights 25267 seed 2 taught 94.597 rows 72 | every<=9 94.80 sure 100.0 sure-right 94.80 | alive100 96.67 sure 100.0 sure-right 96.67 | alive500 88.33 sure 100.0 sure-right 88.33
+RESULT 16-undo lstm-48 weights 37971 taught 100.000 | every<=9 99.99 | alive100 100.00 | alive500 96.67
+RESULT 16-undo lstm-128 weights 265091 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 96.67
+RESULT 16-undo transformer-48 weights 56883 taught 98.037 | every<=9 98.34 | alive100 88.33 | alive500 83.33
+RESULT 16-undo transformer-128 weights 397443 taught 99.357 | every<=9 99.94 | alive100 88.33 | alive500 78.33

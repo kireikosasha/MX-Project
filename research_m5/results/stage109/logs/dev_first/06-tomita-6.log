@@ -1,0 +1,14 @@
+06-tomita-6: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (2 s)
+      epoch 30: loss 0.7157, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 40: loss 0.7151, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 50: loss 0.7151, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 60: loss 0.7151, the exact run answers 100.000 % of what was taught (best 100.000)
+    dm seed 0: every answer taught 100.000 %, table of 352 rows and 195 readings shown (146 s)
+    dm seed 1: every answer taught 100.000 %, table of 6 rows and 3 readings shown (135 s)
+    dm seed 2: every answer taught 100.000 %, table of 189 rows and 103 readings shown (127 s)
+    dm seed 3: every answer taught 100.000 %, table of 24 rows and 12 readings shown (125 s)
+RESULT 06-tomita-6 dm weights 25218 seed 1 taught 100.000 rows 6 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 06-tomita-6 lstm-48 weights 37874 taught 99.585 | every<=14 99.52 | alive100 55.00 | alive500 63.33
+RESULT 06-tomita-6 lstm-128 weights 264834 taught 99.949 | every<=14 99.90 | alive100 58.33 | alive500 63.33
+RESULT 06-tomita-6 transformer-48 weights 56786 taught 98.949 | every<=14 99.68 | alive100 43.33 | alive500 75.00
+RESULT 06-tomita-6 transformer-128 weights 397186 taught 99.310 | every<=14 99.90 | alive100 46.67 | alive500 75.00

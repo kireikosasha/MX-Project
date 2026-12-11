@@ -1,0 +1,14 @@
+09-dyck-2: 4 symbols, answers ['balanced', 'broken', 'open'], 2000 stories of up to 24 symbols (32 s)
+      epoch 30: loss 0.4081, the exact run answers 60.899 % of what was taught (best 60.899)
+      epoch 40: loss 0.3753, the exact run answers 73.861 % of what was taught (best 73.861)
+      epoch 50: loss 0.4982, the exact run answers 84.705 % of what was taught (best 84.705)
+      epoch 60: loss 0.4776, the exact run answers 84.705 % of what was taught (best 84.705)
+    dm seed 0: every answer taught 84.705 %, table of 44 rows and 11 readings shown (135 s)
+    dm seed 1: every answer taught 94.086 %, table of 449 rows and 131 readings shown (140 s)
+    dm seed 2: every answer taught 92.133 %, table of 56 rows and 14 readings shown (135 s)
+    dm seed 3: every answer taught 95.651 %, table of 396 rows and 111 readings shown (131 s)
+RESULT 09-dyck-2 dm weights 25283 seed 3 taught 95.651 rows 396 | every<=8 87.70 sure 99.8 sure-right 87.67 | alive100 78.33 sure 85.0 sure-right 92.16 | alive500 15.00 sure 15.0 sure-right 100.00
+RESULT 09-dyck-2 lstm-48 weights 38019 taught 99.985 | every<=8 99.65 | alive100 95.00 | alive500 63.33
+RESULT 09-dyck-2 lstm-128 weights 265219 taught 100.000 | every<=8 99.88 | alive100 96.67 | alive500 90.00
+RESULT 09-dyck-2 transformer-48 weights 56931 taught 99.579 | every<=8 97.93 | alive100 100.00 | alive500 100.00
+RESULT 09-dyck-2 transformer-128 weights 397571 taught 99.985 | every<=8 99.21 | alive100 98.33 | alive500 96.67

@@ -1,0 +1,14 @@
+08-dyck-1: 2 symbols, answers ['balanced', 'broken', 'open'], 2000 stories of up to 24 symbols (16 s)
+      epoch 30: loss 0.2555, the exact run answers 99.418 % of what was taught (best 99.537)
+      epoch 40: loss 0.2515, the exact run answers 99.785 % of what was taught (best 99.785)
+      epoch 50: loss 0.2512, the exact run answers 99.785 % of what was taught (best 99.785)
+      epoch 60: loss 0.2516, the exact run answers 99.785 % of what was taught (best 99.785)
+    dm seed 0: every answer taught 99.785 %, table of 80 rows and 40 readings shown (151 s)
+    dm seed 1: every answer taught 100.000 %, table of 148 rows and 76 readings shown (131 s)
+    dm seed 2: every answer taught 99.996 %, table of 33 rows and 19 readings shown (129 s)
+    dm seed 3: every answer taught 100.000 %, table of 226 rows and 125 readings shown (127 s)
+RESULT 08-dyck-1 dm weights 25251 seed 1 taught 100.000 rows 148 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 91.7 sure-right 100.00 | alive500 100.00 sure 86.7 sure-right 100.00
+RESULT 08-dyck-1 lstm-48 weights 37923 taught 100.000 | every<=14 100.00 | alive100 85.00 | alive500 38.33
+RESULT 08-dyck-1 lstm-128 weights 264963 taught 100.000 | every<=14 100.00 | alive100 98.33 | alive500 65.00
+RESULT 08-dyck-1 transformer-48 weights 56835 taught 100.000 | every<=14 100.00 | alive100 85.00 | alive500 5.00
+RESULT 08-dyck-1 transformer-128 weights 397315 taught 100.000 | every<=14 100.00 | alive100 30.00 | alive500 20.00

@@ -1,0 +1,14 @@
+05-tomita-5: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (1 s)
+      epoch 30: loss 0.2908, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 40: loss 0.2903, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 50: loss 0.2902, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 60: loss 0.2901, the exact run answers 100.000 % of what was taught (best 100.000)
+    dm seed 0: every answer taught 100.000 %, table of 24 rows and 12 readings shown (143 s)
+    dm seed 1: every answer taught 78.155 %, table of 8 rows and 4 readings shown (136 s)
+    dm seed 2: every answer taught 100.000 %, table of 48 rows and 24 readings shown (127 s)
+    dm seed 3: every answer taught 100.000 %, table of 16 rows and 8 readings shown (127 s)
+RESULT 05-tomita-5 dm weights 25218 seed 3 taught 100.000 rows 16 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 05-tomita-5 lstm-48 weights 37874 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 05-tomita-5 lstm-128 weights 264834 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 05-tomita-5 transformer-48 weights 56786 taught 98.938 | every<=14 98.41 | alive100 45.00 | alive500 46.67
+RESULT 05-tomita-5 transformer-128 weights 397186 taught 99.539 | every<=14 99.44 | alive100 63.33 | alive500 46.67

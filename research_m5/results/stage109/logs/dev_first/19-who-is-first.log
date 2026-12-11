@@ -1,0 +1,14 @@
+19-who-is-first: 3 symbols, answers ['a', 'b', 'nobody'], 2000 stories of up to 24 symbols (11 s)
+      epoch 30: loss 0.6862, the exact run answers 83.626 % of what was taught (best 83.626)
+      epoch 40: loss 0.6922, the exact run answers 87.181 % of what was taught (best 87.289)
+      epoch 50: loss 0.5854, the exact run answers 87.282 % of what was taught (best 87.460)
+      epoch 60: loss 0.5806, the exact run answers 87.274 % of what was taught (best 87.668)
+    dm seed 0: every answer taught 87.876 %, table of 239 rows and 82 readings shown (130 s)
+    dm seed 1: every answer taught 76.915 %, table of 51 rows and 17 readings shown (133 s)
+    dm seed 2: every answer taught 92.268 %, table of 1125 rows and 479 readings shown (123 s)
+    dm seed 3: every answer taught 87.802 %, table of 143 rows and 50 readings shown (127 s)
+RESULT 19-who-is-first dm weights 25267 seed 2 taught 92.268 rows 1125 | every<=9 95.64 sure 97.3 sure-right 96.00 | alive100 56.67 sure 71.7 sure-right 62.79 | alive500 35.00 sure 75.0 sure-right 33.33
+RESULT 19-who-is-first lstm-48 weights 37971 taught 99.179 | every<=9 99.95 | alive100 46.67 | alive500 51.67
+RESULT 19-who-is-first lstm-128 weights 265091 taught 100.000 | every<=9 100.00 | alive100 50.00 | alive500 55.00
+RESULT 19-who-is-first transformer-48 weights 56883 taught 97.083 | every<=9 99.12 | alive100 53.33 | alive500 50.00
+RESULT 19-who-is-first transformer-128 weights 397443 taught 97.819 | every<=9 99.28 | alive100 48.33 | alive500 46.67

@@ -1,0 +1,14 @@
+04-tomita-4: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (7 s)
+      epoch 30: loss 0.6520, the exact run answers 73.390 % of what was taught (best 73.390)
+      epoch 40: loss 0.4389, the exact run answers 73.390 % of what was taught (best 73.390)
+      epoch 50: loss 0.8980, the exact run answers 73.390 % of what was taught (best 73.390)
+      epoch 60: loss 0.6015, the exact run answers 73.390 % of what was taught (best 73.390)
+    dm seed 0: every answer taught 73.390 %, table of 2 rows and 1 readings shown (147 s)
+    dm seed 1: every answer taught 100.000 %, table of 16 rows and 8 readings shown (125 s)
+    dm seed 2: every answer taught 100.000 %, table of 10 rows and 5 readings shown (134 s)
+    dm seed 3: every answer taught 85.388 %, table of 36 rows and 18 readings shown (132 s)
+RESULT 04-tomita-4 dm weights 25218 seed 2 taught 100.000 rows 10 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 04-tomita-4 lstm-48 weights 37874 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 96.67
+RESULT 04-tomita-4 lstm-128 weights 264834 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 04-tomita-4 transformer-48 weights 56786 taught 99.815 | every<=14 100.00 | alive100 66.67 | alive500 10.00
+RESULT 04-tomita-4 transformer-128 weights 397186 taught 99.989 | every<=14 100.00 | alive100 66.67 | alive500 20.00

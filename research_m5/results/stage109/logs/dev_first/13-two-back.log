@@ -1,0 +1,14 @@
+13-two-back: 3 symbols, answers ['a', 'b', 'c', 'none'], 2000 stories of up to 24 symbols (1 s)
+      epoch 30: loss 0.2996, the exact run answers 96.337 % of what was taught (best 96.337)
+      epoch 40: loss 0.3009, the exact run answers 97.186 % of what was taught (best 97.186)
+      epoch 50: loss 0.2960, the exact run answers 97.186 % of what was taught (best 97.186)
+      epoch 60: loss 0.2966, the exact run answers 97.186 % of what was taught (best 97.186)
+    dm seed 0: every answer taught 97.186 %, table of 81 rows and 27 readings shown (129 s)
+    dm seed 1: every answer taught 91.504 %, table of 129 rows and 43 readings shown (134 s)
+    dm seed 2: every answer taught 96.742 %, table of 51 rows and 17 readings shown (131 s)
+    dm seed 3: every answer taught 93.248 %, table of 60 rows and 20 readings shown (136 s)
+RESULT 13-two-back dm weights 25300 seed 0 taught 97.186 rows 81 | every<=9 96.30 sure 100.0 sure-right 96.30 | alive100 96.67 sure 100.0 sure-right 96.67 | alive500 93.33 sure 100.0 sure-right 93.33
+RESULT 13-two-back lstm-48 weights 38020 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 13-two-back lstm-128 weights 265220 taught 100.000 | every<=9 100.00 | alive100 100.00 | alive500 100.00
+RESULT 13-two-back transformer-48 weights 56932 taught 100.000 | every<=9 100.00 | alive100 33.33 | alive500 41.67
+RESULT 13-two-back transformer-128 weights 397572 taught 100.000 | every<=9 100.00 | alive100 40.00 | alive500 28.33

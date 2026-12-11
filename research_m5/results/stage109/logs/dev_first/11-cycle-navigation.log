@@ -1,0 +1,14 @@
+11-cycle-navigation: 3 symbols, answers ['0', '1', '2', '3', '4'], 2000 stories of up to 24 symbols (5 s)
+      epoch 30: loss 0.1868, the exact run answers 99.583 % of what was taught (best 99.583)
+      epoch 40: loss 0.1853, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 50: loss 0.1850, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 60: loss 0.1849, the exact run answers 100.000 % of what was taught (best 100.000)
+    dm seed 0: every answer taught 100.000 %, table of 63 rows and 23 readings shown (136 s)
+    dm seed 1: every answer taught 99.926 %, table of 221 rows and 87 readings shown (142 s)
+    dm seed 2: every answer taught 100.000 %, table of 39 rows and 14 readings shown (133 s)
+    dm seed 3: every answer taught 100.000 %, table of 63 rows and 23 readings shown (138 s)
+RESULT 11-cycle-navigation dm weights 25333 seed 2 taught 100.000 rows 39 | every<=9 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 70.0 sure-right 100.00 | alive500 100.00 sure 1.7 sure-right 100.00
+RESULT 11-cycle-navigation lstm-48 weights 38069 taught 98.664 | every<=9 99.55 | alive100 40.00 | alive500 23.33
+RESULT 11-cycle-navigation lstm-128 weights 265349 taught 99.011 | every<=9 99.74 | alive100 36.67 | alive500 13.33
+RESULT 11-cycle-navigation transformer-48 weights 56981 taught 99.476 | every<=9 99.81 | alive100 28.33 | alive500 16.67
+RESULT 11-cycle-navigation transformer-128 weights 397701 taught 99.454 | every<=9 99.48 | alive100 18.33 | alive500 20.00

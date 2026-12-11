@@ -1,0 +1,14 @@
+14-even-pairs: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (4 s)
+      epoch 30: loss 0.1878, the exact run answers 63.208 % of what was taught (best 71.965)
+      epoch 40: loss 0.1540, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 50: loss 0.1539, the exact run answers 100.000 % of what was taught (best 100.000)
+      epoch 60: loss 0.1539, the exact run answers 100.000 % of what was taught (best 100.000)
+    dm seed 0: every answer taught 100.000 %, table of 10 rows and 5 readings shown (128 s)
+    dm seed 1: every answer taught 96.361 %, table of 16 rows and 8 readings shown (138 s)
+    dm seed 2: every answer taught 100.000 %, table of 12 rows and 6 readings shown (130 s)
+    dm seed 3: every answer taught 100.000 %, table of 48 rows and 24 readings shown (129 s)
+RESULT 14-even-pairs dm weights 25218 seed 0 taught 100.000 rows 10 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 14-even-pairs lstm-48 weights 37874 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 14-even-pairs lstm-128 weights 264834 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
+RESULT 14-even-pairs transformer-48 weights 56786 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 96.67
+RESULT 14-even-pairs transformer-128 weights 397186 taught 100.000 | every<=14 100.00 | alive100 100.00 | alive500 100.00
