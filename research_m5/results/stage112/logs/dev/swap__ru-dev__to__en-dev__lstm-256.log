@@ -1,0 +1,6 @@
+pairs b'(' b')' support 0.967 misfit 0.0022
+corpus en-dev  train 6156641  valid 340504  test 1171551 bytes
+stack  b'(' b')' support 0.967 misfit 0.0022
+exact parts ready in 1 s
+model lstm  weights 411968
+RESULT en-dev from-ru-dev__lstm-256.pt weights 411968 valid 5.2577 test 5.4260 minutes 0.2

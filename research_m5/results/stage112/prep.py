@@ -22,6 +22,10 @@ The rules are the same for every corpus:
     what is left goes to "more" until MORE bytes: text that no model is
     taught on, kept to enlarge the memory of the cell without touching its
     weights.
+
+For the general reader each set also gets the corpora no-NAME: equal shares
+of the train, valid and test text of the other corpora of the set and none
+of the text of NAME.
 """
 import hashlib
 import html
@@ -218,12 +222,58 @@ def build(name):
         print("        %s sha256 %s" % (s, meta[s]["sha256"]), flush=True)
 
 
+def documents(name, split):
+    """The documents of a built split with the number of the source of each."""
+    folder = os.path.join(DATA, name)
+    blob = open(os.path.join(folder, split + ".bin"), "rb").read()
+    ends = np.fromfile(os.path.join(folder, split + ".idx"), dtype=np.int64)
+    source = np.fromfile(os.path.join(folder, split + ".src"), dtype=np.int32)
+    begins = [0] + list(ends[:-1])
+    return [(blob[b:e], int(s)) for b, e, s in zip(begins, ends, source)]
+
+
+def mix(name, others):
+    """The corpus no-NAME: the text a general reader is taught on before it
+    reads NAME.  Each of the other corpora gives the first documents of its
+    train, valid and test text up to an equal share of the usual size."""
+    out = os.path.join(DATA, "no-" + name)
+    os.makedirs(out, exist_ok=True)
+    meta = {"corpus": "no-" + name, "made of": list(others)}
+    for split, limit in (("train", TRAIN), ("valid", VALID), ("test", TEST), ("more", 0)):
+        docs = []
+        for other in others if limit else ():
+            size = 0
+            for doc, source in documents(other, split):
+                if size >= limit // len(others):
+                    break
+                docs.append((doc, (other, source)))
+                size += len(doc)
+        random.Random(SEED).shuffle(docs)
+        number = {}
+        origin = [number.setdefault(key, len(number)) for _, key in docs]
+        blob = b"".join(doc for doc, _ in docs)
+        with open(os.path.join(out, split + ".bin"), "wb") as f:
+            f.write(blob)
+        np.cumsum([len(doc) for doc, _ in docs], dtype=np.int64).tofile(os.path.join(out, split + ".idx"))
+        np.array(origin, dtype=np.int32).tofile(os.path.join(out, split + ".src"))
+        meta[split] = dict(bytes=len(blob), documents=len(docs), sources=len(number),
+                           sha256=hashlib.sha256(blob).hexdigest())
+    with open(os.path.join(out, "meta.json"), "w") as f:
+        json.dump(meta, f, indent=1, ensure_ascii=False)
+    print("%-10s of %s | " % ("no-" + name, ", ".join(others)) + " | ".join(
+        "%s %7.3f MB, %4d documents, %3d sources" % (
+            s, meta[s]["bytes"] / 1e6, meta[s]["documents"], meta[s]["sources"])
+        for s in ("train", "valid", "test")), flush=True)
+
+
 def main():
-    names = []
     for arg in sys.argv[1:]:
-        names += list(DEV) if arg == "dev" else list(TESTS) if arg == "test" else [arg]
-    for name in names:
-        build(name)
+        names = DEV if arg == "dev" else TESTS if arg == "test" else (arg,)
+        for name in names:
+            build(name)
+        if arg in ("dev", "test"):
+            for name in names:
+                mix(name, [other for other in names if other != name])
 
 
 if __name__ == "__main__":

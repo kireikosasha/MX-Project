@@ -1,0 +1,7 @@
+pairs b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+corpus ru-dev  train 6070820  valid 400804  test 1002620 bytes
+stack  b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+exact parts ready in 78 s
+MEMORY ru-dev the memory of the corpus alone, no network, no gradient: 1.3458 bits per byte on the test text
+model dm  weights 449550
+RESULT ru-dev from-en-dev__dm-256.pt weights 449550 valid 4.0102 test 4.0541 minutes 1.6

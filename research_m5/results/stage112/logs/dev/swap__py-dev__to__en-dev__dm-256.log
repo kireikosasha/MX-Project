@@ -1,0 +1,7 @@
+pairs b'(' b')' support 0.967 misfit 0.0022
+corpus en-dev  train 6156641  valid 340504  test 1171551 bytes
+stack  b'(' b')' support 0.967 misfit 0.0022
+exact parts ready in 80 s
+MEMORY en-dev the memory of the corpus alone, no network, no gradient: 2.3925 bits per byte on the test text
+model dm  weights 449566
+RESULT en-dev from-py-dev__dm-256.pt weights 449566 valid 1.9620 test 1.9065 minutes 1.6

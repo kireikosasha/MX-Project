@@ -18,6 +18,14 @@ test text of corpus Y with the memory built from the training text of Y and
 no further training (dm), next to an LSTM taught on X that reads Y with
 nothing to help it.
 
+Then the general reader: dm-256 and lstm-256 are taught on the corpus no-X
+(equal shares of the other corpora of the set, none of the text of X) and
+read the test text of X; the cell reads it with the memory of X.
+
+Last, the encyclopedia is enlarged: the cell reads its own test text again
+with the memory of the training text plus the split "more" (text from the
+same kind of sources that no model was taught on), the weights untouched.
+
 Finished logs are skipped and a run cut short goes on from its last finished
 epoch, so the command can be repeated after a break.
 """
@@ -47,6 +55,7 @@ MODELS = (
     ("transformer-256x4", "transformer", 256, 4, 1e-3),
 )
 SWAPPED = ("dm-256", "lstm-256")
+CELL = "dm-256"
 SMALL = ("ru-dev",)                 # development corpora read only by dm-256, dm-64 and lstm-256
 HEAVY = threading.Semaphore(2)      # the cell keeps its memory in RAM: two at a time
 
@@ -107,6 +116,29 @@ def main():
                 command = lm + ["--corpus", os.path.join(DATA, read), "--model", label.split("-")[0],
                                 "--load", os.path.join(models, "%s__%s.pt" % (taught, label))]
                 swaps.append((command, os.path.join(logs, "swap__%s__to__%s__%s.log" % (taught, read, label))))
+    # the general reader: taught on the other corpora of the set, it reads this one
+    # with the memory of this one; next to it an LSTM taught on the same mix
+    general = []
+    for corpus in corpora:
+        for label in SWAPPED:
+            name = "no-%s__%s" % (corpus, label)
+            saved = os.path.join(models, name + ".pt")
+            command = lm + ["--corpus", os.path.join(DATA, "no-" + corpus), "--model", label.split("-")[0],
+                            "--hidden", label.split("-")[1], "--epochs", str(EPOCHS), "--lr", "0.002",
+                            "--point", os.path.join(models, name + ".point"), "--save", saved]
+            general.append((command, os.path.join(logs, name + ".log")))
+            command = lm + ["--corpus", os.path.join(DATA, corpus), "--model", label.split("-")[0], "--load", saved]
+            swaps.append((command, os.path.join(logs, "general__%s__%s.log" % (corpus, label))))
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(lambda job: run(*job), general))
+    # the encyclopedia enlarged: the cell reads its own test text with the memory
+    # of the training text plus text that no model was taught on
+    for corpus in corpora:
+        more = os.path.join(DATA, corpus, "more.bin")
+        if os.path.exists(more) and os.path.getsize(more):
+            command = lm + ["--corpus", os.path.join(DATA, corpus), "--model", "dm",
+                            "--load", os.path.join(models, "%s__%s.pt" % (corpus, CELL)), "--more"]
+            swaps.append((command, os.path.join(logs, "more__%s__%s.log" % (corpus, CELL))))
     with ThreadPoolExecutor(workers) as pool:
         list(pool.map(lambda job: run(*job), swaps))
 

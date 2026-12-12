@@ -1,0 +1,63 @@
+pairs b'(' b')' support 0.967 misfit 0.0022
+corpus en-dev  train 6156641  valid 340504  test 1171551 bytes
+stack  b'(' b')' support 0.967 misfit 0.0022
+exact parts ready in 1 s
+model lstm  weights 411968
+step   200 of 9018  bits 3.2421  33163 bytes a second
+step   400 of 9018  bits 2.6606  32772 bytes a second
+step   600 of 9018  bits 2.4700  32283 bytes a second
+step   800 of 9018  bits 2.3563  32361 bytes a second
+step  1000 of 9018  bits 2.2826  32595 bytes a second
+step  1200 of 9018  bits 2.2385  32485 bytes a second
+step  1400 of 9018  bits 2.1988  32527 bytes a second
+epoch 1  valid bits 2.3382
+step  1600 of 9018  bits 2.1558  31906 bytes a second
+step  1800 of 9018  bits 2.1179  31359 bytes a second
+step  2000 of 9018  bits 2.1024  31082 bytes a second
+step  2200 of 9018  bits 2.0521  31089 bytes a second
+step  2400 of 9018  bits 2.0315  31167 bytes a second
+step  2600 of 9018  bits 2.0527  31246 bytes a second
+step  2800 of 9018  bits 2.0283  31385 bytes a second
+step  3000 of 9018  bits 2.0117  31437 bytes a second
+epoch 2  valid bits 2.2136
+step  3200 of 9018  bits 2.0082  31253 bytes a second
+step  3400 of 9018  bits 1.9964  31343 bytes a second
+step  3600 of 9018  bits 1.9717  31460 bytes a second
+step  3800 of 9018  bits 1.9490  31491 bytes a second
+step  4000 of 9018  bits 1.9411  31369 bytes a second
+step  4200 of 9018  bits 1.9462  31001 bytes a second
+step  4400 of 9018  bits 1.9479  31007 bytes a second
+epoch 3  valid bits 2.1459
+step  4600 of 9018  bits 1.9390  30859 bytes a second
+step  4800 of 9018  bits 1.9173  30919 bytes a second
+step  5000 of 9018  bits 1.9256  30857 bytes a second
+step  5200 of 9018  bits 1.8989  30958 bytes a second
+step  5400 of 9018  bits 1.8922  31046 bytes a second
+step  5600 of 9018  bits 1.9180  31088 bytes a second
+step  5800 of 9018  bits 1.9078  31153 bytes a second
+step  6000 of 9018  bits 1.9015  31208 bytes a second
+epoch 4  valid bits 2.1171
+step  6200 of 9018  bits 1.8972  31150 bytes a second
+step  6400 of 9018  bits 1.9015  31177 bytes a second
+step  6600 of 9018  bits 1.8772  31212 bytes a second
+step  6800 of 9018  bits 1.8638  31255 bytes a second
+step  7000 of 9018  bits 1.8590  31254 bytes a second
+step  7200 of 9018  bits 1.8684  31280 bytes a second
+step  7400 of 9018  bits 1.8767  31260 bytes a second
+epoch 5  valid bits 2.0965
+step  7600 of 9018  bits 1.8814  31204 bytes a second
+step  7800 of 9018  bits 1.8564  31220 bytes a second
+step  8000 of 9018  bits 1.8709  31234 bytes a second
+step  8200 of 9018  bits 1.8516  31238 bytes a second
+step  8400 of 9018  bits 1.8475  31222 bytes a second
+step  8600 of 9018  bits 1.8719  31255 bytes a second
+step  8800 of 9018  bits 1.8656  31253 bytes a second
+step  9000 of 9018  bits 1.8688  31263 bytes a second
+epoch 6  valid bits 2.0889
+kept the weights of epoch 6
+CLOSING en-dev lstm-256 distance 1..16  count 9  right 9  stack 9
+CLOSING en-dev lstm-256 distance 17..64  count 105  right 105  stack 105
+CLOSING en-dev lstm-256 distance 65..256  count 20  right 20  stack 20
+CLOSING en-dev lstm-256 distance 257..1024  count 0  right 0  stack 0
+CLOSING en-dev lstm-256 distance 1025..inf  count 0  right 0  stack 0
+RESULT en-dev lstm-256 weights 411968 valid 2.0889 test 2.0022 minutes 20.0

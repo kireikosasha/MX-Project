@@ -1,0 +1,64 @@
+pairs b'(' b')' support 0.967 misfit 0.0022
+corpus en-dev  train 6156641  valid 340504  test 1171551 bytes
+stack  b'(' b')' support 0.967 misfit 0.0022
+exact parts ready in 96 s
+MEMORY en-dev the memory of the corpus alone, no network, no gradient: 2.3925 bits per byte on the test text
+model dm  weights 80910
+step   200 of 9018  bits 1.8871  108733 bytes a second
+step   400 of 9018  bits 1.8479  109064 bytes a second
+step   600 of 9018  bits 1.8285  108883 bytes a second
+step   800 of 9018  bits 1.8154  109342 bytes a second
+step  1000 of 9018  bits 1.8039  110169 bytes a second
+step  1200 of 9018  bits 1.8057  110057 bytes a second
+step  1400 of 9018  bits 1.8123  110277 bytes a second
+epoch 1  valid bits 1.7699
+step  1600 of 9018  bits 1.8007  107331 bytes a second
+step  1800 of 9018  bits 1.7904  108099 bytes a second
+step  2000 of 9018  bits 1.8101  108840 bytes a second
+step  2200 of 9018  bits 1.7906  109212 bytes a second
+step  2400 of 9018  bits 1.7813  109199 bytes a second
+step  2600 of 9018  bits 1.7984  109500 bytes a second
+step  2800 of 9018  bits 1.7827  109775 bytes a second
+step  3000 of 9018  bits 1.7740  109636 bytes a second
+epoch 2  valid bits 1.7381
+step  3200 of 9018  bits 1.7657  108393 bytes a second
+step  3400 of 9018  bits 1.7720  108603 bytes a second
+step  3600 of 9018  bits 1.7602  108737 bytes a second
+step  3800 of 9018  bits 1.7560  108870 bytes a second
+step  4000 of 9018  bits 1.7479  109300 bytes a second
+step  4200 of 9018  bits 1.7515  109749 bytes a second
+step  4400 of 9018  bits 1.7615  109799 bytes a second
+epoch 3  valid bits 1.7265
+step  4600 of 9018  bits 1.7515  108683 bytes a second
+step  4800 of 9018  bits 1.7385  108669 bytes a second
+step  5000 of 9018  bits 1.7654  108866 bytes a second
+step  5200 of 9018  bits 1.7452  108872 bytes a second
+step  5400 of 9018  bits 1.7436  108964 bytes a second
+step  5600 of 9018  bits 1.7589  109243 bytes a second
+step  5800 of 9018  bits 1.7550  109423 bytes a second
+step  6000 of 9018  bits 1.7552  109476 bytes a second
+epoch 4  valid bits 1.7206
+step  6200 of 9018  bits 1.7380  108801 bytes a second
+step  6400 of 9018  bits 1.7560  108893 bytes a second
+step  6600 of 9018  bits 1.7415  108966 bytes a second
+step  6800 of 9018  bits 1.7407  109168 bytes a second
+step  7000 of 9018  bits 1.7326  109305 bytes a second
+step  7200 of 9018  bits 1.7360  109318 bytes a second
+step  7400 of 9018  bits 1.7483  109375 bytes a second
+epoch 5  valid bits 1.7173
+step  7600 of 9018  bits 1.7444  108899 bytes a second
+step  7800 of 9018  bits 1.7284  108986 bytes a second
+step  8000 of 9018  bits 1.7583  109047 bytes a second
+step  8200 of 9018  bits 1.7406  109099 bytes a second
+step  8400 of 9018  bits 1.7360  109113 bytes a second
+step  8600 of 9018  bits 1.7498  109128 bytes a second
+step  8800 of 9018  bits 1.7464  109240 bytes a second
+step  9000 of 9018  bits 1.7511  109268 bytes a second
+epoch 6  valid bits 1.7165
+kept the weights of epoch 6
+CLOSING en-dev dm-64 distance 1..16  count 9  right 9  stack 9
+CLOSING en-dev dm-64 distance 17..64  count 105  right 105  stack 105
+CLOSING en-dev dm-64 distance 65..256  count 20  right 20  stack 20
+CLOSING en-dev dm-64 distance 257..1024  count 0  right 0  stack 0
+CLOSING en-dev dm-64 distance 1025..inf  count 0  right 0  stack 0
+RESULT en-dev dm-64 weights 80910 valid 1.7165 test 1.6559 minutes 7.4

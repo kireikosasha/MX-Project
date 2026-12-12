@@ -1,0 +1,61 @@
+pairs b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+corpus py-dev  train 6001204  valid 339781  test 1002092 bytes
+stack  b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+exact parts ready in 1 s
+model lstm  weights 411968
+step   200 of 8790  bits 3.2930  31138 bytes a second
+step   400 of 8790  bits 2.3692  31644 bytes a second
+step   600 of 8790  bits 2.1084  31635 bytes a second
+step   800 of 8790  bits 1.9131  31519 bytes a second
+step  1000 of 8790  bits 1.7853  31540 bytes a second
+step  1200 of 8790  bits 1.7139  31388 bytes a second
+step  1400 of 8790  bits 1.6657  31282 bytes a second
+epoch 1  valid bits 1.9195
+step  1600 of 8790  bits 1.5899  30801 bytes a second
+step  1800 of 8790  bits 1.5037  30865 bytes a second
+step  2000 of 8790  bits 1.4350  30999 bytes a second
+step  2200 of 8790  bits 1.4514  31027 bytes a second
+step  2400 of 8790  bits 1.4126  31076 bytes a second
+step  2600 of 8790  bits 1.3394  31021 bytes a second
+step  2800 of 8790  bits 1.4202  31001 bytes a second
+epoch 2  valid bits 1.7157
+step  3000 of 8790  bits 1.3854  30738 bytes a second
+step  3200 of 8790  bits 1.3160  30830 bytes a second
+step  3400 of 8790  bits 1.2562  30891 bytes a second
+step  3600 of 8790  bits 1.3219  30953 bytes a second
+step  3800 of 8790  bits 1.2957  31112 bytes a second
+step  4000 of 8790  bits 1.2396  31165 bytes a second
+step  4200 of 8790  bits 1.3260  31198 bytes a second
+epoch 3  valid bits 1.6379
+step  4400 of 8790  bits 1.2537  31048 bytes a second
+step  4600 of 8790  bits 1.2768  31054 bytes a second
+step  4800 of 8790  bits 1.2014  31108 bytes a second
+step  5000 of 8790  bits 1.2578  31178 bytes a second
+step  5200 of 8790  bits 1.2404  31223 bytes a second
+step  5400 of 8790  bits 1.1984  31256 bytes a second
+step  5600 of 8790  bits 1.2191  31308 bytes a second
+step  5800 of 8790  bits 1.2310  31321 bytes a second
+epoch 4  valid bits 1.5916
+step  6000 of 8790  bits 1.2221  31220 bytes a second
+step  6200 of 8790  bits 1.1826  31249 bytes a second
+step  6400 of 8790  bits 1.1631  31273 bytes a second
+step  6600 of 8790  bits 1.2023  31299 bytes a second
+step  6800 of 8790  bits 1.1823  31306 bytes a second
+step  7000 of 8790  bits 1.1451  31311 bytes a second
+step  7200 of 8790  bits 1.2146  31324 bytes a second
+epoch 5  valid bits 1.5573
+step  7400 of 8790  bits 1.2030  31222 bytes a second
+step  7600 of 8790  bits 1.1622  31259 bytes a second
+step  7800 of 8790  bits 1.1270  31201 bytes a second
+step  8000 of 8790  bits 1.1923  31129 bytes a second
+step  8200 of 8790  bits 1.1770  31033 bytes a second
+step  8400 of 8790  bits 1.1409  31027 bytes a second
+step  8600 of 8790  bits 1.2184  31029 bytes a second
+epoch 6  valid bits 1.5429
+kept the weights of epoch 6
+CLOSING py-dev lstm-256 distance 1..16  count 8458  right 8373  stack 8455
+CLOSING py-dev lstm-256 distance 17..64  count 6263  right 6099  stack 6262
+CLOSING py-dev lstm-256 distance 65..256  count 1811  right 1579  stack 1811
+CLOSING py-dev lstm-256 distance 257..1024  count 319  right 233  stack 319
+CLOSING py-dev lstm-256 distance 1025..inf  count 44  right 27  stack 44
+RESULT py-dev lstm-256 weights 411968 valid 1.5429 test 1.4467 minutes 19.6

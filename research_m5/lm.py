@@ -204,9 +204,10 @@ class Features:
             self.lc[:, j, c] = share(count, total)
 
 
-def exact_parts(train, valid, test, pairs):
+def exact_parts(train, valid, test, pairs, more=None):
     """The features of the three splits.  The training text looks into the
-    memory built from the other half of its sources."""
+    memory built from the other half of its sources.  With `more`, the memory
+    that the valid and the test text look into also holds that extra text."""
     closers = [p[1] for p in pairs]
     feats = {}
     for name, split in (("train", train), ("valid", valid), ("test", test)):
@@ -215,15 +216,18 @@ def exact_parts(train, valid, test, pairs):
         f = Features(split.n, closers)
         f.kind, f.depth, f.since, f.misfits = kind.astype(np.int64), depth.astype(np.int64), since, misfits.astype(np.int64)
         feats[name] = f
-    streams = [contexts(s, set(GLOBAL) | set(LOCAL)) for s in (train, valid, test)]
+    streams = [contexts(s, set(GLOBAL) | set(LOCAL)) for s in (train, valid, test) + ((more,) if more else ())]
     a, b = train.half == 0, train.half == 1
-    for (k, zt), (_, zv), (_, zs) in zip(*streams):
+    counts = 0
+    for (k, zt), (_, zv), (_, zs), *extra in zip(*streams):
         if k in GLOBAL:
             j = GLOBAL.index(k)
             for mine, other in ((a, b), (b, a)):
                 table = Table(zt[other], train.x[other])
                 feats["train"].set_global(j, table, zt[mine], train.x[mine], rows=mine)
-            table = Table(zt, train.x)
+            table = Table(np.concatenate([zt, extra[0][1]]), np.concatenate([train.x, more.x])) if more \
+                else Table(zt, train.x)
+            counts += len(table.pair)
             for name, split, z in (("valid", valid, zv), ("test", test, zs)):
                 feats[name].set_global(j, table, z, split.x)
             del table
@@ -231,6 +235,8 @@ def exact_parts(train, valid, test, pairs):
             j = LOCAL.index(k)
             for name, split, z in (("train", train, zt), ("valid", valid, zv), ("test", test, zs)):
                 feats[name].set_local(j, z, split)
+    log("the memory of the corpus holds %d counts from %d bytes of text" % (
+        counts, train.n + (more.n if more else 0)))
     return feats
 
 
@@ -602,6 +608,8 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--dropout", type=float, default=0.0)
     ap.add_argument("--point", default="", help="a file to continue from if the run is cut short")
+    ap.add_argument("--more", action="store_true",
+                    help="with --load: the memory also holds the text of the split 'more', the weights stay as they are")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "1")))
@@ -619,7 +627,10 @@ def main():
     dm = args.model == "dm"
     closers = [p[1] for p in pairs]
     use_stack = dm and bool(pairs) and not args.no_stack and not args.load
-    feats = exact_parts(train, valid, test, pairs) if dm else None
+    more = Split(args.corpus, "more") if args.more and args.load else None
+    if more is not None:
+        log("the memory is enlarged by %d bytes that no model was taught on" % more.n)
+    feats = exact_parts(train, valid, test, pairs, more) if dm else None
     kind, _, since, _, _, _ = laws.run_stack(test.x, test.starts, pairs)
     log("exact parts ready in %.0f s" % (time.time() - began))
     if dm:
@@ -638,7 +649,7 @@ def main():
     else:
         model = Reader(args.hidden, closers=closers if use_stack else (),
                        experts=EXPERTS if dm else 0, signals=SIGNALS, dropout=args.dropout)
-    if args.load and getattr(model, "kinds", 0):
+    if args.load and getattr(model, "kinds", 0) and not args.more:
         # a model taught on another corpus: its stack is not this corpus's stack
         model.decides = False
         for f in feats.values():
@@ -666,7 +677,7 @@ def main():
     if args.dropout:
         label += "-drop%g" % args.dropout
     if args.load:
-        label = "from-" + os.path.basename(args.load)
+        label = "from-" + os.path.basename(args.load) + ("-more" if args.more else "")
     rows = closing(out["test"], (kind, since), test, pairs) if pairs and not args.load else []
     for low, high, count, right, by_stack in rows:
         log("CLOSING %s %s distance %d..%s  count %d  right %d  stack %d" % (

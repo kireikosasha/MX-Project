@@ -20,6 +20,8 @@ def reference(which):
         for line in open(path, errors="replace"):
             if line.startswith("MEMORY"):
                 rows.setdefault(line.split()[1], {})["memory alone"] = float(line.split(":")[1].split()[0])
+            elif line.startswith("the memory of the corpus holds"):
+                rows.setdefault(os.path.basename(path).split("__")[0], {})["counts in the memory"] = int(line.split()[6])
     path = os.path.join(HERE, "logs", which, "classic.txt")
     for line in open(path) if os.path.exists(path) else []:
         part = line.split()
@@ -55,6 +57,9 @@ def read(which):
                 if name.startswith("swap__"):
                     _, taught, _, reads, label = name.split("__")
                     swaps[(taught, reads, label)] = float(part[8])
+                elif name.startswith("general__"):
+                    _, reads, label = name.split("__")
+                    swaps[("no-" + reads, reads, label)] = float(part[8])
                 else:
                     bits[(part[1], part[2])] = (float(part[6]), float(part[8]))
                     weights[part[2]] = int(part[4])
@@ -67,7 +72,7 @@ def read(which):
 def main():
     which = sys.argv[1]
     bits, weights, closing, swaps = read(which)
-    corpora = sorted({c for c, _ in bits})
+    corpora = sorted({c for c, _ in bits if not c.startswith("no-")})
     labels = [m for m in ORDER if any((c, m) in bits for c in corpora)]
     labels += sorted({m for _, m in bits} - set(labels))
     print("Bits per byte on the test text (valid in brackets)")
@@ -83,7 +88,7 @@ def main():
                                         for m in labels))
         print()
         print("The cell against the best rival")
-        for c in full:
+        for c in full if CELL in labels else ():
             rival = min((m for m in labels if not m.startswith("dm")), key=lambda m: bits[(c, m)][1])
             cell, best = bits[(c, CELL)][1], bits[(c, rival)][1]
             print("%-8s cell %.4f  best rival %-18s %.4f  the cell needs %.1f %% fewer bits" % (
@@ -92,11 +97,12 @@ def main():
     if extra:
         print()
         print("For reference, bits per byte on the test text with no weights at all")
-        columns = ("memory alone", "xz", "xz after the training text", "bz2")
+        columns = ("memory alone", "xz", "xz after the training text", "bz2", "counts in the memory")
         print("%-8s" % "corpus" + "".join("%28s" % c for c in columns))
         for c in corpora:
-            print("%-8s" % c + "".join("%28s" % ("%.4f" % extra[c][k] if k in extra.get(c, {}) else "-")
-                                       for k in columns))
+            print("%-8s" % c + "".join(
+                "%28s" % (("%d" if k.startswith("counts") else "%.4f") % extra[c][k] if k in extra.get(c, {}) else "-")
+                for k in columns))
     if closing:
         print()
         print("Which closing byte: right answers, %, by the distance to the opener (count in brackets)")
@@ -113,14 +119,17 @@ def main():
                     "%16s" % ("%.1f" % (100 * r / n) if n else "-") for _, n, r, _ in closing[(c, m)]))
     if swaps:
         print()
-        print("The encyclopedia swapped: weights taught on one corpus read another (bits per byte)")
-        print("%-8s %-8s %12s %12s %12s %12s" % ("taught", "reads", "lstm alone", "dm + memory", "lstm at home", "dm at home"))
-        for taught, reads in sorted({(t, r) for t, r, _ in swaps}):
+        print("The encyclopedia swapped: weights taught on one corpus read another (bits per byte);")
+        print("taught on no-X: the general reader, taught on the other corpora of the set")
+        print("%-10s %-8s %12s %12s %14s %12s %12s" % (
+            "taught", "reads", "lstm alone", "dm + memory", "memory alone", "lstm at home", "dm at home"))
+        for taught, reads in sorted({(t, r) for t, r, _ in swaps}, key=lambda p: (p[0].startswith("no-"), p)):
             def cell(key, table=swaps):
                 return "%12.4f" % table[key] if key in table else "%12s" % "-"
             home = lambda m: "%12.4f" % bits[(reads, m)][1] if (reads, m) in bits else "%12s" % "-"
-            print("%-8s %-8s" % (taught, reads) + cell((taught, reads, "lstm-256")) + cell((taught, reads, "dm-256"))
-                  + home("lstm-256") + home("dm-256"))
+            alone = extra.get(reads, {}).get("memory alone")
+            print("%-10s %-8s" % (taught, reads) + cell((taught, reads, "lstm-256")) + cell((taught, reads, "dm-256"))
+                  + ("%14.4f" % alone if alone else "%14s" % "-") + home("lstm-256") + home("dm-256"))
 
 
     more = enlarged(which)
