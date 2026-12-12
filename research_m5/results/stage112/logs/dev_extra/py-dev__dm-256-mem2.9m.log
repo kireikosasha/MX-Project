@@ -1,0 +1,82 @@
+pairs b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+corpus py-dev  train 6001204  valid 339781  test 1002092 bytes
+stack  b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+the budget of the memory of the corpus: 2900000 counts of 13770279; kept those met at least 3 times and 0.097 of those met 2 times
+the memory of the corpus holds 2899375 counts from 6001204 bytes of text
+exact parts ready in 174 s
+MEMORY py-dev the memory of the corpus alone, no network, no gradient: 2.3639 bits per byte on the test text
+model dm  weights 450722
+step   200 of 8790  bits 0.9578  19492 bytes a second
+step   400 of 8790  bits 0.8209  19613 bytes a second
+step   600 of 8790  bits 0.8273  19868 bytes a second
+step   800 of 8790  bits 0.7937  19990 bytes a second
+step  1000 of 8790  bits 0.8044  19883 bytes a second
+step  1200 of 8790  bits 0.7825  19792 bytes a second
+step  1400 of 8790  bits 0.7898  19869 bytes a second
+epoch 1  valid bits 0.7774
+step  1600 of 8790  bits 0.7885  19616 bytes a second
+step  1800 of 8790  bits 0.7273  19574 bytes a second
+step  2000 of 8790  bits 0.7153  19578 bytes a second
+step  2200 of 8790  bits 0.7544  19634 bytes a second
+step  2400 of 8790  bits 0.7410  19675 bytes a second
+step  2600 of 8790  bits 0.7246  19803 bytes a second
+step  2800 of 8790  bits 0.7521  19877 bytes a second
+epoch 2  valid bits 0.7463
+step  3000 of 8790  bits 0.7694  19793 bytes a second
+step  3200 of 8790  bits 0.6907  19885 bytes a second
+step  3400 of 8790  bits 0.6803  19924 bytes a second
+step  3600 of 8790  bits 0.7117  19967 bytes a second
+step  3800 of 8790  bits 0.7085  19991 bytes a second
+step  4000 of 8790  bits 0.7009  20017 bytes a second
+step  4200 of 8790  bits 0.7276  20036 bytes a second
+epoch 3  valid bits 0.7296
+step  4400 of 8790  bits 0.6909  20081 bytes a second
+step  4600 of 8790  bits 0.7377  20247 bytes a second
+step  4800 of 8790  bits 0.6703  20406 bytes a second
+step  5000 of 8790  bits 0.6977  20551 bytes a second
+step  5200 of 8790  bits 0.6870  20653 bytes a second
+step  5400 of 8790  bits 0.6973  20793 bytes a second
+step  5600 of 8790  bits 0.6962  20923 bytes a second
+step  5800 of 8790  bits 0.6937  20858 bytes a second
+cut by the kernel for lack of memory (a test run was starting beside it); continued from the last finished epoch
+pairs b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+corpus py-dev  train 6001204  valid 339781  test 1002092 bytes
+stack  b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+the budget of the memory of the corpus: 2900000 counts of 13770279; kept those met at least 3 times and 0.097 of those met 2 times
+the memory of the corpus holds 2899375 counts from 6001204 bytes of text
+exact parts ready in 127 s
+MEMORY py-dev the memory of the corpus alone, no network, no gradient: 2.3639 bits per byte on the test text
+model dm  weights 450722
+continued after epoch 3
+step  4400 of 8790  bits 0.7144  19086 bytes a second
+step  4600 of 8790  bits 0.7381  24490 bytes a second
+step  4800 of 8790  bits 0.6703  25177 bytes a second
+step  5000 of 8790  bits 0.6977  25535 bytes a second
+step  5200 of 8790  bits 0.6870  25324 bytes a second
+step  5400 of 8790  bits 0.6973  25418 bytes a second
+step  5600 of 8790  bits 0.6962  25206 bytes a second
+step  5800 of 8790  bits 0.6937  25010 bytes a second
+epoch 4  valid bits 0.7216
+step  6000 of 8790  bits 0.7099  24828 bytes a second
+step  6200 of 8790  bits 0.6589  24865 bytes a second
+step  6400 of 8790  bits 0.6566  24918 bytes a second
+step  6600 of 8790  bits 0.6920  25010 bytes a second
+step  6800 of 8790  bits 0.6847  25134 bytes a second
+step  7000 of 8790  bits 0.6704  25049 bytes a second
+step  7200 of 8790  bits 0.6983  24832 bytes a second
+epoch 5  valid bits 0.7176
+step  7400 of 8790  bits 0.7139  24535 bytes a second
+step  7600 of 8790  bits 0.6475  24403 bytes a second
+step  7800 of 8790  bits 0.6379  24467 bytes a second
+step  8000 of 8790  bits 0.6708  24476 bytes a second
+step  8200 of 8790  bits 0.6740  24414 bytes a second
+step  8400 of 8790  bits 0.6701  24355 bytes a second
+step  8600 of 8790  bits 0.6972  24450 bytes a second
+epoch 6  valid bits 0.7165
+kept the weights of epoch 6
+CLOSING py-dev dm-256-mem2.9m distance 1..16  count 8458  right 8455  stack 8455
+CLOSING py-dev dm-256-mem2.9m distance 17..64  count 6263  right 6262  stack 6262
+CLOSING py-dev dm-256-mem2.9m distance 65..256  count 1811  right 1811  stack 1811
+CLOSING py-dev dm-256-mem2.9m distance 257..1024  count 319  right 319  stack 319
+CLOSING py-dev dm-256-mem2.9m distance 1025..inf  count 44  right 44  stack 44
+RESULT py-dev dm-256-mem2.9m weights 450722 valid 0.7165 test 0.6526 minutes 14.8
