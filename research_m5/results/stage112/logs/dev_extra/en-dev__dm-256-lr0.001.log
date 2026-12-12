@@ -1,0 +1,45 @@
+pairs b'(' b')' support 0.967 misfit 0.0022
+corpus en-dev  train 6156641  valid 340504  test 1171551 bytes
+stack  b'(' b')' support 0.967 misfit 0.0022
+the memory of the corpus holds 20023509 counts from 6156641 bytes of text
+exact parts ready in 267 s
+MEMORY en-dev the memory of the corpus alone, no network, no gradient: 2.3925 bits per byte on the test text
+model dm  weights 449550
+step   200 of 9018  bits 1.9045  9323 bytes a second
+step   400 of 9018  bits 1.8601  11576 bytes a second
+step   600 of 9018  bits 1.8339  13524 bytes a second
+step   800 of 9018  bits 1.8182  14716 bytes a second
+step  1000 of 9018  bits 1.8053  15494 bytes a second
+step  1200 of 9018  bits 1.8051  16015 bytes a second
+step  1400 of 9018  bits 1.8109  16441 bytes a second
+epoch 1  valid bits 1.7682
+step  1600 of 9018  bits 1.7964  16471 bytes a second
+step  1800 of 9018  bits 1.7748  16692 bytes a second
+step  2000 of 9018  bits 1.7844  15815 bytes a second
+step  2200 of 9018  bits 1.7617  15291 bytes a second
+step  2400 of 9018  bits 1.7520  15088 bytes a second
+step  2600 of 9018  bits 1.7698  14805 bytes a second
+step  2800 of 9018  bits 1.7590  14715 bytes a second
+step  3000 of 9018  bits 1.7546  14653 bytes a second
+epoch 2  valid bits 1.7275
+step  3200 of 9018  bits 1.7470  14451 bytes a second
+step  3400 of 9018  bits 1.7534  14374 bytes a second
+step  3600 of 9018  bits 1.7419  14325 bytes a second
+step  3800 of 9018  bits 1.7360  14216 bytes a second
+step  4000 of 9018  bits 1.7277  14152 bytes a second
+step  4200 of 9018  bits 1.7310  14125 bytes a second
+step  4400 of 9018  bits 1.7408  14145 bytes a second
+epoch 3  valid bits 1.7164
+step  4600 of 9018  bits 1.7298  14062 bytes a second
+step  4800 of 9018  bits 1.7173  14050 bytes a second
+step  5000 of 9018  bits 1.7419  14027 bytes a second
+step  5200 of 9018  bits 1.7208  13994 bytes a second
+step  5400 of 9018  bits 1.7183  13990 bytes a second
+step  5600 of 9018  bits 1.7324  14143 bytes a second
+step  5800 of 9018  bits 1.7288  14299 bytes a second
+step  6000 of 9018  bits 1.7295  14432 bytes a second
+epoch 4  valid bits 1.7084
+step  6200 of 9018  bits 1.7125  14505 bytes a second
+step  6400 of 9018  bits 1.7283  14615 bytes a second
+step  6600 of 9018  bits 1.7137  14579 bytes a second
+stopped by hand after epoch 4, when memory ran short beside the test run: behind the rate 0.002 at every epoch

@@ -1,0 +1,11 @@
+pairs b'(' b')' support 0.967 misfit 0.0022
+corpus en-dev  train 6156641  valid 340504  test 1171551 bytes
+stack  b'(' b')' support 0.967 misfit 0.0022
+the memory of the corpus holds 20023509 counts from 6156641 bytes of text
+exact parts ready in 134 s
+MEMORY en-dev the memory of the corpus alone, no network, no gradient: 2.3925 bits per byte on the test text
+model dm  weights 449550
+step   200 of 9018  bits 1.8717  18778 bytes a second
+step   400 of 9018  bits 1.8328  19261 bytes a second
+step   600 of 9018  bits 1.8154  15137 bytes a second
+stopped by hand at the start of epoch 1, when memory ran short beside the test run
