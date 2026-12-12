@@ -8,14 +8,47 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ("dm-256", "lstm-256", "lstm-512", "transformer-128x2", "transformer-256x4")
+ORDER = ("dm-256", "dm-64", "lstm-256", "lstm-512", "transformer-128x2", "transformer-256x4")
 CELL = "dm-256"
+
+
+def reference(which):
+    """Numbers that are not models with weights: the memory of the corpus
+    alone (from the logs of the cell) and ordinary compressors (classic.txt)."""
+    rows = {}
+    for path in sorted(glob.glob(os.path.join(HERE, "logs", which, "*__%s.log" % CELL))):
+        for line in open(path, errors="replace"):
+            if line.startswith("MEMORY"):
+                rows.setdefault(line.split()[1], {})["memory alone"] = float(line.split(":")[1].split()[0])
+    path = os.path.join(HERE, "logs", which, "classic.txt")
+    for line in open(path) if os.path.exists(path) else []:
+        part = line.split()
+        if part and part[0] == "CLASSIC":
+            rows.setdefault(part[1], {}).update(
+                {"xz": float(part[3]), "xz after the training text": float(part[5]), "bz2": float(part[7])})
+    return rows
+
+
+def enlarged(which):
+    """{corpus: (bytes added to the memory, bits per byte with them)} from the logs more__*."""
+    rows = {}
+    for path in sorted(glob.glob(os.path.join(HERE, "logs", which, "more__*.log"))):
+        corpus = os.path.basename(path).split("__")[1]
+        added = None
+        for line in open(path, errors="replace"):
+            if line.startswith("the memory is enlarged by"):
+                added = int(line.split()[5])
+            elif line.startswith("RESULT") and added:
+                rows[corpus] = (added, float(line.split()[8]))
+    return rows
 
 
 def read(which):
     bits, weights, closing, swaps = {}, {}, {}, {}
     for path in sorted(glob.glob(os.path.join(HERE, "logs", which, "*.log"))):
         name = os.path.basename(path)[:-4]
+        if name.startswith("more__"):
+            continue
         for line in open(path, errors="replace"):
             part = line.split()
             if line.startswith("RESULT"):
@@ -55,6 +88,15 @@ def main():
             cell, best = bits[(c, CELL)][1], bits[(c, rival)][1]
             print("%-8s cell %.4f  best rival %-18s %.4f  the cell needs %.1f %% fewer bits" % (
                 c, cell, rival, best, 100 * (1 - cell / best)))
+    extra = reference(which)
+    if extra:
+        print()
+        print("For reference, bits per byte on the test text with no weights at all")
+        columns = ("memory alone", "xz", "xz after the training text", "bz2")
+        print("%-8s" % "corpus" + "".join("%28s" % c for c in columns))
+        for c in corpora:
+            print("%-8s" % c + "".join("%28s" % ("%.4f" % extra[c][k] if k in extra.get(c, {}) else "-")
+                                       for k in columns))
     if closing:
         print()
         print("Which closing byte: right answers, %, by the distance to the opener (count in brackets)")
@@ -79,6 +121,17 @@ def main():
             home = lambda m: "%12.4f" % bits[(reads, m)][1] if (reads, m) in bits else "%12s" % "-"
             print("%-8s %-8s" % (taught, reads) + cell((taught, reads, "lstm-256")) + cell((taught, reads, "dm-256"))
                   + home("lstm-256") + home("dm-256"))
+
+
+    more = enlarged(which)
+    if more:
+        print()
+        print("The encyclopedia enlarged, the weights untouched (%s, bits per byte)" % CELL)
+        print("%-8s %12s %12s %12s %10s" % ("corpus", "MB added", "before", "after", "fewer, %"))
+        for c in corpora:
+            if c in more and (c, CELL) in bits:
+                before, (added, after) = bits[(c, CELL)][1], more[c]
+                print("%-8s %12.1f %12.4f %12.4f %10.1f" % (c, added / 1e6, before, after, 100 * (1 - after / before)))
 
 
 if __name__ == "__main__":

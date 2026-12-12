@@ -5,11 +5,10 @@ documents and split into train / valid / test by source (a file or a book).
     python prep.py test         the test corpora (run once, after the freeze)
     python prep.py NAME ...     the named corpora
 
-Every corpus goes to data/NAME/{train,valid,test}.bin (the bytes of the
-documents, one after another) with {train,valid,test}.idx (the end offset of
-each document, int64), {train,valid,test}.src (the number of the source of
-each document, int32) and meta.json (the sources of each split, the sizes and
-the sha256 of each .bin).  Downloads are kept in data/raw/NAME/.  Nothing in
+Every corpus goes to data/NAME/{train,valid,test,more}.bin (the bytes of the
+documents, one after another) with .idx (the end offset of each document,
+int64), .src (the number of the source of each document, int32) and
+meta.json (the sources of each split, the sizes and the sha256 of each .bin).  Downloads are kept in data/raw/NAME/.  Nothing in
 data/ is committed.
 
 The rules are the same for every corpus:
@@ -19,7 +18,10 @@ The rules are the same for every corpus:
   * books and dumps are cut into documents of about 200 KB at a line break;
   * sources are sorted by name and shuffled with seed 112; documents of the
     first sources go to test until it holds TEST bytes, of the next ones to
-    valid until VALID bytes, the rest to train until TRAIN bytes.
+    valid until VALID bytes, of the next ones to train until TRAIN bytes, and
+    what is left goes to "more" until MORE bytes: text that no model is
+    taught on, kept to enlarge the memory of the cell without touching its
+    weights.
 """
 import hashlib
 import html
@@ -37,7 +39,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-TRAIN, VALID, TEST = 6_000_000, 300_000, 1_000_000
+TRAIN, VALID, TEST, MORE = 6_000_000, 300_000, 1_000_000, 6_000_000
 PIECE = 200_000
 SEED = 112
 
@@ -175,10 +177,10 @@ def build(name):
     raw = os.path.join(DATA, "raw", name)
     sources = sorted(KINDS[spec["kind"]](spec, raw))
     random.Random(SEED).shuffle(sources)
-    splits = {"test": [], "valid": [], "train": []}
-    origin = {"test": [], "valid": [], "train": []}
-    used = {"test": [], "valid": [], "train": []}
-    limits = (("test", TEST), ("valid", VALID), ("train", TRAIN))
+    splits = {"test": [], "valid": [], "train": [], "more": []}
+    origin = {"test": [], "valid": [], "train": [], "more": []}
+    used = {"test": [], "valid": [], "train": [], "more": []}
+    limits = (("test", TEST), ("valid", VALID), ("train", TRAIN), ("more", MORE))
     which, size = 0, 0
     for source, docs in sources:
         if which >= len(limits):
@@ -198,10 +200,12 @@ def build(name):
     meta = {"corpus": name, "sources_total": len(sources)}
     for split, docs in splits.items():
         blob = b"".join(docs)
-        with open(os.path.join(out, split + ".bin"), "wb") as f:
-            f.write(blob)
-        np.cumsum([len(d) for d in docs], dtype=np.int64).tofile(os.path.join(out, split + ".idx"))
-        np.array(origin[split], dtype=np.int32).tofile(os.path.join(out, split + ".src"))
+        path = os.path.join(out, split + ".bin")
+        if not (os.path.exists(path) and open(path, "rb").read() == blob):
+            with open(path, "wb") as f:
+                f.write(blob)
+            np.cumsum([len(d) for d in docs], dtype=np.int64).tofile(os.path.join(out, split + ".idx"))
+            np.array(origin[split], dtype=np.int32).tofile(os.path.join(out, split + ".src"))
         meta[split] = dict(bytes=len(blob), documents=len(docs), sources=used[split],
                            sha256=hashlib.sha256(blob).hexdigest())
     with open(os.path.join(out, "meta.json"), "w") as f:
@@ -209,8 +213,8 @@ def build(name):
     print("%-7s sources %4d | " % (name, len(sources)) + " | ".join(
         "%s %7.3f MB, %4d documents, %3d sources" % (
             s, meta[s]["bytes"] / 1e6, meta[s]["documents"], len(meta[s]["sources"]))
-        for s in ("train", "valid", "test")), flush=True)
-    for s in ("train", "valid", "test"):
+        for s in ("train", "valid", "test", "more")), flush=True)
+    for s in ("train", "valid", "test", "more"):
         print("        %s sha256 %s" % (s, meta[s]["sha256"]), flush=True)
 
 
