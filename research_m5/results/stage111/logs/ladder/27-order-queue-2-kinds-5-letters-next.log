@@ -1,0 +1,14 @@
+27-order-queue-2-kinds-5-letters-next: 5 symbols said by 1500 words, 1470 of them met, 202 met 20 times or more, 96 met once; answers ['A', 'B', 'no', 'none'], 2000 stories of up to 24 words (50 s)
+    marks: 820 words with evidence, 5 marks, 549 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 864 words marked (0 of them with the mark of another symbol), 265 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 109876 weights, taught 97.387 % (14 s)
+    dm: 5 marks, 1235 of 1470 words known (0 of them with the mark of another symbol), 235 left with several marks; of the 1466 taught stories with every word known 1466 explained; a queue: m0 out, m1 in, m3 in, m4 out; a control of 4 states and 46 transitions, 100 bits (153 s)
+RESULT 27-order-queue-2-kinds-5-letters-next dm-spare weights 109876 bank search-queue marks 5 known 1235 strangers 0 met 1470 taught 100.000 rows 46 | every<=7 96.55 sure 92894 wrong 0 of 97655 spare 1 | alive100 83.33 sure 5 wrong 0 of 60 spare 10 | alive500 8.33 sure 0 wrong 0 of 60 spare 60
+RESULT 27-order-queue-2-kinds-5-letters-next dm-weighed weights 0 bank search-queue marks 5 known 1235 strangers 0 met 1470 taught 100.000 rows 46 | every<=7 96.54 sure 92894 wrong 0 of 97655 | alive100 93.33 sure 5 wrong 0 of 60 | alive500 71.67 sure 0 wrong 0 of 60
+RESULT 27-order-queue-2-kinds-5-letters-next dm-most weights 0 bank search-queue marks 5 known 1235 strangers 0 met 1470 taught 100.000 rows 46 | every<=7 98.05 sure 92894 wrong 0 of 97655 | alive100 18.33 sure 5 wrong 0 of 60 | alive500 26.67 sure 0 wrong 0 of 60
+RESULT 27-order-queue-2-kinds-5-letters-next lstm-48 weights 109876 seed 0 taught 97.387 | every<=7 72.49 sure99 66966 wrong 7739 | alive100 25.00 sure99 37 wrong 34 | alive500 8.33 sure99 56 wrong 53
+RESULT 27-order-queue-2-kinds-5-letters-next lstm-128 weights 456836 seed 0 taught 99.974 | every<=7 78.35 sure99 83518 wrong 12461 | alive100 35.00 sure99 46 wrong 30 | alive500 28.33 sure99 42 wrong 29
+RESULT 27-order-queue-2-kinds-5-letters-next stack-48 weights 93135 seed 0 taught 95.120 | every<=7 74.97 sure99 62021 wrong 4064 | alive100 8.33 sure99 46 wrong 43 | alive500 3.33 sure99 60 wrong 58
+RESULT 27-order-queue-2-kinds-5-letters-next stack-128 weights 330255 seed 0 taught 99.799 | every<=7 78.29 sure99 78294 wrong 9947 | alive100 16.67 sure99 47 wrong 43 | alive500 0.00 sure99 60 wrong 60
+RESULT 27-order-queue-2-kinds-5-letters-next transformer-48 weights 128788 seed 0 taught 98.718 | every<=7 69.44 sure99 75391 wrong 15349 | alive100 28.33 sure99 21 wrong 13 | alive500 55.00 sure99 7 wrong 4
+RESULT 27-order-queue-2-kinds-5-letters-next transformer-128 weights 589188 seed 0 taught 100.000 | every<=7 71.53 sure99 79814 wrong 16758 | alive100 55.00 sure99 32 wrong 12 | alive500 56.67 sure99 23 wrong 8
