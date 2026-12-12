@@ -1,0 +1,65 @@
+pairs b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+corpus no-py-dev  train 6145833  valid 400336  test 1200889 bytes
+stack  b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+the memory of the corpus holds 17066276 counts from 6145833 bytes of text
+exact parts ready in 108 s
+MEMORY no-py-dev the memory of the corpus alone, no network, no gradient: 2.0249 bits per byte on the test text
+model dm  weights 449558
+step   200 of 9000  bits 1.6983  13258 bytes a second
+step   400 of 9000  bits 1.6382  13235 bytes a second
+step   600 of 9000  bits 1.5762  13225 bytes a second
+step   800 of 9000  bits 1.5340  13213 bytes a second
+step  1000 of 9000  bits 1.5399  13048 bytes a second
+step  1200 of 9000  bits 1.5288  13022 bytes a second
+step  1400 of 9000  bits 1.5358  12844 bytes a second
+epoch 1  valid bits 1.4534
+step  1600 of 9000  bits 1.5515  12597 bytes a second
+step  1800 of 9000  bits 1.5522  12651 bytes a second
+step  2000 of 9000  bits 1.5501  12773 bytes a second
+step  2200 of 9000  bits 1.5203  12847 bytes a second
+step  2400 of 9000  bits 1.4898  12851 bytes a second
+step  2600 of 9000  bits 1.4893  12889 bytes a second
+step  2800 of 9000  bits 1.4943  12865 bytes a second
+step  3000 of 9000  bits 1.5160  12930 bytes a second
+epoch 2  valid bits 1.4345
+step  3200 of 9000  bits 1.5599  12827 bytes a second
+step  3400 of 9000  bits 1.5409  12873 bytes a second
+step  3600 of 9000  bits 1.4992  12900 bytes a second
+step  3800 of 9000  bits 1.4651  12927 bytes a second
+step  4000 of 9000  bits 1.4762  12941 bytes a second
+step  4200 of 9000  bits 1.4673  12955 bytes a second
+step  4400 of 9000  bits 1.4797  12978 bytes a second
+epoch 3  valid bits 1.4262
+step  4600 of 9000  bits 1.4934  12922 bytes a second
+step  4800 of 9000  bits 1.4989  12967 bytes a second
+step  5000 of 9000  bits 1.4995  12978 bytes a second
+step  5200 of 9000  bits 1.4739  12985 bytes a second
+step  5400 of 9000  bits 1.4481  12997 bytes a second
+step  5600 of 9000  bits 1.4512  13020 bytes a second
+step  5800 of 9000  bits 1.4571  13054 bytes a second
+step  6000 of 9000  bits 1.4786  13083 bytes a second
+epoch 4  valid bits 1.4232
+step  6200 of 9000  bits 1.5215  13048 bytes a second
+step  6400 of 9000  bits 1.5020  13074 bytes a second
+step  6600 of 9000  bits 1.4672  13105 bytes a second
+step  6800 of 9000  bits 1.4355  13118 bytes a second
+step  7000 of 9000  bits 1.4486  13178 bytes a second
+step  7200 of 9000  bits 1.4407  13289 bytes a second
+step  7400 of 9000  bits 1.4531  13397 bytes a second
+epoch 5  valid bits 1.4222
+step  7600 of 9000  bits 1.4669  13442 bytes a second
+step  7800 of 9000  bits 1.4748  13529 bytes a second
+step  8000 of 9000  bits 1.4757  13615 bytes a second
+step  8200 of 9000  bits 1.4541  13693 bytes a second
+step  8400 of 9000  bits 1.4296  13778 bytes a second
+step  8600 of 9000  bits 1.4344  13841 bytes a second
+step  8800 of 9000  bits 1.4414  13919 bytes a second
+step  9000 of 9000  bits 1.4627  13973 bytes a second
+epoch 6  valid bits 1.4207
+kept the weights of epoch 6
+CLOSING no-py-dev dm-256 distance 1..16  count 4  right 4  stack 4
+CLOSING no-py-dev dm-256 distance 17..64  count 6  right 6  stack 6
+CLOSING no-py-dev dm-256 distance 65..256  count 1  right 1  stack 1
+CLOSING no-py-dev dm-256 distance 257..1024  count 0  right 0  stack 0
+CLOSING no-py-dev dm-256 distance 1025..inf  count 0  right 0  stack 0
+RESULT no-py-dev dm-256 weights 449558 valid 1.4207 test 1.4106 minutes 46.4

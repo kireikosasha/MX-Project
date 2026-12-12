@@ -1,0 +1,6 @@
+pairs b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+corpus ru-dev  train 6070820  valid 400804  test 1002620 bytes
+stack  b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+exact parts ready in 2 s
+model lstm  weights 411968
+RESULT ru-dev from-no-ru-dev__lstm-256.pt weights 411968 valid 7.4908 test 7.5451 minutes 0.4
