@@ -1,0 +1,64 @@
+pairs b'{' b'}' support 0.967 misfit 0.0047, b'[' b']' support 0.940 misfit 0.0014
+corpus py  train 6023405  valid 390478  test 1032180 bytes
+stack  b'{' b'}' support 0.967 misfit 0.0047, b'[' b']' support 0.940 misfit 0.0014
+the memory of the corpus holds 16263624 counts from 6023405 bytes of text
+exact parts ready in 97 s
+MEMORY py the memory of the corpus alone, no network, no gradient: 2.3220 bits per byte on the test text
+model dm  weights 82074
+step   200 of 8820  bits 1.0333  105817 bytes a second
+step   400 of 8820  bits 0.9899  106683 bytes a second
+step   600 of 8820  bits 0.9638  108495 bytes a second
+step   800 of 8820  bits 0.9159  107393 bytes a second
+step  1000 of 8820  bits 0.9733  107616 bytes a second
+step  1200 of 8820  bits 0.9949  106967 bytes a second
+step  1400 of 8820  bits 0.9875  106401 bytes a second
+epoch 1  valid bits 0.8441
+step  1600 of 8820  bits 0.9797  104841 bytes a second
+step  1800 of 8820  bits 0.9640  104489 bytes a second
+step  2000 of 8820  bits 0.8862  104824 bytes a second
+step  2200 of 8820  bits 0.9344  105071 bytes a second
+step  2400 of 8820  bits 0.8959  105199 bytes a second
+step  2600 of 8820  bits 0.9782  105584 bytes a second
+step  2800 of 8820  bits 0.9493  105727 bytes a second
+epoch 2  valid bits 0.8217
+step  3000 of 8820  bits 0.9448  104972 bytes a second
+step  3200 of 8820  bits 0.8774  105467 bytes a second
+step  3400 of 8820  bits 0.8559  105423 bytes a second
+step  3600 of 8820  bits 0.9501  106523 bytes a second
+step  3800 of 8820  bits 0.8353  106301 bytes a second
+step  4000 of 8820  bits 0.9472  106607 bytes a second
+step  4200 of 8820  bits 0.9740  106765 bytes a second
+step  4400 of 8820  bits 0.9718  106934 bytes a second
+epoch 3  valid bits 0.8132
+step  4600 of 8820  bits 0.8946  106822 bytes a second
+step  4800 of 8820  bits 0.9008  106898 bytes a second
+step  5000 of 8820  bits 0.8608  106988 bytes a second
+step  5200 of 8820  bits 0.8537  107000 bytes a second
+step  5400 of 8820  bits 0.8889  107086 bytes a second
+step  5600 of 8820  bits 0.9289  107059 bytes a second
+step  5800 of 8820  bits 0.9285  107089 bytes a second
+epoch 4  valid bits 0.8066
+step  6000 of 8820  bits 0.9166  106400 bytes a second
+step  6200 of 8820  bits 0.9231  106627 bytes a second
+step  6400 of 8820  bits 0.8375  106930 bytes a second
+step  6600 of 8820  bits 0.8911  107018 bytes a second
+step  6800 of 8820  bits 0.8615  107403 bytes a second
+step  7000 of 8820  bits 0.9583  107508 bytes a second
+step  7200 of 8820  bits 0.9237  107662 bytes a second
+epoch 5  valid bits 0.8032
+step  7400 of 8820  bits 0.9116  107296 bytes a second
+step  7600 of 8820  bits 0.8448  107329 bytes a second
+step  7800 of 8820  bits 0.8382  107632 bytes a second
+step  8000 of 8820  bits 0.9182  107713 bytes a second
+step  8200 of 8820  bits 0.8095  107754 bytes a second
+step  8400 of 8820  bits 0.9224  108032 bytes a second
+step  8600 of 8820  bits 0.9357  107897 bytes a second
+step  8800 of 8820  bits 0.9588  108031 bytes a second
+epoch 6  valid bits 0.8024
+kept the weights of epoch 6
+CLOSING py dm-64 distance 1..16  count 2157  right 2150  stack 2150
+CLOSING py dm-64 distance 17..64  count 381  right 377  stack 374
+CLOSING py dm-64 distance 65..256  count 140  right 132  stack 132
+CLOSING py dm-64 distance 257..1024  count 56  right 51  stack 51
+CLOSING py dm-64 distance 1025..inf  count 34  right 21  stack 18
+RESULT py dm-64 weights 82074 valid 0.8024 test 0.9072 minutes 7.3

@@ -1,0 +1,6 @@
+pairs b'{' b'}' support 0.967 misfit 0.0047, b'[' b']' support 0.940 misfit 0.0014
+corpus py  train 6023405  valid 390478  test 1032180 bytes
+stack  b'{' b'}' support 0.967 misfit 0.0047, b'[' b']' support 0.940 misfit 0.0014
+exact parts ready in 1 s
+model lstm  weights 411968
+RESULT py from-wiki__lstm-256.pt weights 411968 valid 4.9770 test 4.5548 minutes 0.2

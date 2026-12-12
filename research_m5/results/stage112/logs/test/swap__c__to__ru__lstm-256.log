@@ -1,0 +1,6 @@
+pairs b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+corpus ru  train 6033919  valid 403372  test 1050440 bytes
+stack  b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+exact parts ready in 1 s
+model lstm  weights 411968
+RESULT ru from-c__lstm-256.pt weights 411968 valid 19.7229 test 19.5222 minutes 0.2

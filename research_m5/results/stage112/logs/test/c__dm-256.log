@@ -1,0 +1,64 @@
+pairs b'{' b'}' support 0.989 misfit 0.0017, b'[' b']' support 0.978 misfit 0.0012, b'(' b')' support 0.921 misfit 0.0010
+corpus c  train 6123108  valid 310100  test 1039414 bytes
+stack  b'{' b'}' support 0.989 misfit 0.0017, b'[' b']' support 0.978 misfit 0.0012, b'(' b')' support 0.921 misfit 0.0010
+the memory of the corpus holds 15239774 counts from 6123108 bytes of text
+exact parts ready in 119 s
+MEMORY c the memory of the corpus alone, no network, no gradient: 1.9262 bits per byte on the test text
+model dm  weights 450722
+step   200 of 8964  bits 0.9512  27978 bytes a second
+step   400 of 8964  bits 0.7662  27879 bytes a second
+step   600 of 8964  bits 0.7081  27686 bytes a second
+step   800 of 8964  bits 0.8355  27689 bytes a second
+step  1000 of 8964  bits 0.8477  27827 bytes a second
+step  1200 of 8964  bits 0.7999  27790 bytes a second
+step  1400 of 8964  bits 0.7584  27740 bytes a second
+epoch 1  valid bits 0.7944
+step  1600 of 8964  bits 0.7849  27368 bytes a second
+step  1800 of 8964  bits 0.7593  27487 bytes a second
+step  2000 of 8964  bits 0.6439  27575 bytes a second
+step  2200 of 8964  bits 0.6957  27712 bytes a second
+step  2400 of 8964  bits 0.7704  27793 bytes a second
+step  2600 of 8964  bits 0.7127  27838 bytes a second
+step  2800 of 8964  bits 0.7523  27872 bytes a second
+epoch 2  valid bits 0.7686
+step  3000 of 8964  bits 0.7301  27654 bytes a second
+step  3200 of 8964  bits 0.7748  27781 bytes a second
+step  3400 of 8964  bits 0.6352  27744 bytes a second
+step  3600 of 8964  bits 0.6220  27732 bytes a second
+step  3800 of 8964  bits 0.7542  27725 bytes a second
+step  4000 of 8964  bits 0.7599  27832 bytes a second
+step  4200 of 8964  bits 0.7225  27833 bytes a second
+step  4400 of 8964  bits 0.7083  27825 bytes a second
+epoch 3  valid bits 0.7548
+step  4600 of 8964  bits 0.7370  27637 bytes a second
+step  4800 of 8964  bits 0.6875  27637 bytes a second
+step  5000 of 8964  bits 0.6055  27628 bytes a second
+step  5200 of 8964  bits 0.6529  27702 bytes a second
+step  5400 of 8964  bits 0.7245  27667 bytes a second
+step  5600 of 8964  bits 0.6897  27670 bytes a second
+step  5800 of 8964  bits 0.6999  27617 bytes a second
+epoch 4  valid bits 0.7476
+step  6000 of 8964  bits 0.6974  27521 bytes a second
+step  6200 of 8964  bits 0.7265  27510 bytes a second
+step  6400 of 8964  bits 0.5830  27409 bytes a second
+step  6600 of 8964  bits 0.6061  27361 bytes a second
+step  6800 of 8964  bits 0.7184  27337 bytes a second
+step  7000 of 8964  bits 0.7217  27294 bytes a second
+step  7200 of 8964  bits 0.6852  27280 bytes a second
+step  7400 of 8964  bits 0.6728  27276 bytes a second
+epoch 5  valid bits 0.7440
+step  7600 of 8964  bits 0.7008  27182 bytes a second
+step  7800 of 8964  bits 0.6505  27174 bytes a second
+step  8000 of 8964  bits 0.5891  27161 bytes a second
+step  8200 of 8964  bits 0.6421  27152 bytes a second
+step  8400 of 8964  bits 0.6957  27156 bytes a second
+step  8600 of 8964  bits 0.6713  27150 bytes a second
+step  8800 of 8964  bits 0.6675  27139 bytes a second
+epoch 6  valid bits 0.7427
+kept the weights of epoch 6
+CLOSING c dm-256 distance 1..16  count 8943  right 8935  stack 8939
+CLOSING c dm-256 distance 17..64  count 6690  right 6677  stack 6680
+CLOSING c dm-256 distance 65..256  count 2931  right 2930  stack 2929
+CLOSING c dm-256 distance 257..1024  count 794  right 790  stack 790
+CLOSING c dm-256 distance 1025..inf  count 281  right 274  stack 272
+RESULT c dm-256 weights 450722 valid 0.7427 test 0.7124 minutes 24.9

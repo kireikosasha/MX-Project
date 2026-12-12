@@ -1,0 +1,62 @@
+pairs b'(' b')' support 1.000 misfit 0.0000, b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+corpus en  train 6106678  valid 400114  test 1000156 bytes
+stack  b'(' b')' support 1.000 misfit 0.0000, b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+exact parts ready in 4 s
+model transformer  weights 3356672
+step   200 of 8940  bits 3.6786  1916 bytes a second
+step   400 of 8940  bits 3.0683  1929 bytes a second
+step   600 of 8940  bits 2.7201  1915 bytes a second
+step   800 of 8940  bits 2.4644  2070 bytes a second
+step  1000 of 8940  bits 2.3146  2229 bytes a second
+step  1200 of 8940  bits 2.2164  2347 bytes a second
+step  1400 of 8940  bits 2.1441  2436 bytes a second
+epoch 1  valid bits 2.1161
+step  1600 of 8940  bits 2.0751  2424 bytes a second
+step  1800 of 8940  bits 2.0380  2532 bytes a second
+step  2000 of 8940  bits 2.0102  2640 bytes a second
+step  2200 of 8940  bits 1.9773  2735 bytes a second
+step  2400 of 8940  bits 1.9423  2813 bytes a second
+step  2600 of 8940  bits 1.9138  2880 bytes a second
+step  2800 of 8940  bits 1.8957  2949 bytes a second
+epoch 2  valid bits 1.9492
+step  3000 of 8940  bits 1.8743  2973 bytes a second
+step  3200 of 8940  bits 1.8473  3029 bytes a second
+step  3400 of 8940  bits 1.8323  3080 bytes a second
+step  3600 of 8940  bits 1.8164  3110 bytes a second
+step  3800 of 8940  bits 1.8018  3141 bytes a second
+step  4000 of 8940  bits 1.7946  3168 bytes a second
+step  4200 of 8940  bits 1.7863  3208 bytes a second
+step  4400 of 8940  bits 1.7577  3245 bytes a second
+epoch 3  valid bits 1.8579
+step  4600 of 8940  bits 1.7320  3247 bytes a second
+step  4800 of 8940  bits 1.7280  3280 bytes a second
+step  5000 of 8940  bits 1.7245  3309 bytes a second
+step  5200 of 8940  bits 1.7162  3339 bytes a second
+step  5400 of 8940  bits 1.7133  3359 bytes a second
+step  5600 of 8940  bits 1.6979  3383 bytes a second
+step  5800 of 8940  bits 1.7084  3401 bytes a second
+epoch 4  valid bits 1.7958
+step  6000 of 8940  bits 1.6636  3394 bytes a second
+step  6200 of 8940  bits 1.6497  3414 bytes a second
+step  6400 of 8940  bits 1.6488  3432 bytes a second
+step  6600 of 8940  bits 1.6531  3454 bytes a second
+step  6800 of 8940  bits 1.6390  3475 bytes a second
+step  7000 of 8940  bits 1.6354  3491 bytes a second
+step  7200 of 8940  bits 1.6393  3505 bytes a second
+step  7400 of 8940  bits 1.6304  3518 bytes a second
+epoch 5  valid bits 1.7620
+step  7600 of 8940  bits 1.6014  3513 bytes a second
+step  7800 of 8940  bits 1.6042  3532 bytes a second
+step  8000 of 8940  bits 1.5956  3549 bytes a second
+step  8200 of 8940  bits 1.6040  3564 bytes a second
+step  8400 of 8940  bits 1.5991  3572 bytes a second
+step  8600 of 8940  bits 1.6015  3587 bytes a second
+step  8800 of 8940  bits 1.5982  3602 bytes a second
+epoch 6  valid bits 1.7525
+kept the weights of epoch 6
+CLOSING en transformer-256x4 distance 1..16  count 6  right 5  stack 6
+CLOSING en transformer-256x4 distance 17..64  count 32  right 31  stack 32
+CLOSING en transformer-256x4 distance 65..256  count 4  right 4  stack 4
+CLOSING en transformer-256x4 distance 257..1024  count 1  right 1  stack 1
+CLOSING en transformer-256x4 distance 1025..inf  count 0  right 0  stack 0
+RESULT en transformer-256x4 weights 3356672 valid 1.7525 test 1.7417 minutes 173.6

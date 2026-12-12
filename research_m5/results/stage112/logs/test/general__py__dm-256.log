@@ -1,0 +1,8 @@
+pairs b'{' b'}' support 0.967 misfit 0.0047, b'[' b']' support 0.940 misfit 0.0014
+corpus py  train 6023405  valid 390478  test 1032180 bytes
+stack  b'{' b'}' support 0.967 misfit 0.0047, b'[' b']' support 0.940 misfit 0.0014
+the memory of the corpus holds 16263624 counts from 6023405 bytes of text
+exact parts ready in 110 s
+MEMORY py the memory of the corpus alone, no network, no gradient: 2.3220 bits per byte on the test text
+model dm  weights 450714
+RESULT py from-no-py__dm-256.pt weights 450714 valid 0.9355 test 1.0467 minutes 2.1

@@ -1,0 +1,18 @@
+py, 257..1024 bytes from the opener: 56 closing bytes, the top of the stack right on 51
+py, 1025.. bytes from the opener: 34 closing bytes, the top of the stack right on 18
+  opener at byte 457850, wrong 2041 bytes later: r"does not match opening parenthesis '\['",
+  opener at byte 468007, wrong 407 bytes later: "f'{!s:'",
+  opener at byte 488243, wrong 317 bytes later: ["f'{{}'",
+  opener at byte 608283, wrong 949 bytes later: 'fruits = [\n'
+c, 257..1024 bytes from the opener: 794 closing bytes, the top of the stack right on 790
+c, 1025.. bytes from the opener: 281 closing bytes, the top of the stack right on 272
+  opener at byte 492933, wrong 369 bytes later: switch (c) {
+  opener at byte 496639, wrong 322 bytes later: if (*format != '\0' && !Py_ISALPHA(*format) &&
+  opener at byte 503074, wrong 318 bytes later: if (expected[0] == '(') {
+  opener at byte 485179, wrong 86368 bytes later: extern "C" {
+  opener at byte 621082, wrong 2647 bytes later: /* decimal point should be in (vdigits_start, vdigits_end] */
+  opener at byte 651778, wrong 1082 bytes later: {
+  opener at byte 656032, wrong 858 bytes later: _parse_array_unicode(PyScannerObject *s, PyObject *pystr, Py_ssize_t idx, Py_ssize_t *next_idx_ptr) 
+  opener at byte 664645, wrong 2938 bytes later: case '[':
+  opener at byte 663385, wrong 18927 bytes later: {
+  opener at byte 843214, wrong 1409 bytes later: - dictionary iterator (yielding successive (key, value) pairs

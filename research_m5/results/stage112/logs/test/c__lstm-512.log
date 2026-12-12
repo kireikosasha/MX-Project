@@ -1,0 +1,62 @@
+pairs b'{' b'}' support 0.989 misfit 0.0017, b'[' b']' support 0.978 misfit 0.0012, b'(' b')' support 0.921 misfit 0.0010
+corpus c  train 6123108  valid 310100  test 1039414 bytes
+stack  b'{' b'}' support 0.989 misfit 0.0017, b'[' b']' support 0.978 misfit 0.0012, b'(' b')' support 0.921 misfit 0.0010
+exact parts ready in 2 s
+model lstm  weights 1331520
+step   200 of 8964  bits 2.6159  10642 bytes a second
+step   400 of 8964  bits 1.6439  10790 bytes a second
+step   600 of 8964  bits 1.4042  10617 bytes a second
+step   800 of 8964  bits 1.4968  10626 bytes a second
+step  1000 of 8964  bits 1.4353  10645 bytes a second
+step  1200 of 8964  bits 1.3346  10641 bytes a second
+step  1400 of 8964  bits 1.2692  10650 bytes a second
+epoch 1  valid bits 1.7501
+step  1600 of 8964  bits 1.2902  10436 bytes a second
+step  1800 of 8964  bits 1.2093  10392 bytes a second
+step  2000 of 8964  bits 1.1225  10407 bytes a second
+step  2200 of 8964  bits 1.1399  10460 bytes a second
+step  2400 of 8964  bits 1.2192  10498 bytes a second
+step  2600 of 8964  bits 1.1482  10516 bytes a second
+step  2800 of 8964  bits 1.1524  10532 bytes a second
+epoch 2  valid bits 1.6558
+step  3000 of 8964  bits 1.1433  10447 bytes a second
+step  3200 of 8964  bits 1.1772  10421 bytes a second
+step  3400 of 8964  bits 1.0337  10434 bytes a second
+step  3600 of 8964  bits 0.9830  10451 bytes a second
+step  3800 of 8964  bits 1.1307  10441 bytes a second
+step  4000 of 8964  bits 1.1319  10352 bytes a second
+step  4200 of 8964  bits 1.0671  10268 bytes a second
+step  4400 of 8964  bits 1.0435  10266 bytes a second
+epoch 3  valid bits 1.5660
+step  4600 of 8964  bits 1.0659  10189 bytes a second
+step  4800 of 8964  bits 0.9903  10204 bytes a second
+step  5000 of 8964  bits 0.9330  10227 bytes a second
+step  5200 of 8964  bits 0.9469  10228 bytes a second
+step  5400 of 8964  bits 1.0188  10243 bytes a second
+step  5600 of 8964  bits 0.9663  10193 bytes a second
+step  5800 of 8964  bits 0.9755  10172 bytes a second
+epoch 4  valid bits 1.5023
+step  6000 of 8964  bits 0.9618  10135 bytes a second
+step  6200 of 8964  bits 0.9787  10124 bytes a second
+step  6400 of 8964  bits 0.8431  10117 bytes a second
+step  6600 of 8964  bits 0.8382  10125 bytes a second
+step  6800 of 8964  bits 0.9561  10099 bytes a second
+step  7000 of 8964  bits 0.9536  10102 bytes a second
+step  7200 of 8964  bits 0.8965  10115 bytes a second
+step  7400 of 8964  bits 0.8791  10130 bytes a second
+epoch 5  valid bits 1.4651
+step  7600 of 8964  bits 0.8905  10112 bytes a second
+step  7800 of 8964  bits 0.8331  10123 bytes a second
+step  8000 of 8964  bits 0.7934  10142 bytes a second
+step  8200 of 8964  bits 0.8207  10156 bytes a second
+step  8400 of 8964  bits 0.8743  10167 bytes a second
+step  8600 of 8964  bits 0.8454  10177 bytes a second
+step  8800 of 8964  bits 0.8549  10194 bytes a second
+epoch 6  valid bits 1.4476
+kept the weights of epoch 6
+CLOSING c lstm-512 distance 1..16  count 8943  right 8883  stack 8939
+CLOSING c lstm-512 distance 17..64  count 6690  right 6634  stack 6680
+CLOSING c lstm-512 distance 65..256  count 2931  right 2919  stack 2929
+CLOSING c lstm-512 distance 257..1024  count 794  right 788  stack 790
+CLOSING c lstm-512 distance 1025..inf  count 281  right 278  stack 272
+RESULT c lstm-512 weights 1331520 valid 1.4476 test 1.3529 minutes 60.9

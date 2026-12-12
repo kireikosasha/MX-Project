@@ -1,0 +1,63 @@
+pairs b'<' b'>' support 1.000 misfit 0.0000
+corpus wiki  train 6195877  valid 400055  test 1001269 bytes
+stack  b'<' b'>' support 1.000 misfit 0.0000
+exact parts ready in 2 s
+model transformer  weights 495488
+step   200 of 9072  bits 3.9669  19505 bytes a second
+step   400 of 9072  bits 3.6458  19485 bytes a second
+step   600 of 9072  bits 3.2036  20113 bytes a second
+step   800 of 9072  bits 2.9274  20494 bytes a second
+step  1000 of 9072  bits 2.7488  20697 bytes a second
+step  1200 of 9072  bits 2.6414  20834 bytes a second
+step  1400 of 9072  bits 2.5552  20822 bytes a second
+epoch 1  valid bits 2.5667
+step  1600 of 9072  bits 2.4745  19950 bytes a second
+step  1800 of 9072  bits 2.4311  20033 bytes a second
+step  2000 of 9072  bits 2.3986  20159 bytes a second
+step  2200 of 9072  bits 2.3486  20313 bytes a second
+step  2400 of 9072  bits 2.3118  20450 bytes a second
+step  2600 of 9072  bits 2.2867  20577 bytes a second
+step  2800 of 9072  bits 2.2811  20632 bytes a second
+step  3000 of 9072  bits 2.2437  20685 bytes a second
+epoch 2  valid bits 2.3222
+step  3200 of 9072  bits 2.2094  20383 bytes a second
+step  3400 of 9072  bits 2.1822  20435 bytes a second
+step  3600 of 9072  bits 2.1711  20485 bytes a second
+step  3800 of 9072  bits 2.1516  20524 bytes a second
+step  4000 of 9072  bits 2.1310  20542 bytes a second
+step  4200 of 9072  bits 2.1133  20594 bytes a second
+step  4400 of 9072  bits 2.0893  20656 bytes a second
+epoch 3  valid bits 2.1616
+step  4600 of 9072  bits 2.0387  20456 bytes a second
+step  4800 of 9072  bits 2.0349  20517 bytes a second
+step  5000 of 9072  bits 2.0235  20552 bytes a second
+step  5200 of 9072  bits 2.0157  20613 bytes a second
+step  5400 of 9072  bits 2.0053  20680 bytes a second
+step  5600 of 9072  bits 1.9992  20710 bytes a second
+step  5800 of 9072  bits 1.9850  20725 bytes a second
+step  6000 of 9072  bits 1.9515  20730 bytes a second
+epoch 4  valid bits 2.0389
+step  6200 of 9072  bits 1.9210  20436 bytes a second
+step  6400 of 9072  bits 1.9159  20369 bytes a second
+step  6600 of 9072  bits 1.9221  20307 bytes a second
+step  6800 of 9072  bits 1.9257  20340 bytes a second
+step  7000 of 9072  bits 1.8962  20359 bytes a second
+step  7200 of 9072  bits 1.9064  20377 bytes a second
+step  7400 of 9072  bits 1.8833  20410 bytes a second
+epoch 5  valid bits 1.9820
+step  7600 of 9072  bits 1.8905  20268 bytes a second
+step  7800 of 9072  bits 1.8714  20309 bytes a second
+step  8000 of 9072  bits 1.8699  20343 bytes a second
+step  8200 of 9072  bits 1.8612  20379 bytes a second
+step  8400 of 9072  bits 1.8717  20433 bytes a second
+step  8600 of 9072  bits 1.8569  20471 bytes a second
+step  8800 of 9072  bits 1.8471  20503 bytes a second
+step  9000 of 9072  bits 1.8742  20504 bytes a second
+epoch 6  valid bits 1.9622
+kept the weights of epoch 6
+CLOSING wiki transformer-128x2 distance 1..16  count 2777  right 2777  stack 2777
+CLOSING wiki transformer-128x2 distance 17..64  count 137  right 137  stack 137
+CLOSING wiki transformer-128x2 distance 65..256  count 0  right 0  stack 0
+CLOSING wiki transformer-128x2 distance 257..1024  count 0  right 0  stack 0
+CLOSING wiki transformer-128x2 distance 1025..inf  count 0  right 0  stack 0
+RESULT wiki transformer-128x2 weights 495488 valid 1.9622 test 2.0212 minutes 31.3

@@ -1,0 +1,8 @@
+pairs b'<' b'>' support 1.000 misfit 0.0000
+corpus wiki  train 6195877  valid 400055  test 1001269 bytes
+stack  b'<' b'>' support 1.000 misfit 0.0000
+the memory of the corpus holds 28572562 counts from 6195877 bytes of text
+exact parts ready in 110 s
+MEMORY wiki the memory of the corpus alone, no network, no gradient: 2.6329 bits per byte on the test text
+model dm  weights 450714
+RESULT wiki from-py__dm-256.pt weights 450714 valid 2.0795 test 2.0580 minutes 2.1

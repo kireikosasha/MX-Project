@@ -1,0 +1,9 @@
+pairs b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+corpus ru  train 6033919  valid 403372  test 1050440 bytes
+stack  b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+the memory is enlarged by 6172999 bytes that no model was taught on
+the memory of the corpus holds 32731621 counts from 12206918 bytes of text
+exact parts ready in 132 s
+MEMORY ru the memory of the corpus alone, no network, no gradient: 1.3488 bits per byte on the test text
+model dm  weights 450714
+RESULT ru from-ru__dm-256.pt-more weights 450714 valid 1.1132 test 1.0341 minutes 2.5

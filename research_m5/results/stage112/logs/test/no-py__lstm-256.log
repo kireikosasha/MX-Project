@@ -1,0 +1,63 @@
+pairs b'[' b']' support 0.964 misfit 0.0002, b'{' b'}' support 0.941 misfit 0.0015
+corpus no-py  train 6267148  valid 686174  test 1474116 bytes
+stack  b'[' b']' support 0.964 misfit 0.0002, b'{' b'}' support 0.941 misfit 0.0015
+exact parts ready in 2 s
+model lstm  weights 411968
+step   200 of 9180  bits 3.3741  30762 bytes a second
+step   400 of 9180  bits 2.6745  31235 bytes a second
+step   600 of 9180  bits 2.4759  31317 bytes a second
+step   800 of 9180  bits 2.3131  31044 bytes a second
+step  1000 of 9180  bits 2.2170  31450 bytes a second
+step  1200 of 9180  bits 2.1682  31531 bytes a second
+step  1400 of 9180  bits 2.1096  31710 bytes a second
+epoch 1  valid bits 2.2677
+step  1600 of 9180  bits 2.0462  31095 bytes a second
+step  1800 of 9180  bits 2.0277  31171 bytes a second
+step  2000 of 9180  bits 1.9758  31456 bytes a second
+step  2200 of 9180  bits 1.9869  31700 bytes a second
+step  2400 of 9180  bits 1.9591  31940 bytes a second
+step  2600 of 9180  bits 1.8742  32175 bytes a second
+step  2800 of 9180  bits 1.8917  32347 bytes a second
+step  3000 of 9180  bits 1.8825  32393 bytes a second
+epoch 2  valid bits 2.1356
+step  3200 of 9180  bits 1.9020  32054 bytes a second
+step  3400 of 9180  bits 1.8637  32236 bytes a second
+step  3600 of 9180  bits 1.8616  32288 bytes a second
+step  3800 of 9180  bits 1.8607  32398 bytes a second
+step  4000 of 9180  bits 1.8542  32472 bytes a second
+step  4200 of 9180  bits 1.8569  32523 bytes a second
+step  4400 of 9180  bits 1.7952  32593 bytes a second
+epoch 3  valid bits 2.0787
+step  4600 of 9180  bits 1.7755  32332 bytes a second
+step  4800 of 9180  bits 1.8099  32321 bytes a second
+step  5000 of 9180  bits 1.7451  32250 bytes a second
+step  5200 of 9180  bits 1.7839  32169 bytes a second
+step  5400 of 9180  bits 1.7614  32231 bytes a second
+step  5600 of 9180  bits 1.7411  32308 bytes a second
+step  5800 of 9180  bits 1.7303  32335 bytes a second
+step  6000 of 9180  bits 1.7244  32370 bytes a second
+epoch 4  valid bits 2.0341
+step  6200 of 9180  bits 1.7057  32170 bytes a second
+step  6400 of 9180  bits 1.7036  32226 bytes a second
+step  6600 of 9180  bits 1.7076  32220 bytes a second
+step  6800 of 9180  bits 1.7016  32232 bytes a second
+step  7000 of 9180  bits 1.7040  32255 bytes a second
+step  7200 of 9180  bits 1.6598  32242 bytes a second
+step  7400 of 9180  bits 1.6727  32217 bytes a second
+step  7600 of 9180  bits 1.6716  32202 bytes a second
+epoch 5  valid bits 2.0027
+step  7800 of 9180  bits 1.7097  32019 bytes a second
+step  8000 of 9180  bits 1.6867  31904 bytes a second
+step  8200 of 9180  bits 1.6843  31908 bytes a second
+step  8400 of 9180  bits 1.7024  31804 bytes a second
+step  8600 of 9180  bits 1.7162  31729 bytes a second
+step  8800 of 9180  bits 1.7049  31674 bytes a second
+step  9000 of 9180  bits 1.6694  31634 bytes a second
+epoch 6  valid bits 1.9896
+kept the weights of epoch 6
+CLOSING no-py lstm-256 distance 1..16  count 4981  right 4911  stack 4981
+CLOSING no-py lstm-256 distance 17..64  count 3597  right 3529  stack 3597
+CLOSING no-py lstm-256 distance 65..256  count 590  right 557  stack 588
+CLOSING no-py lstm-256 distance 257..1024  count 111  right 105  stack 108
+CLOSING no-py lstm-256 distance 1025..inf  count 62  right 62  stack 61
+RESULT no-py lstm-256 weights 411968 valid 1.9896 test 2.0421 minutes 20.3

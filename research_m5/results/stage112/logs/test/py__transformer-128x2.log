@@ -1,0 +1,62 @@
+pairs b'{' b'}' support 0.967 misfit 0.0047, b'[' b']' support 0.940 misfit 0.0014
+corpus py  train 6023405  valid 390478  test 1032180 bytes
+stack  b'{' b'}' support 0.967 misfit 0.0047, b'[' b']' support 0.940 misfit 0.0014
+exact parts ready in 1 s
+model transformer  weights 495488
+step   200 of 8820  bits 3.6635  22989 bytes a second
+step   400 of 8820  bits 3.1411  22290 bytes a second
+step   600 of 8820  bits 2.6949  22305 bytes a second
+step   800 of 8820  bits 2.3893  22383 bytes a second
+step  1000 of 8820  bits 2.1871  22403 bytes a second
+step  1200 of 8820  bits 2.1057  22508 bytes a second
+step  1400 of 8820  bits 1.9743  22597 bytes a second
+epoch 1  valid bits 2.0988
+step  1600 of 8820  bits 1.9039  21697 bytes a second
+step  1800 of 8820  bits 1.8039  21830 bytes a second
+step  2000 of 8820  bits 1.7096  21971 bytes a second
+step  2200 of 8820  bits 1.6795  22078 bytes a second
+step  2400 of 8820  bits 1.6019  22159 bytes a second
+step  2600 of 8820  bits 1.5757  22295 bytes a second
+step  2800 of 8820  bits 1.5317  22333 bytes a second
+epoch 2  valid bits 1.4972
+step  3000 of 8820  bits 1.5105  21886 bytes a second
+step  3200 of 8820  bits 1.5047  22019 bytes a second
+step  3400 of 8820  bits 1.4709  22084 bytes a second
+step  3600 of 8820  bits 1.4706  22121 bytes a second
+step  3800 of 8820  bits 1.4252  22170 bytes a second
+step  4000 of 8820  bits 1.4326  22257 bytes a second
+step  4200 of 8820  bits 1.4031  22318 bytes a second
+step  4400 of 8820  bits 1.4015  22354 bytes a second
+epoch 3  valid bits 1.3889
+step  4600 of 8820  bits 1.3834  22075 bytes a second
+step  4800 of 8820  bits 1.3738  22098 bytes a second
+step  5000 of 8820  bits 1.3600  22131 bytes a second
+step  5200 of 8820  bits 1.3319  22128 bytes a second
+step  5400 of 8820  bits 1.3321  22175 bytes a second
+step  5600 of 8820  bits 1.3166  22193 bytes a second
+step  5800 of 8820  bits 1.3034  22196 bytes a second
+epoch 4  valid bits 1.3382
+step  6000 of 8820  bits 1.2968  21917 bytes a second
+step  6200 of 8820  bits 1.2769  21896 bytes a second
+step  6400 of 8820  bits 1.2923  21885 bytes a second
+step  6600 of 8820  bits 1.2687  21898 bytes a second
+step  6800 of 8820  bits 1.2538  21919 bytes a second
+step  7000 of 8820  bits 1.2487  21928 bytes a second
+step  7200 of 8820  bits 1.2497  21930 bytes a second
+epoch 5  valid bits 1.3114
+step  7400 of 8820  bits 1.2266  21742 bytes a second
+step  7600 of 8820  bits 1.2254  21753 bytes a second
+step  7800 of 8820  bits 1.2184  21762 bytes a second
+step  8000 of 8820  bits 1.2372  21762 bytes a second
+step  8200 of 8820  bits 1.2252  21768 bytes a second
+step  8400 of 8820  bits 1.2251  21747 bytes a second
+step  8600 of 8820  bits 1.2028  21727 bytes a second
+step  8800 of 8820  bits 1.1899  21715 bytes a second
+epoch 6  valid bits 1.2966
+kept the weights of epoch 6
+CLOSING py transformer-128x2 distance 1..16  count 2157  right 2132  stack 2150
+CLOSING py transformer-128x2 distance 17..64  count 381  right 340  stack 374
+CLOSING py transformer-128x2 distance 65..256  count 140  right 103  stack 132
+CLOSING py transformer-128x2 distance 257..1024  count 56  right 41  stack 51
+CLOSING py transformer-128x2 distance 1025..inf  count 34  right 32  stack 18
+RESULT py transformer-128x2 weights 495488 valid 1.2966 test 1.3608 minutes 28.8

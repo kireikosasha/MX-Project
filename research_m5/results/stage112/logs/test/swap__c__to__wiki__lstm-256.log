@@ -1,0 +1,6 @@
+pairs b'<' b'>' support 1.000 misfit 0.0000
+corpus wiki  train 6195877  valid 400055  test 1001269 bytes
+stack  b'<' b'>' support 1.000 misfit 0.0000
+exact parts ready in 1 s
+model lstm  weights 411968
+RESULT wiki from-c__lstm-256.pt weights 411968 valid 5.1145 test 4.8676 minutes 0.2

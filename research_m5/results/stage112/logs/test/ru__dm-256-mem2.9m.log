@@ -1,0 +1,65 @@
+pairs b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+corpus ru  train 6033919  valid 403372  test 1050440 bytes
+stack  b'[' b']' support 1.000 misfit 0.0000, b'{' b'}' support 1.000 misfit 0.0000
+the budget of the memory of the corpus: 2900000 counts of 17924811; kept those met at least 3 times and 0.629 of those met 2 times
+the memory of the corpus holds 2899598 counts from 6033919 bytes of text
+exact parts ready in 122 s
+MEMORY ru the memory of the corpus alone, no network, no gradient: 1.6726 bits per byte on the test text
+model dm  weights 450714
+step   200 of 8838  bits 1.3094  24259 bytes a second
+step   400 of 8838  bits 1.2599  25149 bytes a second
+step   600 of 8838  bits 1.2431  25166 bytes a second
+step   800 of 8838  bits 1.2374  25368 bytes a second
+step  1000 of 8838  bits 1.2509  25395 bytes a second
+step  1200 of 8838  bits 1.2360  25577 bytes a second
+step  1400 of 8838  bits 1.2190  25456 bytes a second
+epoch 1  valid bits 1.1819
+step  1600 of 8838  bits 1.2269  25088 bytes a second
+step  1800 of 8838  bits 1.2096  25322 bytes a second
+step  2000 of 8838  bits 1.2027  25507 bytes a second
+step  2200 of 8838  bits 1.1986  25709 bytes a second
+step  2400 of 8838  bits 1.2139  25846 bytes a second
+step  2600 of 8838  bits 1.1996  25956 bytes a second
+step  2800 of 8838  bits 1.1891  26049 bytes a second
+epoch 2  valid bits 1.1769
+step  3000 of 8838  bits 1.1848  25773 bytes a second
+step  3200 of 8838  bits 1.1737  25728 bytes a second
+step  3400 of 8838  bits 1.1808  25743 bytes a second
+step  3600 of 8838  bits 1.1715  25655 bytes a second
+step  3800 of 8838  bits 1.1745  25668 bytes a second
+step  4000 of 8838  bits 1.1743  25647 bytes a second
+step  4200 of 8838  bits 1.1593  25621 bytes a second
+step  4400 of 8838  bits 1.1544  25651 bytes a second
+epoch 3  valid bits 1.1762
+step  4600 of 8838  bits 1.1637  25450 bytes a second
+step  4800 of 8838  bits 1.1560  25451 bytes a second
+step  5000 of 8838  bits 1.1548  25335 bytes a second
+step  5200 of 8838  bits 1.1463  25191 bytes a second
+step  5400 of 8838  bits 1.1654  25210 bytes a second
+step  5600 of 8838  bits 1.1586  25261 bytes a second
+step  5800 of 8838  bits 1.1408  25303 bytes a second
+epoch 4  valid bits 1.1754
+step  6000 of 8838  bits 1.1524  25151 bytes a second
+step  6200 of 8838  bits 1.1469  24931 bytes a second
+step  6400 of 8838  bits 1.1401  24905 bytes a second
+step  6600 of 8838  bits 1.1399  24911 bytes a second
+step  6800 of 8838  bits 1.1503  24921 bytes a second
+step  7000 of 8838  bits 1.1373  24930 bytes a second
+step  7200 of 8838  bits 1.1336  24999 bytes a second
+epoch 5  valid bits 1.1762
+step  7400 of 8838  bits 1.1385  24941 bytes a second
+step  7600 of 8838  bits 1.1208  25007 bytes a second
+step  7800 of 8838  bits 1.1386  25077 bytes a second
+step  8000 of 8838  bits 1.1288  25146 bytes a second
+step  8200 of 8838  bits 1.1338  25197 bytes a second
+step  8400 of 8838  bits 1.1391  25255 bytes a second
+step  8600 of 8838  bits 1.1293  25321 bytes a second
+step  8800 of 8838  bits 1.1239  25362 bytes a second
+epoch 6  valid bits 1.1763
+kept the weights of epoch 4
+CLOSING ru dm-256-mem2.9m distance 1..16  count 8  right 8  stack 8
+CLOSING ru dm-256-mem2.9m distance 17..64  count 49  right 49  stack 49
+CLOSING ru dm-256-mem2.9m distance 65..256  count 12  right 12  stack 12
+CLOSING ru dm-256-mem2.9m distance 257..1024  count 0  right 0  stack 0
+CLOSING ru dm-256-mem2.9m distance 1025..inf  count 0  right 0  stack 0
+RESULT ru dm-256-mem2.9m weights 450714 valid 1.1754 test 1.0911 minutes 26.2
