@@ -1,0 +1,162 @@
+colab/text.ipynb, every code cell run in order on a processor, on a fresh clone of the repository,
+with MX_QUICK=1 (one corpus, small networks, one epoch; the verdicts of the quick mode mean nothing).
+
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu | корпуса: py
+быстрый режим: один корпус, маленькие сети, одна эпоха — вывод не в счёт
+
+===== cell 3 =====
+$ cd $MX_ROOT/MX-Project/research_m5/results/stage112 && python tally.py test
+Bits per byte on the test text (valid in brackets)
+corpus                  dm-256                 dm-64        dm-256-mem2.9m              lstm-256              lstm-512     transformer-128x2     transformer-256x4
+weights                 450706                 82066                450706                411968               1331520                495488               3356672
+c               0.7124 (0.743)        0.7473 (0.776)        0.7526 (0.776)        1.5047 (1.572)        1.3529 (1.448)        1.1749 (1.257)        1.0061 (1.091)
+en              1.5451 (1.629)        1.5753 (1.644)        1.5673 (1.641)        1.9878 (1.983)        1.7948 (1.812)        1.9099 (1.898)        1.7417 (1.752)
+py              0.8659 (0.773)        0.9072 (0.802)        0.8994 (0.787)        1.7572 (1.796)        1.6518 (1.700)        1.3608 (1.297)        1.2102 (1.160)
+ru              1.0683 (1.151)        1.0722 (1.154)        1.0911 (1.175)        1.3106 (1.411)        1.1889 (1.313)        1.2824 (1.404)        1.1667 (1.292)
+wiki            1.5598 (1.559)        1.5977 (1.596)        1.5989 (1.600)        2.2311 (2.167)        2.0266 (1.975)        2.0212 (1.962)        1.7619 (1.714)
+mean            1.1503                1.1799                1.1819                1.7583                1.6030                1.5498                1.3773        
+
+The cell against the best rival
+c        cell 0.7124  best rival transformer-256x4  1.0061  the cell needs 29.2 % fewer bits
+en       cell 1.5451  best rival transformer-256x4  1.7417  the cell needs 11.3 % fewer bits
+py       cell 0.8659  best rival transformer-256x4  1.2102  the cell needs 28.4 % fewer bits
+ru       cell 1.0683  best rival transformer-256x4  1.1667  the cell needs 8.4 % fewer bits
+wiki     cell 1.5598  best rival transformer-256x4  1.7619  the cell needs 11.5 % fewer bits
+
+For reference, bits per byte on the test text with no weights at all
+corpus                  memory alone                          xz  xz after the training text                         bz2        counts in the memory
+c                             1.9262                      1.3092                      1.0987                      1.3314                    15239774
+en                            2.3467                      2.4146                      2.1710                      2.1952                    26610990
+py                            2.3220                      1.4369                      1.2459                      1.5170                    16263624
+ru                            1.4590                      1.6990                      1.4869                      1.4516                    17924811
+wiki                          2.6329                      2.4613                      2.1685                      2.4091                    28572562
+
+Which closing byte: right answers, %, by the distance to the opener (count in brackets)
+c                              1..16 (8943)   17..64 (6690)  65..256 (2931) 257..1024 (794) 1025..inf (281)
+         the top of the stack           100.0            99.9            99.9            99.5            96.8
+         dm-256                        99.9            99.8           100.0            99.5            97.5
+         dm-64                         99.9            99.8           100.0            99.6            98.2
+         dm-256-mem2.9m                99.9            99.8            99.8            99.6            97.5
+         lstm-256                      99.0            99.0            98.8            99.7            99.6
+         lstm-512                      99.3            99.2            99.6            99.2            98.9
+         transformer-128x2             99.3            99.3            99.7            99.6            98.9
+         transformer-256x4             99.5            99.4            99.6            99.9            99.3
+en                                1..16 (6)     17..64 (32)     65..256 (4)   257..1024 (1)   1025..inf (0)
+         the top of the stack           100.0           100.0           100.0           100.0               -
+         dm-256                       100.0           100.0           100.0           100.0               -
+         dm-64                        100.0           100.0           100.0           100.0               -
+         dm-256-mem2.9m               100.0           100.0           100.0           100.0               -
+         lstm-256                      83.3            78.1            75.0             0.0               -
+         lstm-512                      50.0            93.8           100.0             0.0               -
+         transformer-128x2             66.7            93.8           100.0           100.0               -
+         transformer-256x4             83.3            96.9           100.0           100.0               -
+py                             1..16 (2157)    17..64 (381)   65..256 (140)  257..1024 (56)  1025..inf (34)
+         the top of the stack            99.7            98.2            94.3            91.1            52.9
+         dm-256                        99.7            98.4            95.0            94.6            73.5
+         dm-64                         99.7            99.0            94.3            91.1            61.8
+         dm-256-mem2.9m                99.7            99.2            95.7            92.9            58.8
+         lstm-256                      97.7            94.8            77.9            64.3            50.0
+         lstm-512                      97.9            80.8            72.1            75.0            76.5
+         transformer-128x2             98.8            89.2            73.6            73.2            94.1
+         transformer-256x4             98.4            89.5            79.3            76.8           100.0
+ru                                1..16 (8)     17..64 (49)    65..256 (12)   257..1024 (0)   1025..inf (0)
+         the top of the stack           100.0           100.0           100.0               -               -
+         dm-256                       100.0           100.0           100.0               -               -
+         dm-64                        100.0           100.0           100.0               -               -
+         dm-256-mem2.9m               100.0           100.0           100.0               -               -
+         lstm-256                     100.0            93.9            75.0               -               -
+         lstm-512                     100.0            98.0            75.0               -               -
+         transformer-128x2            100.0           100.0           100.0               -               -
+         transformer-256x4            100.0            98.0           100.0               -               -
+wiki                           1..16 (2777)    17..64 (137)     65..256 (0)   257..1024 (0)   1025..inf (0)
+         the top of the stack           100.0           100.0               -               -               -
+         dm-256                       100.0           100.0               -               -               -
+         dm-64                        100.0           100.0               -               -               -
+         dm-256-mem2.9m               100.0           100.0               -               -               -
+         lstm-256                     100.0           100.0               -               -               -
+         lstm-512                     100.0           100.0               -               -               -
+         transformer-128x2            100.0           100.0               -               -               -
+         transformer-256x4            100.0           100.0               -               -               -
+
+The encyclopedia swapped: weights taught on one corpus read another (bits per byte);
+taught on no-X: the general reader, taught on the other corpora of the set
+taught     reads      lstm alone  dm + memory   memory alone lstm at home   dm at home
+c          en            4.4003      1.8033        2.3467      1.9878      1.5451
+c          py            3.0121      1.0762        2.3220      1.7572      0.8659
+c          ru           19.5222      1.4580        1.4590      1.3106      1.0683
+c          wiki          4.8676      2.0764        2.6329      2.2311      1.5598
+en         c             6.6540      1.3490        1.9262      1.5047      0.7124
+en         py            6.2070      1.5593        2.3220      1.7572      0.8659
+en         ru           22.8605      2.0806        1.4590      1.3106      1.0683
+en         wiki          5.5093      3.0412        2.6329      2.2311      1.5598
+py         c             3.1495      0.8680        1.9262      1.5047      0.7124
+py         en            4.1638      1.7598        2.3467      1.9878      1.5451
+py         ru            6.3911      1.3633        1.4590      1.3106      1.0683
+py         wiki          4.2926      2.0580        2.6329      2.2311      1.5598
+ru         c             7.9069      1.1357        1.9262      1.5047      0.7124
+ru         en            5.7897      1.9088        2.3467      1.9878      1.5451
+ru         py            7.4244      1.3569        2.3220      1.7572      0.8659
+ru         wiki          6.3565      2.0645        2.6329      2.2311      1.5598
+wiki       c             4.9821      0.9548        1.9262      1.5047      0.7124
+wiki       en            2.7909      1.7006        2.3467      1.9878      1.5451
+wiki       py            4.5548      1.1558        2.3220      1.7572      0.8659
+wiki       ru            3.2885      1.1829        1.4590      1.3106      1.0683
+no-c       c             3.6191      0.8759        1.9262      1.5047      0.7124
+no-en      en            3.1466      1.6848        2.3467      1.9878      1.5451
+no-py      py            3.2092      1.0467        2.3220      1.7572      0.8659
+no-ru      ru            3.4794      1.1920        1.4590      1.3106      1.0683
+no-wiki    wiki          4.3794      2.0959        2.6329      2.2311      1.5598
+
+The encyclopedia enlarged, the weights untouched (dm-256, bits per byte)
+corpus       MB added       before        after   fewer, %
+c                 6.0       0.7124       0.6789        4.7
+en                6.0       1.5451       1.5155        1.9
+py                6.0       0.8659       0.8390        3.1
+ru                6.2       1.0683       1.0341        3.2
+wiki              2.4       1.5598       1.5426        1.1
+
+The rules named before the test run (README, stage 112)
+1 main: the cell has fewer bits than every rival on 5 of 5 corpora, 17.8 % fewer than the best rival on average -> succeeded
+2 small cell: dm-64 below transformer-256x4 on 5 of 5 corpora -> holds
+7 equal numbers: dm-256-mem2.9m below transformer-256x4 on 5 of 5 corpora -> holds
+3 closing bytes (c, farther than 256): the cell 99.0 %, the best rival 99.7 % -> does not hold
+3 closing bytes (py, farther than 256): the cell 86.7 %, the best rival 85.6 % -> does not hold
+4 swap: the cell with another corpus's weights beats the memory alone in 18 of 20 pairs -> holds
+5 general reader: better than lstm-256 taught on the corpus on 5 of 5 corpora -> holds
+6 enlarged: fewer bits with the same weights on 5 of 5 corpora -> holds
+
+===== cell 5 =====
+$ cd $MX_ROOT/MX-Project/research_m5/results/stage112 && python prep.py py
+py      sources 1235 | train   6.023 MB,  247 documents, 247 sources | valid   0.390 MB,    9 documents,   9 sources | test   1.032 MB,   40 documents,  40 sources | more   6.006 MB,  254 documents, 254 sources
+        train sha256 84b9f49eda8a50aaac0330074cf5ca496e2bf539663d01f4d1eb20873fbb2646
+        valid sha256 4bb7dd745ae0a646c3f09773c5f4390bff06e3db9d519582414d80da5576c4d1
+        test sha256 982e5fa26af775d75cbfb9c4e8ea9a47a75a3f9bc5a487b02dcd285cd99f5af0
+        more sha256 a094ed747a885bbfaa5d8880c10e1da7c321faac9aa95938be12f3199b7a249a
+
+===== cell 7 =====
+py | b'{' b'}' поддержка 0.967, мимо вершины 0.0047, b'[' b']' поддержка 0.940, мимо вершины 0.0014
+
+===== cell 9 =====
+RESULT py dm-48 weights 64666 valid 1.0701 test 1.2912 minutes 0.5
+RESULT py lstm-64 weights 66368 valid 4.6387 test 4.6306 minutes 0.1
+RESULT py lstm-64-drop0.3 weights 66368 valid 4.6285 test 4.6220 minutes 0.1
+RESULT py transformer-64x2 weights 141376 valid 4.8070 test 4.7906 minutes 0.6
+
+===== cell 11 =====
+корпус                 dm-48               lstm-64      transformer-64x2
+py                    1.2912         4.6220 (drop)                4.7906
+весов                0.1 млн               0.1 млн               0.1 млн
+
+py     ячейка dm-48 1.2912 | лучший большой соперник lstm-64 4.6220 | ячейке нужно на 72.1 % меньше битов
+быстрый режим: итог не в счёт
+
+===== cell 13 =====
+корпус модель                               1..16        17..64       65..256     257..1024        1025..
+py     dm-48                          99.2 (2157)    99.0 (381)    92.9 (140)     92.9 (56)     88.2 (34)
+py     lstm-64                        63.2 (2157)    55.1 (381)    62.1 (140)     71.4 (56)      8.8 (34)
+py     lstm-64-drop0.3                63.2 (2157)    55.1 (381)    62.1 (140)     71.4 (56)      8.8 (34)
+py     transformer-64x2               60.7 (2157)    55.9 (381)    67.1 (140)     71.4 (56)     11.8 (34)
+
+===== all cells ran =====
