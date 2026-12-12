@@ -8,7 +8,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = ("dm-256", "dm-64", "lstm-256", "lstm-512", "transformer-128x2", "transformer-256x4")
+ORDER = ("dm-256", "dm-64", "dm-256-mem2.9m", "lstm-256", "lstm-512", "transformer-128x2", "transformer-256x4")
+EQUAL = "dm-256-mem2.9m"
 CELL = "dm-256"
 
 
@@ -143,5 +144,77 @@ def main():
                 print("%-8s %12.1f %12.4f %12.4f %10.1f" % (c, added / 1e6, before, after, 100 * (1 - after / before)))
 
 
+RIVALS = ("lstm-256", "lstm-512", "transformer-128x2", "transformer-256x4")
+
+
+def verdicts(which):
+    """The rules named in README before the test run, applied to the logs."""
+    bits, weights, closing, swaps = read(which)
+    extra, more = reference(which), enlarged(which)
+    corpora = sorted({c for c, _ in bits if not c.startswith("no-")})
+    out = []
+    # 1. the cell against every rival on every corpus, and 10 % fewer bits on average
+    full = [c for c in corpora if (c, CELL) in bits and all((c, m) in bits for m in RIVALS)]
+    if full:
+        best = {c: min(bits[(c, m)][1] for m in RIVALS) for c in full}
+        wins = [c for c in full if bits[(c, CELL)][1] < best[c]]
+        saving = sum(1 - bits[(c, CELL)][1] / best[c] for c in full) / len(full)
+        word = ("succeeded" if len(wins) == len(full) and saving >= 0.10 else
+                "partly" if len(wins) >= len(full) - 1 else "failed")
+        out.append("1 main: the cell has fewer bits than every rival on %d of %d corpora, %.1f %% fewer than the "
+                   "best rival on average -> %s" % (len(wins), len(full), 100 * saving, word))
+    # 2. the small cell against the large transformer
+    both = [c for c in corpora if (c, "dm-64") in bits and (c, "transformer-256x4") in bits]
+    if both:
+        n = sum(bits[(c, "dm-64")][1] < bits[(c, "transformer-256x4")][1] for c in both)
+        out.append("2 small cell: dm-64 below transformer-256x4 on %d of %d corpora -> %s" % (
+            n, len(both), "holds" if n >= len(both) - 1 else "does not hold"))
+    # 7 (named here, out of order, as it was added last). Equal numbers: the cell with
+    # its memory cut so that weights and counts together are no more than the weights
+    # of the large transformer
+    both = [c for c in corpora if (c, EQUAL) in bits and (c, "transformer-256x4") in bits]
+    if both:
+        n = sum(bits[(c, EQUAL)][1] < bits[(c, "transformer-256x4")][1] for c in both)
+        out.append("7 equal numbers: %s below transformer-256x4 on %d of %d corpora -> %s" % (
+            EQUAL, n, len(both), "holds" if n >= len(both) - 1 else "does not hold"))
+    # 3. closing bytes farther than 256 bytes from the opener, on code
+    for c in [c for c in corpora if c in ("py", "c", "py-dev")]:
+        rate = {}
+        for m in (CELL,) + RIVALS:
+            far = [(n, r) for d, n, r, _ in closing.get((c, m), []) if int(d.split("..")[0]) > 256]
+            if far and sum(n for n, _ in far):
+                rate[m] = 100.0 * sum(r for _, r in far) / sum(n for n, _ in far)
+        if CELL in rate and all(m in rate for m in RIVALS):
+            rival = max(rate[m] for m in RIVALS)
+            out.append("3 closing bytes (%s, farther than 256): the cell %.1f %%, the best rival %.1f %% -> %s" % (
+                c, rate[CELL], rival, "holds" if rate[CELL] >= 99 and rival <= rate[CELL] - 10 else "does not hold"))
+    # 4. the swapped encyclopedia against the memory alone
+    pairs = [(t, r) for t, r, m in swaps if m == CELL and not t.startswith("no-")]
+    if pairs:
+        n = sum(swaps[(t, r, CELL)] < extra.get(r, {}).get("memory alone", 0) for t, r in pairs)
+        need = int(round(0.75 * len(pairs)))
+        out.append("4 swap: the cell with another corpus's weights beats the memory alone in %d of %d pairs -> %s" % (
+            n, len(pairs), "holds" if n >= need else "does not hold"))
+    # 5. the general reader against an LSTM taught on the corpus itself
+    general = [c for c in corpora if ("no-" + c, c, CELL) in swaps and (c, "lstm-256") in bits]
+    if general:
+        n = sum(swaps[("no-" + c, c, CELL)] < bits[(c, "lstm-256")][1] for c in general)
+        out.append("5 general reader: better than lstm-256 taught on the corpus on %d of %d corpora -> %s" % (
+            n, len(general), "holds" if n >= len(general) - 1 else "does not hold"))
+    # 6. the enlarged encyclopedia
+    grown = [c for c in corpora if c in more and more[c][0] >= 1_000_000 and (c, CELL) in bits]
+    if grown:
+        n = sum(more[c][1] < bits[(c, CELL)][1] for c in grown)
+        out.append("6 enlarged: fewer bits with the same weights on %d of %d corpora -> %s" % (
+            n, len(grown), "holds" if n == len(grown) else "does not hold"))
+    return out
+
+
 if __name__ == "__main__":
     main()
+    found = verdicts(sys.argv[1])
+    if found:
+        print()
+        print("The rules named before the test run (README, stage 112)")
+        for line in found:
+            print(line)

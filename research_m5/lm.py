@@ -10,6 +10,8 @@ held exactly, and the network only reads.  On real text the exact parts are
     be replaced by the memory of another corpus without touching the weights;
   * the memory of the document: the same counts over the part of the present
     document that has already been read, k in LOCAL;
+  * both memories also count what followed the word being written (ASCII
+    case folded) with the one or two whole words before it (WORDS);
   * the stack of the bracket pairs that laws.py finds in the raw text.
 
 Each memory with a non-empty count is an expert that says "the next byte is
@@ -41,11 +43,19 @@ were not in the training text.
     python lm.py --corpus results/stage112/data/py-dev --model dm --hidden 256
     python lm.py --corpus ... --model lstm --hidden 256
     python lm.py --corpus ... --model transformer --hidden 128 --layers 2
+
+Options of the cell: --budget N keeps only the N commonest counts of the
+memory of the corpus; --load FILE --more reads with weights taught before and
+a memory that also holds the split "more"; --search more puts what a search
+engine finds in "more" into the memory of each valid and test document.
 """
 import argparse
+import collections
 import copy
+import itertools
 import math
 import os
+import re
 import sys
 import time
 
@@ -56,8 +66,13 @@ import torch.nn.functional as F
 
 import laws
 
-GLOBAL = (1, 2, 3, 4, 5, 6, 8, 10, 12, 16)
-LOCAL = (1, 2, 3, 4, 5, 6, 8, 12, 16, 24)
+BYTE_GLOBAL = (1, 2, 3, 4, 5, 6, 8, 10, 12, 16)
+BYTE_LOCAL = (1, 2, 3, 4, 5, 6, 8, 12, 16, 24)
+WORDS = ("w1", "w2")     # the word so far with the one or two words before it
+GLOBAL = BYTE_GLOBAL + WORDS
+LOCAL = BYTE_LOCAL + WORDS
+LEAST = 1                # the memory of the corpus keeps the counts met at least this often
+SPARE = 0.0              # and this share of the counts met LEAST - 1 times (to fill a budget)
 BOS = 256
 MULT = np.uint64(0x9E3779B97F4A7C15)
 KEEP = np.uint64(0xFFFFFFFFFFFFFF00)
@@ -111,11 +126,94 @@ def contexts(split, orders):
             yield k, finish(h + np.uint64(k))
 
 
+LETTER = np.zeros(256, dtype=bool)
+LETTER[[c for c in range(256) if chr(c).isalnum() and c < 128 or c == 95 or c >= 128]] = True
+FOLD = np.array([c + 32 if 65 <= c <= 90 else c for c in range(256)], dtype=np.int64)
+TABLE = np.random.default_rng(112).integers(0, 2 ** 63, size=(256, 64), dtype=np.int64).astype(np.uint64) * np.uint64(2) + np.uint64(1)
+SENTINEL = np.uint64(0x5DEECE66D1234567)
+
+
+def word_contexts(split):
+    """Yield ("w1", hash) and ("w2", hash) for every position: the letters of
+    the word being written so far (ASCII case folded) with the one or the two
+    whole words before it, and the byte just written if it is not a letter.
+    A word is a run of letters, digits, "_" and bytes of UTF-8 characters;
+    words do not reach over the start of a document."""
+    x, n, doc = split.x, split.n, split.doc
+    letter = LETTER[x]
+    same = np.zeros(n, dtype=bool)
+    same[1:] = doc[1:] == doc[:-1]
+    begin = letter & ~np.concatenate([[False], letter[:-1] & same[1:]])
+    end = letter & ~np.concatenate([letter[1:] & same[1:], [False]])
+    starts, ends = np.flatnonzero(begin), np.flatnonzero(end) + 1
+    started = np.cumsum(begin)                       # words begun at or before each position
+    place = np.where(letter, np.arange(n) - starts[np.maximum(started - 1, 0)], 0)
+    e = np.where(letter, TABLE[FOLD[x], np.minimum(place, 63)], np.uint64(0))
+    c = np.concatenate([[np.uint64(0)], np.cumsum(e, dtype=np.uint64)])
+    word = c[ends] - c[starts]
+    wdoc = doc[starts]
+    last = np.concatenate([[False], same[1:]])        # the byte before is in the same document
+    before = np.concatenate([[0], started[:-1]])      # words begun before each position
+    inside = last & np.concatenate([[False], letter[:-1]])
+    cur = np.where(inside, before - 1, -1)
+    prefix = np.where(inside, c[np.arange(n)] - c[starts[np.maximum(cur, 0)]], np.uint64(0))
+    first = np.where(inside, before - 2, before - 1)
+
+    def whole(i):
+        ok = (i >= 0) & (wdoc[np.maximum(i, 0)] == doc)
+        return np.where(ok, word[np.maximum(i, 0)], SENTINEL)
+
+    prev = np.concatenate([[np.uint64(BOS + 1)], x[:-1].astype(np.uint64) + np.uint64(1)])
+    sep = np.where(last & ~inside, prev, np.where(last, np.uint64(0), np.uint64(BOS + 1)))
+    w1, w2 = whole(first), whole(first - 1)
+    h = prefix * MULT + w1 * np.uint64(0xD6E8FEB86659FD93) + sep * np.uint64(0xA0761D6478BD642F)
+    yield "w1", finish(h + np.uint64(101))
+    yield "w2", finish(h + w2 * np.uint64(0xE7037ED1A0B428DB) + np.uint64(102))
+
+
+def kept(pair, count):
+    """Which counts the memory keeps: those met at least LEAST times and a
+    fixed share SPARE of those met LEAST - 1 times, picked by their key."""
+    keep = count >= LEAST
+    if SPARE > 0:
+        lucky = ((pair * MULT) >> np.uint64(40)).astype(np.float64) / 2.0 ** 24 < SPARE
+        keep |= (count == LEAST - 1) & lucky
+    return keep
+
+
+def fit_budget(budget, splits):
+    """Set LEAST and SPARE so that the memory of the corpus built from the
+    splits holds about `budget` counts in all orders together: the commonest
+    are kept."""
+    global LEAST, SPARE
+    orders = {k for k in GLOBAL if isinstance(k, int)}
+    words = any(k in WORDS for k in GLOBAL)
+    hist = np.zeros(66, dtype=np.int64)
+    streams = [itertools.chain(contexts(s, orders), word_contexts(s) if words else ()) for s in splits]
+    x = np.concatenate([s.x for s in splits]).astype(np.uint64)
+    for parts in zip(*streams):
+        if parts[0][0] in GLOBAL:
+            z = np.concatenate([p[1] for p in parts])
+            _, count = np.unique((z & KEEP) | x, return_counts=True)
+            hist += np.bincount(np.minimum(count, 65), minlength=66)
+    at_least = np.cumsum(hist[::-1])[::-1]             # at_least[c]: counts met c times or more
+    if at_least[1] <= budget:
+        LEAST, SPARE = 1, 0.0
+    else:
+        LEAST = int(np.flatnonzero(at_least <= budget)[0])
+        SPARE = float(budget - at_least[LEAST]) / max(hist[LEAST - 1], 1)
+    log("the budget of the memory of the corpus: %d counts of %d; kept those met at least %d times and %.3f of those "
+        "met %d times" % (budget, at_least[1], LEAST, SPARE, LEAST - 1))
+
+
 class Table:
     """The counts of one order of the memory of a corpus."""
 
     def __init__(self, z, x):
         self.pair, self.count = np.unique((z & KEEP) | x.astype(np.uint64), return_counts=True)
+        if LEAST > 1:
+            keep = kept(self.pair, self.count)
+            self.pair, self.count = self.pair[keep], self.count[keep]
         self.context, first, self.distinct = np.unique(self.pair >> np.uint64(8), return_index=True,
                                                        return_counts=True)
         self.total = np.add.reduceat(self.count, first)
@@ -216,7 +314,10 @@ def exact_parts(train, valid, test, pairs, more=None):
         f = Features(split.n, closers)
         f.kind, f.depth, f.since, f.misfits = kind.astype(np.int64), depth.astype(np.int64), since, misfits.astype(np.int64)
         feats[name] = f
-    streams = [contexts(s, set(GLOBAL) | set(LOCAL)) for s in (train, valid, test) + ((more,) if more else ())]
+    orders = {k for k in GLOBAL + LOCAL if isinstance(k, int)}
+    words = any(k in WORDS for k in GLOBAL + LOCAL)
+    streams = [itertools.chain(contexts(s, orders), word_contexts(s) if words else ())
+               for s in (train, valid, test) + ((more,) if more else ())]
     a, b = train.half == 0, train.half == 1
     counts = 0
     for (k, zt), (_, zv), (_, zs), *extra in zip(*streams):
@@ -238,6 +339,85 @@ def exact_parts(train, valid, test, pairs, more=None):
     log("the memory of the corpus holds %d counts from %d bytes of text" % (
         counts, train.n + (more.n if more else 0)))
     return feats
+
+
+# ---------------------------------------------------------------- the search
+
+SEARCH_QUERY = 2048       # bytes of a document read before the search is made
+SEARCH_BYTES = 65536      # bytes of found text put into the memory of the document
+WORD = re.compile(rb"[a-z0-9_\x80-\xff]+")
+
+
+def words_of(blob):
+    return WORD.findall(blob.lower())
+
+
+class Search:
+    """An ordinary search engine (BM25 over words) on the documents of a pool."""
+
+    def __init__(self, docs, k1=1.2, b=0.75):
+        self.docs, self.k1, self.b = docs, k1, b
+        self.tf = [collections.Counter(words_of(d)) for d in docs]
+        self.length = np.array([sum(t.values()) for t in self.tf], dtype=float)
+        self.mean = max(self.length.mean(), 1.0) if len(docs) else 1.0
+        df = collections.Counter(w for t in self.tf for w in t)
+        self.idf = {w: math.log(1 + (len(docs) - c + 0.5) / (c + 0.5)) for w, c in df.items()}
+
+    def find(self, query):
+        """The documents with a positive score, best first, and their text up to SEARCH_BYTES."""
+        q = set(words_of(query)) & self.idf.keys()
+        score = np.zeros(len(self.docs))
+        for i, t in enumerate(self.tf):
+            norm = self.k1 * (1 - self.b + self.b * self.length[i] / self.mean)
+            score[i] = sum(self.idf[w] * t[w] * (self.k1 + 1) / (t[w] + norm) for w in q if w in t)
+        found, picked = b"", 0
+        for i in np.argsort(-score, kind="stable"):
+            if score[i] <= 0 or len(found) >= SEARCH_BYTES:
+                break
+            found += self.docs[i][:SEARCH_BYTES - len(found)]
+            picked += 1
+        return found, picked
+
+
+class Joined:
+    """Text found by the search put in front of each document of a split."""
+
+    def __init__(self, x, doc):
+        self.x, self.doc, self.n = x, doc, len(x)
+
+
+def search_memory(f, split, pool):
+    """From byte SEARCH_QUERY of each document on, the memory of the document
+    also holds the text that the search found with the first SEARCH_QUERY
+    bytes of the document as the query (the found text counts as read before
+    the document).  The bytes before that point are read as before."""
+    engine = Search(pool)
+    begins = np.flatnonzero(split.starts)
+    xs, docs, mine, theirs, at, total, picked = [], [], [], [], 0, 0, 0
+    for d, (b, blob) in enumerate(zip(begins, split.docs)):
+        found, p = engine.find(blob[:SEARCH_QUERY])
+        total, picked = total + len(found), picked + p
+        xs += [np.frombuffer(found, dtype=np.uint8), np.frombuffer(blob, dtype=np.uint8)]
+        docs.append(np.full(len(found) + len(blob), d, dtype=np.int32))
+        after = np.arange(SEARCH_QUERY, len(blob))
+        mine.append(b + after)
+        theirs.append(at + len(found) + after)
+        at += len(found) + len(blob)
+    joined = Joined(np.concatenate(xs), np.concatenate(docs))
+    mine, theirs = np.concatenate(mine), np.concatenate(theirs)
+    tmp = Features.__new__(Features)
+    l, c = len(LOCAL), len(f.closers)
+    tmp.closers = f.closers
+    tmp.lp, tmp.ln, tmp.ld = (np.zeros((joined.n, l), dtype=np.float16) for _ in range(3))
+    tmp.lc = np.zeros((joined.n, l, c), dtype=np.float16)
+    orders = {k for k in LOCAL if isinstance(k, int)}
+    words = any(k in WORDS for k in LOCAL)
+    for k, z in itertools.chain(contexts(joined, orders), word_contexts(joined) if words else ()):
+        if k in LOCAL:
+            tmp.set_local(LOCAL.index(k), z, joined)
+    for a in ("lp", "ln", "ld", "lc"):
+        getattr(f, a)[mine] = getattr(tmp, a)[theirs]
+    return len(begins), picked, total
 
 
 # ---------------------------------------------------------------- the models
@@ -562,7 +742,7 @@ def memory_alone(f):
     long ones by the classical rule of Witten and Bell (a context met n times
     with d different followers is trusted n / (n + d))."""
     p = np.full(len(f.gp), 1 / 256)
-    for j in range(len(GLOBAL)):
+    for j in (j for j, k in enumerate(GLOBAL) if isinstance(k, int)):
         n, d = np.expm1(8.0 * f.gn[:, j].astype(np.float64)), np.expm1(4.0 * f.gd[:, j].astype(np.float64))
         p = np.where(n > 0.5, (n * f.gp[:, j] + d * p) / np.maximum(n + d, 1e-9), p)
     return -np.log2(p).mean()
@@ -610,7 +790,21 @@ def main():
     ap.add_argument("--point", default="", help="a file to continue from if the run is cut short")
     ap.add_argument("--more", action="store_true",
                     help="with --load: the memory also holds the text of the split 'more', the weights stay as they are")
+    ap.add_argument("--no-words", action="store_true", help="no memories of words, only of bytes")
+    ap.add_argument("--search", default="", choices=("", "more", "train"),
+                    help="put what a search of this split finds into the memory of each valid and test document")
+    ap.add_argument("--least", type=int, default=1,
+                    help="the memory of the corpus keeps only the counts met at least this often")
+    ap.add_argument("--budget", type=float, default=0,
+                    help="the memory of the corpus keeps about this many counts in all, the commonest")
     args = ap.parse_args()
+    global GLOBAL, LOCAL, SIGNALS, EXPERTS, LEAST
+    if args.no_words:
+        GLOBAL, LOCAL = BYTE_GLOBAL, BYTE_LOCAL
+    SIGNALS, EXPERTS = 4 * len(GLOBAL) + 3 * len(LOCAL), len(GLOBAL) + len(LOCAL)
+    LEAST = args.least
+    if LEAST > 1:
+        log("the memory of the corpus keeps only the counts met at least %d times" % LEAST)
     torch.manual_seed(args.seed)
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "1")))
     began = time.time()
@@ -630,7 +824,15 @@ def main():
     more = Split(args.corpus, "more") if args.more and args.load else None
     if more is not None:
         log("the memory is enlarged by %d bytes that no model was taught on" % more.n)
+    if dm and args.budget:
+        fit_budget(int(args.budget), [train] + ([more] if more else []))
     feats = exact_parts(train, valid, test, pairs, more) if dm else None
+    if dm and args.search:
+        pool = Split(args.corpus, args.search).docs
+        for which, split in (("valid", valid), ("test", test)):
+            n, picked, total = search_memory(feats[which], split, pool)
+            log("search in %s (%d documents): %d %s documents found %d documents, %d bytes in all" % (
+                args.search, len(pool), n, which, picked, total))
     kind, _, since, _, _, _ = laws.run_stack(test.x, test.starts, pairs)
     log("exact parts ready in %.0f s" % (time.time() - began))
     if dm:
@@ -673,11 +875,15 @@ def main():
     label = args.model + ("-" + str(args.hidden)) + ("x%d" % args.layers if args.model == "transformer" else "")
     if dm:
         label += "".join(t for t, off in (("-nostack", args.no_stack), ("-noglobal", args.no_global),
-                                          ("-nolocal", args.no_local)) if off)
+                                          ("-nolocal", args.no_local), ("-nowords", args.no_words)) if off)
+        label += "-mem%gm" % (args.budget / 1e6) if args.budget else "-least%d" % LEAST if LEAST > 1 else ""
     if args.dropout:
         label += "-drop%g" % args.dropout
     if args.load:
-        label = "from-" + os.path.basename(args.load) + ("-more" if args.more else "")
+        label = "from-" + os.path.basename(args.load) + ("-more" if args.more else "") + (
+            "-least%d" % LEAST if LEAST > 1 else "")
+    if args.search:
+        label += "-search-" + args.search
     rows = closing(out["test"], (kind, since), test, pairs) if pairs and not args.load else []
     for low, high, count, right, by_stack in rows:
         log("CLOSING %s %s distance %d..%s  count %d  right %d  stack %d" % (

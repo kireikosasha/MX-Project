@@ -1,0 +1,10 @@
+pairs b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+corpus py-dev  train 6001204  valid 339781  test 1002092 bytes
+stack  b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+the memory of the corpus holds 9390530 counts from 6001204 bytes of text
+search in more (457 documents): 27 valid documents found 94 documents, 1769472 bytes in all
+search in more (457 documents): 61 test documents found 204 documents, 3997696 bytes in all
+exact parts ready in 129 s
+MEMORY py-dev the memory of the corpus alone, no network, no gradient: 1.9181 bits per byte on the test text
+model dm  weights 449566
+RESULT py-dev from-py-dev__dm-256.pt-search-more weights 449566 valid 0.7546 test 0.7109 minutes 2.4

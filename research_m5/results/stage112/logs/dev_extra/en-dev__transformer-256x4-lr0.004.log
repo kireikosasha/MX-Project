@@ -1,0 +1,31 @@
+pairs b'(' b')' support 0.967 misfit 0.0022
+corpus en-dev  train 6156641  valid 340504  test 1171551 bytes
+stack  b'(' b')' support 0.967 misfit 0.0022
+exact parts ready in 2 s
+model transformer  weights 3356672
+step   200 of 9018  bits 3.5531  2395 bytes a second
+step   400 of 9018  bits 2.9251  2070 bytes a second
+step   600 of 9018  bits 2.5823  1977 bytes a second
+step   800 of 9018  bits 2.4433  1956 bytes a second
+step  1000 of 9018  bits 2.3106  1984 bytes a second
+step  1200 of 9018  bits 2.2361  1990 bytes a second
+step  1400 of 9018  bits 2.1810  1986 bytes a second
+epoch 1  valid bits 2.3077
+step  1600 of 9018  bits 2.1214  1956 bytes a second
+step  1800 of 9018  bits 2.0902  1999 bytes a second
+step  2000 of 9018  bits 2.0662  2075 bytes a second
+step  2200 of 9018  bits 2.0354  2146 bytes a second
+step  2400 of 9018  bits 2.0082  2162 bytes a second
+step  2600 of 9018  bits 1.9869  2226 bytes a second
+step  2800 of 9018  bits 1.9585  2287 bytes a second
+step  3000 of 9018  bits 1.9365  2338 bytes a second
+epoch 2  valid bits 2.1105
+step  3200 of 9018  bits 1.9069  2298 bytes a second
+step  3400 of 9018  bits 1.8872  2281 bytes a second
+step  3600 of 9018  bits 1.8859  2233 bytes a second
+step  3800 of 9018  bits 1.8613  2197 bytes a second
+step  4000 of 9018  bits 1.8483  2202 bytes a second
+step  4200 of 9018  bits 1.8320  2201 bytes a second
+step  4400 of 9018  bits 1.8290  2201 bytes a second
+epoch 3  valid bits 1.9962
+stopped by hand after epoch 3: behind the rates 0.001 and 0.002 at every epoch

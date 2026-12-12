@@ -1,0 +1,9 @@
+the memory of the corpus keeps only the counts met at least 3 times
+pairs b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+corpus py-dev  train 6001204  valid 339781  test 1002092 bytes
+stack  b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+the memory of the corpus holds 2060476 counts from 6001204 bytes of text
+exact parts ready in 114 s
+MEMORY py-dev the memory of the corpus alone, no network, no gradient: 2.4070 bits per byte on the test text
+model dm  weights 449566
+RESULT py-dev from-py-dev__dm-256.pt-least3 weights 449566 valid 0.7932 test 0.7282 minutes 2.2

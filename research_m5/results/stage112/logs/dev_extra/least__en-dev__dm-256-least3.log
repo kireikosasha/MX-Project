@@ -1,0 +1,9 @@
+the memory of the corpus keeps only the counts met at least 3 times
+pairs b'(' b')' support 0.967 misfit 0.0022
+corpus en-dev  train 6156641  valid 340504  test 1171551 bytes
+stack  b'(' b')' support 0.967 misfit 0.0022
+the memory of the corpus holds 1720553 counts from 6156641 bytes of text
+exact parts ready in 73 s
+MEMORY en-dev the memory of the corpus alone, no network, no gradient: 2.7959 bits per byte on the test text
+model dm  weights 449550
+RESULT en-dev from-en-dev__dm-256.pt-least3 weights 449550 valid 2.0096 test 1.9232 minutes 1.5

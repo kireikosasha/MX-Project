@@ -6,8 +6,12 @@
 For every corpus the same models are taught on its training text and scored
 in bits per byte on its test text:
 
-    dm-256               the cell: an LSTM of 256 + the exact memory + the stack
+    dm-256               the cell: an LSTM of 256 + the exact memories (of bytes
+                         and of words) + the stack
     dm-64                the same cell with an LSTM of 64 (a fifth of the weights)
+    dm-256-mem2.9m       dm-256 with the memory of the corpus cut to its 2.9 million
+                         commonest counts: weights and counts together are no more
+                         than the weights of transformer-256x4
     lstm-256             an LSTM with the weights of dm-256, no exact parts
     lstm-512             an LSTM with four times the weights
     transformer-128x2    a transformer with about the same number of weights
@@ -46,14 +50,19 @@ SETS = {
 }
 EPOCHS = 6
 MODELS = (
-    # label, model, hidden, layers, learning rate
+    # label, model, hidden, layers, learning rate.  The rates of the rivals are
+    # the best on the valid text of en-dev (logs/dev_extra); the development run
+    # itself was made with 2e-3 for the LSTMs and 1e-3 for the transformers.
     ("dm-256", "dm", 256, 0, 2e-3),
     ("dm-64", "dm", 64, 0, 2e-3),
-    ("lstm-256", "lstm", 256, 0, 2e-3),
-    ("lstm-512", "lstm", 512, 0, 2e-3),
-    ("transformer-128x2", "transformer", 128, 2, 1e-3),
-    ("transformer-256x4", "transformer", 256, 4, 1e-3),
+    ("dm-256-mem2.9m", "dm", 256, 0, 2e-3),
+    ("lstm-256", "lstm", 256, 0, 4e-3),
+    ("lstm-512", "lstm", 512, 0, 4e-3),
+    ("transformer-128x2", "transformer", 128, 2, 8e-3),
+    ("transformer-256x4", "transformer", 256, 4, 2e-3),
 )
+OPTIONS = {"dm-256-mem2.9m": ["--budget", "2.9e6"]}   # weights + counts = no more than the weights of transformer-256x4
+RATE = {label: rate for label, _, _, _, rate in MODELS}
 SWAPPED = ("dm-256", "lstm-256")
 CELL = "dm-256"
 SMALL = ("ru-dev",)                 # development corpora read only by dm-256, dm-64 and lstm-256
@@ -96,7 +105,7 @@ def main():
             if corpus in SMALL and label not in ("dm-256", "dm-64", "lstm-256"):
                 continue
             command = lm + ["--corpus", os.path.join(DATA, corpus), "--model", model, "--hidden", str(hidden),
-                            "--epochs", str(EPOCHS), "--lr", str(rate)]
+                            "--epochs", str(EPOCHS), "--lr", str(rate)] + OPTIONS.get(label, [])
             if layers:
                 command += ["--layers", str(layers)]
             command += ["--point", os.path.join(models, "%s__%s.point" % (corpus, label))]
@@ -124,7 +133,7 @@ def main():
             name = "no-%s__%s" % (corpus, label)
             saved = os.path.join(models, name + ".pt")
             command = lm + ["--corpus", os.path.join(DATA, "no-" + corpus), "--model", label.split("-")[0],
-                            "--hidden", label.split("-")[1], "--epochs", str(EPOCHS), "--lr", "0.002",
+                            "--hidden", label.split("-")[1], "--epochs", str(EPOCHS), "--lr", str(RATE[label]),
                             "--point", os.path.join(models, name + ".point"), "--save", saved]
             general.append((command, os.path.join(logs, name + ".log")))
             command = lm + ["--corpus", os.path.join(DATA, corpus), "--model", label.split("-")[0], "--load", saved]
