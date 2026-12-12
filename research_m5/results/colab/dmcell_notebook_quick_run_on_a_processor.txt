@@ -1,0 +1,233 @@
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu
+
+===== cell 3 =====
+$ cd /home/user/MX-Project/research_m5/results/stage110 && python tally.py logs/ladder logs/formal+../stage109/logs/formal logs/automata+../stage109/logs/automata | grep -v "^  [0-9]"
+
+logs/ladder: 30 tasks (short / 100 / 500 symbols, % of stories answered)
+  exact, dm: 27 of 30
+  exact, lstm: 11 of 30
+  exact, stack: 10 of 30
+  exact, transformer: 1 of 30
+    count (10): dm 8, lstm 1, stack 0, transformer 1
+    finite (10): dm 10, lstm 10, stack 10, transformer 0
+    order (10): dm 9, lstm 0, stack 0, transformer 0
+  sure answers of dm: 2939998, of them wrong: 0
+  on the stories of 100 and 500 symbols, sure (a rival: probability 0.99 or more) and wrong: dm 0 of 3360 (0.00 %); lstm-48 560 of 3364 (16.65 %); lstm-128 474 of 3440 (13.78 %); stack-48 847 of 3450 (24.55 %); stack-128 799 of 3448 (23.17 %); transformer-48 373 of 2328 (16.02 %); transformer-128 530 of 2493 (21.26 %)
+
+logs/formal+../stage109/logs/formal: 15 tasks (short / 100 / 500 symbols, % of stories answered)
+  exact, dm: 12 of 15
+  exact, lstm: 7 of 15
+  exact, stack: 7 of 15
+  exact, transformer: 0 of 15
+  sure answers of dm: 1136789, of them wrong: 7
+  on the stories of 100 and 500 symbols, sure (a rival: probability 0.99 or more) and wrong: dm 4 of 1679 (0.24 %); stack-48 402 of 1766 (22.76 %); stack-128 290 of 1790 (16.20 %)
+
+logs/automata+../stage109/logs/automata: 20 tasks (short / 100 / 500 symbols, % of stories answered)
+  exact, dm: 20 of 20
+  exact, lstm: 20 of 20
+  exact, stack: 20 of 20
+  exact, transformer: 0 of 20
+  sure answers of dm: 625290, of them wrong: 0
+  on the stories of 100 and 500 symbols, sure (a rival: probability 0.99 or more) and wrong: dm 0 of 2400 (0.00 %); stack-48 0 of 2396 (0.00 %); stack-128 1 of 2400 (0.04 %)
+
+all: dm 59, lstm 38, of them wrong 7, stack 37, sure answers of dm 4702077, tasks 65, transformer 1
+
+===== cell 5 =====
+$ cd /home/user/MX-Project/research_m5/results/stage111 && python tally.py logs/ladder logs/formal | grep -v "^  [0-9]"
+
+logs/ladder: 30 tasks (short / 100 / 500 words, % of last answers right)
+
+logs/formal: 15 tasks (short / 100 / 500 words, % of last answers right)
+
+all 45 tasks, the mean share of right last answers (short / 100 / 500 words; a task with no result counts as zero):
+  dm-weighed: 96.7 / 96.1 / 85.7   (45 tasks)
+  dm-spare: 96.7 / 93.0 / 83.4   (45 tasks)
+  dm-most: 97.5 / 78.5 / 76.6   (45 tasks)
+  lstm-48: 87.1 / 74.1 / 68.7   (45 tasks)
+  lstm-128: 88.0 / 75.8 / 68.2   (45 tasks)
+  stack-48: 88.0 / 66.5 / 53.6   (45 tasks)
+  stack-128: 89.1 / 66.8 / 53.1   (45 tasks)
+  transformer-48: 76.2 / 61.1 / 55.7   (45 tasks)
+  transformer-128: 77.3 / 64.0 / 61.3   (45 tasks)
+  best lstm: 88.0 / 75.8 / 68.2   (the mean of the three 77.3)
+  best stack: 89.1 / 66.8 / 53.1   (the mean of the three 69.7)
+  best transformer: 77.3 / 64.0 / 61.3   (the mean of the three 67.6)
+  the cell: the mean of the three 92.8; ahead of the best rival by +15.5 (by tests: +8.7 / +20.3 / +17.5)
+exact (100 % on the three tests): dm-weighed 6, dm-spare 6, dm-most 5, lstm 1, stack 1, transformer 0
+the cell, sure answers: short: 2585651 of 3672081 (70.4 %), wrong 122; 100: 1329 of 2700 (49.2 %), wrong 0; 500: 903 of 2700 (33.4 %), wrong 0; all: wrong 122 of 2587883 (0.005 %)
+the cell, words: 32460 of 50964 met words known (63.7 %), 1 of them with the mark of another symbol
+sure (probability 0.99 or more) and wrong, lstm: lstm-48: 322544 of 3116452 (10.3 %) / 561 of 2375 (23.6 %) / 730 of 2465 (29.6 %); 100 and 500 together 26.7 %; lstm-128: 406412 of 3367271 (12.1 %) / 559 of 2492 (22.4 %) / 771 of 2530 (30.5 %); 100 and 500 together 26.5 %
+sure (probability 0.99 or more) and wrong, stack: stack-48: 248318 of 2932349 (8.5 %) / 783 of 2382 (32.9 %) / 1171 of 2514 (46.6 %); 100 and 500 together 39.9 %; stack-128: 334863 of 3257542 (10.3 %) / 834 of 2505 (33.3 %) / 1224 of 2582 (47.4 %); 100 and 500 together 40.5 %
+sure (probability 0.99 or more) and wrong, transformer: transformer-48: 609580 of 3158629 (19.3 %) / 676 of 1997 (33.9 %) / 734 of 1823 (40.3 %); 100 and 500 together 36.9 %; transformer-128: 567547 of 3157595 (18.0 %) / 523 of 1865 (28.0 %) / 653 of 1881 (34.7 %); 100 and 500 together 31.4 %
+
+===== cell 7 =====
+$ cd /home/user/MX-Project/research_m5 && python exact.py formal 01-shuffle-2
+01-shuffle-2: 4 symbols, 2000 stories of up to 24 symbols
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 50 plans, 35 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    stack: 50 plans, 33 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    queue: 50 plans, 32 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    counters: 2080 plans, 1978 with a small control on 200 stories, 3 right on the longer stories, the best: 3 states, 139 transitions, 233 bits (14 s)
+    zero: 6 plans, 6 with a small control on 200 stories, 2 right on the longer stories, the best: 3 states, 22 transitions, 48 bits (0 s)
+    zero2: 400 plans, 400 with a small control on 200 stories, 24 right on the longer stories, the best: 3 states, 26 transitions, 75 bits (38 s)
+  the parts: read as 'taken from an empty one' and 'all at zero'; a counter: ( +1, ) -1; a counter: [ +1, ] -1
+  the control: 3 states, 22 transitions, 48 bits; it starts in state 0
+    state 0 says 'yes'
+      ('(', 0, False, False) -> 2
+      (')', 0, True, True) -> 1
+      ('[', 0, False, False) -> 2
+      (']', 0, True, True) -> 1
+    state 1 says 'no'
+      ('(', 0, False, False) -> 1
+      (')', 0, False, False) -> 1
+      (')', 0, False, True) -> 1
+      (')', 0, True, False) -> 1
+      (')', 0, True, True) -> 1
+      ('[', 0, False, False) -> 1
+      (']', 0, False, False) -> 1
+      (']', 0, False, True) -> 1
+      (']', 0, True, False) -> 1
+      (']', 0, True, True) -> 1
+    state 2 says 'maybe'
+      ('(', 0, False, False) -> 2
+      (')', 0, False, False) -> 2
+      (')', 0, False, True) -> 0
+      (')', 0, True, False) -> 1
+      ('[', 0, False, False) -> 2
+      (']', 0, False, False) -> 2
+      (']', 0, False, True) -> 0
+      (']', 0, True, False) -> 1
+  every story of up to 8 symbols: right 87380 of 87380, sure of 87380, wrong among the sure 0
+  60 stories of 100 symbols: right 60 of 60, sure of 60, wrong among the sure 0
+  60 stories of 500 symbols: right 60 of 60, sure of 60, wrong among the sure 0
+$ cd /home/user/MX-Project/research_m5 && python exact.py worlds 09-dyck-2
+09-dyck-2: 4 symbols, 2000 stories of up to 24 symbols
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 50 plans, 50 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    stack: 50 plans, 50 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 40 transitions, 70 bits (0 s)
+    queue: 50 plans, 50 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    counters: 2080 plans, 2080 with a small control on 200 stories, 0 right on the longer stories, none kept (10 s)
+    zero: 6 plans, 6 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 400 plans, 400 with a small control on 200 stories, 0 right on the longer stories, none kept (38 s)
+  the parts: a stack: ( in, ) out, [ in, ] out
+  the control: 3 states, 40 transitions, 70 bits; it starts in state 0
+    state 0 says 'balanced'
+      ('(', None, '(') -> 2
+      (')', None, None) -> 1
+      ('[', None, '[') -> 2
+      (']', None, None) -> 1
+    state 1 says 'broken'
+      ('(', '(', '(') -> 1
+      ('(', '[', '(') -> 1
+      ('(', None, '(') -> 1
+      (')', '(', '(') -> 1
+      (')', '(', '[') -> 1
+      (')', '(', None) -> 1
+      (')', '[', '(') -> 1
+      (')', '[', '[') -> 1
+      (')', '[', None) -> 1
+      (')', None, None) -> 1
+      ('[', '(', '[') -> 1
+      ('[', '[', '[') -> 1
+      ('[', None, '[') -> 1
+      (']', '(', '(') -> 1
+      (']', '(', '[') -> 1
+      (']', '(', None) -> 1
+      (']', '[', '(') -> 1
+      (']', '[', '[') -> 1
+      (']', '[', None) -> 1
+      (']', None, None) -> 1
+    state 2 says 'open'
+      ('(', '(', '(') -> 2
+      ('(', '[', '(') -> 2
+      (')', '(', '(') -> 2
+      (')', '(', '[') -> 2
+      (')', '(', None) -> 0
+      (')', '[', '(') -> 1
+      (')', '[', '[') -> 1
+      (')', '[', None) -> 1
+      ('[', '(', '[') -> 2
+      ('[', '[', '[') -> 2
+      (']', '(', '(') -> 1
+      (']', '(', '[') -> 1
+      (']', '(', None) -> 1
+      (']', '[', '(') -> 2
+      (']', '[', '[') -> 2
+      (']', '[', None) -> 0
+  every story of up to 8 symbols: right 87380 of 87380, sure of 87380, wrong among the sure 0
+  60 stories of 100 symbols: right 60 of 60, sure of 60, wrong among the sure 0
+  60 stories of 500 symbols: right 60 of 60, sure of 60, wrong among the sure 0
+$ cd /home/user/MX-Project/research_m5 && python marks.py worlds 09-dyck-2 --kinds dm
+09-dyck-2: 4 symbols said by 1200 words, 1186 of them met, 204 met 20 times or more, 44 met once; answers ['balanced', 'broken', 'open'], 2000 stories of up to 24 words (31 s)
+    marks: 728 words with evidence, 4 marks, 265 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 558 words marked (0 of them with the mark of another symbol), 334 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 95427 weights, taught 99.353 % (14 s)
+    dm: 4 marks, 916 of 1186 words known (0 of them with the mark of another symbol), 270 left with several marks; of the 1274 taught stories with every word known 1274 explained; a stack: m0 out, m1 out, m2 in, m3 in; a control of 3 states and 40 transitions, 70 bits (70 s)
+RESULT 09-dyck-2 dm-spare weights 95427 bank search-stack marks 4 known 916 strangers 0 met 1186 taught 100.000 rows 40 | every<=8 96.92 sure 83814 wrong 0 of 87380 spare 1 | alive100 98.33 sure 6 wrong 0 of 60 spare 18 | alive500 100.00 sure 0 wrong 0 of 60 spare 60
+RESULT 09-dyck-2 dm-weighed weights 0 bank search-stack marks 4 known 916 strangers 0 met 1186 taught 100.000 rows 40 | every<=8 96.92 sure 83814 wrong 0 of 87380 | alive100 100.00 sure 6 wrong 0 of 60 | alive500 98.33 sure 0 wrong 0 of 60
+RESULT 09-dyck-2 dm-most weights 0 bank search-stack marks 4 known 916 strangers 0 met 1186 taught 100.000 rows 40 | every<=8 98.81 sure 83814 wrong 0 of 87380 | alive100 23.33 sure 6 wrong 0 of 60 | alive500 78.33 sure 0 wrong 0 of 60
+
+===== cell 9 =====
+2 задач
+2 из 2
+
+===== cell 10 =====
+
+ladder: 1 задач
+  ячейка (0 весов, 2000 рассказов): 1
+  LSTM малый (48/128, 2000): 0
+  LSTM большой (32, 400): 0
+  LSTM со стеком малый (48/128, 2000): 0
+  LSTM со стеком большой (32, 400): 0
+  трансформер малый (48/128, 2000): 0
+  трансформер большой (32, 400): 0
+    +------  30-order-stack-3-kinds-6-letters-empty
+
+formal: 1 задач
+  ячейка (0 весов, 2000 рассказов): 0
+  LSTM малый (48/128, 2000): 0
+  LSTM большой (32, 400): 0
+  LSTM со стеком малый (48/128, 2000): 0
+  LSTM со стеком большой (32, 400): 0
+  трансформер малый (48/128, 2000): 0
+  трансформер большой (32, 400): 0
+
+всего, в точности:
+  ячейка (0 весов, 2000 рассказов): 1
+  LSTM малый (48/128, 2000): 0
+  LSTM большой (32, 400): 0
+  LSTM со стеком малый (48/128, 2000): 0
+  LSTM со стеком большой (32, 400): 0
+  трансформер малый (48/128, 2000): 0
+  трансформер большой (32, 400): 0
+
+символы: перевес слабый (ячейка 1, лучший большой соперник 0)
+
+===== cell 12 =====
+2 задач
+2 из 2
+
+===== cell 13 =====
+2 задач; средняя доля верных последних ответов: короткие / 100 слов / 500 слов
+  ячейка (2000 рассказов): 94.0 / 65.8 / 21.7   (в среднем 60.5)
+  ячейка, догадка запасной LSTM: 94.0 / 65.8 / 57.5   (в среднем 72.5)
+  ячейка, догадка по большинству прочтений: 96.5 / 56.7 / 17.5   (в среднем 56.9)
+  LSTM-48 малый (2000): 87.6 / 65.8 / 57.5   (в среднем 70.3)
+  LSTM-128 малый (2000): 89.6 / 64.2 / 56.7   (в среднем 70.1)
+  LSTM-32 большой (400): 12.5 / 86.7 / 84.2   (в среднем 61.1)
+      уверен (вероятность 0,99 и больше) на рассказах по 100 и 500 слов: 0, неверно из них 0 (0.0 %)
+  LSTM со стеком-48 малый (2000): 87.5 / 56.7 / 45.8   (в среднем 63.3)
+  LSTM со стеком-128 малый (2000): 89.9 / 52.5 / 30.8   (в среднем 57.7)
+  LSTM со стеком-32 большой (400): 47.6 / 19.2 / 16.7   (в среднем 27.8)
+      уверен (вероятность 0,99 и больше) на рассказах по 100 и 500 слов: 0, неверно из них 0 (0.0 %)
+  трансформер-48 малый (2000): 78.9 / 82.5 / 84.2   (в среднем 81.9)
+  трансформер-128 малый (2000): 79.8 / 60.0 / 56.7   (в среднем 65.5)
+  трансформер-32 большой (400): 42.4 / 70.0 / 57.5   (в среднем 56.6)
+      уверен (вероятность 0,99 и больше) на рассказах по 100 и 500 слов: 0, неверно из них 0 (0.0 %)
+  ячейка: уверенных ответов 304863, неверных среди них 0
+
+слова: перевес не держится (ячейка 60.5, лучший большой соперник 61.1)
+
+===== all cells ran =====
