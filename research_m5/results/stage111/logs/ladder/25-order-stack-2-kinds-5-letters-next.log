@@ -1,0 +1,14 @@
+25-order-stack-2-kinds-5-letters-next: 5 symbols (4 that the rule tells apart) said by 1500 words, 1467 of them met, 191 met 20 times or more, 99 met once; answers ['A', 'B', 'no', 'none'], 2000 stories of up to 24 words (46 s)
+    marks: 828 words with evidence, 4 marks, 617 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 1012 words marked (0 of them with the mark of another symbol), 197 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 109876 weights, taught 99.571 % (17 s)
+    dm: 4 marks, 1230 of 1467 words known (0 of them with the mark of another symbol), 237 left with several marks; of the 1541 taught stories with every word known 1541 explained; a stack: m0 in, m1 out, m2 out, m3 in; a control of 4 states and 40 transitions, 86 bits (78 s)
+RESULT 25-order-stack-2-kinds-5-letters-next dm-spare weights 109876 bank search-stack marks 4 known 1230 strangers 0 met 1467 taught 100.000 rows 40 | every<=7 95.94 sure 92301 wrong 0 of 97655 spare 0 | alive100 93.33 sure 9 wrong 0 of 60 spare 7 | alive500 3.33 sure 0 wrong 0 of 60 spare 58
+RESULT 25-order-stack-2-kinds-5-letters-next dm-weighed weights 0 bank search-stack marks 4 known 1230 strangers 0 met 1467 taught 100.000 rows 40 | every<=7 95.94 sure 92301 wrong 0 of 97655 | alive100 100.00 sure 9 wrong 0 of 60 | alive500 95.00 sure 0 wrong 0 of 60
+RESULT 25-order-stack-2-kinds-5-letters-next dm-most weights 0 bank search-stack marks 4 known 1230 strangers 0 met 1467 taught 100.000 rows 40 | every<=7 97.24 sure 92301 wrong 0 of 97655 | alive100 41.67 sure 9 wrong 0 of 60 | alive500 71.67 sure 0 wrong 0 of 60
+RESULT 25-order-stack-2-kinds-5-letters-next lstm-48 weights 109876 seed 0 taught 99.571 | every<=7 78.04 sure99 76245 wrong 9953 | alive100 23.33 sure99 51 wrong 45 | alive500 0.00 sure99 60 wrong 60
+RESULT 25-order-stack-2-kinds-5-letters-next lstm-128 weights 456836 seed 0 taught 100.000 | every<=7 80.35 sure99 85194 wrong 12437 | alive100 71.67 sure99 52 wrong 15 | alive500 55.00 sure99 52 wrong 23
+RESULT 25-order-stack-2-kinds-5-letters-next stack-48 weights 93135 seed 0 taught 98.603 | every<=7 81.21 sure99 70562 wrong 5943 | alive100 35.00 sure99 53 wrong 37 | alive500 0.00 sure99 60 wrong 60
+RESULT 25-order-stack-2-kinds-5-letters-next stack-128 weights 330255 seed 0 taught 100.000 | every<=7 82.43 sure99 83096 wrong 9441 | alive100 25.00 sure99 56 wrong 45 | alive500 0.00 sure99 60 wrong 60
+RESULT 25-order-stack-2-kinds-5-letters-next transformer-48 weights 128788 seed 0 taught 99.989 | every<=7 71.21 sure99 81521 wrong 18789 | alive100 73.33 sure99 45 wrong 7 | alive500 60.00 sure99 37 wrong 9
+RESULT 25-order-stack-2-kinds-5-letters-next transformer-128 weights 589188 seed 0 taught 99.992 | every<=7 72.71 sure99 79781 wrong 16957 | alive100 38.33 sure99 22 wrong 12 | alive500 90.00 sure99 40 wrong 0

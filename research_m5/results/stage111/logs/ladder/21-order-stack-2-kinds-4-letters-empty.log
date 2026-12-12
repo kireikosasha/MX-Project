@@ -1,0 +1,14 @@
+21-order-stack-2-kinds-4-letters-empty: 4 symbols said by 1200 words, 1187 of them met, 202 met 20 times or more, 50 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (46 s)
+    marks: 732 words with evidence, 4 marks, 283 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 597 words marked (0 of them with the mark of another symbol), 304 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 95427 weights, taught 99.167 % (15 s)
+    dm: 4 marks, 950 of 1187 words known (0 of them with the mark of another symbol), 237 left with several marks; of the 1387 taught stories with every word known 1387 explained; a stack: m0 out, m1 out, m2 in, m3 in; a control of 3 states and 40 transitions, 70 bits (73 s)
+RESULT 21-order-stack-2-kinds-4-letters-empty dm-spare weights 95427 bank search-stack marks 4 known 950 strangers 0 met 1187 taught 100.000 rows 40 | every<=8 97.08 sure 84127 wrong 0 of 87380 spare 0 | alive100 100.00 sure 5 wrong 0 of 60 spare 11 | alive500 100.00 sure 0 wrong 0 of 60 spare 60
+RESULT 21-order-stack-2-kinds-4-letters-empty dm-weighed weights 0 bank search-stack marks 4 known 950 strangers 0 met 1187 taught 100.000 rows 40 | every<=8 97.08 sure 84127 wrong 0 of 87380 | alive100 100.00 sure 5 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 21-order-stack-2-kinds-4-letters-empty dm-most weights 0 bank search-stack marks 4 known 950 strangers 0 met 1187 taught 100.000 rows 40 | every<=8 98.49 sure 84127 wrong 0 of 87380 | alive100 40.00 sure 5 wrong 0 of 60 | alive500 81.67 sure 0 wrong 0 of 60
+RESULT 21-order-stack-2-kinds-4-letters-empty lstm-48 weights 95427 seed 0 taught 99.167 | every<=8 75.85 sure99 70279 wrong 10166 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 21-order-stack-2-kinds-4-letters-empty lstm-128 weights 418307 seed 0 taught 100.000 | every<=8 80.86 sure99 80575 wrong 12658 | alive100 91.67 sure99 59 wrong 4 | alive500 85.00 sure99 60 wrong 9
+RESULT 21-order-stack-2-kinds-4-letters-empty stack-48 weights 78686 seed 0 taught 98.340 | every<=8 78.19 sure99 67415 wrong 7695 | alive100 73.33 sure99 55 wrong 16 | alive500 66.67 sure99 57 wrong 19
+RESULT 21-order-stack-2-kinds-4-letters-empty stack-128 weights 291726 seed 0 taught 99.956 | every<=8 79.25 sure99 74968 wrong 10969 | alive100 78.33 sure99 60 wrong 13 | alive500 70.00 sure99 60 wrong 18
+RESULT 21-order-stack-2-kinds-4-letters-empty transformer-48 weights 114339 seed 0 taught 99.926 | every<=8 72.99 sure99 75248 wrong 16133 | alive100 46.67 sure99 42 wrong 25 | alive500 38.33 sure99 23 wrong 17
+RESULT 21-order-stack-2-kinds-4-letters-empty transformer-128 weights 550659 seed 0 taught 99.989 | every<=8 74.70 sure99 74966 wrong 15561 | alive100 98.33 sure99 56 wrong 0 | alive500 100.00 sure99 60 wrong 0

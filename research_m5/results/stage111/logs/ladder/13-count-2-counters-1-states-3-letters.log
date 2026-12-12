@@ -1,0 +1,14 @@
+13-count-2-counters-1-states-3-letters: 3 symbols said by 900 words, 898 of them met, 200 met 20 times or more, 23 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (125 s)
+    marks: 614 words with evidence, 3 marks, 412 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 589 words marked (0 of them with the mark of another symbol), 163 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 81027 weights, taught 99.959 % (28 s)
+    dm: 3 marks, 624 of 898 words known (0 of them with the mark of another symbol), 273 left with several marks; of the 931 taught stories with every word known 931 explained; a stack: m0 out, m1 out, m2 in; a control of 4 states and 24 transitions, 53 bits (49 s)
+RESULT 13-count-2-counters-1-states-3-letters dm-spare weights 81027 bank search-stack marks 3 known 624 strangers 0 met 898 taught 100.000 rows 24 | every<=9 96.33 sure 28286 wrong 0 of 29523 spare 0 | alive100 66.67 sure 27 wrong 0 of 60 spare 32 | alive500 8.33 sure 0 wrong 0 of 60 spare 60
+RESULT 13-count-2-counters-1-states-3-letters dm-weighed weights 0 bank search-stack marks 3 known 624 strangers 0 met 898 taught 100.000 rows 24 | every<=9 96.33 sure 28286 wrong 0 of 29523 | alive100 100.00 sure 27 wrong 0 of 60 | alive500 91.67 sure 0 wrong 0 of 60
+RESULT 13-count-2-counters-1-states-3-letters dm-most weights 0 bank search-stack marks 3 known 624 strangers 0 met 898 taught 100.000 rows 24 | every<=9 98.64 sure 28286 wrong 0 of 29523 | alive100 98.33 sure 27 wrong 0 of 60 | alive500 91.67 sure 0 wrong 0 of 60
+RESULT 13-count-2-counters-1-states-3-letters lstm-48 weights 81027 seed 0 taught 99.959 | every<=9 92.11 sure99 27799 wrong 1546 | alive100 28.33 sure99 57 wrong 42 | alive500 8.33 sure99 56 wrong 54
+RESULT 13-count-2-counters-1-states-3-letters lstm-128 weights 379907 seed 0 taught 100.000 | every<=9 92.69 sure99 28357 wrong 1669 | alive100 35.00 sure99 55 wrong 36 | alive500 18.33 sure99 47 wrong 39
+RESULT 13-count-2-counters-1-states-3-letters stack-48 weights 64286 seed 0 taught 99.672 | every<=9 92.23 sure99 27227 wrong 1262 | alive100 31.67 sure99 57 wrong 40 | alive500 0.00 sure99 60 wrong 60
+RESULT 13-count-2-counters-1-states-3-letters stack-128 weights 253326 seed 0 taught 100.000 | every<=9 93.10 sure99 28240 wrong 1466 | alive100 6.67 sure99 58 wrong 55 | alive500 0.00 sure99 60 wrong 60
+RESULT 13-count-2-counters-1-states-3-letters transformer-48 weights 99939 seed 0 taught 99.996 | every<=9 84.22 sure99 27361 wrong 3531 | alive100 76.67 sure99 33 wrong 1 | alive500 70.00 sure99 22 wrong 3
+RESULT 13-count-2-counters-1-states-3-letters transformer-128 weights 512259 seed 0 taught 99.993 | every<=9 84.28 sure99 26361 wrong 3099 | alive100 56.67 sure99 11 wrong 5 | alive500 90.00 sure99 17 wrong 0

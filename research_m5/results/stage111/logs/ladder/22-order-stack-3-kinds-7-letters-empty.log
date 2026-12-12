@@ -1,0 +1,14 @@
+22-order-stack-3-kinds-7-letters-empty: 7 symbols (6 that the rule tells apart) said by 2100 words, 1985 of them met, 200 met 20 times or more, 253 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (111 s)
+    marks: 930 words with evidence, 6 marks, 87 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 255 words marked (0 of them with the mark of another symbol), 767 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 138627 weights, taught 99.629 % (20 s)
+    dm: 6 marks, 911 of 1985 words known (0 of them with the mark of another symbol), 1027 left with several marks; of the 530 taught stories with every word known 530 explained; a stack: m0 out, m1 out, m2 out, m3 in, m4 in, m5 in; a control of 3 states and 101 transitions, 170 bits (65 s)
+RESULT 22-order-stack-3-kinds-7-letters-empty dm-spare weights 138627 bank search-stack marks 6 known 911 strangers 0 met 1985 taught 100.000 rows 101 | every<=6 91.71 sure 121581 wrong 0 of 137256 spare 467 | alive100 98.33 sure 0 wrong 0 of 60 spare 60 | alive500 93.33 sure 0 wrong 0 of 60 spare 60
+RESULT 22-order-stack-3-kinds-7-letters-empty dm-weighed weights 0 bank search-stack marks 6 known 911 strangers 0 met 1985 taught 100.000 rows 101 | every<=6 91.59 sure 121581 wrong 0 of 137256 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 48.33 sure 0 wrong 0 of 60
+RESULT 22-order-stack-3-kinds-7-letters-empty dm-most weights 0 bank search-stack marks 6 known 911 strangers 0 met 1985 taught 100.000 rows 101 | every<=6 97.28 sure 121581 wrong 0 of 137256 | alive100 73.33 sure 0 wrong 0 of 60 | alive500 40.00 sure 0 wrong 0 of 60
+RESULT 22-order-stack-3-kinds-7-letters-empty lstm-48 weights 138627 seed 0 taught 99.629 | every<=6 82.17 sure99 114012 wrong 10839 | alive100 98.33 sure99 57 wrong 1 | alive500 93.33 sure99 57 wrong 4
+RESULT 22-order-stack-3-kinds-7-letters-empty lstm-128 weights 533507 seed 0 taught 100.000 | every<=6 83.96 sure99 125395 wrong 14836 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 22-order-stack-3-kinds-7-letters-empty stack-48 weights 121886 seed 0 taught 98.743 | every<=6 80.99 sure99 106701 wrong 10503 | alive100 81.67 sure99 59 wrong 11 | alive500 80.00 sure99 60 wrong 12
+RESULT 22-order-stack-3-kinds-7-letters-empty stack-128 weights 406926 seed 0 taught 99.962 | every<=6 84.23 sure99 122251 wrong 12793 | alive100 68.33 sure99 60 wrong 19 | alive500 66.67 sure99 60 wrong 20
+RESULT 22-order-stack-3-kinds-7-letters-empty transformer-48 weights 157539 seed 0 taught 99.996 | every<=6 77.88 sure99 119754 wrong 20178 | alive100 75.00 sure99 40 wrong 4 | alive500 81.67 sure99 30 wrong 1
+RESULT 22-order-stack-3-kinds-7-letters-empty transformer-128 weights 665859 seed 0 taught 100.000 | every<=6 79.97 sure99 121093 wrong 18936 | alive100 98.33 sure99 56 wrong 0 | alive500 100.00 sure99 60 wrong 0

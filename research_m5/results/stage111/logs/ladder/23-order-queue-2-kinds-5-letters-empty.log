@@ -1,0 +1,14 @@
+23-order-queue-2-kinds-5-letters-empty: 5 symbols said by 1500 words, 1462 of them met, 204 met 20 times or more, 85 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (54 s)
+    marks: 823 words with evidence, 5 marks, 328 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 626 words marked (0 of them with the mark of another symbol), 396 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 109827 weights, taught 98.545 % (14 s)
+    dm: 5 marks, 1162 of 1462 words known (0 of them with the mark of another symbol), 299 left with several marks; of the 1317 taught stories with every word known 1317 explained; a queue: m0 out, m2 out, m3 in, m4 in; a control of 3 states and 46 transitions, 81 bits (152 s)
+RESULT 23-order-queue-2-kinds-5-letters-empty dm-spare weights 109827 bank search-queue marks 5 known 1162 strangers 0 met 1462 taught 100.000 rows 46 | every<=7 95.59 sure 91551 wrong 0 of 97655 spare 6 | alive100 95.00 sure 0 wrong 0 of 60 spare 32 | alive500 95.00 sure 0 wrong 0 of 60 spare 60
+RESULT 23-order-queue-2-kinds-5-letters-empty dm-weighed weights 0 bank search-queue marks 5 known 1162 strangers 0 met 1462 taught 100.000 rows 46 | every<=7 95.59 sure 91551 wrong 0 of 97655 | alive100 98.33 sure 0 wrong 0 of 60 | alive500 50.00 sure 0 wrong 0 of 60
+RESULT 23-order-queue-2-kinds-5-letters-empty dm-most weights 0 bank search-queue marks 5 known 1162 strangers 0 met 1462 taught 100.000 rows 46 | every<=7 97.60 sure 91551 wrong 0 of 97655 | alive100 6.67 sure 0 wrong 0 of 60 | alive500 33.33 sure 0 wrong 0 of 60
+RESULT 23-order-queue-2-kinds-5-letters-empty lstm-48 weights 109827 seed 0 taught 98.545 | every<=7 72.96 sure99 72561 wrong 12378 | alive100 91.67 sure99 55 wrong 2 | alive500 95.00 sure99 56 wrong 1
+RESULT 23-order-queue-2-kinds-5-letters-empty lstm-128 weights 456707 seed 0 taught 100.000 | every<=7 79.44 sure99 88364 wrong 14777 | alive100 71.67 sure99 55 wrong 15 | alive500 81.67 sure99 60 wrong 11
+RESULT 23-order-queue-2-kinds-5-letters-empty stack-48 weights 93086 seed 0 taught 97.971 | every<=7 75.47 sure99 68472 wrong 8845 | alive100 51.67 sure99 59 wrong 29 | alive500 6.67 sure99 59 wrong 56
+RESULT 23-order-queue-2-kinds-5-letters-empty stack-128 weights 330126 seed 0 taught 99.974 | every<=7 79.11 sure99 84231 wrong 12851 | alive100 60.00 sure99 59 wrong 24 | alive500 31.67 sure99 59 wrong 40
+RESULT 23-order-queue-2-kinds-5-letters-empty transformer-48 weights 128739 seed 0 taught 99.926 | every<=7 70.89 sure99 82978 wrong 19692 | alive100 95.00 sure99 53 wrong 2 | alive500 100.00 sure99 59 wrong 0
+RESULT 23-order-queue-2-kinds-5-letters-empty transformer-128 weights 589059 seed 0 taught 100.000 | every<=7 74.06 sure99 81898 wrong 16535 | alive100 95.00 sure99 50 wrong 0 | alive500 100.00 sure99 58 wrong 0

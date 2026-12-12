@@ -1,0 +1,14 @@
+18-count-2-counters-2-states-4-letters: 4 symbols said by 1200 words, 1175 of them met, 196 met 20 times or more, 61 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (186 s)
+    marks: 665 words with evidence, 3 marks, 432 words marked (20 of them with the mark of another symbol) (0 s)
+    marks spread: 617 words marked (58 of them with the mark of another symbol), 210 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 95427 weights, taught 99.821 % (16 s)
+    dm: no machine; the spare LSTM answers, never sure (23 s)
+RESULT 18-count-2-counters-2-states-4-letters dm-spare weights 95427 bank spare-lstm-48 marks 3 known 0 strangers 0 met 1175 taught 99.821 rows 0 | every<=8 93.19 sure 0 wrong 0 of 87380 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 18-count-2-counters-2-states-4-letters dm-weighed weights 95427 bank spare-lstm-48 marks 3 known 0 strangers 0 met 1175 taught 99.821 rows 0 | every<=8 93.19 sure 0 wrong 0 of 87380 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 18-count-2-counters-2-states-4-letters dm-most weights 95427 bank spare-lstm-48 marks 3 known 0 strangers 0 met 1175 taught 99.821 rows 0 | every<=8 93.19 sure 0 wrong 0 of 87380 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 18-count-2-counters-2-states-4-letters lstm-48 weights 95427 seed 0 taught 99.821 | every<=8 93.19 sure99 83258 wrong 3402 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 18-count-2-counters-2-states-4-letters lstm-128 weights 418307 seed 0 taught 99.996 | every<=8 91.06 sure99 80724 wrong 4708 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 18-count-2-counters-2-states-4-letters stack-48 weights 78686 seed 0 taught 99.482 | every<=8 90.76 sure99 81192 wrong 4072 | alive100 91.67 sure99 60 wrong 5 | alive500 93.33 sure99 60 wrong 4
+RESULT 18-count-2-counters-2-states-4-letters stack-128 weights 291726 seed 0 taught 100.000 | every<=8 92.57 sure99 83884 wrong 4236 | alive100 93.33 sure99 60 wrong 4 | alive500 88.33 sure99 60 wrong 7
+RESULT 18-count-2-counters-2-states-4-letters transformer-48 weights 114339 seed 0 taught 100.000 | every<=8 85.93 sure99 79590 wrong 8073 | alive100 88.33 sure99 53 wrong 5 | alive500 41.67 sure99 44 wrong 28
+RESULT 18-count-2-counters-2-states-4-letters transformer-128 weights 550659 seed 0 taught 100.000 | every<=8 87.58 sure99 79765 wrong 7048 | alive100 95.00 sure99 48 wrong 0 | alive500 75.00 sure99 12 wrong 1
