@@ -1,0 +1,85 @@
+"""Stage 112: the tables from the logs.
+
+    python tally.py dev
+    python tally.py test
+"""
+import glob
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ORDER = ("dm-256", "lstm-256", "lstm-512", "transformer-128x2", "transformer-256x4")
+CELL = "dm-256"
+
+
+def read(which):
+    bits, weights, closing, swaps = {}, {}, {}, {}
+    for path in sorted(glob.glob(os.path.join(HERE, "logs", which, "*.log"))):
+        name = os.path.basename(path)[:-4]
+        for line in open(path, errors="replace"):
+            part = line.split()
+            if line.startswith("RESULT"):
+                if name.startswith("swap__"):
+                    _, taught, _, reads, label = name.split("__")
+                    swaps[(taught, reads, label)] = float(part[8])
+                else:
+                    bits[(part[1], part[2])] = (float(part[6]), float(part[8]))
+                    weights[part[2]] = int(part[4])
+            elif line.startswith("CLOSING"):
+                closing.setdefault((part[1], part[2]), []).append(
+                    (part[4], int(part[6]), int(part[8]), int(part[10])))
+    return bits, weights, closing, swaps
+
+
+def main():
+    which = sys.argv[1]
+    bits, weights, closing, swaps = read(which)
+    corpora = sorted({c for c, _ in bits})
+    labels = [m for m in ORDER if any((c, m) in bits for c in corpora)]
+    labels += sorted({m for _, m in bits} - set(labels))
+    print("Bits per byte on the test text (valid in brackets)")
+    print("%-8s" % "corpus" + "".join("%22s" % m for m in labels))
+    print("%-8s" % "weights" + "".join("%22d" % weights[m] for m in labels))
+    for c in corpora:
+        print("%-8s" % c + "".join(
+            "%14.4f (%5.3f)" % (bits[(c, m)][1], bits[(c, m)][0]) if (c, m) in bits else "%22s" % "-"
+            for m in labels))
+    full = [c for c in corpora if all((c, m) in bits for m in labels)]
+    if full:
+        print("%-8s" % "mean" + "".join("%14.4f        " % (sum(bits[(c, m)][1] for c in full) / len(full))
+                                        for m in labels))
+        print()
+        print("The cell against the best rival")
+        for c in full:
+            rival = min((m for m in labels if not m.startswith("dm")), key=lambda m: bits[(c, m)][1])
+            cell, best = bits[(c, CELL)][1], bits[(c, rival)][1]
+            print("%-8s cell %.4f  best rival %-18s %.4f  the cell needs %.1f %% fewer bits" % (
+                c, cell, rival, best, 100 * (1 - cell / best)))
+    if closing:
+        print()
+        print("Which closing byte: right answers, %, by the distance to the opener (count in brackets)")
+        for c in corpora:
+            rows = [m for m in labels if (c, m) in closing]
+            if not rows:
+                continue
+            first = closing[(c, rows[0])]
+            print("%-8s %-18s" % (c, "") + "".join("%16s" % ("%s (%d)" % (d, n)) for d, n, _, _ in first))
+            print("%-8s %-18s" % ("", "the top of the stack") + "".join(
+                "%16s" % ("%.1f" % (100 * s / n) if n else "-") for _, n, _, s in first))
+            for m in rows:
+                print("%-8s %-18s" % ("", m) + "".join(
+                    "%16s" % ("%.1f" % (100 * r / n) if n else "-") for _, n, r, _ in closing[(c, m)]))
+    if swaps:
+        print()
+        print("The encyclopedia swapped: weights taught on one corpus read another (bits per byte)")
+        print("%-8s %-8s %12s %12s %12s %12s" % ("taught", "reads", "lstm alone", "dm + memory", "lstm at home", "dm at home"))
+        for taught, reads in sorted({(t, r) for t, r, _ in swaps}):
+            def cell(key, table=swaps):
+                return "%12.4f" % table[key] if key in table else "%12s" % "-"
+            home = lambda m: "%12.4f" % bits[(reads, m)][1] if (reads, m) in bits else "%12s" % "-"
+            print("%-8s %-8s" % (taught, reads) + cell((taught, reads, "lstm-256")) + cell((taught, reads, "dm-256"))
+                  + home("lstm-256") + home("dm-256"))
+
+
+if __name__ == "__main__":
+    main()

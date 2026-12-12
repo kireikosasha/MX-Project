@@ -1,0 +1,61 @@
+pairs b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+corpus py-dev  train 6001204  valid 339781  test 1002092 bytes
+stack  b'[' b']' support 0.976 misfit 0.0023, b'{' b'}' support 0.975 misfit 0.0038, b'(' b')' support 0.930 misfit 0.0010
+exact parts ready in 69 s
+MEMORY py-dev the memory of the corpus alone, no network, no gradient: 1.9181 bits per byte on the test text
+model dm  weights 434261
+step   200 of 8790  bits 0.9248  30993 bytes a second
+step   400 of 8790  bits 0.8036  31554 bytes a second
+step   600 of 8790  bits 0.8133  31679 bytes a second
+step   800 of 8790  bits 0.7729  31780 bytes a second
+step  1000 of 8790  bits 0.7858  31709 bytes a second
+step  1200 of 8790  bits 0.7579  31567 bytes a second
+step  1400 of 8790  bits 0.7789  31552 bytes a second
+epoch 1  valid bits 0.7571
+step  1600 of 8790  bits 0.7627  31165 bytes a second
+step  1800 of 8790  bits 0.7220  31298 bytes a second
+step  2000 of 8790  bits 0.7043  31482 bytes a second
+step  2200 of 8790  bits 0.7360  31504 bytes a second
+step  2400 of 8790  bits 0.7307  31560 bytes a second
+step  2600 of 8790  bits 0.7067  31601 bytes a second
+step  2800 of 8790  bits 0.7299  31666 bytes a second
+epoch 2  valid bits 0.7257
+step  3000 of 8790  bits 0.7529  31471 bytes a second
+step  3200 of 8790  bits 0.6884  31571 bytes a second
+step  3400 of 8790  bits 0.6756  31668 bytes a second
+step  3600 of 8790  bits 0.7050  31706 bytes a second
+step  3800 of 8790  bits 0.7033  31796 bytes a second
+step  4000 of 8790  bits 0.6864  31846 bytes a second
+step  4200 of 8790  bits 0.7127  31886 bytes a second
+epoch 3  valid bits 0.7104
+step  4400 of 8790  bits 0.6830  31691 bytes a second
+step  4600 of 8790  bits 0.7223  31717 bytes a second
+step  4800 of 8790  bits 0.6615  31791 bytes a second
+step  5000 of 8790  bits 0.6865  31913 bytes a second
+step  5200 of 8790  bits 0.6724  32058 bytes a second
+step  5400 of 8790  bits 0.6815  32100 bytes a second
+step  5600 of 8790  bits 0.6723  32240 bytes a second
+step  5800 of 8790  bits 0.6809  32231 bytes a second
+epoch 4  valid bits 0.6986
+step  6000 of 8790  bits 0.6827  32112 bytes a second
+step  6200 of 8790  bits 0.6510  32107 bytes a second
+step  6400 of 8790  bits 0.6444  32216 bytes a second
+step  6600 of 8790  bits 0.6751  32218 bytes a second
+step  6800 of 8790  bits 0.6741  32313 bytes a second
+step  7000 of 8790  bits 0.6497  32391 bytes a second
+step  7200 of 8790  bits 0.6768  32452 bytes a second
+epoch 5  valid bits 0.6935
+step  7400 of 8790  bits 0.6943  32426 bytes a second
+step  7600 of 8790  bits 0.6410  32422 bytes a second
+step  7800 of 8790  bits 0.6287  32446 bytes a second
+step  8000 of 8790  bits 0.6590  32528 bytes a second
+step  8200 of 8790  bits 0.6632  32550 bytes a second
+step  8400 of 8790  bits 0.6517  32567 bytes a second
+step  8600 of 8790  bits 0.6787  32620 bytes a second
+epoch 6  valid bits 0.6918
+CLOSING py-dev dm-256-nostack distance 1..16  count 8458  right 8431  stack 8455
+CLOSING py-dev dm-256-nostack distance 17..64  count 6263  right 6189  stack 6262
+CLOSING py-dev dm-256-nostack distance 65..256  count 1811  right 1637  stack 1811
+CLOSING py-dev dm-256-nostack distance 257..1024  count 319  right 252  stack 319
+CLOSING py-dev dm-256-nostack distance 1025..inf  count 44  right 38  stack 44
+RESULT py-dev dm-256-nostack weights 434261 valid 0.6918 test 0.6382 minutes 19.8
