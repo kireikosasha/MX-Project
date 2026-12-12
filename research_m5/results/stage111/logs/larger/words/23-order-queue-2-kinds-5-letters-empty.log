@@ -1,0 +1,4 @@
+23-order-queue-2-kinds-5-letters-empty: 5 symbols said by 1500 words, 1462 of them met, 204 met 20 times or more, 85 met once; answers ['maybe', 'no', 'yes'], 4000 stories of up to 24 words (54 s)
+RESULT 23-order-queue-2-kinds-5-letters-empty lstm-256 weights 1437699 seed 0 taught 100.000 | every<=7 82.55 sure99 90253 wrong 13082 | alive100 86.67 sure99 56 wrong 4 | alive500 90.00 sure99 57 wrong 4
+RESULT 23-order-queue-2-kinds-5-letters-empty stack-256 weights 922382 seed 0 taught 100.000 | every<=7 83.41 sure99 89310 wrong 11609 | alive100 40.00 sure99 59 wrong 36 | alive500 6.67 sure99 59 wrong 55
+RESULT 23-order-queue-2-kinds-5-letters-empty transformer-256 weights 1964547 seed 0 taught 99.957 | every<=7 76.46 sure99 77645 wrong 12652 | alive100 85.00 sure99 39 wrong 2 | alive500 98.33 sure99 44 wrong 0

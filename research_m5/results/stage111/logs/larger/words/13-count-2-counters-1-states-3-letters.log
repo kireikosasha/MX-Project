@@ -1,0 +1,4 @@
+13-count-2-counters-1-states-3-letters: 3 symbols said by 900 words, 898 of them met, 200 met 20 times or more, 23 met once; answers ['maybe', 'no', 'yes'], 4000 stories of up to 24 words (111 s)
+RESULT 13-count-2-counters-1-states-3-letters lstm-256 weights 1284099 seed 0 taught 100.000 | every<=9 97.13 sure99 28888 wrong 600 | alive100 81.67 sure99 59 wrong 11 | alive500 55.00 sure99 49 wrong 20
+RESULT 13-count-2-counters-1-states-3-letters stack-256 weights 768782 seed 0 taught 100.000 | every<=9 96.86 sure99 28605 wrong 579 | alive100 65.00 sure99 56 wrong 18 | alive500 10.00 sure99 60 wrong 54
+RESULT 13-count-2-counters-1-states-3-letters transformer-256 weights 1810947 seed 0 taught 99.987 | every<=9 88.56 sure99 27150 wrong 2232 | alive100 93.33 sure99 42 wrong 1 | alive500 91.67 sure99 36 wrong 0

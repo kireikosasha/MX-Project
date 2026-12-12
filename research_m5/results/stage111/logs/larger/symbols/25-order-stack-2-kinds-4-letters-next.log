@@ -1,0 +1,4 @@
+25-order-stack-2-kinds-4-letters-next: 4 symbols, answers ['A', 'B', 'no', 'none'], 4000 stories of up to 24 symbols (35 s)
+RESULT 25-order-stack-2-kinds-4-letters-next lstm-256 weights 1054980 seed 0 taught 100.000 | every<=8 99.98 sure99 87328 wrong 2 | alive100 93.33 sure99 58 wrong 2 | alive500 91.67 sure99 58 wrong 3
+RESULT 25-order-stack-2-kinds-4-letters-next stack-256 weights 539663 seed 0 taught 100.000 | every<=8 100.00 sure99 87326 wrong 0 | alive100 91.67 sure99 58 wrong 5 | alive500 71.67 sure99 59 wrong 17
+RESULT 25-order-stack-2-kinds-4-letters-next transformer-256 weights 1581828 seed 0 taught 98.376 | every<=8 98.22 sure99 84926 wrong 652 | alive100 71.67 sure99 31 wrong 2 | alive500 25.00 sure99 21 wrong 17

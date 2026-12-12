@@ -1,0 +1,4 @@
+13-count-2-counters-1-states-3-letters: 3 symbols, answers ['maybe', 'no', 'yes'], 4000 stories of up to 24 symbols (106 s)
+RESULT 13-count-2-counters-1-states-3-letters lstm-256 weights 1054467 seed 0 taught 100.000 | every<=9 100.00 sure99 29523 wrong 0 | alive100 98.33 sure99 60 wrong 1 | alive500 100.00 sure99 60 wrong 0
+RESULT 13-count-2-counters-1-states-3-letters stack-256 weights 539150 seed 0 taught 100.000 | every<=9 100.00 sure99 29523 wrong 0 | alive100 70.00 sure99 58 wrong 18 | alive500 13.33 sure99 59 wrong 52
+RESULT 13-count-2-counters-1-states-3-letters transformer-256 weights 1581315 seed 0 taught 100.000 | every<=9 100.00 sure99 29523 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0

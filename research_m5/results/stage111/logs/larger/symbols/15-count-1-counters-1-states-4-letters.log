@@ -1,0 +1,4 @@
+15-count-1-counters-1-states-4-letters: 4 symbols, answers ['maybe', 'no', 'yes'], 4000 stories of up to 24 symbols (428 s)
+RESULT 15-count-1-counters-1-states-4-letters lstm-256 weights 1054723 seed 0 taught 100.000 | every<=8 100.00 sure99 87380 wrong 0 | alive100 96.67 sure99 59 wrong 1 | alive500 88.33 sure99 57 wrong 4
+RESULT 15-count-1-counters-1-states-4-letters stack-256 weights 539406 seed 0 taught 100.000 | every<=8 100.00 sure99 87380 wrong 0 | alive100 85.00 sure99 58 wrong 7 | alive500 73.33 sure99 60 wrong 16
+RESULT 15-count-1-counters-1-states-4-letters transformer-256 weights 1581571 seed 0 taught 100.000 | every<=8 100.00 sure99 87380 wrong 0 | alive100 63.33 sure99 40 wrong 12 | alive500 76.67 sure99 42 wrong 11

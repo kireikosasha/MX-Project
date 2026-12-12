@@ -1,0 +1,4 @@
+25-order-stack-2-kinds-5-letters-next: 5 symbols (4 that the rule tells apart) said by 1500 words, 1467 of them met, 191 met 20 times or more, 99 met once; answers ['A', 'B', 'no', 'none'], 4000 stories of up to 24 words (44 s)
+RESULT 25-order-stack-2-kinds-5-letters-next lstm-256 weights 1437956 seed 0 taught 100.000 | every<=7 89.06 sure99 90371 wrong 7249 | alive100 70.00 sure99 55 wrong 17 | alive500 50.00 sure99 55 wrong 29
+RESULT 25-order-stack-2-kinds-5-letters-next stack-256 weights 922639 seed 0 taught 100.000 | every<=7 90.58 sure99 87594 wrong 5003 | alive100 71.67 sure99 54 wrong 15 | alive500 30.00 sure99 59 wrong 42
+RESULT 25-order-stack-2-kinds-5-letters-next transformer-256 weights 1964804 seed 0 taught 99.630 | every<=7 74.28 sure99 70409 wrong 11713 | alive100 83.33 sure99 39 wrong 1 | alive500 85.00 sure99 44 wrong 2

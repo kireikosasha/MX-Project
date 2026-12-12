@@ -1,0 +1,4 @@
+21-order-stack-2-kinds-6-letters-empty: 6 symbols, answers ['maybe', 'no', 'yes'], 4000 stories of up to 24 symbols (73 s)
+RESULT 21-order-stack-2-kinds-6-letters-empty lstm-256 weights 1055235 seed 0 taught 100.000 | every<=7 99.96 sure99 335465 wrong 17 | alive100 98.33 sure99 59 wrong 1 | alive500 96.67 sure99 59 wrong 1
+RESULT 21-order-stack-2-kinds-6-letters-empty stack-256 weights 539918 seed 0 taught 100.000 | every<=7 99.97 sure99 335241 wrong 4 | alive100 86.67 sure99 60 wrong 8 | alive500 55.00 sure99 59 wrong 27
+RESULT 21-order-stack-2-kinds-6-letters-empty transformer-256 weights 1582083 seed 0 taught 99.998 | every<=7 99.83 sure99 334590 wrong 179 | alive100 100.00 sure99 58 wrong 0 | alive500 100.00 sure99 58 wrong 0
