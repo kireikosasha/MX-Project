@@ -1,0 +1,13 @@
+01-finite-3-states-2-letters: 2 symbols (1 that the rule tells apart) said by 600 words, 600 of them met, 210 met 20 times or more, 1 met once; answers ['no', 'yes'], 2000 stories of up to 24 words (8 s)
+    marks: 0 words with evidence, 0 marks, 0 words marked (0 of them with the mark of another symbol) (0 s)
+    the spare LSTM of width 48: 66578 weights, taught 100.000 % (23 s)
+    dm: no machine; the spare LSTM answers, never sure (23 s)
+RESULT 01-finite-3-states-2-letters dm-spare weights 66578 bank spare-lstm-48 marks 0 known 0 strangers 0 met 600 taught 100.000 rows 0 | every<=14 100.00 sure 0 wrong 0 of 32766 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 01-finite-3-states-2-letters dm-weighed weights 66578 bank spare-lstm-48 marks 0 known 0 strangers 0 met 600 taught 100.000 rows 0 | every<=14 100.00 sure 0 wrong 0 of 32766 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 01-finite-3-states-2-letters dm-most weights 66578 bank spare-lstm-48 marks 0 known 0 strangers 0 met 600 taught 100.000 rows 0 | every<=14 100.00 sure 0 wrong 0 of 32766 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 01-finite-3-states-2-letters lstm-48 weights 66578 seed 0 taught 100.000 | every<=14 100.00 sure99 32766 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 01-finite-3-states-2-letters lstm-128 weights 341378 seed 0 taught 100.000 | every<=14 100.00 sure99 32766 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 01-finite-3-states-2-letters stack-48 weights 49837 seed 0 taught 100.000 | every<=14 100.00 sure99 32766 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 01-finite-3-states-2-letters stack-128 weights 214797 seed 0 taught 100.000 | every<=14 100.00 sure99 32766 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 01-finite-3-states-2-letters transformer-48 weights 85490 seed 0 taught 100.000 | every<=14 95.48 sure99 30898 wrong 800 | alive100 15.00 sure99 43 wrong 39 | alive500 13.33 sure99 46 wrong 43
+RESULT 01-finite-3-states-2-letters transformer-128 weights 473730 seed 0 taught 100.000 | every<=14 96.91 sure99 31632 wrong 608 | alive100 1.67 sure99 58 wrong 57 | alive500 3.33 sure99 52 wrong 51

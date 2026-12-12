@@ -1,0 +1,14 @@
+02-finite-4-states-3-letters: 3 symbols said by 900 words, 898 of them met, 208 met 20 times or more, 6 met once; answers ['no', 'yes'], 2000 stories of up to 24 words (13 s)
+    marks: 634 words with evidence, 3 marks, 405 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 809 words marked (0 of them with the mark of another symbol), 54 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 80978 weights, taught 99.882 % (54 s)
+    dm: 3 marks, 890 of 898 words known (0 of them with the mark of another symbol), 8 left with several marks; of the 1988 taught stories with every word known 1988 explained; no parts; a control of 4 states and 12 transitions, 24 bits (83 s)
+RESULT 02-finite-4-states-3-letters dm-spare weights 80978 bank search-none marks 3 known 890 strangers 0 met 898 taught 100.000 rows 12 | every<=9 99.76 sure 29390 wrong 0 of 29523 spare 0 | alive100 100.00 sure 60 wrong 0 of 60 spare 0 | alive500 100.00 sure 60 wrong 0 of 60 spare 0
+RESULT 02-finite-4-states-3-letters dm-weighed weights 0 bank search-none marks 3 known 890 strangers 0 met 898 taught 100.000 rows 12 | every<=9 99.76 sure 29390 wrong 0 of 29523 | alive100 100.00 sure 60 wrong 0 of 60 | alive500 100.00 sure 60 wrong 0 of 60
+RESULT 02-finite-4-states-3-letters dm-most weights 0 bank search-none marks 3 known 890 strangers 0 met 898 taught 100.000 rows 12 | every<=9 99.77 sure 29390 wrong 0 of 29523 | alive100 100.00 sure 60 wrong 0 of 60 | alive500 100.00 sure 60 wrong 0 of 60
+RESULT 02-finite-4-states-3-letters lstm-48 weights 80978 seed 0 taught 99.882 | every<=9 68.21 sure99 20021 wrong 5176 | alive100 50.00 sure99 40 wrong 17 | alive500 63.33 sure99 33 wrong 13
+RESULT 02-finite-4-states-3-letters lstm-128 weights 379778 seed 0 taught 100.000 | every<=9 69.67 sure99 22982 wrong 5992 | alive100 58.33 sure99 45 wrong 15 | alive500 68.33 sure99 46 wrong 15
+RESULT 02-finite-4-states-3-letters stack-48 weights 64237 seed 0 taught 99.367 | every<=9 73.20 sure99 14451 wrong 2453 | alive100 63.33 sure99 26 wrong 7 | alive500 68.33 sure99 30 wrong 7
+RESULT 02-finite-4-states-3-letters stack-128 weights 253197 seed 0 taught 100.000 | every<=9 71.46 sure99 20855 wrong 4835 | alive100 61.67 sure99 43 wrong 18 | alive500 71.67 sure99 36 wrong 11
+RESULT 02-finite-4-states-3-letters transformer-48 weights 99890 seed 0 taught 99.737 | every<=9 64.37 sure99 22773 wrong 7410 | alive100 55.00 sure99 46 wrong 17 | alive500 56.67 sure99 56 wrong 23
+RESULT 02-finite-4-states-3-letters transformer-128 weights 512130 seed 0 taught 99.900 | every<=9 65.98 sure99 23598 wrong 7272 | alive100 61.67 sure99 49 wrong 17 | alive500 50.00 sure99 43 wrong 21
