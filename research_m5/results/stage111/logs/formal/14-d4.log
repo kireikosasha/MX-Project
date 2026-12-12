@@ -1,0 +1,14 @@
+14-d4: 2 symbols said by 600 words, 600 of them met, 209 met 20 times or more, 1 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (13 s)
+    marks: 499 words with evidence, 2 marks, 499 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 592 words marked (0 of them with the mark of another symbol), 0 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 66627 weights, taught 99.922 % (19 s)
+    dm: 2 marks, 599 of 600 words known (0 of them with the mark of another symbol), 1 left with several marks; of the 1994 taught stories with every word known 1994 explained; no parts; a control of 6 states and 12 transitions, 31 bits (26 s)
+RESULT 14-d4 dm-spare weights 66627 bank search-none marks 2 known 599 strangers 0 met 600 taught 100.000 rows 12 | every<=14 99.96 sure 32744 wrong 0 of 32766 spare 0 | alive100 100.00 sure 60 wrong 0 of 60 spare 0 | alive500 100.00 sure 48 wrong 0 of 60 spare 0
+RESULT 14-d4 dm-weighed weights 0 bank search-none marks 2 known 599 strangers 0 met 600 taught 100.000 rows 12 | every<=14 99.96 sure 32744 wrong 0 of 32766 | alive100 100.00 sure 60 wrong 0 of 60 | alive500 100.00 sure 48 wrong 0 of 60
+RESULT 14-d4 dm-most weights 0 bank search-none marks 2 known 599 strangers 0 met 600 taught 100.000 rows 12 | every<=14 99.97 sure 32744 wrong 0 of 32766 | alive100 100.00 sure 60 wrong 0 of 60 | alive500 95.00 sure 48 wrong 0 of 60
+RESULT 14-d4 lstm-48 weights 66627 seed 0 taught 99.922 | every<=14 91.84 sure99 29696 wrong 1375 | alive100 18.33 sure99 51 wrong 47 | alive500 0.00 sure99 58 wrong 58
+RESULT 14-d4 lstm-128 weights 341507 seed 0 taught 100.000 | every<=14 93.44 sure99 30590 wrong 1215 | alive100 35.00 sure99 55 wrong 36 | alive500 0.00 sure99 60 wrong 60
+RESULT 14-d4 stack-48 weights 49886 seed 0 taught 99.897 | every<=14 91.25 sure99 29234 wrong 1360 | alive100 16.67 sure99 57 wrong 49 | alive500 0.00 sure99 60 wrong 60
+RESULT 14-d4 stack-128 weights 214926 seed 0 taught 100.000 | every<=14 92.22 sure99 30514 wrong 1581 | alive100 11.67 sure99 59 wrong 53 | alive500 0.00 sure99 60 wrong 60
+RESULT 14-d4 transformer-48 weights 85539 seed 0 taught 99.657 | every<=14 71.78 sure99 27741 wrong 6199 | alive100 51.67 sure99 26 wrong 9 | alive500 60.00 sure99 12 wrong 5
+RESULT 14-d4 transformer-128 weights 473859 seed 0 taught 99.738 | every<=14 72.69 sure99 27828 wrong 6106 | alive100 26.67 sure99 22 wrong 17 | alive500 10.00 sure99 19 wrong 18

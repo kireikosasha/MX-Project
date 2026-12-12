@@ -1,0 +1,14 @@
+03-shuffle-6: 12 symbols said by 3600 words, 3110 of them met, 207 met 20 times or more, 703 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (811 s)
+    marks: 1114 words with evidence, 6 marks, 8 words marked (2 of them with the mark of another symbol) (0 s)
+    marks spread: 9 words marked (3 of them with the mark of another symbol), 960 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 210627 weights, taught 99.316 % (21 s)
+    dm: no machine; the spare LSTM answers, never sure (22 s)
+RESULT 03-shuffle-6 dm-spare weights 210627 bank spare-lstm-48 marks 6 known 0 strangers 0 met 3110 taught 99.316 rows 0 | every<=5 79.15 sure 0 wrong 0 of 271452 | alive100 83.33 sure 0 wrong 0 of 60 | alive500 78.33 sure 0 wrong 0 of 60
+RESULT 03-shuffle-6 dm-weighed weights 210627 bank spare-lstm-48 marks 6 known 0 strangers 0 met 3110 taught 99.316 rows 0 | every<=5 79.15 sure 0 wrong 0 of 271452 | alive100 83.33 sure 0 wrong 0 of 60 | alive500 78.33 sure 0 wrong 0 of 60
+RESULT 03-shuffle-6 dm-most weights 210627 bank spare-lstm-48 marks 6 known 0 strangers 0 met 3110 taught 99.316 rows 0 | every<=5 79.15 sure 0 wrong 0 of 271452 | alive100 83.33 sure 0 wrong 0 of 60 | alive500 78.33 sure 0 wrong 0 of 60
+RESULT 03-shuffle-6 lstm-48 weights 210627 seed 0 taught 99.316 | every<=5 79.15 sure99 218433 wrong 31565 | alive100 83.33 sure99 55 wrong 8 | alive500 78.33 sure99 55 wrong 11
+RESULT 03-shuffle-6 lstm-128 weights 725507 seed 0 taught 100.000 | every<=5 80.18 sure99 246734 wrong 41974 | alive100 80.00 sure99 57 wrong 11 | alive500 41.67 sure99 57 wrong 33
+RESULT 03-shuffle-6 stack-48 weights 193886 seed 0 taught 98.521 | every<=5 79.14 sure99 188101 wrong 20334 | alive100 43.33 sure99 57 wrong 33 | alive500 3.33 sure99 60 wrong 58
+RESULT 03-shuffle-6 stack-128 weights 598926 seed 0 taught 99.960 | every<=5 80.03 sure99 231661 wrong 35252 | alive100 66.67 sure99 56 wrong 19 | alive500 5.00 sure99 60 wrong 57
+RESULT 03-shuffle-6 transformer-48 weights 229539 seed 0 taught 100.000 | every<=5 71.04 sure99 236182 wrong 58621 | alive100 28.33 sure99 43 wrong 33 | alive500 0.00 sure99 60 wrong 60
+RESULT 03-shuffle-6 transformer-128 weights 857859 seed 0 taught 100.000 | every<=5 75.89 sure99 237236 wrong 48981 | alive100 70.00 sure99 35 wrong 7 | alive500 68.33 sure99 18 wrong 2

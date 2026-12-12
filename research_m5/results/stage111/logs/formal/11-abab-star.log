@@ -1,0 +1,14 @@
+11-abab-star: 2 symbols said by 600 words, 600 of them met, 210 met 20 times or more, 0 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (20 s)
+    marks: 502 words with evidence, 2 marks, 500 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 593 words marked (0 of them with the mark of another symbol), 0 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 66627 weights, taught 100.000 % (18 s)
+    dm: 2 marks, 597 of 600 words known (0 of them with the mark of another symbol), 3 left with several marks; of the 1987 taught stories with every word known 1987 explained; no parts; a control of 5 states and 10 transitions, 23 bits (25 s)
+RESULT 11-abab-star dm-spare weights 66627 bank search-none marks 2 known 597 strangers 0 met 600 taught 100.000 rows 10 | every<=14 100.00 sure 32766 wrong 0 of 32766 spare 0 | alive100 100.00 sure 54 wrong 0 of 60 spare 0 | alive500 100.00 sure 34 wrong 0 of 60 spare 0
+RESULT 11-abab-star dm-weighed weights 0 bank search-none marks 2 known 597 strangers 0 met 600 taught 100.000 rows 10 | every<=14 100.00 sure 32766 wrong 0 of 32766 | alive100 100.00 sure 54 wrong 0 of 60 | alive500 100.00 sure 34 wrong 0 of 60
+RESULT 11-abab-star dm-most weights 0 bank search-none marks 2 known 597 strangers 0 met 600 taught 100.000 rows 10 | every<=14 100.00 sure 32766 wrong 0 of 32766 | alive100 90.00 sure 54 wrong 0 of 60 | alive500 56.67 sure 34 wrong 0 of 60
+RESULT 11-abab-star lstm-48 weights 66627 seed 0 taught 100.000 | every<=14 99.69 sure99 32665 wrong 64 | alive100 95.00 sure99 60 wrong 3 | alive500 96.67 sure99 60 wrong 2
+RESULT 11-abab-star lstm-128 weights 341507 seed 0 taught 100.000 | every<=14 99.75 sure99 32694 wrong 54 | alive100 98.33 sure99 60 wrong 1 | alive500 100.00 sure99 60 wrong 0
+RESULT 11-abab-star stack-48 weights 49886 seed 0 taught 99.940 | every<=14 99.72 sure99 32650 wrong 46 | alive100 90.00 sure99 60 wrong 6 | alive500 93.33 sure99 60 wrong 4
+RESULT 11-abab-star stack-128 weights 214926 seed 0 taught 100.000 | every<=14 99.76 sure99 32671 wrong 46 | alive100 100.00 sure99 60 wrong 0 | alive500 93.33 sure99 60 wrong 4
+RESULT 11-abab-star transformer-48 weights 85539 seed 0 taught 100.000 | every<=14 74.41 sure99 28553 wrong 6043 | alive100 23.33 sure99 37 wrong 29 | alive500 0.00 sure99 57 wrong 57
+RESULT 11-abab-star transformer-128 weights 473859 seed 0 taught 100.000 | every<=14 74.51 sure99 28388 wrong 6020 | alive100 13.33 sure99 35 wrong 33 | alive500 0.00 sure99 60 wrong 60

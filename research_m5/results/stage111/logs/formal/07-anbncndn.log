@@ -1,0 +1,14 @@
+07-anbncndn: 4 symbols said by 1200 words, 1188 of them met, 201 met 20 times or more, 39 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (18 s)
+    marks: 626 words with evidence, 3 marks, 338 words marked (29 of them with the mark of another symbol) (0 s)
+    marks spread: nothing new (0 s)
+    the spare LSTM of width 48: 95427 weights, taught 99.925 % (20 s)
+    dm: no machine; the spare LSTM answers, never sure (20 s)
+RESULT 07-anbncndn dm-spare weights 95427 bank spare-lstm-48 marks 3 known 0 strangers 0 met 1188 taught 99.925 rows 0 | every<=8 96.45 sure 0 wrong 0 of 87380 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 07-anbncndn dm-weighed weights 95427 bank spare-lstm-48 marks 3 known 0 strangers 0 met 1188 taught 99.925 rows 0 | every<=8 96.45 sure 0 wrong 0 of 87380 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 07-anbncndn dm-most weights 95427 bank spare-lstm-48 marks 3 known 0 strangers 0 met 1188 taught 99.925 rows 0 | every<=8 96.45 sure 0 wrong 0 of 87380 | alive100 100.00 sure 0 wrong 0 of 60 | alive500 100.00 sure 0 wrong 0 of 60
+RESULT 07-anbncndn lstm-48 weights 95427 seed 0 taught 99.925 | every<=8 96.45 sure99 85641 wrong 2157 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 07-anbncndn lstm-128 weights 418307 seed 0 taught 100.000 | every<=8 96.61 sure99 86299 wrong 2342 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 07-anbncndn stack-48 weights 78686 seed 0 taught 99.760 | every<=8 96.07 sure99 85171 wrong 2171 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 07-anbncndn stack-128 weights 291726 seed 0 taught 100.000 | every<=8 96.74 sure99 86102 wrong 2153 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 07-anbncndn transformer-48 weights 114339 seed 0 taught 100.000 | every<=8 94.49 sure99 83936 wrong 2939 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 07-anbncndn transformer-128 weights 550659 seed 0 taught 100.000 | every<=8 94.60 sure99 84176 wrong 3046 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0

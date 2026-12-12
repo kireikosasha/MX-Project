@@ -1,0 +1,14 @@
+10-aaaa-star: 2 symbols said by 600 words, 598 of them met, 210 met 20 times or more, 11 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (20 s)
+    marks: 459 words with evidence, 2 marks, 459 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 498 words marked (0 of them with the mark of another symbol), 0 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 66627 weights, taught 100.000 % (18 s)
+    dm: 2 marks, 498 of 598 words known (0 of them with the mark of another symbol), 100 left with several marks; of the 1640 taught stories with every word known 1640 explained; no parts; a control of 5 states and 10 transitions, 23 bits (20 s)
+RESULT 10-aaaa-star dm-spare weights 66627 bank search-none marks 2 known 498 strangers 0 met 598 taught 100.000 rows 10 | every<=14 99.95 sure 32751 wrong 0 of 32766 spare 0 | alive100 100.00 sure 60 wrong 0 of 60 spare 0 | alive500 100.00 sure 60 wrong 0 of 60 spare 0
+RESULT 10-aaaa-star dm-weighed weights 0 bank search-none marks 2 known 498 strangers 0 met 598 taught 100.000 rows 10 | every<=14 99.95 sure 32751 wrong 0 of 32766 | alive100 100.00 sure 60 wrong 0 of 60 | alive500 100.00 sure 60 wrong 0 of 60
+RESULT 10-aaaa-star dm-most weights 0 bank search-none marks 2 known 498 strangers 0 met 598 taught 100.000 rows 10 | every<=14 99.98 sure 32751 wrong 0 of 32766 | alive100 100.00 sure 60 wrong 0 of 60 | alive500 100.00 sure 60 wrong 0 of 60
+RESULT 10-aaaa-star lstm-48 weights 66627 seed 0 taught 100.000 | every<=14 99.80 sure99 32711 wrong 34 | alive100 100.00 sure99 60 wrong 0 | alive500 98.33 sure99 60 wrong 1
+RESULT 10-aaaa-star lstm-128 weights 341507 seed 0 taught 100.000 | every<=14 99.81 sure99 32718 wrong 38 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 10-aaaa-star stack-48 weights 49886 seed 0 taught 99.989 | every<=14 99.87 sure99 32725 wrong 21 | alive100 98.33 sure99 60 wrong 1 | alive500 98.33 sure99 59 wrong 1
+RESULT 10-aaaa-star stack-128 weights 214926 seed 0 taught 100.000 | every<=14 99.82 sure99 32716 wrong 36 | alive100 98.33 sure99 60 wrong 1 | alive500 98.33 sure99 60 wrong 1
+RESULT 10-aaaa-star transformer-48 weights 85539 seed 0 taught 100.000 | every<=14 99.78 sure99 32713 wrong 47 | alive100 3.33 sure99 52 wrong 52 | alive500 0.00 sure99 48 wrong 48
+RESULT 10-aaaa-star transformer-128 weights 473859 seed 0 taught 100.000 | every<=14 99.80 sure99 32696 wrong 42 | alive100 48.33 sure99 10 wrong 7 | alive500 60.00 sure99 4 wrong 2

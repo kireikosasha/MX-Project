@@ -1,0 +1,14 @@
+12-d2: 2 symbols said by 600 words, 600 of them met, 209 met 20 times or more, 2 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (16 s)
+    marks: 493 words with evidence, 2 marks, 493 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 596 words marked (0 of them with the mark of another symbol), 0 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 66627 weights, taught 99.993 % (18 s)
+    dm: 2 marks, 598 of 600 words known (0 of them with the mark of another symbol), 2 left with several marks; of the 1996 taught stories with every word known 1996 explained; no parts; a control of 4 states and 8 transitions, 16 bits (25 s)
+RESULT 12-d2 dm-spare weights 66627 bank search-none marks 2 known 598 strangers 0 met 600 taught 100.000 rows 8 | every<=14 99.99 sure 32761 wrong 0 of 32766 spare 0 | alive100 100.00 sure 54 wrong 0 of 60 spare 0 | alive500 100.00 sure 46 wrong 0 of 60 spare 0
+RESULT 12-d2 dm-weighed weights 0 bank search-none marks 2 known 598 strangers 0 met 600 taught 100.000 rows 8 | every<=14 99.99 sure 32761 wrong 0 of 32766 | alive100 100.00 sure 54 wrong 0 of 60 | alive500 100.00 sure 46 wrong 0 of 60
+RESULT 12-d2 dm-most weights 0 bank search-none marks 2 known 598 strangers 0 met 600 taught 100.000 rows 8 | every<=14 99.98 sure 32761 wrong 0 of 32766 | alive100 98.33 sure 54 wrong 0 of 60 | alive500 83.33 sure 46 wrong 0 of 60
+RESULT 12-d2 lstm-48 weights 66627 seed 0 taught 99.993 | every<=14 98.35 sure99 31995 wrong 270 | alive100 90.00 sure99 57 wrong 6 | alive500 80.00 sure99 56 wrong 12
+RESULT 12-d2 lstm-128 weights 341507 seed 0 taught 100.000 | every<=14 98.67 sure99 32295 wrong 265 | alive100 96.67 sure99 59 wrong 2 | alive500 68.33 sure99 59 wrong 19
+RESULT 12-d2 stack-48 weights 49886 seed 0 taught 99.967 | every<=14 97.93 sure99 31760 wrong 235 | alive100 81.67 sure99 54 wrong 10 | alive500 65.00 sure99 54 wrong 20
+RESULT 12-d2 stack-128 weights 214926 seed 0 taught 100.000 | every<=14 98.14 sure99 32077 wrong 334 | alive100 90.00 sure99 57 wrong 6 | alive500 70.00 sure99 60 wrong 18
+RESULT 12-d2 transformer-48 weights 85539 seed 0 taught 99.149 | every<=14 69.09 sure99 26937 wrong 6228 | alive100 76.67 sure99 37 wrong 5 | alive500 76.67 sure99 36 wrong 4
+RESULT 12-d2 transformer-128 weights 473859 seed 0 taught 99.889 | every<=14 65.29 sure99 27552 wrong 8174 | alive100 38.33 sure99 33 wrong 21 | alive500 11.67 sure99 25 wrong 25

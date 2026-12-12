@@ -1,0 +1,14 @@
+05-boolean-5: 7 symbols (4 that the rule tells apart) said by 2100 words, 1998 of them met, 202 met 20 times or more, 233 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (22 s)
+    marks: 780 words with evidence, 4 marks, 282 words marked (1 of them with the mark of another symbol) (0 s)
+    marks spread: nothing new (0 s)
+    the spare LSTM of width 48: 138627 weights, taught 99.915 % (18 s)
+    dm: no machine; the spare LSTM answers, never sure (20 s)
+RESULT 05-boolean-5 dm-spare weights 138627 bank spare-lstm-48 marks 4 known 0 strangers 0 met 1998 taught 99.915 rows 0 | every<=6 82.78 sure 0 wrong 0 of 137256 | alive100 88.33 sure 0 wrong 0 of 60 | alive500 96.67 sure 0 wrong 0 of 60
+RESULT 05-boolean-5 dm-weighed weights 138627 bank spare-lstm-48 marks 4 known 0 strangers 0 met 1998 taught 99.915 rows 0 | every<=6 82.78 sure 0 wrong 0 of 137256 | alive100 88.33 sure 0 wrong 0 of 60 | alive500 96.67 sure 0 wrong 0 of 60
+RESULT 05-boolean-5 dm-most weights 138627 bank spare-lstm-48 marks 4 known 0 strangers 0 met 1998 taught 99.915 rows 0 | every<=6 82.78 sure 0 wrong 0 of 137256 | alive100 88.33 sure 0 wrong 0 of 60 | alive500 96.67 sure 0 wrong 0 of 60
+RESULT 05-boolean-5 lstm-48 weights 138627 seed 0 taught 99.915 | every<=6 82.78 sure99 123746 wrong 16853 | alive100 88.33 sure99 60 wrong 7 | alive500 96.67 sure99 60 wrong 2
+RESULT 05-boolean-5 lstm-128 weights 533507 seed 0 taught 100.000 | every<=6 83.58 sure99 126057 wrong 17019 | alive100 85.00 sure99 60 wrong 9 | alive500 96.67 sure99 60 wrong 2
+RESULT 05-boolean-5 stack-48 weights 121886 seed 0 taught 99.774 | every<=6 82.39 sure99 116355 wrong 15679 | alive100 85.00 sure99 60 wrong 9 | alive500 86.67 sure99 60 wrong 8
+RESULT 05-boolean-5 stack-128 weights 406926 seed 0 taught 100.000 | every<=6 84.21 sure99 126637 wrong 16615 | alive100 93.33 sure99 60 wrong 4 | alive500 93.33 sure99 60 wrong 4
+RESULT 05-boolean-5 transformer-48 weights 157539 seed 0 taught 99.996 | every<=6 78.90 sure99 121459 wrong 20372 | alive100 56.67 sure99 43 wrong 15 | alive500 33.33 sure99 39 wrong 31
+RESULT 05-boolean-5 transformer-128 weights 665859 seed 0 taught 100.000 | every<=6 81.30 sure99 118704 wrong 16283 | alive100 65.00 sure99 28 wrong 6 | alive500 88.33 sure99 28 wrong 1
