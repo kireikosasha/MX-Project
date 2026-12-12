@@ -1,0 +1,8 @@
+27-order-queue-2-kinds-6-letters-next: 6 symbols (4 that the rule tells apart) said by 1800 words, 1730 of them met, 205 met 20 times or more, 160 met once; answers ['A', 'B', 'no', 'none'], 2000 stories of up to 24 words (128 s)
+    marks: 874 words with evidence, 4 marks, 591 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 987 words marked (0 of them with the mark of another symbol), 302 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 124276 weights, taught 96.731 % (16 s)
+    dm: 4 marks, 1410 of 1730 words known (0 of them with the mark of another symbol), 319 left with several marks; of the 1442 taught stories with every word known 1442 explained; a queue: m0 in, m1 out, m2 out, m3 in; a control of 4 states and 40 transitions, 86 bits (93 s)
+RESULT 27-order-queue-2-kinds-6-letters-next dm-spare weights 124276 bank search-queue marks 4 known 1410 strangers 0 met 1730 taught 100.000 rows 40 | every<=7 96.60 sure 319732 wrong 0 of 335922 spare 0 | alive100 68.33 sure 2 wrong 0 of 60 spare 22 | alive500 6.67 sure 0 wrong 0 of 60 spare 60
+RESULT 27-order-queue-2-kinds-6-letters-next dm-weighed weights 0 bank search-queue marks 4 known 1410 strangers 0 met 1730 taught 100.000 rows 40 | every<=7 96.60 sure 319732 wrong 0 of 335922 | alive100 98.33 sure 2 wrong 0 of 60 | alive500 93.33 sure 0 wrong 0 of 60
+RESULT 27-order-queue-2-kinds-6-letters-next dm-most weights 0 bank search-queue marks 4 known 1410 strangers 0 met 1730 taught 100.000 rows 40 | every<=7 98.28 sure 319732 wrong 0 of 335922 | alive100 5.00 sure 2 wrong 0 of 60 | alive500 6.67 sure 0 wrong 0 of 60

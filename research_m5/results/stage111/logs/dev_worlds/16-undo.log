@@ -1,0 +1,8 @@
+16-undo: 3 symbols said by 900 words, 898 of them met, 205 met 20 times or more, 15 met once; answers ['empty', 'x', 'y'], 2000 stories of up to 24 words (9 s)
+    marks: 687 words with evidence, 3 marks, 649 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 850 words marked (0 of them with the mark of another symbol), 22 more with some marks ruled out (0 s)
+    the spare LSTM of width 48: 81027 weights, taught 100.000 % (20 s)
+    dm: 3 marks, 890 of 898 words known (0 of them with the mark of another symbol), 8 left with several marks; of the 1987 taught stories with every word known 1987 explained; a stack: m0 in, m1 in, m2 out; a control of 3 states and 13 transitions, 25 bits (43 s)
+RESULT 16-undo dm-spare weights 81027 bank search-stack marks 3 known 890 strangers 0 met 898 taught 100.000 rows 13 | every<=9 99.88 sure 29452 wrong 0 of 29523 spare 0 | alive100 100.00 sure 60 wrong 0 of 60 spare 0 | alive500 100.00 sure 59 wrong 0 of 60 spare 0
+RESULT 16-undo dm-weighed weights 0 bank search-stack marks 3 known 890 strangers 0 met 898 taught 100.000 rows 13 | every<=9 99.88 sure 29452 wrong 0 of 29523 | alive100 100.00 sure 60 wrong 0 of 60 | alive500 100.00 sure 59 wrong 0 of 60
+RESULT 16-undo dm-most weights 0 bank search-stack marks 3 known 890 strangers 0 met 898 taught 100.000 rows 13 | every<=9 99.84 sure 29452 wrong 0 of 29523 | alive100 100.00 sure 60 wrong 0 of 60 | alive500 98.33 sure 59 wrong 0 of 60

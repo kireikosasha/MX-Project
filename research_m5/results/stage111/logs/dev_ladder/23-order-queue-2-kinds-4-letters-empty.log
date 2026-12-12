@@ -1,0 +1,8 @@
+23-order-queue-2-kinds-4-letters-empty: 4 symbols said by 1200 words, 1188 of them met, 196 met 20 times or more, 41 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (101 s)
+    marks: 717 words with evidence, 4 marks, 274 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 576 words marked (0 of them with the mark of another symbol), 329 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 95427 weights, taught 99.100 % (23 s)
+    dm: 4 marks, 1012 of 1188 words known (0 of them with the mark of another symbol), 176 left with several marks; of the 1474 taught stories with every word known 1474 explained; a queue: m0 out, m1 out, m2 in, m3 in; a control of 3 states and 40 transitions, 70 bits (155 s)
+RESULT 23-order-queue-2-kinds-4-letters-empty dm-spare weights 95427 bank search-queue marks 4 known 1012 strangers 0 met 1188 taught 100.000 rows 40 | every<=8 98.06 sure 85013 wrong 0 of 87380 spare 0 | alive100 100.00 sure 7 wrong 0 of 60 spare 3 | alive500 100.00 sure 0 wrong 0 of 60 spare 60
+RESULT 23-order-queue-2-kinds-4-letters-empty dm-weighed weights 0 bank search-queue marks 4 known 1012 strangers 0 met 1188 taught 100.000 rows 40 | every<=8 98.06 sure 85013 wrong 0 of 87380 | alive100 100.00 sure 7 wrong 0 of 60 | alive500 93.33 sure 0 wrong 0 of 60
+RESULT 23-order-queue-2-kinds-4-letters-empty dm-most weights 0 bank search-queue marks 4 known 1012 strangers 0 met 1188 taught 100.000 rows 40 | every<=8 99.01 sure 85013 wrong 0 of 87380 | alive100 18.33 sure 7 wrong 0 of 60 | alive500 13.33 sure 0 wrong 0 of 60

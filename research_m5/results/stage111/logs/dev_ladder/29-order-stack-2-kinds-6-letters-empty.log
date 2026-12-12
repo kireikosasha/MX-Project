@@ -1,0 +1,8 @@
+29-order-stack-2-kinds-6-letters-empty: 6 symbols (4 that the rule tells apart) said by 1800 words, 1729 of them met, 195 met 20 times or more, 173 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (105 s)
+    marks: 862 words with evidence, 4 marks, 250 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 573 words marked (0 of them with the mark of another symbol), 517 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 124227 weights, taught 99.683 % (16 s)
+    dm: 4 marks, 1097 of 1729 words known (0 of them with the mark of another symbol), 619 left with several marks; of the 899 taught stories with every word known 899 explained; a stack: m0 out, m1 out, m2 in, m3 in; a control of 3 states and 40 transitions, 70 bits (73 s)
+RESULT 29-order-stack-2-kinds-6-letters-empty dm-spare weights 124227 bank search-stack marks 4 known 1097 strangers 0 met 1729 taught 100.000 rows 40 | every<=7 93.89 sure 309308 wrong 0 of 335922 spare 13 | alive100 88.33 sure 1 wrong 0 of 60 spare 55 | alive500 81.67 sure 0 wrong 0 of 60 spare 60
+RESULT 29-order-stack-2-kinds-6-letters-empty dm-weighed weights 0 bank search-stack marks 4 known 1097 strangers 0 met 1729 taught 100.000 rows 40 | every<=7 93.88 sure 309308 wrong 0 of 335922 | alive100 100.00 sure 1 wrong 0 of 60 | alive500 88.33 sure 0 wrong 0 of 60
+RESULT 29-order-stack-2-kinds-6-letters-empty dm-most weights 0 bank search-stack marks 4 known 1097 strangers 0 met 1729 taught 100.000 rows 40 | every<=7 97.13 sure 309308 wrong 0 of 335922 | alive100 63.33 sure 1 wrong 0 of 60 | alive500 73.33 sure 0 wrong 0 of 60

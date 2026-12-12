@@ -1,0 +1,37 @@
+04-tomita-4: 2 symbols said by 600 words, 600 of them met, 201 met 20 times or more, 0 met once; answers ['no', 'yes'], 2000 stories of up to 24 words (10 s)
+RESULT 04-tomita-4 lstm-48 weights 66578 seed 0 taught 100.000 | every<=14 84.04 sure99 30093 wrong 4141 | alive100 36.67 sure99 60 wrong 38 | alive500 90.00 sure99 60 wrong 6
+RESULT 04-tomita-4 lstm-128 weights 341378 seed 0 taught 100.000 | every<=14 89.56 sure99 30801 wrong 2719 | alive100 55.00 sure99 59 wrong 27 | alive500 90.00 sure99 60 wrong 6
+RESULT 04-tomita-4 stack-48 weights 49837 seed 0 taught 99.913 | every<=14 86.65 sure99 28546 wrong 2942 | alive100 40.00 sure99 60 wrong 36 | alive500 90.00 sure99 60 wrong 6
+RESULT 04-tomita-4 stack-128 weights 214797 seed 0 taught 100.000 | every<=14 89.64 sure99 30653 wrong 2591 | alive100 38.33 sure99 59 wrong 36 | alive500 90.00 sure99 60 wrong 6
+RESULT 04-tomita-4 transformer-48 weights 85490 seed 0 taught 99.755 | every<=14 65.71 sure99 27509 wrong 8738 | alive100 41.67 sure99 41 wrong 22 | alive500 83.33 sure99 35 wrong 1
+RESULT 04-tomita-4 transformer-128 weights 473730 seed 0 taught 99.649 | every<=14 64.36 sure99 22904 wrong 7104 | alive100 58.33 sure99 30 wrong 10 | alive500 10.00 sure99 57 wrong 51
+08-dyck-1: 2 symbols said by 600 words, 600 of them met, 205 met 20 times or more, 0 met once; answers ['balanced', 'broken', 'open'], 2000 stories of up to 24 words (19 s)
+RESULT 08-dyck-1 lstm-48 weights 66627 seed 0 taught 100.000 | every<=14 95.46 sure99 31072 wrong 881 | alive100 33.33 sure99 58 wrong 39 | alive500 5.00 sure99 60 wrong 57
+RESULT 08-dyck-1 lstm-128 weights 341507 seed 0 taught 100.000 | every<=14 95.17 sure99 31656 wrong 1155 | alive100 65.00 sure99 54 wrong 20 | alive500 8.33 sure99 58 wrong 54
+RESULT 08-dyck-1 stack-48 weights 49886 seed 0 taught 99.974 | every<=14 95.44 sure99 30773 wrong 759 | alive100 15.00 sure99 59 wrong 51 | alive500 5.00 sure99 60 wrong 57
+RESULT 08-dyck-1 stack-128 weights 214926 seed 0 taught 100.000 | every<=14 96.40 sure99 31457 wrong 713 | alive100 35.00 sure99 60 wrong 39 | alive500 5.00 sure99 60 wrong 57
+RESULT 08-dyck-1 transformer-48 weights 85539 seed 0 taught 99.519 | every<=14 82.19 sure99 28842 wrong 3633 | alive100 75.00 sure99 39 wrong 5 | alive500 76.67 sure99 42 wrong 5
+RESULT 08-dyck-1 transformer-128 weights 473859 seed 0 taught 99.744 | every<=14 81.25 sure99 28468 wrong 3805 | alive100 20.00 sure99 15 wrong 13 | alive500 25.00 sure99 6 wrong 4
+09-dyck-2: 4 symbols said by 1200 words, 1186 of them met, 204 met 20 times or more, 44 met once; answers ['balanced', 'broken', 'open'], 2000 stories of up to 24 words (35 s)
+RESULT 09-dyck-2 lstm-48 weights 95427 seed 0 taught 99.353 | every<=8 78.40 sure99 72133 wrong 9537 | alive100 98.33 sure99 58 wrong 0 | alive500 100.00 sure99 59 wrong 0
+RESULT 09-dyck-2 lstm-128 weights 418307 seed 0 taught 100.000 | every<=8 81.22 sure99 79787 wrong 12087 | alive100 96.67 sure99 59 wrong 2 | alive500 98.33 sure99 58 wrong 1
+RESULT 09-dyck-2 stack-48 weights 78686 seed 0 taught 98.486 | every<=8 78.07 sure99 68430 wrong 8168 | alive100 51.67 sure99 58 wrong 29 | alive500 6.67 sure99 59 wrong 56
+RESULT 09-dyck-2 stack-128 weights 291726 seed 0 taught 99.960 | every<=8 81.07 sure99 78257 wrong 11128 | alive100 51.67 sure99 60 wrong 29 | alive500 46.67 sure99 60 wrong 32
+RESULT 09-dyck-2 transformer-48 weights 114339 seed 0 taught 99.938 | every<=8 71.38 sure99 75337 wrong 18048 | alive100 91.67 sure99 50 wrong 3 | alive500 81.67 sure99 18 wrong 0
+RESULT 09-dyck-2 transformer-128 weights 550659 seed 0 taught 99.568 | every<=8 71.83 sure99 61674 wrong 11887 | alive100 98.33 sure99 39 wrong 1 | alive500 98.33 sure99 32 wrong 0
+10-majority: 3 symbols said by 900 words, 897 of them met, 208 met 20 times or more, 8 met once; answers ['a', 'b', 'tie'], 2000 stories of up to 24 words (11 s)
+RESULT 10-majority lstm-48 weights 81027 seed 0 taught 100.000 | every<=9 91.48 sure99 23701 wrong 721 | alive100 66.67 sure99 42 wrong 9 | alive500 68.33 sure99 43 wrong 11
+RESULT 10-majority lstm-128 weights 379907 seed 0 taught 100.000 | every<=9 92.82 sure99 25462 wrong 816 | alive100 66.67 sure99 48 wrong 13 | alive500 63.33 sure99 51 wrong 16
+RESULT 10-majority stack-48 weights 64286 seed 0 taught 99.909 | every<=9 93.14 sure99 20611 wrong 164 | alive100 73.33 sure99 42 wrong 6 | alive500 75.00 sure99 42 wrong 4
+RESULT 10-majority stack-128 weights 253326 seed 0 taught 100.000 | every<=9 95.11 sure99 24165 wrong 284 | alive100 71.67 sure99 48 wrong 9 | alive500 66.67 sure99 44 wrong 10
+RESULT 10-majority transformer-48 weights 99939 seed 0 taught 99.458 | every<=9 85.79 sure99 23697 wrong 1741 | alive100 45.00 sure99 32 wrong 11 | alive500 25.00 sure99 7 wrong 7
+RESULT 10-majority transformer-128 weights 512259 seed 0 taught 99.847 | every<=9 82.86 sure99 23661 wrong 2494 | alive100 36.67 sure99 38 wrong 24 | alive500 40.00 sure99 25 wrong 16
+11-cycle-navigation: 3 symbols said by 900 words, 896 of them met, 204 met 20 times or more, 8 met once; answers ['0', '1', '2', '3', '4'], 2000 stories of up to 24 words (7 s)
+RESULT 11-cycle-navigation lstm-48 weights 81125 seed 0 taught 99.472 | every<=9 71.21 sure99 7609 wrong 1280 | alive100 23.33 sure99 9 wrong 8 | alive500 21.67 sure99 7 wrong 6
+RESULT 11-cycle-navigation lstm-128 weights 380165 seed 0 taught 100.000 | every<=9 77.11 sure99 18100 wrong 2451 | alive100 15.00 sure99 43 wrong 36 | alive500 11.67 sure99 31 wrong 28
+RESULT 11-cycle-navigation stack-48 weights 64384 seed 0 taught 99.391 | every<=9 70.22 sure99 1883 wrong 274 | alive100 18.33 sure99 6 wrong 4 | alive500 21.67 sure99 3 wrong 3
+RESULT 11-cycle-navigation stack-128 weights 253584 seed 0 taught 100.000 | every<=9 68.53 sure99 11578 wrong 1771 | alive100 23.33 sure99 22 wrong 18 | alive500 18.33 sure99 18 wrong 16
+RESULT 11-cycle-navigation transformer-48 weights 100037 seed 0 taught 86.396 | every<=9 23.89 sure99 3169 wrong 2244 | alive100 20.00 sure99 2 wrong 1 | alive500 20.00 sure99 2 wrong 1
+RESULT 11-cycle-navigation transformer-128 weights 512517 seed 0 taught 99.516 | every<=9 21.99 sure99 11619 wrong 9088 | alive100 26.67 sure99 27 wrong 23 | alive500 23.33 sure99 27 wrong 21
+16-undo: 3 symbols said by 900 words, 898 of them met, 205 met 20 times or more, 15 met once; answers ['empty', 'x', 'y'], 2000 stories of up to 24 words (6 s)
+RESULT 16-undo lstm-48 weights 81027 seed 0 taught 100.000 | every<=9 95.86 sure99 25755 wrong 224 | alive100 96.67 sure99 54 wrong 1 | alive500 90.00 sure99 55 wrong 4

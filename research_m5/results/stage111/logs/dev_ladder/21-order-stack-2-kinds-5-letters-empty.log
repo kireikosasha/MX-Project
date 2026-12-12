@@ -1,0 +1,8 @@
+21-order-stack-2-kinds-5-letters-empty: 5 symbols (4 that the rule tells apart) said by 1500 words, 1462 of them met, 207 met 20 times or more, 76 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (97 s)
+    marks: 813 words with evidence, 4 marks, 232 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 476 words marked (0 of them with the mark of another symbol), 526 more with some marks ruled out (2 s)
+    the spare LSTM of width 48: 109827 weights, taught 99.355 % (24 s)
+    dm: 4 marks, 952 of 1462 words known (0 of them with the mark of another symbol), 507 left with several marks; of the 856 taught stories with every word known 856 explained; a stack: m0 out, m1 out, m2 in, m3 in; a control of 3 states and 40 transitions, 70 bits (129 s)
+RESULT 21-order-stack-2-kinds-5-letters-empty dm-spare weights 109827 bank search-stack marks 4 known 952 strangers 0 met 1462 taught 100.000 rows 40 | every<=7 93.14 sure 87612 wrong 0 of 97655 spare 1 | alive100 45.00 sure 0 wrong 0 of 60 spare 54 | alive500 13.33 sure 0 wrong 0 of 60 spare 60
+RESULT 21-order-stack-2-kinds-5-letters-empty dm-weighed weights 0 bank search-stack marks 4 known 952 strangers 0 met 1462 taught 100.000 rows 40 | every<=7 93.14 sure 87612 wrong 0 of 97655 | alive100 98.33 sure 0 wrong 0 of 60 | alive500 93.33 sure 0 wrong 0 of 60
+RESULT 21-order-stack-2-kinds-5-letters-empty dm-most weights 0 bank search-stack marks 4 known 952 strangers 0 met 1462 taught 100.000 rows 40 | every<=7 95.69 sure 87612 wrong 0 of 97655 | alive100 60.00 sure 0 wrong 0 of 60 | alive500 71.67 sure 0 wrong 0 of 60

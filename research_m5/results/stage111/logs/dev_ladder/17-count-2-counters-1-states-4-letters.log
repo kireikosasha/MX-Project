@@ -1,0 +1,8 @@
+17-count-2-counters-1-states-4-letters: 4 symbols said by 1200 words, 1189 of them met, 191 met 20 times or more, 41 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (432 s)
+    marks: 713 words with evidence, 4 marks, 450 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 707 words marked (0 of them with the mark of another symbol), 233 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 95427 weights, taught 99.631 % (22 s)
+    dm: 4 marks, 978 of 1189 words known (0 of them with the mark of another symbol), 211 left with several marks; of the 1413 taught stories with every word known 1413 explained; read as 'taken from an empty one' and 'all at zero'; a counter: m2 +1, m3 -1; a counter: m0 -1, m3 +1; a control of 3 states and 20 transitions, 44 bits (148 s)
+RESULT 17-count-2-counters-1-states-4-letters dm-spare weights 95427 bank search-zero marks 4 known 978 strangers 0 met 1189 taught 100.000 rows 20 | every<=8 96.68 sure 83679 wrong 0 of 87380 spare 0 | alive100 88.33 sure 7 wrong 0 of 60 spare 16 | alive500 60.00 sure 0 wrong 0 of 60 spare 60
+RESULT 17-count-2-counters-1-states-4-letters dm-weighed weights 0 bank search-zero marks 4 known 978 strangers 0 met 1189 taught 100.000 rows 20 | every<=8 96.68 sure 83679 wrong 0 of 87380 | alive100 95.00 sure 7 wrong 0 of 60 | alive500 93.33 sure 0 wrong 0 of 60
+RESULT 17-count-2-counters-1-states-4-letters dm-most weights 0 bank search-zero marks 4 known 978 strangers 0 met 1189 taught 100.000 rows 20 | every<=8 98.10 sure 83679 wrong 0 of 87380 | alive100 53.33 sure 7 wrong 0 of 60 | alive500 71.67 sure 0 wrong 0 of 60

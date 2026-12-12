@@ -1,0 +1,8 @@
+04-finite-6-states-3-letters: 3 symbols said by 900 words, 899 of them met, 186 met 20 times or more, 11 met once; answers ['no', 'yes'], 2000 stories of up to 24 words (22 s)
+    marks: 653 words with evidence, 3 marks, 394 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 752 words marked (0 of them with the mark of another symbol), 87 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 80978 weights, taught 99.926 % (25 s)
+    dm: 3 marks, 886 of 899 words known (0 of them with the mark of another symbol), 13 left with several marks; of the 1966 taught stories with every word known 1966 explained; no parts; a control of 6 states and 18 transitions, 47 bits (55 s)
+RESULT 04-finite-6-states-3-letters dm-spare weights 80978 bank search-none marks 3 known 886 strangers 0 met 899 taught 100.000 rows 18 | every<=9 99.61 sure 29253 wrong 0 of 29523 spare 0 | alive100 98.33 sure 59 wrong 0 of 60 spare 0 | alive500 98.33 sure 58 wrong 0 of 60 spare 0
+RESULT 04-finite-6-states-3-letters dm-weighed weights 0 bank search-none marks 3 known 886 strangers 0 met 899 taught 100.000 rows 18 | every<=9 99.61 sure 29253 wrong 0 of 29523 | alive100 98.33 sure 59 wrong 0 of 60 | alive500 98.33 sure 58 wrong 0 of 60
+RESULT 04-finite-6-states-3-letters dm-most weights 0 bank search-none marks 3 known 886 strangers 0 met 899 taught 100.000 rows 18 | every<=9 99.61 sure 29253 wrong 0 of 29523 | alive100 98.33 sure 59 wrong 0 of 60 | alive500 98.33 sure 58 wrong 0 of 60

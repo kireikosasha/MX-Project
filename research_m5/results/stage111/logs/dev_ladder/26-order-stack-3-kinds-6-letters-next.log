@@ -1,0 +1,8 @@
+26-order-stack-3-kinds-6-letters-next: 6 symbols said by 1800 words, 1723 of them met, 192 met 20 times or more, 162 met once; answers ['A', 'B', 'C', 'no', 'none'], 2000 stories of up to 24 words (164 s)
+    marks: 897 words with evidence, 6 marks, 550 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 871 words marked (0 of them with the mark of another symbol), 371 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 124325 weights, taught 99.359 % (21 s)
+    dm: 6 marks, 1324 of 1723 words known (0 of them with the mark of another symbol), 398 left with several marks; of the 1353 taught stories with every word known 1353 explained; a stack: m0 in, m1 in, m2 in, m3 out, m4 out, m5 out; a control of 5 states and 102 transitions, 246 bits (61 s)
+RESULT 26-order-stack-3-kinds-6-letters-next dm-spare weights 124325 bank search-stack marks 6 known 1324 strangers 0 met 1723 taught 100.000 rows 102 | every<=7 96.70 sure 322721 wrong 0 of 335922 spare 47 | alive100 85.00 sure 5 wrong 0 of 60 spare 22 | alive500 28.33 sure 0 wrong 0 of 60 spare 60
+RESULT 26-order-stack-3-kinds-6-letters-next dm-weighed weights 0 bank search-stack marks 6 known 1324 strangers 0 met 1723 taught 100.000 rows 102 | every<=7 96.70 sure 322721 wrong 0 of 335922 | alive100 100.00 sure 5 wrong 0 of 60 | alive500 91.67 sure 0 wrong 0 of 60
+RESULT 26-order-stack-3-kinds-6-letters-next dm-most weights 0 bank search-stack marks 6 known 1324 strangers 0 met 1723 taught 100.000 rows 102 | every<=7 98.32 sure 322721 wrong 0 of 335922 | alive100 30.00 sure 5 wrong 0 of 60 | alive500 73.33 sure 0 wrong 0 of 60

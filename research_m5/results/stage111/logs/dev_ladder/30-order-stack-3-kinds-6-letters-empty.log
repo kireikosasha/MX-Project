@@ -1,0 +1,8 @@
+30-order-stack-3-kinds-6-letters-empty: 6 symbols said by 1800 words, 1741 of them met, 205 met 20 times or more, 185 met once; answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 words (116 s)
+    marks: 890 words with evidence, 6 marks, 75 words marked (0 of them with the mark of another symbol) (0 s)
+    marks spread: 242 words marked (0 of them with the mark of another symbol), 731 more with some marks ruled out (1 s)
+    the spare LSTM of width 48: 124227 weights, taught 99.441 % (21 s)
+    dm: 6 marks, 955 of 1741 words known (0 of them with the mark of another symbol), 773 left with several marks; of the 703 taught stories with every word known 703 explained; a stack: m0 out, m1 out, m2 out, m3 in, m4 in, m5 in; a control of 3 states and 102 transitions, 171 bits (78 s)
+RESULT 30-order-stack-3-kinds-6-letters-empty dm-spare weights 124227 bank search-stack marks 6 known 955 strangers 0 met 1741 taught 100.000 rows 102 | every<=7 93.52 sure 308861 wrong 0 of 335922 spare 777 | alive100 100.00 sure 0 wrong 0 of 60 spare 60 | alive500 100.00 sure 0 wrong 0 of 60 spare 60
+RESULT 30-order-stack-3-kinds-6-letters-empty dm-weighed weights 0 bank search-stack marks 6 known 955 strangers 0 met 1741 taught 100.000 rows 102 | every<=7 93.45 sure 308861 wrong 0 of 335922 | alive100 98.33 sure 0 wrong 0 of 60 | alive500 36.67 sure 0 wrong 0 of 60
+RESULT 30-order-stack-3-kinds-6-letters-empty dm-most weights 0 bank search-stack marks 6 known 955 strangers 0 met 1741 taught 100.000 rows 102 | every<=7 97.64 sure 308861 wrong 0 of 335922 | alive100 76.67 sure 0 wrong 0 of 60 | alive500 30.00 sure 0 wrong 0 of 60
