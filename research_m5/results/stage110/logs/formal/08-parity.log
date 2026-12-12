@@ -1,0 +1,12 @@
+08-parity: 2 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (1 s)
+    none: 1 plans, 1 with a small control on 200 stories, 1 right on the longer stories, the best: 2 states, 4 transitions, 4 bits (0 s)
+    counter: 2 plans, 2 with a small control on 200 stories, 2 right on the longer stories, the best: 2 states, 18 transitions, 21 bits (0 s)
+    stack: 2 plans, 2 with a small control on 200 stories, 2 right on the longer stories, the best: 2 states, 10 transitions, 13 bits (0 s)
+    queue: 2 plans, 2 with a small control on 200 stories, 2 right on the longer stories, the best: 2 states, 10 transitions, 13 bits (0 s)
+    counters: 10 plans, 10 with a small control on 200 stories, 10 right on the longer stories, the best: 2 states, 24 transitions, 30 bits (1 s)
+    zero: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 2 plans, 2 with a small control on 200 stories, 2 right on the longer stories, the best: 2 states, 4 transitions, 14 bits (0 s)
+    dm search: no parts; a control of 2 states and 4 transitions, 4 bits (2 s)
+RESULT 08-parity dm weights 0 bank search-none seed 0 taught 100.000 rows 4 parts 2 mended 0 | every<=14 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 08-parity stack-48 weights 21133 seed 0 taught 100.000 | every<=14 100.00 sure99 32766 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 08-parity stack-128 weights 138253 seed 0 taught 100.000 | every<=14 100.00 sure99 32766 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0

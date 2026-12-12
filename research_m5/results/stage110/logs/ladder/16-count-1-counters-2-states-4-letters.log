@@ -1,0 +1,16 @@
+16-count-1-counters-2-states-4-letters: 4 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (189 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 50 plans, 29 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    stack: 50 plans, 24 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    queue: 50 plans, 17 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    counters: 2080 plans, 1961 with a small control on 200 stories, 0 right on the longer stories, none kept (27 s)
+    zero: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 36 plans, 14 with a small control on 200 stories, 4 right on the longer stories, the best: 3 states, 32 transitions, 71 bits (64 s)
+    dm search: read as 'taken from an empty one' and 'all at zero'; a counter: a in mode 0 +1, b in mode 0 +1, c in mode 0 +1, d in mode 0 -1, b in mode 1 -1, c in mode 1 +1; the mode: b takes 0 to 1, d takes 0 to 1, a takes 1 to 0, b takes 1 to 0, d takes 1 to 0; a control of 3 states and 32 transitions, 71 bits (95 s)
+RESULT 16-count-1-counters-2-states-4-letters dm weights 0 bank search-zero seed 0 taught 100.000 rows 32 parts 3 mended 0 | every<=8 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 16-count-1-counters-2-states-4-letters lstm-48 weights 38019 seed 0 taught 100.000 | every<=8 99.93 sure99 84727 wrong 4 | alive100 96.67 sure99 60 wrong 2 | alive500 78.33 sure99 60 wrong 13
+RESULT 16-count-1-counters-2-states-4-letters lstm-128 weights 265219 seed 0 taught 100.000 | every<=8 99.99 sure99 86972 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 90.00 sure99 57 wrong 4
+RESULT 16-count-1-counters-2-states-4-letters stack-48 weights 21278 seed 0 taught 100.000 | every<=8 99.88 sure99 80230 wrong 2 | alive100 98.33 sure99 60 wrong 1 | alive500 81.67 sure99 60 wrong 11
+RESULT 16-count-1-counters-2-states-4-letters stack-128 weights 138638 seed 0 taught 100.000 | every<=8 99.98 sure99 86673 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 80.00 sure99 60 wrong 12
+RESULT 16-count-1-counters-2-states-4-letters transformer-48 weights 56931 seed 0 taught 96.113 | every<=8 94.86 sure99 74200 wrong 284 | alive100 98.33 sure99 27 wrong 0 | alive500 98.33 sure99 15 wrong 0
+RESULT 16-count-1-counters-2-states-4-letters transformer-128 weights 397571 seed 0 taught 97.227 | every<=8 96.66 sure99 79492 wrong 333 | alive100 95.00 sure99 6 wrong 0 | alive500 80.00 sure99 0 wrong 0

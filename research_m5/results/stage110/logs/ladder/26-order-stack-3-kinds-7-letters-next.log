@@ -1,0 +1,16 @@
+26-order-stack-3-kinds-7-letters-next: 7 symbols, answers ['A', 'B', 'C', 'no', 'none'], 2000 stories of up to 24 symbols (235 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 1932 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (14 s)
+    stack: 1932 plans, 11 with a small control on 200 stories, 1 right on the longer stories, the best: 5 states, 127 transitions, 306 bits (13 s)
+    queue: 1932 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (15 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a stack: a in, b out, c out, d in, e in, f out, g out; a control of 5 states and 127 transitions, 306 bits (43 s)
+RESULT 26-order-stack-3-kinds-7-letters-next dm weights 0 bank search-stack seed 0 taught 100.000 rows 127 parts 5 mended 0 | every<=6 99.44 sure 99.4 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 26-order-stack-3-kinds-7-letters-next lstm-48 weights 38261 seed 0 taught 99.993 | every<=6 99.58 sure99 132302 wrong 34 | alive100 96.67 sure99 54 wrong 1 | alive500 81.67 sure99 53 wrong 7
+RESULT 26-order-stack-3-kinds-7-letters-next lstm-128 weights 265861 seed 0 taught 100.000 | every<=6 99.88 sure99 135321 wrong 18 | alive100 100.00 sure99 59 wrong 0 | alive500 96.67 sure99 56 wrong 1
+RESULT 26-order-stack-3-kinds-7-letters-next stack-48 weights 21520 seed 0 taught 99.897 | every<=6 99.08 sure99 129769 wrong 40 | alive100 93.33 sure99 49 wrong 4 | alive500 81.67 sure99 49 wrong 10
+RESULT 26-order-stack-3-kinds-7-letters-next stack-128 weights 139280 seed 0 taught 100.000 | every<=6 99.76 sure99 133473 wrong 14 | alive100 91.67 sure99 56 wrong 4 | alive500 66.67 sure99 56 wrong 19
+RESULT 26-order-stack-3-kinds-7-letters-next transformer-48 weights 57173 seed 0 taught 99.051 | every<=6 97.80 sure99 133313 wrong 1251 | alive100 76.67 sure99 34 wrong 1 | alive500 28.33 sure99 11 wrong 11
+RESULT 26-order-stack-3-kinds-7-letters-next transformer-128 weights 398213 seed 0 taught 100.000 | every<=6 99.28 sure99 136138 wrong 549 | alive100 76.67 sure99 48 wrong 5 | alive500 86.67 sure99 54 wrong 4

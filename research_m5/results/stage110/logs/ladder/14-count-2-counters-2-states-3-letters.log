@@ -1,0 +1,26 @@
+14-count-2-counters-2-states-3-letters: 3 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (179 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 12 plans, 12 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    stack: 12 plans, 12 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    queue: 12 plans, 12 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counters: 171 plans, 171 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    zero: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 24 plans, 24 with a small control on 200 stories, 0 right on the longer stories, none kept (8 s)
+    dm search: no machine (9 s); the cell is taught by the gradient
+    dm finite seed 0: every answer taught 99.652 % (before the table was mended: 99.377 %, rows mended: 2), table of 805 rows and 311 readings shown, moving: level of 2, level of 4, level of 6, circle of 5, circle of 12, state of 4, state of 8 (549 s)
+    dm finite seed 1: every answer taught 99.867 % (before the table was mended: 99.173 %, rows mended: 2), table of 132 rows and 48 readings shown, moving: level of 2, level of 3, level of 5, level of 6, circle of 4 (639 s)
+    dm count seed 0: every answer taught 92.394 % (before the table was mended: 92.394 %, rows mended: 0), table of 142 rows and 48 readings shown, moving: counter, counter, counter, counter, level of 2 (229 s)
+    dm count seed 1: every answer taught 99.700 % (before the table was mended: 97.702 %, rows mended: 7), table of 45 rows and 15 readings shown, moving: counter, counter, counter (486 s)
+    dm tape seed 0: every answer taught 99.374 % (before the table was mended: 99.374 %, rows mended: 0), table of 309 rows and 105 readings shown, moving: level of 2, level of 2, level of 2, tape, tape (509 s)
+    dm tape seed 1: every answer taught 99.785 % (before the table was mended: 99.081 %, rows mended: 1), table of 311 rows and 106 readings shown, moving: level of 2, level of 2, level of 2, tape, tape (674 s)
+    dm both seed 0: every answer taught 99.785 % (before the table was mended: 99.081 %, rows mended: 1), table of 311 rows and 106 readings shown, moving: counter, counter, level of 2, tape, tape (1059 s)
+    dm both seed 1: every answer taught 92.991 % (before the table was mended: 92.991 %, rows mended: 0), table of 229 rows and 77 readings shown, moving: counter, level of 2, tape (522 s)
+    dm all seed 0: every answer taught 99.893 % (before the table was mended: 99.785 %, rows mended: 3), table of 506 rows and 193 readings shown, moving: counter, counter, circle of 3, tape, tape (1355 s)
+    dm all seed 1: every answer taught 99.848 % (before the table was mended: 98.936 %, rows mended: 4), table of 977 rows and 401 readings shown, moving: counter, counter, counter, level of 6, circle of 4, circle of 5, tape (1017 s)
+RESULT 14-count-2-counters-2-states-3-letters dm weights 30029 bank all seed 0 taught 99.893 rows 506 parts 5 mended 3 | every<=9 99.70 sure 0.0 sure-right 0.00 | alive100 95.00 sure 0.0 sure-right 0.00 | alive500 100.00 sure 0.0 sure-right 0.00
+RESULT 14-count-2-counters-2-states-3-letters lstm-48 weights 37971 seed 0 taught 100.000 | every<=9 100.00 sure99 29366 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 14-count-2-counters-2-states-3-letters lstm-128 weights 265091 seed 0 taught 100.000 | every<=9 100.00 sure99 29471 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 14-count-2-counters-2-states-3-letters stack-48 weights 21230 seed 0 taught 100.000 | every<=9 99.93 sure99 29148 wrong 0 | alive100 98.33 sure99 60 wrong 1 | alive500 85.00 sure99 60 wrong 9
+RESULT 14-count-2-counters-2-states-3-letters stack-128 weights 138510 seed 0 taught 100.000 | every<=9 100.00 sure99 29381 wrong 0 | alive100 98.33 sure99 59 wrong 0 | alive500 91.67 sure99 60 wrong 5
+RESULT 14-count-2-counters-2-states-3-letters transformer-48 weights 56883 seed 0 taught 99.681 | every<=9 98.36 sure99 28806 wrong 148 | alive100 96.67 sure99 38 wrong 0 | alive500 100.00 sure99 44 wrong 0
+RESULT 14-count-2-counters-2-states-3-letters transformer-128 weights 397443 seed 0 taught 99.837 | every<=9 99.28 sure99 29149 wrong 98 | alive100 98.33 sure99 53 wrong 0 | alive500 100.00 sure99 59 wrong 0

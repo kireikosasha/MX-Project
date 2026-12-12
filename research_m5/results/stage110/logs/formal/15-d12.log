@@ -1,0 +1,16 @@
+15-d12: 2 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (45 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 2 plans, 2 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    stack: 2 plans, 2 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    queue: 2 plans, 2 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counters: 10 plans, 10 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    zero: 2 plans, 2 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 38 plans, 38 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    dm search: no machine (4 s); the cell is taught by the gradient
+    dm finite seed 0: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 80 rows and 44 readings shown, moving: level of 3, circle of 3, circle of 4, circle of 5, circle of 6, circle of 7, state of 4, state of 8 (503 s)
+    dm finite seed 1: every answer taught 100.000 % (before the table was mended: 100.000 %, rows mended: 0), table of 98 rows and 57 readings shown, moving: circle of 5, circle of 7, circle of 12 (431 s)
+    dm count seed 0: every answer taught 99.982 % (before the table was mended: 99.982 %, rows mended: 0), table of 10 rows and 5 readings shown, moving: counter, counter (379 s)
+    dm count seed 1: every answer taught 100.000 % (before the table was mended: 99.982 %, rows mended: 3), table of 28 rows and 16 readings shown, moving: counter, counter, counter, level of 2, level of 2, level of 2 (506 s)
+RESULT 15-d12 dm weights 29437 bank count seed 1 taught 100.000 rows 28 parts 6 mended 3 | every<=14 99.97 sure 100.0 sure-right 99.99 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 93.33 sure 98.3 sure-right 93.22
+RESULT 15-d12 stack-48 weights 21182 seed 0 taught 99.982 | every<=14 99.99 sure99 32751 wrong 3 | alive100 71.67 sure99 60 wrong 17 | alive500 13.33 sure99 60 wrong 52
+RESULT 15-d12 stack-128 weights 138382 seed 0 taught 99.982 | every<=14 99.99 sure99 32766 wrong 3 | alive100 96.67 sure99 58 wrong 0 | alive500 56.67 sure99 59 wrong 26

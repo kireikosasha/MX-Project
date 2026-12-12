@@ -1,0 +1,22 @@
+05-boolean-5: 7 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (20 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 1932 plans, 1932 with a small control on 200 stories, 0 right on the longer stories, none kept (9 s)
+    stack: 1932 plans, 1932 with a small control on 200 stories, 0 right on the longer stories, none kept (11 s)
+    queue: 1932 plans, 1932 with a small control on 200 stories, 0 right on the longer stories, none kept (11 s)
+    counters: more than 7000 plans, not searched
+    zero: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: no machine (32 s); the cell is taught by the gradient
+    dm finite seed 0: every answer taught 99.837 % (before the table was mended: 99.644 %, rows mended: 4), table of 375 rows and 88 readings shown, moving: level of 6, level of 7, circle of 12, state of 4 (803 s)
+    dm finite seed 1: every answer taught 98.175 % (before the table was mended: 97.189 %, rows mended: 6), table of 665 rows and 123 readings shown, moving: level of 7, circle of 4, circle of 12 (1107 s)
+    dm count seed 0: every answer taught 84.060 % (before the table was mended: 84.060 %, rows mended: 0), table of 28 rows and 4 readings shown, moving: counter, counter, counter (362 s)
+    dm count seed 1: every answer taught 85.136 % (before the table was mended: 85.136 %, rows mended: 0), table of 35 rows and 5 readings shown, moving: counter, counter, counter (356 s)
+    dm tape seed 0: every answer taught 96.966 % (before the table was mended: 96.966 %, rows mended: 0), table of 1273 rows and 217 readings shown, moving: level of 2, level of 2, level of 2, tape (614 s)
+    dm tape seed 1: every answer taught 98.394 % (before the table was mended: 97.860 %, rows mended: 9), table of 5699 rows and 1557 readings shown, moving: level of 2, tape, tape (575 s)
+    dm both seed 0: every answer taught 94.296 % (before the table was mended: 94.296 %, rows mended: 0), table of 1469 rows and 229 readings shown, moving: counter, counter, tape (268 s)
+    dm both seed 1: every answer taught 95.346 % (before the table was mended: 95.346 %, rows mended: 0), table of 4392 rows and 1182 readings shown, moving: counter, tape, tape (246 s)
+    dm all seed 0: every answer taught 87.457 % (before the table was mended: 87.457 %, rows mended: 0), table of 35 rows and 5 readings shown, moving: counter, level of 2, circle of 12 (258 s)
+    dm all seed 1: every answer taught 96.473 % (before the table was mended: 96.473 %, rows mended: 0), table of 5249 rows and 1028 readings shown, moving: counter, counter, counter, tape (271 s)
+RESULT 05-boolean-5 dm weights 32397 bank finite seed 0 taught 99.837 rows 375 parts 4 mended 4 | every<=6 99.95 sure 0.0 sure-right 0.00 | alive100 98.33 sure 0.0 sure-right 0.00 | alive500 98.33 sure 0.0 sure-right 0.00
+RESULT 05-boolean-5 stack-48 weights 21422 seed 0 taught 100.000 | every<=6 100.00 sure99 135594 wrong 0 | alive100 98.33 sure99 60 wrong 1 | alive500 100.00 sure99 60 wrong 0
+RESULT 05-boolean-5 stack-128 weights 139022 seed 0 taught 100.000 | every<=6 100.00 sure99 137254 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0

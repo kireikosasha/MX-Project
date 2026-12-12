@@ -1,0 +1,16 @@
+08-finite-4-states-3-letters: 3 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (6 s)
+    none: 1 plans, 1 with a small control on 200 stories, 1 right on the longer stories, the best: 4 states, 12 transitions, 24 bits (0 s)
+    counter: 12 plans, 12 with a small control on 200 stories, 10 right on the longer stories, the best: 4 states, 35 transitions, 75 bits (0 s)
+    stack: 12 plans, 12 with a small control on 200 stories, 12 right on the longer stories, the best: 4 states, 24 transitions, 53 bits (0 s)
+    queue: 12 plans, 12 with a small control on 200 stories, 10 right on the longer stories, the best: 4 states, 24 transitions, 53 bits (0 s)
+    counters: 171 plans, 171 with a small control on 200 stories, 3 right on the longer stories, the best: 4 states, 53 transitions, 116 bits (2 s)
+    zero: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (5 s)
+    dm search: no parts; a control of 4 states and 12 transitions, 24 bits (7 s)
+RESULT 08-finite-4-states-3-letters dm weights 0 bank search-none seed 0 taught 100.000 rows 12 parts 4 mended 0 | every<=9 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 08-finite-4-states-3-letters lstm-48 weights 37922 seed 0 taught 100.000 | every<=9 100.00 sure99 29523 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 08-finite-4-states-3-letters lstm-128 weights 264962 seed 0 taught 100.000 | every<=9 100.00 sure99 29523 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 08-finite-4-states-3-letters stack-48 weights 21181 seed 0 taught 100.000 | every<=9 100.00 sure99 29523 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 08-finite-4-states-3-letters stack-128 weights 138381 seed 0 taught 100.000 | every<=9 100.00 sure99 29523 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 08-finite-4-states-3-letters transformer-48 weights 56834 seed 0 taught 92.937 | every<=9 95.88 sure99 24098 wrong 35 | alive100 63.33 sure99 38 wrong 14 | alive500 48.33 sure99 12 wrong 5
+RESULT 08-finite-4-states-3-letters transformer-128 weights 397314 seed 0 taught 96.213 | every<=9 98.72 sure99 27171 wrong 17 | alive100 48.33 sure99 15 wrong 5 | alive500 46.67 sure99 15 wrong 7

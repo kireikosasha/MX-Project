@@ -1,0 +1,145 @@
+26-order-stack-3-kinds-7-letters-next: 7 symbols, 2000 stories of up to 24 symbols
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 1932 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (7 s)
+    stack: 1932 plans, 11 with a small control on 200 stories, 1 right on the longer stories, the best: 5 states, 127 transitions, 306 bits (7 s)
+    queue: 1932 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (8 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+  the parts: a stack: a in, b out, c out, d in, e in, f out, g out
+  the control: 5 states, 127 transitions, 306 bits; it starts in state 0
+    state 0 says 'none'
+      ('a', None, 'a') -> 3
+      ('b', None, None) -> 1
+      ('c', None, None) -> 1
+      ('d', None, 'd') -> 2
+      ('e', None, 'e') -> 4
+      ('f', None, None) -> 1
+      ('g', None, None) -> 1
+    state 1 says 'no'
+      ('a', 'a', 'a') -> 1
+      ('a', 'd', 'a') -> 1
+      ('a', 'e', 'a') -> 1
+      ('a', None, 'a') -> 1
+      ('b', 'a', 'a') -> 1
+      ('b', 'a', 'd') -> 1
+      ('b', 'a', 'e') -> 1
+      ('b', 'a', None) -> 1
+      ('b', 'd', 'a') -> 1
+      ('b', 'd', 'd') -> 1
+      ('b', 'd', 'e') -> 1
+      ('b', 'd', None) -> 1
+      ('b', 'e', 'a') -> 1
+      ('b', 'e', 'd') -> 1
+      ('b', 'e', 'e') -> 1
+      ('b', 'e', None) -> 1
+      ('b', None, None) -> 1
+      ('c', 'a', 'a') -> 1
+      ('c', 'a', 'd') -> 1
+      ('c', 'a', 'e') -> 1
+      ('c', 'a', None) -> 1
+      ('c', 'd', 'a') -> 1
+      ('c', 'd', 'd') -> 1
+      ('c', 'd', 'e') -> 1
+      ('c', 'd', None) -> 1
+      ('c', 'e', 'a') -> 1
+      ('c', 'e', 'd') -> 1
+      ('c', 'e', 'e') -> 1
+      ('c', 'e', None) -> 1
+      ('c', None, None) -> 1
+      ('d', 'a', 'd') -> 1
+      ('d', 'd', 'd') -> 1
+      ('d', 'e', 'd') -> 1
+      ('d', None, 'd') -> 1
+      ('e', 'a', 'e') -> 1
+      ('e', 'd', 'e') -> 1
+      ('e', 'e', 'e') -> 1
+      ('e', None, 'e') -> 1
+      ('f', 'a', 'a') -> 1
+      ('f', 'a', 'd') -> 1
+      ('f', 'a', 'e') -> 1
+      ('f', 'a', None) -> 1
+      ('f', 'd', 'a') -> 1
+      ('f', 'd', 'd') -> 1
+      ('f', 'd', 'e') -> 1
+      ('f', 'd', None) -> 1
+      ('f', 'e', 'a') -> 1
+      ('f', 'e', 'd') -> 1
+      ('f', 'e', 'e') -> 1
+      ('f', 'e', None) -> 1
+      ('f', None, None) -> 1
+      ('g', 'a', 'a') -> 1
+      ('g', 'a', 'd') -> 1
+      ('g', 'a', 'e') -> 1
+      ('g', 'a', None) -> 1
+      ('g', 'd', 'a') -> 1
+      ('g', 'd', 'd') -> 1
+      ('g', 'd', 'e') -> 1
+      ('g', 'd', None) -> 1
+      ('g', 'e', 'a') -> 1
+      ('g', 'e', 'd') -> 1
+      ('g', 'e', 'e') -> 1
+      ('g', 'e', None) -> 1
+      ('g', None, None) -> 1
+    state 2 says 'B'
+      ('a', 'd', 'a') -> 3
+      ('b', 'd', 'a') -> 3
+      ('b', 'd', 'd') -> 2
+      ('b', 'd', 'e') -> 4
+      ('b', 'd', None) -> 0
+      ('c', 'd', 'a') -> 1
+      ('c', 'd', 'd') -> 1
+      ('c', 'd', 'e') -> 1
+      ('c', 'd', None) -> 1
+      ('d', 'd', 'd') -> 2
+      ('e', 'd', 'e') -> 4
+      ('f', 'd', 'a') -> 1
+      ('f', 'd', 'd') -> 1
+      ('f', 'd', 'e') -> 1
+      ('f', 'd', None) -> 1
+      ('g', 'd', 'a') -> 1
+      ('g', 'd', 'd') -> 1
+      ('g', 'd', 'e') -> 1
+      ('g', 'd', None) -> 1
+    state 3 says 'A'
+      ('a', 'a', 'a') -> 3
+      ('b', 'a', 'a') -> 1
+      ('b', 'a', 'd') -> 1
+      ('b', 'a', 'e') -> 1
+      ('b', 'a', None) -> 1
+      ('c', 'a', 'a') -> 1
+      ('c', 'a', 'd') -> 1
+      ('c', 'a', 'e') -> 1
+      ('c', 'a', None) -> 1
+      ('d', 'a', 'd') -> 2
+      ('e', 'a', 'e') -> 4
+      ('f', 'a', 'a') -> 3
+      ('f', 'a', 'd') -> 2
+      ('f', 'a', 'e') -> 4
+      ('f', 'a', None) -> 0
+      ('g', 'a', 'a') -> 1
+      ('g', 'a', 'd') -> 1
+      ('g', 'a', 'e') -> 1
+      ('g', 'a', None) -> 1
+    state 4 says 'C'
+      ('a', 'e', 'a') -> 3
+      ('b', 'e', 'a') -> 1
+      ('b', 'e', 'd') -> 1
+      ('b', 'e', 'e') -> 1
+      ('b', 'e', None) -> 1
+      ('c', 'e', 'a') -> 3
+      ('c', 'e', 'd') -> 2
+      ('c', 'e', 'e') -> 4
+      ('c', 'e', None) -> 0
+      ('d', 'e', 'd') -> 2
+      ('e', 'e', 'e') -> 4
+      ('f', 'e', 'd') -> 1
+      ('f', 'e', 'e') -> 1
+      ('f', 'e', None) -> 1
+      ('g', 'e', 'a') -> 3
+      ('g', 'e', 'd') -> 2
+      ('g', 'e', 'e') -> 4
+      ('g', 'e', None) -> 0
+  every story of up to 6 symbols: right 136486 of 137256, sure of 136442, wrong among the sure 0
+  60 stories of 100 symbols: right 60 of 60, sure of 60, wrong among the sure 0
+  60 stories of 500 symbols: right 60 of 60, sure of 60, wrong among the sure 0

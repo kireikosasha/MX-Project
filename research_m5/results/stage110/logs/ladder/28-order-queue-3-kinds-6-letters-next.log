@@ -1,0 +1,16 @@
+28-order-queue-3-kinds-6-letters-next: 6 symbols, answers ['A', 'B', 'C', 'no', 'none'], 2000 stories of up to 24 symbols (190 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 602 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (4 s)
+    stack: 602 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (5 s)
+    queue: 602 plans, 2 with a small control on 200 stories, 1 right on the longer stories, the best: 5 states, 102 transitions, 246 bits (4 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a queue: a out, b in, c in, d out, e out, f in; a control of 5 states and 102 transitions, 246 bits (16 s)
+RESULT 28-order-queue-3-kinds-6-letters-next dm weights 0 bank search-queue seed 0 taught 100.000 rows 102 parts 5 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 28-order-queue-3-kinds-6-letters-next lstm-48 weights 38213 seed 0 taught 99.681 | every<=7 98.14 sure99 310287 wrong 798 | alive100 30.00 sure99 12 wrong 9 | alive500 18.33 sure99 17 wrong 13
+RESULT 28-order-queue-3-kinds-6-letters-next lstm-128 weights 265733 seed 0 taught 99.996 | every<=7 99.23 sure99 326822 wrong 606 | alive100 43.33 sure99 34 wrong 20 | alive500 26.67 sure99 30 wrong 25
+RESULT 28-order-queue-3-kinds-6-letters-next stack-48 weights 21472 seed 0 taught 98.994 | every<=7 97.86 sure99 303645 wrong 603 | alive100 21.67 sure99 27 wrong 22 | alive500 1.67 sure99 56 wrong 56
+RESULT 28-order-queue-3-kinds-6-letters-next stack-128 weights 139152 seed 0 taught 99.996 | every<=7 99.21 sure99 319805 wrong 91 | alive100 30.00 sure99 34 wrong 26 | alive500 5.00 sure99 50 wrong 50
+RESULT 28-order-queue-3-kinds-6-letters-next transformer-48 weights 57125 seed 0 taught 99.666 | every<=7 98.31 sure99 325045 wrong 1699 | alive100 36.67 sure99 38 wrong 25 | alive500 50.00 sure99 39 wrong 19
+RESULT 28-order-queue-3-kinds-6-letters-next transformer-128 weights 398085 seed 0 taught 99.553 | every<=7 98.81 sure99 329476 wrong 1542 | alive100 41.67 sure99 29 wrong 16 | alive500 36.67 sure99 32 wrong 20

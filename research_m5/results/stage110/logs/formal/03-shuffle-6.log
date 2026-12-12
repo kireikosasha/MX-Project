@@ -1,0 +1,12 @@
+03-shuffle-6: 12 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (1300 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: more than 7000 plans, not searched
+    stack: more than 7000 plans, not searched
+    queue: more than 7000 plans, not searched
+    counters: more than 7000 plans, not searched
+    zero: 16 plans, 16 with a small control on 200 stories, 2 right on the longer stories, the best: 3 states, 66 transitions, 219 bits (4 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: read as 'taken from an empty one' and 'all at zero'; a counter: ( +1, ) -1; a counter: [ +1, ] -1; a counter: { +1, } -1; a counter: < +1, > -1; a counter: a +1, b -1; a counter: c +1, d -1; a control of 3 states and 66 transitions, 219 bits (7 s)
+RESULT 03-shuffle-6 dm weights 0 bank search-zero seed 0 taught 100.000 rows 66 parts 3 mended 0 | every<=5 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 03-shuffle-6 stack-48 weights 21662 seed 0 taught 99.799 | every<=5 97.08 sure99 234618 wrong 228 | alive100 35.00 sure99 59 wrong 39 | alive500 0.00 sure99 60 wrong 60
+RESULT 03-shuffle-6 stack-128 weights 139662 seed 0 taught 100.000 | every<=5 98.17 sure99 250908 wrong 94 | alive100 61.67 sure99 58 wrong 21 | alive500 0.00 sure99 60 wrong 60

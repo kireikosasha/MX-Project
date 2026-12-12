@@ -1,0 +1,12 @@
+06-anbncn: 3 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (20 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 12 plans, 12 with a small control on 200 stories, 2 right on the longer stories, the best: 7 states, 55 transitions, 159 bits (1 s)
+    stack: 12 plans, 12 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    queue: 12 plans, 12 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counters: 171 plans, 171 with a small control on 200 stories, 23 right on the longer stories, the best: 3 states, 75 transitions, 128 bits (4 s)
+    zero: 6 plans, 6 with a small control on 200 stories, 2 right on the longer stories, the best: 3 states, 35 transitions, 65 bits (1 s)
+    zero2: 400 plans, 400 with a small control on 200 stories, 24 right on the longer stories, the best: 3 states, 34 transitions, 79 bits (28 s)
+    dm search: read as which are at zero; a counter: a +1, b -1; a counter: b +1, c -1; a control of 3 states and 35 transitions, 65 bits (36 s)
+RESULT 06-anbncn dm weights 0 bank search-zero seed 0 taught 100.000 rows 35 parts 3 mended 0 | every<=9 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 06-anbncn stack-48 weights 21230 seed 0 taught 99.970 | every<=9 99.96 sure99 29440 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 06-anbncn stack-128 weights 138510 seed 0 taught 100.000 | every<=9 99.98 sure99 29480 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0

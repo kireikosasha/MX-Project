@@ -1,0 +1,12 @@
+07-anbncndn: 4 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (21 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 50 plans, 50 with a small control on 200 stories, 0 right on the longer stories, none kept (1 s)
+    stack: 50 plans, 50 with a small control on 200 stories, 1 right on the longer stories, the best: 6 states, 57 transitions, 154 bits (0 s)
+    queue: 50 plans, 50 with a small control on 200 stories, 1 right on the longer stories, the best: 6 states, 57 transitions, 154 bits (0 s)
+    counters: 2080 plans, 2080 with a small control on 200 stories, 7 right on the longer stories, the best: 3 states, 110 transitions, 187 bits (9 s)
+    zero: 24 plans, 24 with a small control on 200 stories, 14 right on the longer stories, the best: 3 states, 74 transitions, 136 bits (4 s)
+    zero2: 400 plans, 400 with a small control on 200 stories, 24 right on the longer stories, the best: 3 states, 73 transitions, 162 bits (82 s)
+    dm search: read as which are at zero; a counter: a +1, d -1; a counter: a +1, b -1; a counter: b +1, c -1; a control of 3 states and 74 transitions, 136 bits (98 s)
+RESULT 07-anbncndn dm weights 0 bank search-zero seed 0 taught 100.000 rows 74 parts 3 mended 0 | every<=8 99.99 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 07-anbncndn stack-48 weights 21278 seed 0 taught 99.974 | every<=8 99.91 sure99 87140 wrong 11 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 07-anbncndn stack-128 weights 138638 seed 0 taught 100.000 | every<=8 99.89 sure99 87163 wrong 28 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0

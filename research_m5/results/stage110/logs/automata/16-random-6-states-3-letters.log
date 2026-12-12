@@ -1,0 +1,12 @@
+16-random-6-states-3-letters: 3 symbols, answers ['no', 'yes'], 2000 stories of up to 24 symbols (13 s)
+    none: 1 plans, 1 with a small control on 200 stories, 1 right on the longer stories, the best: 6 states, 18 transitions, 47 bits (0 s)
+    counter: 12 plans, 12 with a small control on 200 stories, 5 right on the longer stories, the best: 6 states, 66 transitions, 175 bits (2 s)
+    stack: 12 plans, 12 with a small control on 200 stories, 6 right on the longer stories, the best: 6 states, 35 transitions, 95 bits (1 s)
+    queue: 12 plans, 12 with a small control on 200 stories, 6 right on the longer stories, the best: 6 states, 35 transitions, 95 bits (1 s)
+    counters: 171 plans, 171 with a small control on 200 stories, 0 right on the longer stories, none kept (4 s)
+    zero: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 4 plans, 4 with a small control on 200 stories, 4 right on the longer stories, the best: 6 states, 27 transitions, 85 bits (15 s)
+    dm search: no parts; a control of 6 states and 18 transitions, 47 bits (23 s)
+RESULT 16-random-6-states-3-letters dm weights 0 bank search-none seed 0 taught 100.000 rows 18 parts 6 mended 0 | every<=9 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 16-random-6-states-3-letters stack-48 weights 21181 seed 0 taught 100.000 | every<=9 100.00 sure99 29519 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 16-random-6-states-3-letters stack-128 weights 138381 seed 0 taught 100.000 | every<=9 100.00 sure99 29523 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0

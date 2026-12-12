@@ -1,0 +1,12 @@
+04-boolean-3: 5 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (11 s)
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 180 plans, 180 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 49 transitions, 86 bits (1 s)
+    stack: 180 plans, 180 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 51 transitions, 89 bits (1 s)
+    queue: 180 plans, 180 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 51 transitions, 89 bits (1 s)
+    counters: more than 7000 plans, not searched
+    zero: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    zero2: 146 plans, 146 with a small control on 200 stories, 24 right on the longer stories, the best: 3 states, 29 transitions, 72 bits (701 s)
+    dm search: read as 'taken from an empty one' and 'all at zero'; a counter: ~ in mode 0 +1, & in mode 0 +1, | in mode 0 +1, 0 in mode 1 -1, 1 in mode 1 -1, & in mode 1 +1, | in mode 1 +1; the mode: 0 takes 0 to 1, 1 takes 0 to 1, ~ takes 0 to 1; a control of 3 states and 29 transitions, 72 bits (705 s)
+RESULT 04-boolean-3 dm weights 0 bank search-zero seed 0 taught 100.000 rows 29 parts 3 mended 0 | every<=7 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 04-boolean-3 stack-48 weights 21326 seed 0 taught 100.000 | every<=7 100.00 sure99 97605 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 04-boolean-3 stack-128 weights 138766 seed 0 taught 100.000 | every<=7 100.00 sure99 97655 wrong 0 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0

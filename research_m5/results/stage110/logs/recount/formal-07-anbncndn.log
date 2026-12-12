@@ -1,0 +1,90 @@
+07-anbncndn: 4 symbols, 2000 stories of up to 24 symbols
+    none: 1 plans, 1 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 50 plans, 50 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    stack: 50 plans, 50 with a small control on 200 stories, 1 right on the longer stories, the best: 6 states, 57 transitions, 154 bits (0 s)
+    queue: 50 plans, 50 with a small control on 200 stories, 1 right on the longer stories, the best: 6 states, 57 transitions, 154 bits (0 s)
+    counters: 2080 plans, 2080 with a small control on 200 stories, 7 right on the longer stories, the best: 3 states, 110 transitions, 187 bits (7 s)
+    zero: 24 plans, 24 with a small control on 200 stories, 14 right on the longer stories, the best: 3 states, 74 transitions, 136 bits (3 s)
+    zero2: 400 plans, 400 with a small control on 200 stories, 24 right on the longer stories, the best: 3 states, 73 transitions, 162 bits (77 s)
+  the parts: read as which are at zero; a counter: a +1, d -1; a counter: a +1, b -1; a counter: b +1, c -1
+  the control: 3 states, 74 transitions, 136 bits; it starts in state 0
+    state 0 says 'maybe'
+      ('a', 0, (False, False, False), (False, False, False)) -> 1
+      ('a', 0, (False, False, True), (False, False, True)) -> 0
+      ('a', 0, (False, True, False), (False, False, False)) -> 1
+      ('a', 0, (False, True, True), (False, False, True)) -> 1
+      ('a', 0, (True, True, True), (False, False, True)) -> 0
+      ('b', 0, (False, False, False), (False, False, False)) -> 0
+      ('b', 0, (False, False, False), (False, True, False)) -> 0
+      ('b', 0, (False, False, True), (False, False, False)) -> 0
+      ('b', 0, (False, False, True), (False, True, False)) -> 0
+      ('b', 0, (False, True, False), (False, True, False)) -> 1
+      ('b', 0, (False, True, True), (False, True, False)) -> 1
+      ('b', 0, (True, True, True), (True, True, False)) -> 1
+      ('c', 0, (False, False, False), (False, False, True)) -> 1
+      ('c', 0, (False, False, True), (False, False, True)) -> 1
+      ('c', 0, (False, True, False), (False, True, False)) -> 0
+      ('c', 0, (False, True, False), (False, True, True)) -> 0
+      ('c', 0, (False, True, True), (False, True, True)) -> 1
+      ('c', 0, (True, True, True), (True, True, True)) -> 1
+      ('d', 0, (False, False, False), (False, False, False)) -> 1
+      ('d', 0, (False, False, True), (False, False, True)) -> 1
+      ('d', 0, (False, False, True), (True, False, True)) -> 1
+      ('d', 0, (False, True, False), (False, True, False)) -> 1
+      ('d', 0, (False, True, False), (True, True, False)) -> 1
+      ('d', 0, (False, True, True), (False, True, True)) -> 0
+      ('d', 0, (False, True, True), (True, True, True)) -> 2
+      ('d', 0, (True, True, True), (True, True, True)) -> 1
+    state 1 says 'no'
+      ('a', 0, (False, False, False), (False, False, False)) -> 1
+      ('a', 0, (False, False, True), (False, False, True)) -> 1
+      ('a', 0, (False, True, False), (False, False, False)) -> 1
+      ('a', 0, (False, True, True), (False, False, True)) -> 1
+      ('a', 0, (True, False, False), (False, False, False)) -> 1
+      ('a', 0, (True, False, True), (False, False, True)) -> 1
+      ('a', 0, (True, True, False), (False, False, False)) -> 1
+      ('a', 0, (True, True, True), (False, False, True)) -> 1
+      ('b', 0, (False, False, False), (False, False, False)) -> 1
+      ('b', 0, (False, False, False), (False, True, False)) -> 1
+      ('b', 0, (False, False, True), (False, False, False)) -> 1
+      ('b', 0, (False, False, True), (False, True, False)) -> 1
+      ('b', 0, (False, True, False), (False, True, False)) -> 1
+      ('b', 0, (False, True, True), (False, True, False)) -> 1
+      ('b', 0, (True, False, False), (True, False, False)) -> 1
+      ('b', 0, (True, False, False), (True, True, False)) -> 1
+      ('b', 0, (True, False, True), (True, False, False)) -> 1
+      ('b', 0, (True, False, True), (True, True, False)) -> 1
+      ('b', 0, (True, True, False), (True, True, False)) -> 1
+      ('b', 0, (True, True, True), (True, True, False)) -> 1
+      ('c', 0, (False, False, False), (False, False, False)) -> 1
+      ('c', 0, (False, False, False), (False, False, True)) -> 1
+      ('c', 0, (False, False, True), (False, False, True)) -> 1
+      ('c', 0, (False, True, False), (False, True, False)) -> 1
+      ('c', 0, (False, True, False), (False, True, True)) -> 1
+      ('c', 0, (False, True, True), (False, True, True)) -> 1
+      ('c', 0, (True, False, False), (True, False, False)) -> 1
+      ('c', 0, (True, False, False), (True, False, True)) -> 1
+      ('c', 0, (True, False, True), (True, False, True)) -> 1
+      ('c', 0, (True, True, False), (True, True, False)) -> 1
+      ('c', 0, (True, True, False), (True, True, True)) -> 1
+      ('c', 0, (True, True, True), (True, True, True)) -> 1
+      ('d', 0, (False, False, False), (False, False, False)) -> 1
+      ('d', 0, (False, False, False), (True, False, False)) -> 1
+      ('d', 0, (False, False, True), (False, False, True)) -> 1
+      ('d', 0, (False, False, True), (True, False, True)) -> 1
+      ('d', 0, (False, True, False), (False, True, False)) -> 1
+      ('d', 0, (False, True, False), (True, True, False)) -> 1
+      ('d', 0, (False, True, True), (False, True, True)) -> 1
+      ('d', 0, (False, True, True), (True, True, True)) -> 1
+      ('d', 0, (True, False, False), (True, False, False)) -> 1
+      ('d', 0, (True, False, True), (True, False, True)) -> 1
+      ('d', 0, (True, True, False), (True, True, False)) -> 1
+      ('d', 0, (True, True, True), (True, True, True)) -> 1
+    state 2 says 'yes'
+      ('a', 0, (True, True, True), (False, False, True)) -> 1
+      ('b', 0, (True, True, True), (True, True, False)) -> 1
+      ('c', 0, (True, True, True), (True, True, True)) -> 1
+      ('d', 0, (True, True, True), (True, True, True)) -> 1
+  every story of up to 8 symbols: right 87373 of 87380, sure of 87352, wrong among the sure 0
+  60 stories of 100 symbols: right 60 of 60, sure of 60, wrong among the sure 0
+  60 stories of 500 symbols: right 60 of 60, sure of 60, wrong among the sure 0

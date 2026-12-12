@@ -1,0 +1,12 @@
+02-shuffle-4: 8 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (623 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 6050 plans, 4893 with a small control on 200 stories, 0 right on the longer stories, none kept (60 s)
+    stack: 6050 plans, 4982 with a small control on 200 stories, 0 right on the longer stories, none kept (71 s)
+    queue: 6050 plans, 4962 with a small control on 200 stories, 0 right on the longer stories, none kept (75 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 24 with a small control on 200 stories, 2 right on the longer stories, the best: 3 states, 44 transitions, 120 bits (4 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: read as 'taken from an empty one' and 'all at zero'; a counter: ( +1, ) -1; a counter: [ +1, ] -1; a counter: { +1, } -1; a counter: < +1, > -1; a control of 3 states and 44 transitions, 120 bits (213 s)
+RESULT 02-shuffle-4 dm weights 0 bank search-zero seed 0 taught 100.000 rows 44 parts 3 mended 0 | every<=6 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 02-shuffle-4 stack-48 weights 21470 seed 0 taught 99.863 | every<=6 98.00 sure99 269874 wrong 118 | alive100 33.33 sure99 52 wrong 38 | alive500 0.00 sure99 60 wrong 60
+RESULT 02-shuffle-4 stack-128 weights 139150 seed 0 taught 100.000 | every<=6 99.02 sure99 286097 wrong 146 | alive100 41.67 sure99 58 wrong 35 | alive500 0.00 sure99 60 wrong 60

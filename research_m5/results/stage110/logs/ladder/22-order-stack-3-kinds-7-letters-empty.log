@@ -1,0 +1,16 @@
+22-order-stack-3-kinds-7-letters-empty: 7 symbols, answers ['maybe', 'no', 'yes'], 2000 stories of up to 24 symbols (99 s)
+    none: 1 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    counter: 1932 plans, 1722 with a small control on 200 stories, 0 right on the longer stories, none kept (13 s)
+    stack: 1932 plans, 1720 with a small control on 200 stories, 1 right on the longer stories, the best: 3 states, 110 transitions, 185 bits (15 s)
+    queue: 1932 plans, 1717 with a small control on 200 stories, 0 right on the longer stories, none kept (16 s)
+    counters: more than 7000 plans, not searched
+    zero: 24 plans, 24 with a small control on 200 stories, 0 right on the longer stories, none kept (3 s)
+    zero2: 0 plans, 0 with a small control on 200 stories, 0 right on the longer stories, none kept (0 s)
+    dm search: a stack: a in, b out, c in, d out, e out, g in; a control of 3 states and 110 transitions, 185 bits (47 s)
+RESULT 22-order-stack-3-kinds-7-letters-empty dm weights 0 bank search-stack seed 0 taught 100.000 rows 110 parts 3 mended 0 | every<=6 100.00 sure 100.0 sure-right 100.00 | alive100 100.00 sure 100.0 sure-right 100.00 | alive500 100.00 sure 100.0 sure-right 100.00
+RESULT 22-order-stack-3-kinds-7-letters-empty lstm-48 weights 38163 seed 0 taught 99.993 | every<=6 99.48 sure99 131303 wrong 72 | alive100 93.33 sure99 58 wrong 2 | alive500 90.00 sure99 59 wrong 6
+RESULT 22-order-stack-3-kinds-7-letters-empty lstm-128 weights 265603 seed 0 taught 100.000 | every<=6 99.74 sure99 135640 wrong 88 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 58 wrong 0
+RESULT 22-order-stack-3-kinds-7-letters-empty stack-48 weights 21422 seed 0 taught 99.970 | every<=6 99.17 sure99 126778 wrong 41 | alive100 96.67 sure99 59 wrong 2 | alive500 76.67 sure99 58 wrong 14
+RESULT 22-order-stack-3-kinds-7-letters-empty stack-128 weights 139022 seed 0 taught 100.000 | every<=6 99.68 sure99 132674 wrong 52 | alive100 95.00 sure99 58 wrong 3 | alive500 68.33 sure99 60 wrong 19
+RESULT 22-order-stack-3-kinds-7-letters-empty transformer-48 weights 57075 seed 0 taught 99.480 | every<=6 97.40 sure99 130450 wrong 948 | alive100 100.00 sure99 58 wrong 0 | alive500 100.00 sure99 60 wrong 0
+RESULT 22-order-stack-3-kinds-7-letters-empty transformer-128 weights 397955 seed 0 taught 100.000 | every<=6 99.07 sure99 135624 wrong 616 | alive100 100.00 sure99 60 wrong 0 | alive500 100.00 sure99 60 wrong 0
