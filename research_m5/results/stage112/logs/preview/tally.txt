@@ -1,0 +1,22 @@
+Bits per byte on the test text (the cell and transformer-256x4 from the test run)
+corpus                dm-256   transformer-256x4           lstm-1024   transformer-512x6
+weights               450714             3356672             4743488            19440384
+py                    0.8659              1.2102              1.6200                   -
+c                     0.7124              1.0061              1.3001                   -
+en                    1.5451              1.7417              1.7210                   -
+wiki                  1.5598              1.7619              1.9447                   -
+ru                    1.0683              1.1667              1.1380              1.3344
+
+valid bits by epoch (the weights of the best epoch are kept)
+py     lstm-1024            1.8541 1.7519 1.7109 1.6915 1.6894 1.6867  best: epoch 6
+c      lstm-1024            1.6315 1.5123 1.4520 1.4166 1.3963 1.3915  best: epoch 6
+en     lstm-1024            1.9324 1.8337 1.7964 1.7820 1.7570 1.7513  best: epoch 6
+wiki   lstm-1024            2.1828 2.0433 1.9785 1.9380 1.9062 1.8929  best: epoch 6
+ru     lstm-1024            1.4139 1.3335 1.3001 1.2771 1.2710 1.2711  best: epoch 5
+ru     transformer-512x6    2.0416 1.7897 1.6019 1.4947 1.4482 1.4307  best: epoch 6
+
+The rules named before the preview (README, stage 112)
+1 against lstm-1024: the cell ahead on 5 of 5 corpora -> holds
+2 against transformer-512x6 on ru: the cell 1.0683, the transformer 1.3344 -> holds (the cell needs 19.9 % fewer bits)
+
+[exited with code 0]
