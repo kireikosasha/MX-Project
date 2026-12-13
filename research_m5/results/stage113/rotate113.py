@@ -12,6 +12,11 @@ lm113.py unchanged.
 
     python rotate113.py --enwik8 PATH/enwik8 --test standard --hidden 256 --epochs 6
     python rotate113.py --enwik8 PATH/enwik8 --test dev ...      (test = bytes 92.5..95 MB)
+
+With --point FILE each run of the script teaches one epoch, keeps the weights,
+the optimizer and the place in FILE and stops; run it again until it prints
+RESULT.  Every epoch then starts in a fresh process, so the memory of a long
+run cannot creep from epoch to epoch (rotate113.sh does this).
 """
 import argparse
 import gc
@@ -64,6 +69,7 @@ def main():
     ap.add_argument("--piece", type=float, default=8, help="MB of text the network is taught on in one epoch")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--small", type=float, default=0, help="a quick check: use only the first N MB of enwik8")
+    ap.add_argument("--point", default="", help="teach one epoch per run, keeping the place in this file")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "1")))
@@ -93,9 +99,19 @@ def main():
     streams, steps, clip, report = 32, 128, 1.0, 200
     per_epoch = (piece // streams) // steps
     total, done, run, best = args.epochs * per_epoch, 0, 0.0, None
+    first_epoch, earlier = 0, 0.0
+    if args.point and os.path.exists(args.point):
+        point = torch.load(args.point, weights_only=False)
+        model.load_state_dict(point["model"])
+        opt.load_state_dict(point["opt"])
+        torch.set_rng_state(point["rng"])
+        done, run, best, first_epoch, earlier = point["done"], point["run"], point["best"], point["epoch"], point["minutes"]
+        lm.log("continued after epoch %d" % first_epoch)
     lessons = None
     feats = lesson = train = None
     for epoch, at in enumerate(cuts):
+        if epoch < first_epoch:
+            continue
         # the features of the last piece go before those of the next are built (they need about 5 GB)
         lessons = lesson = feats = train = None
         gc.collect()
@@ -129,12 +145,21 @@ def main():
                 lm.log("step %5d of %d  bits %.4f  %.0f bytes a second" % (
                     done, total, run / math.log(2), (done - start) * streams * steps / (time.time() - t1)))
         best = lm.keep_best(model, best, epoch, lm.evaluate_stream(model, lessons[1], True)["bits"])
+        if args.point:
+            torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), rng=torch.get_rng_state(), done=done,
+                            run=run, best=best, epoch=epoch + 1, minutes=earlier + (time.time() - began) / 60),
+                       args.point + ".new")
+            os.replace(args.point + ".new", args.point)
+            if epoch + 1 < len(cuts):
+                return
     lm.restore_best(model, best)
     out = {w: lm.evaluate_stream(model, lessons[i], True)["bits"] for w, i in (("valid", 1), ("test", 2))}
     label = "rotate-dm-%d" % args.hidden + ("-small" if args.small else "")
     lm.log("RESULT enwik8%s %s weights %d valid %.4f test %.4f minutes %.1f" % (
         "" if args.test == "standard" else "-dev", label, lm.weights(model), out["valid"], out["test"],
-        (time.time() - began) / 60))
+        earlier + (time.time() - began) / 60))
+    if args.point and os.path.exists(args.point):
+        os.remove(args.point)
 
 
 if __name__ == "__main__":
