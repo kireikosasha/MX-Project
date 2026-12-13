@@ -1,0 +1,157 @@
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+corpus enwik8-dev  train 8000000  valid 1000000  test 2500000 bytes
+stack  b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+the memory of the corpus also holds 82000000 bytes that the network is not taught on
+  context 1 done
+  context 2 done
+  context 3 done
+  context 4 done
+  context 5 done
+  context 6 done
+  context 8 done
+  context 10 done
+  context 12 done
+  context 16 done
+  context w1 done
+  context w2 done
+  context 24 done
+the memory of the corpus holds 289983698 counts from 90000000 bytes of text
+exact parts ready in 771 s
+MEMORY enwik8-dev the memory of the corpus alone, no network, no gradient: 2.0286 bits per byte on the test text
+model dm  weights 450722
+step   200 of 23436  bits 1.4409  57055 bytes a second
+step   400 of 23436  bits 1.4001  57908 bytes a second
+step   600 of 23436  bits 1.3615  58515 bytes a second
+step   800 of 23436  bits 1.3929  57174 bytes a second
+step  1000 of 23436  bits 1.4312  57182 bytes a second
+step  1200 of 23436  bits 1.3559  57391 bytes a second
+step  1400 of 23436  bits 1.3361  57631 bytes a second
+step  1600 of 23436  bits 1.3202  58089 bytes a second
+step  1800 of 23436  bits 1.3195  58635 bytes a second
+epoch 1  valid bits 1.3707
+step  2000 of 23436  bits 1.3101  56690 bytes a second
+step  2200 of 23436  bits 1.3020  56967 bytes a second
+step  2400 of 23436  bits 1.3222  57200 bytes a second
+step  2600 of 23436  bits 1.3490  57318 bytes a second
+step  2800 of 23436  bits 1.3252  57105 bytes a second
+step  3000 of 23436  bits 1.3925  57258 bytes a second
+step  3200 of 23436  bits 1.2917  57232 bytes a second
+step  3400 of 23436  bits 1.2591  57490 bytes a second
+step  3600 of 23436  bits 1.2979  57700 bytes a second
+step  3800 of 23436  bits 1.3071  57917 bytes a second
+epoch 2  valid bits 1.3556
+step  4000 of 23436  bits 1.2802  56846 bytes a second
+step  4200 of 23436  bits 1.2845  56972 bytes a second
+step  4400 of 23436  bits 1.3158  57195 bytes a second
+step  4600 of 23436  bits 1.3497  57265 bytes a second
+step  4800 of 23436  bits 1.3253  57384 bytes a second
+step  5000 of 23436  bits 1.3492  57517 bytes a second
+step  5200 of 23436  bits 1.3212  57601 bytes a second
+step  5400 of 23436  bits 1.2529  57680 bytes a second
+step  5600 of 23436  bits 1.2773  57738 bytes a second
+step  5800 of 23436  bits 1.3039  57779 bytes a second
+epoch 3  valid bits 1.3480
+step  6000 of 23436  bits 1.2590  57003 bytes a second
+step  6200 of 23436  bits 1.2787  57139 bytes a second
+step  6400 of 23436  bits 1.2989  57178 bytes a second
+step  6600 of 23436  bits 1.3175  57216 bytes a second
+step  6800 of 23436  bits 1.3106  57234 bytes a second
+step  7000 of 23436  bits 1.3187  57259 bytes a second
+step  7200 of 23436  bits 1.3154  57270 bytes a second
+step  7400 of 23436  bits 1.2716  57315 bytes a second
+step  7600 of 23436  bits 1.2659  57342 bytes a second
+step  7800 of 23436  bits 1.2890  57338 bytes a second
+epoch 4  valid bits 1.3430
+step  8000 of 23436  bits 1.2460  56794 bytes a second
+step  8200 of 23436  bits 1.2663  56860 bytes a second
+step  8400 of 23436  bits 1.2523  56930 bytes a second
+step  8600 of 23436  bits 1.2927  56949 bytes a second
+step  8800 of 23436  bits 1.3426  56991 bytes a second
+step  9000 of 23436  bits 1.2939  57056 bytes a second
+step  9200 of 23436  bits 1.2473  57123 bytes a second
+step  9400 of 23436  bits 1.2481  57155 bytes a second
+step  9600 of 23436  bits 1.2634  57194 bytes a second
+epoch 5  valid bits 1.3406
+step  9800 of 23436  bits 1.2420  56830 bytes a second
+step 10000 of 23436  bits 1.2509  56877 bytes a second
+step 10200 of 23436  bits 1.2665  56873 bytes a second
+step 10400 of 23436  bits 1.2941  56843 bytes a second
+step 10600 of 23436  bits 1.2767  56708 bytes a second
+step 10800 of 23436  bits 1.3393  56686 bytes a second
+step 11000 of 23436  bits 1.2430  56492 bytes a second
+step 11200 of 23436  bits 1.2219  56401 bytes a second
+step 11400 of 23436  bits 1.2409  56319 bytes a second
+step 11600 of 23436  bits 1.2730  56278 bytes a second
+epoch 6  valid bits 1.3393
+step 11800 of 23436  bits 1.2370  55735 bytes a second
+step 12000 of 23436  bits 1.2400  55594 bytes a second
+step 12200 of 23436  bits 1.2815  55431 bytes a second
+step 12400 of 23436  bits 1.3010  55399 bytes a second
+step 12600 of 23436  bits 1.2784  55249 bytes a second
+step 12800 of 23436  bits 1.3207  55188 bytes a second
+step 13000 of 23436  bits 1.2786  55205 bytes a second
+step 13200 of 23436  bits 1.2065  55257 bytes a second
+step 13400 of 23436  bits 1.2560  55295 bytes a second
+step 13600 of 23436  bits 1.2626  55299 bytes a second
+epoch 7  valid bits 1.3385
+step 13800 of 23436  bits 1.2236  54927 bytes a second
+step 14000 of 23436  bits 1.2512  54942 bytes a second
+step 14200 of 23436  bits 1.2694  54831 bytes a second
+step 14400 of 23436  bits 1.2972  54771 bytes a second
+step 14600 of 23436  bits 1.2856  54558 bytes a second
+step 14800 of 23436  bits 1.3139  54404 bytes a second
+step 15000 of 23436  bits 1.2790  54374 bytes a second
+step 15200 of 23436  bits 1.2410  54313 bytes a second
+step 15400 of 23436  bits 1.2431  54237 bytes a second
+step 15600 of 23436  bits 1.2554  54159 bytes a second
+epoch 8  valid bits 1.3374
+step 15800 of 23436  bits 1.2188  53653 bytes a second
+step 16000 of 23436  bits 1.2404  53546 bytes a second
+step 16200 of 23436  bits 1.2306  53473 bytes a second
+step 16400 of 23436  bits 1.2681  53354 bytes a second
+step 16600 of 23436  bits 1.3089  53262 bytes a second
+step 16800 of 23436  bits 1.2764  53181 bytes a second
+step 17000 of 23436  bits 1.2468  53174 bytes a second
+step 17200 of 23436  bits 1.2132  53161 bytes a second
+step 17400 of 23436  bits 1.2359  53110 bytes a second
+epoch 9  valid bits 1.3370
+step 17600 of 23436  bits 1.2159  52699 bytes a second
+step 17800 of 23436  bits 1.2312  52623 bytes a second
+step 18000 of 23436  bits 1.2383  52638 bytes a second
+step 18200 of 23436  bits 1.2790  52687 bytes a second
+step 18400 of 23436  bits 1.2623  52724 bytes a second
+step 18600 of 23436  bits 1.3172  52779 bytes a second
+step 18800 of 23436  bits 1.2309  52821 bytes a second
+step 19000 of 23436  bits 1.2109  52850 bytes a second
+step 19200 of 23436  bits 1.2207  52890 bytes a second
+step 19400 of 23436  bits 1.2554  52886 bytes a second
+epoch 10  valid bits 1.3364
+step 19600 of 23436  bits 1.2207  52726 bytes a second
+step 19800 of 23436  bits 1.2220  52760 bytes a second
+step 20000 of 23436  bits 1.2620  52781 bytes a second
+step 20200 of 23436  bits 1.2792  52756 bytes a second
+step 20400 of 23436  bits 1.2669  52722 bytes a second
+step 20600 of 23436  bits 1.3158  52607 bytes a second
+step 20800 of 23436  bits 1.2472  52506 bytes a second
+step 21000 of 23436  bits 1.1834  52506 bytes a second
+step 21200 of 23436  bits 1.2401  52535 bytes a second
+step 21400 of 23436  bits 1.2493  52572 bytes a second
+epoch 11  valid bits 1.3358
+step 21600 of 23436  bits 1.2015  52376 bytes a second
+step 21800 of 23436  bits 1.2333  52421 bytes a second
+step 22000 of 23436  bits 1.2581  52477 bytes a second
+step 22200 of 23436  bits 1.2717  52487 bytes a second
+step 22400 of 23436  bits 1.2660  52510 bytes a second
+step 22600 of 23436  bits 1.3170  52538 bytes a second
+step 22800 of 23436  bits 1.2676  52587 bytes a second
+step 23000 of 23436  bits 1.2242  52589 bytes a second
+step 23200 of 23436  bits 1.2350  52585 bytes a second
+step 23400 of 23436  bits 1.2510  52505 bytes a second
+epoch 12  valid bits 1.3358
+kept the weights of epoch 12
+CLOSING enwik8-dev dm-256 distance 1..16  count 35715  right 35715  stack 35715
+CLOSING enwik8-dev dm-256 distance 17..64  count 21882  right 21882  stack 21882
+CLOSING enwik8-dev dm-256 distance 65..256  count 1812  right 1811  stack 1812
+CLOSING enwik8-dev dm-256 distance 257..1024  count 91  right 91  stack 91
+CLOSING enwik8-dev dm-256 distance 1025..inf  count 51  right 51  stack 51
+RESULT enwik8-dev dm-256 weights 450722 valid 1.3358 test 1.3265 minutes 44.0

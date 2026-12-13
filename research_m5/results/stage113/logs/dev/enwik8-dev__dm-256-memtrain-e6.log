@@ -1,0 +1,91 @@
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+corpus enwik8-dev  train 8000000  valid 1000000  test 2500000 bytes
+stack  b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+  context 1 done
+  context 2 done
+  context 3 done
+  context 4 done
+  context 5 done
+  context 6 done
+  context 8 done
+  context 10 done
+  context 12 done
+  context 16 done
+  context w1 done
+  context w2 done
+  context 24 done
+the memory of the corpus holds 35851084 counts from 8000000 bytes of text
+exact parts ready in 238 s
+MEMORY enwik8-dev the memory of the corpus alone, no network, no gradient: 2.5013 bits per byte on the test text
+model dm  weights 450722
+step   200 of 11718  bits 1.6730  41569 bytes a second
+step   400 of 11718  bits 1.5964  41841 bytes a second
+step   600 of 11718  bits 1.5433  42600 bytes a second
+step   800 of 11718  bits 1.5893  42855 bytes a second
+step  1000 of 11718  bits 1.6016  42987 bytes a second
+step  1200 of 11718  bits 1.5440  43146 bytes a second
+step  1400 of 11718  bits 1.5243  43213 bytes a second
+step  1600 of 11718  bits 1.5141  43304 bytes a second
+step  1800 of 11718  bits 1.5063  43504 bytes a second
+epoch 1  valid bits 1.5208
+step  2000 of 11718  bits 1.4889  41896 bytes a second
+step  2200 of 11718  bits 1.4827  42113 bytes a second
+step  2400 of 11718  bits 1.4823  42278 bytes a second
+step  2600 of 11718  bits 1.5126  42377 bytes a second
+step  2800 of 11718  bits 1.4916  42399 bytes a second
+step  3000 of 11718  bits 1.5600  42505 bytes a second
+step  3200 of 11718  bits 1.4741  42416 bytes a second
+step  3400 of 11718  bits 1.4397  42453 bytes a second
+step  3600 of 11718  bits 1.4852  42535 bytes a second
+step  3800 of 11718  bits 1.4807  42620 bytes a second
+epoch 2  valid bits 1.4986
+step  4000 of 11718  bits 1.4509  41844 bytes a second
+step  4200 of 11718  bits 1.4510  41876 bytes a second
+step  4400 of 11718  bits 1.4687  41985 bytes a second
+step  4600 of 11718  bits 1.5153  42069 bytes a second
+step  4800 of 11718  bits 1.4852  42147 bytes a second
+step  5000 of 11718  bits 1.5194  42229 bytes a second
+step  5200 of 11718  bits 1.4921  42263 bytes a second
+step  5400 of 11718  bits 1.4273  42344 bytes a second
+step  5600 of 11718  bits 1.4617  42417 bytes a second
+step  5800 of 11718  bits 1.4714  42533 bytes a second
+epoch 3  valid bits 1.4892
+step  6000 of 11718  bits 1.4251  42013 bytes a second
+step  6200 of 11718  bits 1.4306  42092 bytes a second
+step  6400 of 11718  bits 1.4427  42219 bytes a second
+step  6600 of 11718  bits 1.4892  42283 bytes a second
+step  6800 of 11718  bits 1.4633  42341 bytes a second
+step  7000 of 11718  bits 1.4830  42406 bytes a second
+step  7200 of 11718  bits 1.4873  42469 bytes a second
+step  7400 of 11718  bits 1.4413  42523 bytes a second
+step  7600 of 11718  bits 1.4432  42606 bytes a second
+step  7800 of 11718  bits 1.4535  42640 bytes a second
+epoch 4  valid bits 1.4839
+step  8000 of 11718  bits 1.4210  42293 bytes a second
+step  8200 of 11718  bits 1.4210  42345 bytes a second
+step  8400 of 11718  bits 1.3981  42390 bytes a second
+step  8600 of 11718  bits 1.4618  42443 bytes a second
+step  8800 of 11718  bits 1.4951  42504 bytes a second
+step  9000 of 11718  bits 1.4633  42569 bytes a second
+step  9200 of 11718  bits 1.4066  42630 bytes a second
+step  9400 of 11718  bits 1.4229  42635 bytes a second
+step  9600 of 11718  bits 1.4350  42654 bytes a second
+epoch 5  valid bits 1.4819
+step  9800 of 11718  bits 1.4057  42317 bytes a second
+step 10000 of 11718  bits 1.4169  42340 bytes a second
+step 10200 of 11718  bits 1.4158  42383 bytes a second
+step 10400 of 11718  bits 1.4486  42437 bytes a second
+step 10600 of 11718  bits 1.4341  42480 bytes a second
+step 10800 of 11718  bits 1.4987  42491 bytes a second
+step 11000 of 11718  bits 1.4111  42503 bytes a second
+step 11200 of 11718  bits 1.3936  42508 bytes a second
+step 11400 of 11718  bits 1.4168  42515 bytes a second
+step 11600 of 11718  bits 1.4417  42525 bytes a second
+epoch 6  valid bits 1.4799
+kept the weights of epoch 6
+CLOSING enwik8-dev dm-256-memtrain distance 1..16  count 35715  right 35715  stack 35715
+CLOSING enwik8-dev dm-256-memtrain distance 17..64  count 21882  right 21882  stack 21882
+CLOSING enwik8-dev dm-256-memtrain distance 65..256  count 1812  right 1812  stack 1812
+CLOSING enwik8-dev dm-256-memtrain distance 257..1024  count 91  right 91  stack 91
+CLOSING enwik8-dev dm-256-memtrain distance 1025..inf  count 51  right 51  stack 51
+RESULT enwik8-dev dm-256-memtrain weights 450722 valid 1.4799 test 1.4677 minutes 23.4
