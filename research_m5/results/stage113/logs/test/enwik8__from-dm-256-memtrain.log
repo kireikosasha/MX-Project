@@ -1,0 +1,21 @@
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+corpus enwik8  train 8000000  valid 1000000  test 5000000 bytes
+stack  b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+  context 1 done
+  context 2 done
+  context 3 done
+  context 4 done
+  context 5 done
+  context 6 done
+  context 8 done
+  context 10 done
+  context 12 done
+  context 16 done
+  context w1 done
+  context w2 done
+  context 24 done
+the memory of the corpus holds 35851084 counts from 8000000 bytes of text
+exact parts ready in 295 s
+MEMORY enwik8 the memory of the corpus alone, no network, no gradient: 2.6398 bits per byte on the test text
+model dm  weights 450722
+RESULT enwik8 from-enwik8__dm-256.pt-memtrain weights 450722 valid 1.5110 test 1.4602 minutes 5.4

@@ -13,6 +13,10 @@ valid and of the test part is the end of an article cut by the split).
               test = bytes 92.5..95 MB: a part of the standard valid, so that
               everything is chosen without looking at the standard test.
 
+With MX_TRAIN_MB=N (for a graphics card with much memory) the network is
+taught on the first N MB instead of 8 and the folders are called
+enwik8-tN and enwik8-tN-dev; the memory still holds all 90 MB.
+
     python prepare.py PATH/enwik8
 """
 import hashlib
@@ -24,7 +28,8 @@ import numpy as np
 
 SHA256 = "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8"
 MB = 10 ** 6
-TRAIN = 8 * MB
+TRAIN = int(os.environ.get("MX_TRAIN_MB", "8")) * MB
+SUFFIX = "" if TRAIN == 8 * MB else "-t%d" % (TRAIN // MB)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -48,8 +53,8 @@ def write(folder, name, x, first_source):
 def main():
     data = open(sys.argv[1], "rb").read()
     assert len(data) == 10 ** 8 and hashlib.sha256(data).hexdigest() == SHA256, "not enwik8"
-    parts = {"enwik8": dict(train=(0, TRAIN), more=(TRAIN, 90 * MB), valid=(90 * MB, 91 * MB), test=(95 * MB, 100 * MB)),
-             "enwik8-dev": dict(train=(0, TRAIN), more=(TRAIN, 90 * MB), valid=(90 * MB, 91 * MB),
+    parts = {"enwik8" + SUFFIX: dict(train=(0, TRAIN), more=(TRAIN, 90 * MB), valid=(90 * MB, 91 * MB), test=(95 * MB, 100 * MB)),
+             "enwik8" + SUFFIX + "-dev": dict(train=(0, TRAIN), more=(TRAIN, 90 * MB), valid=(90 * MB, 91 * MB),
                                 test=(92 * MB + MB // 2, 95 * MB))}
     for corpus, splits in parts.items():
         folder = os.path.join(HERE, "data", corpus)
