@@ -1,0 +1,32 @@
+The notebook colab/enwik8.ipynb, all code cells run as a script on a processor (4 cores, no graphics card),
+on a fresh clone of the repository from GitHub, with MX_QUICK=1. enwik8 was downloaded by the notebook;
+prepare.py checked its sha256 (2b49720e...) and cut the folders. Quick mode: the numbers do not count.
+
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu | сеть учится на первых 8 МБ
+быстрый режим: маленькая сеть, одна эпоха, память из полумегабайта — вывод не в счёт
+
+===== cell 3 =====
+dev | RESULT enwik8-dev dm-256 weights 450722 valid 1.3358 test 1.3265 minutes 44.0
+dev | RESULT enwik8-dev dm-256 weights 450722 valid 1.3351 test 1.3230 minutes 32.2
+dev | RESULT enwik8-dev dm-256-mem27m weights 450722 valid 1.3886 test 1.3674 minutes 27.2
+dev | RESULT enwik8-dev dm-256-memtrain weights 450722 valid 1.4799 test 1.4677 minutes 23.4
+dev | RESULT enwik8-dev from-dev__dm-256-all.pt-memtrain weights 450722 valid 1.5120 test 1.5021 minutes 4.5
+dev | RESULT enwik8-dev from-dev__dm-256-memtrain.pt weights 450722 valid 1.3556 test 1.3413 minutes 13.2
+test | RESULT enwik8 dm-256-mem27m weights 450722 valid 1.3884 test 1.3367 minutes 27.2
+test | RESULT enwik8 dm-256 weights 450722 valid 1.3349 test 1.2944 minutes 28.0
+test | RESULT enwik8 from-enwik8__dm-256.pt-memtrain weights 450722 valid 1.5110 test 1.4602 minutes 5.4
+
+===== cell 5 =====
+enwik8 {'train': (8000000, 1024), 'more': (82000000, 10124), 'valid': (1000000, 99), 'test': (5000000, 628)}
+enwik8-dev {'train': (8000000, 1024), 'more': (82000000, 10124), 'valid': (1000000, 99), 'test': (2500000, 309)}
+
+===== cell 7 =====
+RESULT enwik8-dev dm-48-memtrain weights 64674 valid 2.0423 test 2.0428 minutes 1.1
+
+===== cell 9 =====
+dm-48    весов     64674  valid 2.0423  тест 2.0428
+быстрый режим: итог не в счёт
+
+===== all cells ran =====
