@@ -14,6 +14,7 @@ lm113.py unchanged.
     python rotate113.py --enwik8 PATH/enwik8 --test dev ...      (test = bytes 92.5..95 MB)
 """
 import argparse
+import gc
 import hashlib
 import math
 import os
@@ -93,8 +94,11 @@ def main():
     per_epoch = (piece // streams) // steps
     total, done, run, best = args.epochs * per_epoch, 0, 0.0, None
     lessons = None
+    feats = lesson = train = None
     for epoch, at in enumerate(cuts):
-        lessons = None
+        # the features of the last piece go before those of the next are built (they need about 5 GB)
+        lessons = lesson = feats = train = None
+        gc.collect()
         train = Text(data[at:at + piece], first_source=at)
         rest = Text(data[0:at] + data[at + piece:train_end], first_source=10 ** 6)
         t0 = time.time()
