@@ -229,18 +229,15 @@ def kept(pair, count):
 def fit_budget(budget, splits):
     """Set LEAST and SPARE so that the memory of the corpus built from the
     splits holds about `budget` counts in all orders together: the commonest
-    are kept."""
+    are kept.  (The contexts are computed in pieces, as in context_of.)"""
     global LEAST, SPARE
-    orders = {k for k in GLOBAL if isinstance(k, int)}
-    words = any(k in WORDS for k in GLOBAL)
     hist = np.zeros(66, dtype=np.int64)
-    streams = [itertools.chain(contexts(s, orders), word_contexts(s) if words else ()) for s in splits]
     x = np.concatenate([s.x for s in splits]).astype(np.uint64)
-    for parts in zip(*streams):
-        if parts[0][0] in GLOBAL:
-            z = np.concatenate([p[1] for p in parts])
-            _, count = np.unique((z & KEEP) | x, return_counts=True)
-            hist += np.bincount(np.minimum(count, 65), minlength=66)
+    for k in GLOBAL:
+        z = np.concatenate([context_of(s, k) for s in splits])
+        _, count = np.unique((z & KEEP) | x, return_counts=True)
+        hist += np.bincount(np.minimum(count, 65), minlength=66)
+        del z, count
     at_least = np.cumsum(hist[::-1])[::-1]             # at_least[c]: counts met c times or more
     if at_least[1] <= budget:
         LEAST, SPARE = 1, 0.0
@@ -875,7 +872,7 @@ def main():
     if more is not None:
         log("the memory of the corpus also holds %d bytes that the network is not taught on" % more.n)
     if dm and args.budget:
-        fit_budget(int(args.budget), [train] + ([more] if more else []))
+        fit_budget(int(args.budget), [train] + ([more] if more is not None else []))
     feats = exact_parts(train, valid, test, pairs, more) if dm else None
     if dm and args.search:
         pool = Split(args.corpus, args.search).docs
