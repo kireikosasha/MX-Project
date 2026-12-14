@@ -248,8 +248,9 @@ def features(view, pairs, folder):
 
 
 def cut(f, skip, size):
-    """The features of the bytes skip..skip+size (copies, so the rest is freed)."""
+    """The features of the bytes skip..skip+size (views: a copy would hold the
+    features of a piece, about 3 GB, twice at once)."""
     g = lm.Features(0, f.closers)
     for a in ARRAYS:
-        setattr(g, a, getattr(f, a)[skip:skip + size].copy())
+        setattr(g, a, getattr(f, a)[skip:skip + size])
     return g
