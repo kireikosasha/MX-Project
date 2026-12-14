@@ -1,0 +1,30 @@
+The notebook colab/enwik8_114.ipynb, all code cells run as a script on a processor (4 cores, no graphics card),
+on a fresh clone of the repository from GitHub, with MX_QUICK=1 (one thread, at low priority, next to a running job).
+enwik8 was downloaded by the notebook; rotate114t.py checked its sha256 (2b49720e...). Quick mode: a miniature of
+enwik8 (6 MB), a network of 48, two epochs - the numbers do not count.
+
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu
+быстрый режим: маленькая сеть, две эпохи, миниатюра enwik8 — вывод не в счёт
+
+===== cell 3 =====
+RESULT enwik8 dm-256-mem27m weights 450722 valid 1.3884 test 1.3367 minutes 27.2
+RESULT enwik8 dm-256 weights 450722 valid 1.3349 test 1.2944 minutes 28.0
+RESULT enwik8 from-enwik8__dm-256.pt-memtrain weights 450722 valid 1.5110 test 1.4602 minutes 5.4
+RESULT enwik8 rotate-dm-1024 weights 4874402 valid 1.3140 test 1.2656 minutes 173.5
+RESULT enwik8 rotate-dm-256 weights 450722 valid 1.3273 test 1.2778 minutes 91.8
+RESULT enwik8 rotate-dm-1024 weights 4874402 valid 1.2883 test 1.2436 minutes 338.9
+RESULT enwik8 rotate-dm-256 weights 450722 valid 1.3079 test 1.2634 minutes 157.4
+RESULT enwik8 rotate114-dm-256-e11 weights 450722 valid 1.3080 test - minutes 85.3
+RESULT enwik8 rotate114-guesses-dm-256-e11 weights 575234 valid 1.2822 test - minutes 95.9
+
+===== cell 5 =====
+
+===== cell 7 =====
+epoch 1  valid bits 1.6236
+RESULT enwik8 rotate114-guesses-dm-48-e2-small weights 109314 valid 1.6056 test 1.6485 minutes 1.7
+
+===== cell 9 =====
+весов 109314  valid 1.6056  тест 1.6485
+быстрый режим: итог не в счёт
