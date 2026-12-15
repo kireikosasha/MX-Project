@@ -1,7 +1,8 @@
 The notebook colab/enwik8_114.ipynb, all code cells run as a script on a processor (4 cores, no graphics card),
-on a fresh clone of the repository from GitHub, with MX_QUICK=1 (one thread, at low priority, next to a running job).
-enwik8 was downloaded by the notebook; rotate114t.py checked its sha256 (2b49720e...). Quick mode: a miniature of
-enwik8 (6 MB), a network of 48, two epochs - the numbers do not count.
+on a fresh clone of the repository from GitHub (commit c2d3ed2), with MX_QUICK=1. The cell is the one chosen on valid
+(logs/dev/decision-d.txt: the second guesses, --guesses 5). enwik8 was downloaded by the notebook; rotate114t.py
+checked its sha256 (2b49720e...). Quick mode: a miniature of enwik8 (6 MB), a network of 48, two epochs - the
+numbers do not count.
 
 
 ===== cell 1 =====
@@ -16,15 +17,26 @@ RESULT enwik8 rotate-dm-1024 weights 4874402 valid 1.3140 test 1.2656 minutes 17
 RESULT enwik8 rotate-dm-256 weights 450722 valid 1.3273 test 1.2778 minutes 91.8
 RESULT enwik8 rotate-dm-1024 weights 4874402 valid 1.2883 test 1.2436 minutes 338.9
 RESULT enwik8 rotate-dm-256 weights 450722 valid 1.3079 test 1.2634 minutes 157.4
+RESULT enwik8 rotate114-dm-256-e33 weights 450722 valid 1.2882 test 1.2436 minutes 211.3
+RESULT enwik8 rotate114-guesses-dm-1024-e11 weights 5293826 valid 1.2638 test 1.2196 minutes 268.4
+RESULT enwik8 rotate114-guesses-dm-1024-e33 weights 5293826 valid 1.2207 test 1.1781 minutes 538.4
+RESULT enwik8 rotate114-guesses-dm-2048-e11 weights 18925314 valid 1.2523 test 1.2079 minutes 581.0
+RESULT enwik8 rotate114-guesses-dm-256-e33 weights 575234 valid 1.2583 test 1.2128 minutes 213.9
 RESULT enwik8 rotate114-dm-256-e11 weights 450722 valid 1.3080 test - minutes 85.3
+RESULT enwik8 rotate114-guesses-dm-256-e11 weights 575234 valid 1.2866 test - minutes 62.1
 RESULT enwik8 rotate114-guesses-dm-256-e11 weights 575234 valid 1.2822 test - minutes 95.9
+RESULT enwik8 rotate114-ahead-dm-256-e11 weights 636722 valid 1.2846 test - minutes 66.7
+RESULT enwik8 rotate114-lift-dm-256-e11 weights 583418 valid 1.2817 test - minutes 64.2
+RESULT enwik8 rotate114-lift-dm-256-e11 weights 583418 valid 1.2703 test - minutes 66.4
+RESULT enwik8 rotate114-second-dm-256-e11 weights 714578 valid 1.2656 test - minutes 72.0
+RESULT enwik8 rotate114-second-dm-256-e11 weights 714578 valid 1.2666 test - minutes 70.5
 
 ===== cell 5 =====
 
 ===== cell 7 =====
-epoch 1  valid bits 1.6236
-RESULT enwik8 rotate114-guesses-dm-48-e2-small weights 109314 valid 1.6056 test 1.6485 minutes 1.7
+epoch 1  valid bits 1.6070
+RESULT enwik8 rotate114-second-dm-48-e2-small weights 158802 valid 1.5848 test 1.6246 minutes 1.2
 
 ===== cell 9 =====
-весов 109314  valid 1.6056  тест 1.6485
+весов 158802  valid 1.5848  тест 1.6246
 быстрый режим: итог не в счёт
