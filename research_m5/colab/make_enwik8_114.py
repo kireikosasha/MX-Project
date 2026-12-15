@@ -32,7 +32,8 @@ rows = [('dm-256, сеть учится на 8 МБ шесть раз', S113 + '
         ('dm-1024 с догадками, 11 кусков (88 МБ)', S114 + '/logs/enwik8__rotate114-guesses-dm-1024-e11.log'),
         ('dm-256, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-dm-256-e33.log'),
         ('dm-256 с догадками, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-guesses-dm-256-e33.log'),
-        ('dm-1024 с догадками, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-guesses-dm-1024-e33.log')]
+        ('dm-1024 с догадками, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-guesses-dm-1024-e33.log'),
+        ('dm-2048 с догадками, 11 кусков (88 МБ)', S114 + '/logs/enwik8__rotate114-guesses-dm-2048-e11.log')]
 cpu = []
 for what, path in rows:
     r = result(path)
