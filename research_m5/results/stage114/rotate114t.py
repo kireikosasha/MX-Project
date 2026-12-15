@@ -1,7 +1,8 @@
 """Stage 114: rotate114.py with --guesses 1: the network and the gate also read
 the guesses of the memories (tops114.py); with --guesses 0 it is rotate114.py;
 --guesses 2, 3, 4: the cell of ahead114.py (the next bytes of the memories of
-the document; the path of the guesses to the output; both).
+the document; the path of the guesses to the output; both); --guesses 5: that of
+second114.py (the path to the output with the second guesses of the memories).
 --no-test reads only the valid text (for choices made before the test is read).
 
 rotate114.py: the cell of rotate113.py taught over the 90 MB several times.
@@ -33,6 +34,7 @@ import torch.nn as nn
 
 import ahead114
 import cache114 as cache
+import second114
 import tops114 as tops
 from cache114 import lm
 
@@ -53,7 +55,7 @@ def main():
     ap.add_argument("--cache", required=True, help="folder of the memory counted once")
     ap.add_argument("--point", default="", help="teach one epoch per run, keeping the place in this file")
     ap.add_argument("--device", default="cpu")
-    ap.add_argument("--guesses", type=int, choices=(0, 1, 2, 3, 4), required=True)
+    ap.add_argument("--guesses", type=int, choices=(0, 1, 2, 3, 4, 5), required=True)
     ap.add_argument("--no-test", action="store_true")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
@@ -72,11 +74,13 @@ def main():
     cache.build(data, pairs, args.cache, args.test, args.small)
     if args.guesses:
         tops.build(data, pairs, args.cache, args.test, args.small)
-    if args.guesses >= 2:
+    if args.guesses in (2, 3, 4):
         ahead114.build(data, pairs, args.cache, args.test, args.small)
-    cell = {0: cache, 1: tops}.get(args.guesses, ahead114)
+    if args.guesses == 5:
+        second114.build(data, pairs, args.cache, args.test, args.small)
+    cell = {0: cache, 1: tops, 5: second114}.get(args.guesses, ahead114)
     Reader, Lesson = (cell.Reader, cell.Lesson) if args.guesses else (lm.Reader, lm.Lesson)
-    if args.guesses >= 2:
+    if args.guesses in (2, 3, 4):
         Reader = functools.partial(ahead114.Reader, ahead=args.guesses in (2, 4), lift=args.guesses in (3, 4))
     features, split_features = cell.features, cell.split_features
     read = cell.read if args.guesses else lm.read
@@ -142,7 +146,7 @@ def main():
                 return
     lm.restore_best(model, best)
     out = {w: evaluate(model, lessons[i], True)["bits"] for w, i in (("valid", 1), ("test", 2)) if lessons[i]}
-    label = "rotate114%s-dm-%d-e%d" % (("", "-guesses", "-ahead", "-lift", "-ahead-lift")[args.guesses],
+    label = "rotate114%s-dm-%d-e%d" % (("", "-guesses", "-ahead", "-lift", "-ahead-lift", "-second")[args.guesses],
                                         args.hidden, args.epochs) + (
         "-small" if args.small else "")
     lm.log("RESULT enwik8%s %s weights %d valid %.4f test %s minutes %.1f" % (
