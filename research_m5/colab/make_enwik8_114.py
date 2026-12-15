@@ -1,7 +1,8 @@
 """Writes colab/enwik8_114.ipynb, the notebook of stage 114 for a graphics card: the cell with a memory of 90 MB
 counted once, a network of 2048 that goes over the 88 MB of the training pieces three times, on the standard enwik8
-test.  Whether the cell reads the guesses of the memories follows the choice made before the test was read
-(results/stage114/logs/dev/decision.txt); the numbers of the processor runs are read from the logs.
+test.  The cell follows the choices made on the valid text before the test was read
+(results/stage114/logs/dev/decision.txt, then the last line "cell: --guesses N" of decision-b.txt and
+decision-c.txt where they exist); the numbers of the processor runs are read from the logs.
 
     python colab/make_enwik8_114.py        (from research_m5/)
 """
@@ -23,6 +24,17 @@ def result(path):
 decision = open(S114 + '/logs/dev/decision.txt').read().strip()
 GUESSES = 1 if decision.endswith('take') else 0
 assert decision.endswith('take') or decision.endswith('leave'), decision
+chain = ['`decision.txt`: «%s»' % decision]
+for name in ('decision-b.txt', 'decision-c.txt'):
+    path = S114 + '/logs/dev/' + name
+    if os.path.exists(path):
+        last = open(path).read().strip().splitlines()[-1]
+        assert last.startswith('cell: --guesses '), last
+        GUESSES = int(last.split()[2])
+        chain.append('`%s`: «%s»' % (name, last))
+CELL_TEXT = {0: 'без догадок памятей', 1: 'с догадками памятей',
+             3: 'с догадками памятей, которые идут и прямо в выход сети',
+             5: 'с первыми и вторыми догадками памятей, которые идут и прямо в выход сети'}
 num = lambda v: ('%.4f' % v).replace('.', ',')
 rows = [('dm-256, сеть учится на 8 МБ шесть раз', S113 + '/logs/test/enwik8__dm-256.log'),
         ('dm-256, 6 кусков (48 МБ)', S113 + '/logs/rotate/enwik8__rotate-dm-256.log'),
@@ -40,7 +52,7 @@ for what, path in rows:
     if r and r[1] is not None:
         cpu.append('| %s | %s млн | %s |' % (what, ('%.2f' % (r[2] / 1e6)).replace('.', ','), num(r[1])))
 cpu_table = '\n'.join(['| что | весов | биты на байт, стандартный тест |', '|---|---|---|'] + cpu)
-with_text = 'с догадками памятей' if GUESSES else 'без догадок памятей'
+with_text = CELL_TEXT[GUESSES]
 
 cells = []
 def md(t): cells.append({"cell_type": "markdown", "metadata": {}, "source": t.strip("\n").splitlines(True)})
@@ -57,7 +69,10 @@ md(f'''
 счётчики по уже прочитанной части статьи; стек парных знаков (`<>`, `{{}}`, `[]`) найден в сыром тексте (`laws.py`).
 Сеть — LSTM по байтам, маленький вентиль смешивает сеть и памяти. Сеть учится кусками по 8 МБ: в эпохе e — кусок
 e mod 11, а статья куска смотрит в память всех 90 МБ без своей половины куска. По правилу, названному до чтения теста,
-ячейка здесь — **{with_text}** (`results/stage114/logs/dev/decision.txt`: «{decision}»).
+ячейка здесь — **{with_text}** (`results/stage114/logs/dev/`: {'; '.join(chain)}). Догадка памяти — самый частый
+байт после контекста (память корпуса) или байт после прошлого такого же места (память статьи); «прямо в выход» —
+каждая догадка ещё прибавляется с выученным весом к логиту своего байта (`ahead114.py`, `second114.py`). Ячейка
+выбиралась только по `valid` на отладке dm-256 и после того, как вопрос и пороги ниже были названы; пороги не менялись.
 
 **Что посчитано на процессоре** (README, этапы 113–114; пороги названы до прогонов, тест прочитан по разу):
 
@@ -70,7 +85,7 @@ e mod 11, а статья куска смотрит в память всех 90 
 
 **Вопрос для видеокарты.** Сеть 1024 с догадками трижды по 88 МБ уже посчитана на процессоре — 1,1781 (лучше mLSTM
 на 5 %, до Mogrifier LSTM не хватило 2,8 %), и ширина при повторе текста давала больше всего (dm-256 → dm-1024 с
-догадками: 1,2128 → 1,1781). Здесь — dm-2048 ({with_text}; 18,9 млн весов — в 2,5 раза меньше, чем у Mogrifier LSTM),
+догадками: 1,2128 → 1,1781). Здесь — dm-2048 ({with_text}; около 19 млн весов — в 2,5 раза меньше, чем у Mogrifier LSTM),
 33 эпохи, веса лучшей по `valid` эпохи; на процессоре это около 30 часов. Скорость обучения — `--lr 0.0007`: у ширины 256
 было 0,002, у 1024 — 0,001; для 2048 продолжено то же правило (вчетверо шире — вдвое меньше), не подбиралось. Названо
 до прогона на видеокарте:
