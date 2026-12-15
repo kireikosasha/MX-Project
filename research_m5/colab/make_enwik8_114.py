@@ -1,5 +1,5 @@
 """Writes colab/enwik8_114.ipynb, the notebook of stage 114 for a graphics card: the cell with a memory of 90 MB
-counted once, a network of 1024 that goes over the 88 MB of the training pieces three times, on the standard enwik8
+counted once, a network of 2048 that goes over the 88 MB of the training pieces three times, on the standard enwik8
 test.  Whether the cell reads the guesses of the memories follows the choice made before the test was read
 (results/stage114/logs/dev/decision.txt); the numbers of the processor runs are read from the logs.
 
@@ -31,7 +31,8 @@ rows = [('dm-256, сеть учится на 8 МБ шесть раз', S113 + '
         ('dm-1024, 11 кусков (88 МБ)', S113 + '/logs/rotate/enwik8__rotate11-dm-1024.log'),
         ('dm-1024 с догадками, 11 кусков (88 МБ)', S114 + '/logs/enwik8__rotate114-guesses-dm-1024-e11.log'),
         ('dm-256, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-dm-256-e33.log'),
-        ('dm-256 с догадками, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-guesses-dm-256-e33.log')]
+        ('dm-256 с догадками, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-guesses-dm-256-e33.log'),
+        ('dm-1024 с догадками, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-guesses-dm-1024-e33.log')]
 cpu = []
 for what, path in rows:
     r = result(path)
@@ -45,7 +46,7 @@ def md(t): cells.append({"cell_type": "markdown", "metadata": {}, "source": t.st
 def code(t): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": t.strip("\n").splitlines(True)})
 
 md(f'''
-# enwik8: ячейка с памятью на 90 МБ, сеть 1024 читает обучающий текст трижды
+# enwik8: ячейка с памятью на 90 МБ, сеть 2048 читает обучающий текст трижды
 
 `research_m5/results/stage114/rotate114t.py` (этап 114).
 
@@ -66,14 +67,17 @@ e mod 11, а статья куска смотрит в память всех 90 
 из 24 слоёв (277 млн) — 0,99. Память на 90 МБ — 290 млн счётчиков: не «бесплатно», а другой вид памяти — точный и без
 градиента.
 
-**Вопрос для видеокарты.** Сеть 1024 трижды по 88 МБ (33 эпохи) процессор учит около 11 часов; здесь — dm-1024
-({with_text}, `--lr 0.001`, как на процессоре), 33 эпохи, веса лучшей по `valid` эпохи. Названо до прогона на
-видеокарте:
+**Вопрос для видеокарты.** Сеть 1024 с догадками трижды по 88 МБ уже посчитана на процессоре — 1,1781 (лучше mLSTM
+на 5 %, до Mogrifier LSTM не хватило 2,8 %), и ширина при повторе текста давала больше всего (dm-256 → dm-1024 с
+догадками: 1,2128 → 1,1781). Здесь — dm-2048 ({with_text}; 18,9 млн весов — в 2,5 раза меньше, чем у Mogrifier LSTM),
+33 эпохи, веса лучшей по `valid` эпохи; на процессоре это около 30 часов. Скорость обучения — `--lr 0.0007`: у ширины 256
+было 0,002, у 1024 — 0,001; для 2048 продолжено то же правило (вчетверо шире — вдвое меньше), не подбиралось. Названо
+до прогона на видеокарте:
 
 - **удалось**, если на стандартном тесте меньше 1,146 бита на байт (лучше Mogrifier LSTM, 48 млн весов, — лучшей
   опубликованной рекуррентной сети);
-- **частично** — от 1,146 до 1,24 (лучше mLSTM, 46 млн весов);
-- **не удалось** — 1,24 или больше.
+- **частично** — от 1,146 до 1,1781 (лучше dm-1024 с догадками);
+- **не удалось** — 1,1781 или больше.
 
 Памяти нужно около 7 ГБ (обычная машина Colab подходит), диска — около 13 ГБ под счётчики. Подсчёт памяти — один раз
 (на 4 ядрах процессора около 10 минут); эпоха — признаки куска (несколько минут на процессоре) и обучение. На видеокарте это
@@ -132,7 +136,7 @@ if not QUICK:
 md(f'''
 ## Ячейка
 
-dm-1024 {with_text}, 33 эпохи (трижды по 11 кускам), `--lr 0.001`. Каждая эпоха — отдельный запуск скрипта: веса,
+dm-2048 {with_text}, 33 эпохи (трижды по 11 кускам), `--lr 0.0007`. Каждая эпоха — отдельный запуск скрипта: веса,
 оптимизатор и место хранятся в `MX_BIG`.
 ''')
 code(f'''
@@ -140,7 +144,7 @@ GUESSES = {GUESSES}
 if QUICK:
     LABEL, OPTIONS = 'quick', ['--hidden', '48', '--epochs', '2', '--small', '6', '--piece', '1']
 else:
-    LABEL, OPTIONS = 'dm-1024-e33', ['--hidden', '1024', '--lr', '0.001', '--epochs', '33']
+    LABEL, OPTIONS = 'dm-2048-e33', ['--hidden', '2048', '--lr', '0.0007', '--epochs', '33']
 log = f'{{BIG}}/enwik8__rotate114-{{LABEL}}.log'
 def finished():
     return os.path.exists(log) and any(l.startswith('RESULT') for l in open(log, errors='replace'))
@@ -159,7 +163,7 @@ while not finished():
 md('''
 ## Итог
 
-По порогам, названным в начале: dm-1024 против 1,146 (Mogrifier LSTM, 48 млн весов) и 1,24 (mLSTM, 46 млн весов).
+По порогам, названным в начале: dm-2048 против 1,146 (Mogrifier LSTM, 48 млн весов) и 1,1781 (dm-1024 с догадками).
 ''')
 code('''
 got = None
@@ -173,8 +177,8 @@ if got:
     if QUICK:
         print('быстрый режим: итог не в счёт')
     else:
-        print('итог:', 'удалось' if test < 1.146 else 'частично' if test < 1.24 else 'не удалось',
-              '(Mogrifier LSTM 1,146; mLSTM 1,24)')
+        print('итог:', 'удалось' if test < 1.146 else 'частично' if test < 1.1781 else 'не удалось',
+              '(Mogrifier LSTM 1,146; dm-1024 с догадками 1,1781)')
 ''')
 
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
