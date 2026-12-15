@@ -1,8 +1,8 @@
 """Writes colab/enwik8_114.ipynb, the notebook of stage 114 for a graphics card: the cell with a memory of 90 MB
 counted once, a network of 2048 that goes over the 88 MB of the training pieces three times, on the standard enwik8
 test.  The cell follows the choices made on the valid text before the test was read
-(results/stage114/logs/dev/decision.txt, then the last line "cell: --guesses N" of decision-b.txt and
-decision-c.txt where they exist); the numbers of the processor runs are read from the logs.
+(results/stage114/logs/dev/decision.txt, then the last line "cell: --guesses N" of decision-b.txt,
+decision-c.txt and decision-d.txt where they exist); the numbers of the processor runs are read from the logs.
 
     python colab/make_enwik8_114.py        (from research_m5/)
 """
@@ -25,7 +25,7 @@ decision = open(S114 + '/logs/dev/decision.txt').read().strip()
 GUESSES = 1 if decision.endswith('take') else 0
 assert decision.endswith('take') or decision.endswith('leave'), decision
 chain = ['`decision.txt`: «%s»' % decision]
-for name in ('decision-b.txt', 'decision-c.txt'):
+for name in ('decision-b.txt', 'decision-c.txt', 'decision-d.txt'):
     path = S114 + '/logs/dev/' + name
     if os.path.exists(path):
         last = open(path).read().strip().splitlines()[-1]
