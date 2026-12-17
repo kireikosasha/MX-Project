@@ -1,6 +1,6 @@
 """Writes colab/enwik8_114.ipynb, the notebook of stage 114 for a graphics card: the cell with a memory of 90 MB
 counted once, a network of 2048 that goes over the 88 MB of the training pieces three times, on the standard enwik8
-test.  The cell follows the choices made on the valid text before the test was read
+test, with a third seed (--seed 2; seed 0 was run on a processor, seed 1 is run there too).  The cell follows the choices made on the valid text before the test was read
 (results/stage114/logs/dev/decision.txt, then the last line "cell: --guesses N" of decision-b.txt,
 decision-c.txt and decision-d.txt where they exist); the numbers of the processor runs are read from the logs.
 
@@ -45,7 +45,9 @@ rows = [('dm-256, сеть учится на 8 МБ шесть раз', S113 + '
         ('dm-256, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-dm-256-e33.log'),
         ('dm-256 с догадками, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-guesses-dm-256-e33.log'),
         ('dm-1024 с догадками, 88 МБ трижды (33 эпохи)', S114 + '/logs/enwik8__rotate114-guesses-dm-1024-e33.log'),
-        ('dm-2048 с догадками, 11 кусков (88 МБ)', S114 + '/logs/enwik8__rotate114-guesses-dm-2048-e11.log')]
+        ('dm-2048 с догадками, 11 кусков (88 МБ)', S114 + '/logs/enwik8__rotate114-guesses-dm-2048-e11.log'),
+        ('dm-2048 со вторыми догадками, 88 МБ трижды (33 эпохи), зерно 0', S114 + '/logs/enwik8__rotate114-second-dm-2048-e33.log'),
+        ('dm-2048 со вторыми догадками, 88 МБ трижды (33 эпохи), зерно 1', S114 + '/logs/enwik8__rotate114-second-dm-2048-e33-seed1.log')]
 cpu = []
 for what, path in rows:
     r = result(path)
@@ -83,12 +85,12 @@ e mod 11, а статья куска смотрит в память всех 90 
 из 24 слоёв (277 млн) — 0,99. Память на 90 МБ — 290 млн счётчиков: не «бесплатно», а другой вид памяти — точный и без
 градиента.
 
-**Вопрос для видеокарты.** Сеть 1024 с догадками трижды по 88 МБ уже посчитана на процессоре — 1,1781 (лучше mLSTM
-на 5 %, до Mogrifier LSTM не хватило 2,8 %), и ширина при повторе текста давала больше всего (dm-256 → dm-1024 с
-догадками: 1,2128 → 1,1781). Здесь — dm-2048 ({with_text}; около 19 млн весов — в 2,5 раза меньше, чем у Mogrifier LSTM),
-33 эпохи, веса лучшей по `valid` эпохи; на процессоре это около 30 часов. Скорость обучения — `--lr 0.0007`: у ширины 256
-было 0,002, у 1024 — 0,001; для 2048 продолжено то же правило (вчетверо шире — вдвое меньше), не подбиралось. Названо
-до прогона на видеокарте:
+**Вопрос для видеокарты.** Этот вопрос с зерном 0 уже посчитан на процессоре: dm-2048 ({with_text}; 19,8 млн весов —
+в 2,4 раза меньше, чем у Mogrifier LSTM), 33 эпохи, веса лучшей по `valid` эпохи, `--lr 0.0007` — **1,1438**, по порогу
+ниже «удалось», но запас над Mogrifier LSTM — 0,19 %, а разные зёрна одной ячейки на отладке расходились до 0,9 %.
+Поэтому здесь — то же самое с третьим зерном (`--seed 2`; зерно 1 считается на процессоре). Скорость обучения — у
+ширины 256 было 0,002, у 1024 — 0,001; для 2048 продолжено то же правило (вчетверо шире — вдвое меньше), не
+подбиралось. Названо до прогона на видеокарте (пороги те же, что для зерна 0):
 
 - **удалось**, если на стандартном тесте меньше 1,146 бита на байт (лучше Mogrifier LSTM, 48 млн весов, — лучшей
   опубликованной рекуррентной сети);
@@ -160,7 +162,7 @@ GUESSES = {GUESSES}
 if QUICK:
     LABEL, OPTIONS = 'quick', ['--hidden', '48', '--epochs', '2', '--small', '6', '--piece', '1']
 else:
-    LABEL, OPTIONS = 'dm-2048-e33', ['--hidden', '2048', '--lr', '0.0007', '--epochs', '33']
+    LABEL, OPTIONS = 'dm-2048-e33-seed2', ['--hidden', '2048', '--lr', '0.0007', '--epochs', '33', '--seed', '2']
 log = f'{{BIG}}/enwik8__rotate114-{{LABEL}}.log'
 def finished():
     return os.path.exists(log) and any(l.startswith('RESULT') for l in open(log, errors='replace'))
@@ -179,7 +181,8 @@ while not finished():
 md('''
 ## Итог
 
-По порогам, названным в начале: dm-2048 против 1,146 (Mogrifier LSTM, 48 млн весов) и 1,1781 (dm-1024 с догадками).
+По порогам, названным в начале: dm-2048 с зерном 2 против 1,146 (Mogrifier LSTM, 48 млн весов) и 1,1781 (dm-1024 с
+догадками); зерно 0 на процессоре — 1,1438.
 ''')
 code('''
 got = None
@@ -194,7 +197,7 @@ if got:
         print('быстрый режим: итог не в счёт')
     else:
         print('итог:', 'удалось' if test < 1.146 else 'частично' if test < 1.1781 else 'не удалось',
-              '(Mogrifier LSTM 1,146; dm-1024 с догадками 1,1781)')
+              '(Mogrifier LSTM 1,146; dm-1024 с догадками 1,1781; зерно 0 на процессоре 1,1438)')
 ''')
 
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
