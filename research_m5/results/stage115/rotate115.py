@@ -47,6 +47,7 @@ def main():
     ap.add_argument("--span", type=int, default=256)
     ap.add_argument("--width", type=int, default=64)
     ap.add_argument("--no-test", action="store_true")
+    ap.add_argument("--keep", default="", help="write the kept weights (and what is needed to read them) here")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "1")))
@@ -129,6 +130,10 @@ def main():
             if epoch + 1 < args.epochs:
                 return
     lm.restore_best(model, best)
+    if args.keep:
+        torch.save(dict(model=model.state_dict(), hidden=args.hidden, attend=args.attend, span=args.span,
+                        width=args.width, pairs=pairs, cache=args.cache, test=args.test), args.keep + ".new")
+        os.replace(args.keep + ".new", args.keep)
     out = {w: evaluate(model, lessons[i], True)["bits"] for w, i in (("valid", 1), ("test", 2)) if lessons[i]}
     label = "rotate115-%s-dm-%d-e%d" % ("attend-s%d-w%d" % (args.span, args.width) if args.attend else "second",
                                          args.hidden, args.epochs) + (
