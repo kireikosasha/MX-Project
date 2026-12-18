@@ -27,6 +27,7 @@ al., 2024, which helped byte models most) read by bytes but are taught to name w
     python wordprobe119.py --enwik8 PATH/enwik8 --keep A.keep B.keep
 """
 import argparse
+import array
 import bisect
 import collections
 import math
@@ -66,7 +67,7 @@ class Places:
         self.oov, self.none = V, V + 1
         index = {w: i for i, w in enumerate(voc)}
         cls = np.full(len(self.starts), self.none, np.int64)
-        src, place, plo, phi, xlo, xhi, exact, pos = ([] for _ in range(8))
+        src, place, plo, phi, xlo, xhi, exact, pos = (array.array("q") for _ in range(8))
         memo = {}
         raw = x.tobytes()
         for r, s in enumerate(self.starts):
@@ -98,10 +99,9 @@ class Places:
                 place.append(j if j < len(w) else -1)
                 plo.append(lo); phi.append(hi); xlo.append(a); xhi.append(b); exact.append(ex); pos.append(s + j)
         self.cls = cls
-        self.src, self.place = np.array(src, np.int64), np.array(place, np.int64)
-        self.plo, self.phi = np.array(plo, np.int64), np.array(phi, np.int64)
-        self.xlo, self.xhi, self.exact = np.array(xlo, np.int64), np.array(xhi, np.int64), np.array(exact, np.int64)
-        self.pos = np.array(pos, np.int64)
+        a = lambda v: np.frombuffer(v, np.int64).copy()
+        self.src, self.place, self.plo, self.phi = a(src), a(place), a(plo), a(phi)
+        self.xlo, self.xhi, self.exact, self.pos = a(xlo), a(xhi), a(exact), a(pos)
         self.nonword_starts = np.flatnonzero(cls == self.none)
 
 
