@@ -1,6 +1,6 @@
 """Writes colab/enwik8_114.ipynb, the notebook of stage 114 for a graphics card: the cell with a memory of 90 MB
 counted once, a network of 2048 that goes over the 88 MB of the training pieces three times, on the standard enwik8
-test, with a third seed (--seed 2; seed 0 was run on a processor, seed 1 is run there too).  The cell follows the choices made on the valid text before the test was read
+test, with a third seed (--seed 2; seeds 0 and 1 were run on a processor).  The cell follows the choices made on the valid text before the test was read
 (results/stage114/logs/dev/decision.txt, then the last line "cell: --guesses N" of decision-b.txt,
 decision-c.txt and decision-d.txt where they exist); the numbers of the processor runs are read from the logs.
 
@@ -87,8 +87,8 @@ e mod 11, а статья куска смотрит в память всех 90 
 
 **Вопрос для видеокарты.** Этот вопрос с зерном 0 уже посчитан на процессоре: dm-2048 ({with_text}; 19,8 млн весов —
 в 2,4 раза меньше, чем у Mogrifier LSTM), 33 эпохи, веса лучшей по `valid` эпохи, `--lr 0.0007` — **1,1438**, по порогу
-ниже «удалось», но запас над Mogrifier LSTM — 0,19 %, а разные зёрна одной ячейки на отладке расходились до 0,9 %.
-Поэтому здесь — то же самое с третьим зерном (`--seed 2`; зерно 1 считается на процессоре). Скорость обучения — у
+«удалось»; повтор с зерном 1 — **1,1420** (среднее двух зёрен 1,1429, на 0,27 % лучше Mogrifier LSTM; на отладке
+разные зёрна одной ячейки расходились до 0,9 %). Здесь — то же самое с третьим зерном (`--seed 2`). Скорость обучения — у
 ширины 256 было 0,002, у 1024 — 0,001; для 2048 продолжено то же правило (вчетверо шире — вдвое меньше), не
 подбиралось. Названо до прогона на видеокарте (пороги те же, что для зерна 0):
 
@@ -182,7 +182,7 @@ md('''
 ## Итог
 
 По порогам, названным в начале: dm-2048 с зерном 2 против 1,146 (Mogrifier LSTM, 48 млн весов) и 1,1781 (dm-1024 с
-догадками); зерно 0 на процессоре — 1,1438.
+догадками); зёрна 0 и 1 на процессоре — 1,1438 и 1,1420.
 ''')
 code('''
 got = None
@@ -197,7 +197,7 @@ if got:
         print('быстрый режим: итог не в счёт')
     else:
         print('итог:', 'удалось' if test < 1.146 else 'частично' if test < 1.1781 else 'не удалось',
-              '(Mogrifier LSTM 1,146; dm-1024 с догадками 1,1781; зерно 0 на процессоре 1,1438)')
+              '(Mogrifier LSTM 1,146; dm-1024 с догадками 1,1781; зёрна 0 и 1 на процессоре 1,1438 и 1,1420)')
 ''')
 
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
