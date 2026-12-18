@@ -1,0 +1,24 @@
+probe115w: 80513955 covered places in the training text, 903677 of 1000000 in valid (7 s)
+  words order 1 counted (18 s)
+  words order 2 counted (32 s)
+  words order 3 counted (54 s)
+  words order 4 counted (78 s)
+  bytes order 4 counted (85 s)
+  bytes order 8 counted (93 s)
+  bytes order 12 counted (105 s)
+  bytes order 16 counted (117 s)
+  enwik8__dev-dm-256-e11-second.keep: cell 1.2666 bits on valid (149 s)
+PROBEW enwik8__dev-dm-256-e11-second.keep words second half: cell 1.2462, with the memory 1.2452: 0.08 % fewer bits; lambda 1:0 2:0.01 3:0.02 4:0.05
+      first byte of a word    40.9 % of the bits of the half, 0.17 % fewer there
+      other covered           52.6 % of the bits of the half, 0.01 % fewer there
+PROBEW enwik8__dev-dm-256-e11-second.keep bytes second half: cell 1.2462, with the memory 1.2462: 0.00 % fewer bits; lambda 1:0 2:0 3:0 4:0
+      first byte of a word    40.9 % of the bits of the half, 0.00 % fewer there
+      other covered           52.6 % of the bits of the half, 0.00 % fewer there
+  enwik8__dev-dm-256-e11-second-seed1.keep: cell 1.2656 bits on valid (183 s)
+PROBEW enwik8__dev-dm-256-e11-second-seed1.keep words second half: cell 1.2451, with the memory 1.2442: 0.07 % fewer bits; lambda 1:0 2:0.01 3:0.02 4:0.05
+      first byte of a word    40.9 % of the bits of the half, 0.16 % fewer there
+      other covered           52.5 % of the bits of the half, 0.00 % fewer there
+PROBEW enwik8__dev-dm-256-e11-second-seed1.keep bytes second half: cell 1.2451, with the memory 1.2451: 0.00 % fewer bits; lambda 1:0 2:0 3:0 4:0
+      first byte of a word    40.9 % of the bits of the half, 0.00 % fewer there
+      other covered           52.5 % of the bits of the half, 0.00 % fewer there
+PROBEW mean of the seeds: words 0.07 %, bytes (control) 0.00 %: leave
