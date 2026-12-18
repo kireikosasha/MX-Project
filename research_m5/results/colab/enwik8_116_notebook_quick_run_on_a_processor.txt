@@ -1,0 +1,48 @@
+The notebook colab/enwik8_116.ipynb, all code cells run as a script on a processor (4 cores, no graphics card),
+on a fresh clone of the repository from GitHub (commit 06d0311), with MX_QUICK=1. The cell is the second layer at every
+byte (rotate116.py --slow 2), as results/stage116/logs/dev/decision.txt puts it above the LSTM of words. enwik8 was
+downloaded by the notebook; rotate116.py checked its sha256 (2b49720e...). Quick mode: a miniature of enwik8 (6 MB),
+a network of 48 with a second layer of 32, two epochs - the numbers do not count. A long job of the processor
+(where116.py) ran at the same time.
+
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu
+быстрый режим: маленькая сеть, две эпохи, миниатюра enwik8 — вывод не в счёт
+
+===== cell 3 =====
+RESULT enwik8 rotate114-dm-256-e33 weights 450722 valid 1.2882 test 1.2436 minutes 211.3
+RESULT enwik8 rotate114-guesses-dm-1024-e11 weights 5293826 valid 1.2638 test 1.2196 minutes 268.4
+RESULT enwik8 rotate114-guesses-dm-1024-e33 weights 5293826 valid 1.2207 test 1.1781 minutes 538.4
+RESULT enwik8 rotate114-guesses-dm-2048-e11 weights 18925314 valid 1.2523 test 1.2079 minutes 581.0
+RESULT enwik8 rotate114-guesses-dm-256-e33 weights 575234 valid 1.2583 test 1.2128 minutes 213.9
+RESULT enwik8 rotate114-second-dm-2048-e33 weights 19838802 valid 1.1870 test 1.1420 minutes 1660.2
+RESULT enwik8 rotate114-second-dm-2048-e33 weights 19838802 valid 1.1875 test 1.1438 minutes 1686.6
+RESULT enwik8 rotate116-bytes-s256-dm-256-e11 weights 1306706 valid 1.2527 test - minutes 147.5
+RESULT enwik8 rotate116-bytes-s256-dm-256-e11 weights 1306706 valid 1.2535 test - minutes 146.4
+RESULT enwik8 rotate116-words-s256-dm-256-e11 weights 1306706 valid 1.2570 test - minutes 131.6
+RESULT enwik8 rotate116-words-s256-dm-256-e11 weights 1306706 valid 1.2599 test - minutes 135.5
+RESULT enwik8 rotate116-second-dm-400-e11 weights 1302098 valid 1.2683 test - minutes 152.2
+RESULT enwik8 rotate116-second-dm-400-e11 weights 1302098 valid 1.2601 test - minutes 154.9
+second (stage 115)   seed 0 1.2666  seed 1 1.2656  mean 1.2661
+words                seed 0 1.2599  seed 1 1.2570  mean 1.2584
+bytes                seed 0 1.2535  seed 1 1.2527  mean 1.2531
+wide                 seed 0 1.2601  seed 1 1.2683  mean 1.2642
+words against wide: -0.45 %
+words against bytes: +0.43 %
+words against the cell of stage 115: -0.60 %
+wide against the cell of stage 115: -0.15 %
+bytes against the cell of stage 115: -1.03 %
+the rate of words does not keep what the second layer at every byte gives
+cell: words
+
+
+===== cell 5 =====
+
+===== cell 7 =====
+epoch 1  valid bits 1.6046
+RESULT enwik8 rotate116-bytes-s32-dm-48-e2-small weights 170882 valid 1.5795 test 1.6189 minutes 2.1
+
+===== cell 9 =====
+весов 170882  valid 1.5795  тест 1.6189
+быстрый режим: итог не в счёт
