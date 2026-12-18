@@ -1,0 +1,15 @@
+wordprobe119: a vocabulary of 8192 words (from 90 MB of training text), 4 s
+  training piece 80..88 MB: 2013687 starts, 49.4 % of them a word of the vocabulary, 10.8 % another word (363 s)
+  enwik8__dev-dm-256-e11-second.keep: h at the starts of the piece (412 s)
+  enwik8__dev-dm-256-e11-second-seed1.keep: h at the starts of the piece (457 s)
+    head pass 1: loss 3.001 nats
+    head pass 2: loss 2.914 nats
+  enwik8__dev-dm-256-e11-second.keep: cell 1.2666 bits on valid; the head on valid: 3.062 nats a start (656 s)
+WORDS enwik8__dev-dm-256-e11-second.keep words second half: cell 1.2462, with the words 1.2461: 0.00 % fewer bits; lambda mean 0.002; first bytes of words 40.9 % of the bits, 0.00 % fewer; places spoken for 91.7 % of the bits, 0.00 % fewer
+WORDS enwik8__dev-dm-256-e11-second.keep control second half: cell 1.2462, with the words 1.2462: 0.00 % fewer bits; lambda mean 0.000; first bytes of words 40.9 % of the bits, 0.00 % fewer; places spoken for 91.7 % of the bits, 0.00 % fewer
+    head pass 1: loss 3.001 nats
+    head pass 2: loss 2.912 nats
+  enwik8__dev-dm-256-e11-second-seed1.keep: cell 1.2656 bits on valid; the head on valid: 3.064 nats a start (869 s)
+WORDS enwik8__dev-dm-256-e11-second-seed1.keep words second half: cell 1.2451, with the words 1.2451: -0.00 % fewer bits; lambda mean 0.002; first bytes of words 40.9 % of the bits, -0.01 % fewer; places spoken for 91.7 % of the bits, -0.00 % fewer
+WORDS enwik8__dev-dm-256-e11-second-seed1.keep control second half: cell 1.2451, with the words 1.2451: 0.00 % fewer bits; lambda mean 0.000; first bytes of words 40.9 % of the bits, 0.00 % fewer; places spoken for 91.7 % of the bits, 0.00 % fewer
+WORDS mean of the seeds: words -0.00 %, control 0.00 %: leave
