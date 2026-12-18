@@ -1,0 +1,38 @@
+valid 1000000 bytes, 99 documents
+global order  1: seen 1.0000  right when seen 0.2559  right of all 0.2559  (9 s)
+global order  2: seen 1.0000  right when seen 0.3752  right of all 0.3752  (19 s)
+global order  3: seen 0.9992  right when seen 0.4843  right of all 0.4839  (30 s)
+global order  4: seen 0.9943  right when seen 0.5651  right of all 0.5619  (42 s)
+global order  5: seen 0.9790  right when seen 0.6126  right of all 0.5997  (56 s)
+global order  6: seen 0.9508  right when seen 0.6400  right of all 0.6086  (70 s)
+global order  8: seen 0.8563  right when seen 0.6733  right of all 0.5765  (85 s)
+global order 10: seen 0.7163  right when seen 0.6955  right of all 0.4982  (104 s)
+global order 12: seen 0.5571  right when seen 0.7148  right of all 0.3982  (124 s)
+global order 16: seen 0.2931  right when seen 0.7548  right of all 0.2212  (144 s)
+global order 20: seen 0.1526  right when seen 0.8038  right of all 0.1226  (168 s)
+global order 24: seen 0.0907  right when seen 0.8527  right of all 0.0774  (193 s)
+global order 32: seen 0.0489  right when seen 0.9014  right of all 0.0441  (217 s)
+global order 48: seen 0.0261  right when seen 0.9324  right of all 0.0243  (242 s)
+global order 64: seen 0.0166  right when seen 0.9682  right of all 0.0161  (267 s)
+local order  8: seen 0.2329  right when seen 0.7307  right of all 0.1702
+local order 12: seen 0.0981  right when seen 0.7969  right of all 0.0782
+local order 16: seen 0.0501  right when seen 0.8454  right of all 0.0423
+local order 24: seen 0.0198  right when seen 0.9080  right of all 0.0180
+local order 32: seen 0.0109  right when seen 0.9319  right of all 0.0101
+local order 48: seen 0.0051  right when seen 0.9574  right of all 0.0049
+local order 64: seen 0.0030  right when seen 0.9689  right of all 0.0029
+global longest up to 16 -> up to 20: right 0.6576 -> 0.6577; newly right 0.0025, newly wrong 0.0024
+global longest up to 16 -> up to 24: right 0.6576 -> 0.6578; newly right 0.0030, newly wrong 0.0029
+global longest up to 16 -> up to 32: right 0.6576 -> 0.6581; newly right 0.0034, newly wrong 0.0030
+global longest up to 16 -> up to 48: right 0.6576 -> 0.6581; newly right 0.0035, newly wrong 0.0030
+global longest up to 16 -> up to 64: right 0.6576 -> 0.6581; newly right 0.0036, newly wrong 0.0030
+local longest up to 24 -> up to 32: right 0.1712 -> 0.1712; newly right 0.0000, newly wrong 0.0000
+local longest up to 24 -> up to 48: right 0.1712 -> 0.1712; newly right 0.0000, newly wrong 0.0000
+local longest up to 24 -> up to 64: right 0.1712 -> 0.1713; newly right 0.0000, newly wrong 0.0000
+right by a longest global (<=16) or local (<=24) guess 0.6871; with global <=24 and local <=64 0.6873; newly right 0.0025
+right by a longest global (<=16) or local (<=24) guess 0.6871; with global <=32 and local <=64 0.6875; newly right 0.0029
+right by a longest global (<=16) or local (<=24) guess 0.6871; with global <=64 and local <=64 0.6876; newly right 0.0030
+global order 24 seen at 0.0907: there the longest <=16 guess is right 0.8453, the order 24 guess 0.8527
+global order 32 seen at 0.0489: there the longest <=16 guess is right 0.8805, the order 32 guess 0.9014
+global order 64 seen at 0.0166: there the longest <=16 guess is right 0.9306, the order 64 guess 0.9682
+done in 269 s
