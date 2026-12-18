@@ -135,7 +135,7 @@ def teach(h, cls, classes, threads, passes=2, batch=2048, rate=2e-3, seed=0):
             b = order[i:i + batch]
             for g in opt.param_groups:
                 g["lr"] = rate * 0.5 * (1 + math.cos(math.pi * done / steps))
-            loss = F.cross_entropy(head(ht[b]), ct[b])
+            loss = F.cross_entropy(head(ht[b].float()), ct[b])
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -256,6 +256,15 @@ def main():
     knn.log("  training piece %d..%d MB: %d starts, %.1f %% of them a word of the vocabulary, %.1f %% another word (%.0f s)" % (
         at // cache.MB, (at + piece) // cache.MB, len(tplaces.starts), 100 * (tplaces.cls < tplaces.oov).mean(),
         100 * (tplaces.cls == tplaces.oov).mean(), time.time() - t0))
+    models = []
+    for path in args.keep:
+        model, k = dyneval115.load(path)
+        grab = knn.Grab(model)
+        name = os.path.basename(path)
+        h = knn.train_pass(model, grab, plesson, tplaces.starts).astype(np.float16)
+        models.append((name, model, grab, h))
+        knn.log("  %s: h at the starts of the piece (%.0f s)" % (name, time.time() - t0))
+    del plesson, pf, view
     valid_t = cache.Text(data[lo:hi])
     feats = second114.split_features(folder, "valid", pairs)
     if args.limit:
@@ -264,13 +273,9 @@ def main():
     vx = valid_t.x
     vplaces = Places(vx, voc)
     results = {}
-    for path in args.keep:
-        model, k = dyneval115.load(path)
-        grab = knn.Grab(model)
-        name = os.path.basename(path)
-        h = knn.train_pass(model, grab, plesson, tplaces.starts)
-        knn.log("  %s: h at the starts of the piece (%.0f s)" % (name, time.time() - t0))
+    for i, (name, model, grab, h) in enumerate(models):
         head = teach(h, tplaces.cls, len(voc) + 2, threads, passes=args.passes)
+        models[i] = None
         del h
         ll, hv = knn.valid_pass(model, grab, lesson, vplaces.starts)
         p_cell = np.exp(ll)
