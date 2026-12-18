@@ -1,0 +1,34 @@
+WHERE enwik8__dev-dm-256-e11-second.keep valid 1000000 bytes, 1.2666 bits a byte
+  432156 distinct words in the training text
+  place:
+    first        bytes  15.2 %  bits  41.1 %  3.426 bits a byte
+    third+       bytes  45.4 %  bits  26.6 %  0.743 bits a byte
+    second       bytes  14.6 %  bits  16.8 %  1.454 bits a byte
+    outside      bytes  24.8 %  bits  15.5 %  0.790 bits a byte
+  kind:
+    text         bytes  92.5 %  bits  95.8 %  1.313 bits a byte
+    markup       bytes   7.5 %  bits   4.1 %  0.685 bits a byte
+  word:
+    1000+        bytes  37.3 %  bits  36.2 %  1.229 bits a byte
+    10-999       bytes  30.9 %  bits  36.0 %  1.477 bits a byte
+    outside      bytes  24.8 %  bits  15.5 %  0.790 bits a byte
+    never        bytes   2.9 %  bits   6.7 %  2.921 bits a byte
+    1-9          bytes   4.2 %  bits   5.7 %  1.727 bits a byte
+  seen:
+    first time   bytes  34.2 %  bits  48.9 %  1.813 bits a byte
+    seen before  bytes  41.0 %  bits  35.6 %  1.099 bits a byte
+    outside      bytes  24.8 %  bits  15.5 %  0.790 bits a byte
+  place x word (share of all bits, bits a byte):
+    first    1000+    bytes   9.8 %  bits  22.8 %  2.955
+    outside  outside  bytes  24.8 %  bits  15.5 %  0.790
+    first    10-999   bytes   4.5 %  bits  15.1 %  4.239
+    third+   10-999   bytes  21.8 %  bits  13.5 %  0.782
+    second   1000+    bytes   9.2 %  bits   7.5 %  1.033
+    second   10-999   bytes   4.5 %  bits   7.4 %  2.076
+    third+   1000+    bytes  18.3 %  bits   5.9 %  0.407
+    third+   never    bytes   2.2 %  bits   4.6 %  2.639
+    third+   1-9      bytes   3.1 %  bits   2.7 %  1.128
+    first    1-9      bytes   0.5 %  bits   1.9 %  4.409
+    first    never    bytes   0.4 %  bits   1.3 %  4.532
+    second   1-9      bytes   0.5 %  bits   1.0 %  2.377
+    second   never    bytes   0.4 %  bits   0.9 %  3.051
