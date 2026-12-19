@@ -1,0 +1,30 @@
+The notebook colab/dev_120.ipynb, all code cells run as a script on a processor (4 cores, no graphics card), on a
+fresh clone of the repository from GitHub (commit b8ac1f5), with MX_QUICK=1. enwik8 was put into MX_BIG from a copy
+already here instead of being downloaded (the download cell is the same as in colab/enwik8_116.ipynb, where the
+notebook downloaded it itself); rotate120.py checked its sha256 (2b49720e...). Quick mode: a miniature of enwik8
+(6 MB), a network of 48 with layers of 32 after it, two epochs, seed 0 only - the numbers do not count. The cell
+--depth 2 gives the same weights and the same valid (170882, 1.5795) as the cell of stage 116 in the quick run of
+colab/enwik8_116.ipynb (rotate116.py --slow 2). The long run of stage 116 ran at the same time.
+
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu
+быстрый режим: маленькие сети, две эпохи, миниатюра enwik8 — вывод не в счёт
+
+===== cell 3 =====
+
+===== cell 5 =====
+bytes зерно 0 | epoch 1  valid bits 1.6046
+bytes зерно 0 | RESULT enwik8 rotate120-bytes-s32-depth2-dm-48-e2-small weights 170882 valid 1.5795 test - minutes 1.5
+deep зерно 0 | epoch 1  valid bits 1.6056
+deep зерно 0 | RESULT enwik8 rotate120-bytes-s32-depth3-dm-48-e2-small weights 182962 valid 1.5799 test - minutes 1.3
+twice зерно 0 | epoch 1  valid bits 1.6042
+twice зерно 0 | RESULT enwik8 rotate120-bytes-s32-depth3-shared-dm-48-e2-small weights 170882 valid 1.5790 test - minutes 1.4
+
+===== cell 7 =====
+bytes  зерно 0 1.5795  среднее 1.5795
+deep   зерно 0 1.5799  среднее 1.5799
+twice  зерно 0 1.5790  среднее 1.5790
+deep против bytes +0.03 %, twice против bytes -0.03 %, twice против deep -0.06 %
+ячейка: bytes (быстрый режим: не в счёт)
+на процессоре отладка этапа 120 ещё не посчитана
