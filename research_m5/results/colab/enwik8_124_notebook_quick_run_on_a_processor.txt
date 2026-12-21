@@ -1,0 +1,64 @@
+The notebook colab/enwik8_124.ipynb, all code cells run as a script on a processor (4 cores, no graphics card),
+on a fresh clone of the repository from GitHub (commit 753d13b), with MX_QUICK=1, from 18:36 to 18:57 UTC on
+21 December (21 minutes). The notebook downloaded enwik8 and enwik9 itself and checked their sha256 and that the
+first 100 MB of enwik9 are enwik8. Quick mode: a miniature of enwik8, the encyclopedia counted over 45 MB of enwik9
+instead of 900 MB, a network of 48 with a second layer of 32, two epochs - the numbers do not count. Nothing else ran
+on the processor at the same time.
+
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu
+быстрый режим: маленькая сеть, две эпохи, миниатюра enwik8, энциклопедия по 45 МБ — вывод не в счёт
+
+===== cell 3 =====
+RESULT enwik8 rotate116-bytes-s512-dm-2048-e33 weights 26136402 valid 1.1834 test 1.1395 minutes 2393.9
+RESULT enwik8 rotate123-foreign-s256-depth2-dm-256-e11 weights 1364441 valid 1.1550 test - minutes 111.9
+RESULT enwik8 rotate123-foreign-s256-depth2-dm-256-e11 weights 1364441 valid 1.1439 test - minutes 101.2
+RESULT enwik8 rotate116-bytes-s256-dm-256-e33 weights 1306706 valid 1.2245 test 1.1773 minutes 283.9
+RESULT enwik8 rotate124-foreign-s256-depth2-dm-256-e33 weights 1364441 valid 1.1188 test 1.0926 minutes 376.6
+bytes (stage 116)   seed 0 1.2535  seed 1 1.2527  mean 1.2531
+foreign             seed 0 1.1439  seed 1 1.1550  mean 1.1494
+foreign against bytes: -8.27 %
+without the long copies: bytes 1.2523, foreign 1.1597: -7.39 %
+cell: foreign
+
+with the encyclopedia  weights 1364441  valid 1.1188  test 1.0926  without the long copies (0.32 %) 1.0960
+control (without it)   weights 1306706  valid 1.2245  test 1.1773  without the long copies 1.1769
+gain on the test 7.19 %, without the long copies 6.87 %; stage 123 on valid 8.27 %
+against dm-2048 with the second layer (1.1395): -4.12 %; Mogrifier LSTM (1.146) -4.66 %; Transformer-XL 12 layers (1.06) +3.08 %
+A: the small cell with the encyclopedia is better
+B: the gain holds on the test
+
+
+===== cell 5 =====
+enwik8 и enwik9 проверены
+
+===== cell 7 =====
+build123 order 32: 90056936 contexts asked by enwik8 (331 s)
+  45 MB read, 6.0 % of places with an asked context, 0 keys so far (356 s)
+build123 order 32: 987145 keys, 923684 contexts, 2701076 places counted of 45000000 read (356 s)
+порядок 32 готов
+build123 order 24: 86196422 contexts asked by enwik8 (294 s)
+  45 MB read, 10.6 % of places with an asked context, 0 keys so far (311 s)
+build123 order 24: 1956198 keys, 1780200 contexts, 4766834 places counted of 45000000 read (311 s)
+порядок 24 готов
+build123 order 16: 70452785 contexts asked by enwik8 (224 s)
+  45 MB read, 30.0 % of places with an asked context, 0 keys so far (238 s)
+build123 order 16: 6220268 keys, 5127653 contexts, 13513906 places counted of 45000000 read (238 s)
+порядок 16 готов
+build123 order 12: 48272503 contexts asked by enwik8 (145 s)
+  45 MB read, 54.8 % of places with an asked context, 0 keys so far (159 s)
+build123 order 12: 9617867 keys, 7093818 contexts, 24643830 places counted of 45000000 read (160 s)
+порядок 12 готов
+build123 order 8: 18247193 contexts asked by enwik8 (73 s)
+  45 MB read, 84.0 % of places with an asked context, 0 keys so far (85 s)
+build123 order 8: 8268683 keys, 4859457 contexts, 37806631 places counted of 45000000 read (86 s)
+порядок 8 готов
+
+===== cell 9 =====
+epoch 1  valid bits 1.4387
+RESULT enwik8 rotate124-foreign-s32-depth2-dm-48-e2-small weights 193257 valid 1.4221 test 1.4724 minutes 1.6
+
+===== cell 11 =====
+весов 193257  valid 1.4221  тест 1.4724
+быстрый режим: итог не в счёт
