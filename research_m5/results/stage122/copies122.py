@@ -61,7 +61,8 @@ def main():
     for path in args.keep:
         model, k = dyneval115.load(path)
         lesson = second114.Lesson(cache.Text(data[lo:hi]), second114.split_features(k["cache"], "valid", k["pairs"]))
-        cells.append((os.path.basename(path), torch.exp(dyneval115.dynamic(model, lesson, "adam", 0.0)).double().numpy()))
+        p_cell = torch.exp(dyneval115.dynamic(model, lesson, "adam", 0.0)).double().numpy()
+        cells.append((os.path.basename(path), p_cell))
         del model, lesson
     log("copies122: cells read (%.0f s)" % (time.time() - t0))
     own = probe122.Memory(asked)
