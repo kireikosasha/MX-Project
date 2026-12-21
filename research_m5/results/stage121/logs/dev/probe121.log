@@ -1,0 +1,22 @@
+probe121: 80513955 covered places in the training text, 903677 of 1000000 in valid; 13595447 words in the training text, 432156 different, 127178 seen at least 3 times (7 s)
+  words        counted; contexts seen in valid by order: 0.988 0.809 0.442 0.183 (54 s)
+  256 classes from the 50000 most frequent words: in the text after training 2.3 % of words new, 1.3 % rare; occurrences per class median 11371, largest 4299863 (62 s)
+  classes256   counted; contexts seen in valid by order: 0.988 0.932 0.809 0.628 (104 s)
+  mixed256     counted; contexts seen in valid by order: 0.988 0.809 0.634 0.434 (146 s)
+  2048 classes from the 50000 most frequent words: in the text after training 2.3 % of words new, 1.3 % rare; occurrences per class median 1156, largest 3576054 (155 s)
+  classes2048  counted; contexts seen in valid by order: 0.988 0.904 0.706 0.456 (199 s)
+  mixed2048    counted; contexts seen in valid by order: 0.988 0.809 0.576 0.336 (247 s)
+  enwik8__dev-dm-256-e11-second.keep: cell 1.2666 bits on valid (274 s)
+PROBE121 enwik8__dev-dm-256-e11-second.keep words        second half: cell 1.2462, with the memory 1.2452: 0.08 % fewer bits (first byte of a word 0.17 %, other covered 0.01 %); lambda 1:0 2:0.01 3:0.02 4:0.05
+PROBE121 enwik8__dev-dm-256-e11-second.keep classes256   second half: cell 1.2462, with the memory 1.2460: 0.01 % fewer bits (first byte of a word 0.04 %, other covered -0.01 %); lambda 1:0 2:0 3:0.01 4:0.01
+PROBE121 enwik8__dev-dm-256-e11-second.keep mixed256     second half: cell 1.2462, with the memory 1.2457: 0.04 % fewer bits (first byte of a word 0.08 %, other covered 0.00 %); lambda 1:0 2:0 3:0.02 4:0.02
+PROBE121 enwik8__dev-dm-256-e11-second.keep classes2048  second half: cell 1.2462, with the memory 1.2457: 0.03 % fewer bits (first byte of a word 0.06 %, other covered 0.01 %); lambda 1:0 2:0 3:0.01 4:0.01
+PROBE121 enwik8__dev-dm-256-e11-second.keep mixed2048    second half: cell 1.2462, with the memory 1.2456: 0.05 % fewer bits (first byte of a word 0.10 %, other covered 0.01 %); lambda 1:0 2:0 3:0.02 4:0.02
+  enwik8__dev-dm-256-e11-second-seed1.keep: cell 1.2656 bits on valid (301 s)
+PROBE121 enwik8__dev-dm-256-e11-second-seed1.keep words        second half: cell 1.2451, with the memory 1.2442: 0.07 % fewer bits (first byte of a word 0.16 %, other covered 0.00 %); lambda 1:0 2:0.01 3:0.02 4:0.05
+PROBE121 enwik8__dev-dm-256-e11-second-seed1.keep classes256   second half: cell 1.2451, with the memory 1.2450: 0.01 % fewer bits (first byte of a word 0.03 %, other covered -0.01 %); lambda 1:0 2:0 3:0 4:0.01
+PROBE121 enwik8__dev-dm-256-e11-second-seed1.keep mixed256     second half: cell 1.2451, with the memory 1.2447: 0.03 % fewer bits (first byte of a word 0.08 %, other covered -0.00 %); lambda 1:0 2:0 3:0.02 4:0.02
+PROBE121 enwik8__dev-dm-256-e11-second-seed1.keep classes2048  second half: cell 1.2451, with the memory 1.2448: 0.03 % fewer bits (first byte of a word 0.05 %, other covered 0.01 %); lambda 1:0 2:0 3:0.01 4:0.01
+PROBE121 enwik8__dev-dm-256-e11-second-seed1.keep mixed2048    second half: cell 1.2451, with the memory 1.2446: 0.04 % fewer bits (first byte of a word 0.09 %, other covered 0.01 %); lambda 1:0 2:0 3:0.02 4:0.02
+PROBE121 mean of the seeds: words (control) 0.07 %; classes256 0.01 %, mixed256 0.03 %, classes2048 0.03 %, mixed2048 0.04 %
+PROBE121 decision: the best class memory is mixed2048, 0.04 %: leave

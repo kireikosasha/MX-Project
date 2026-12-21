@@ -23,7 +23,10 @@ Memories, counted over the training text like the memory of words of stage 115 a
 as in stage 115: p = (1 - lambda) p_cell + lambda p_mem, lambda for each bucket (the highest order whose context was
 seen) chosen on the first half of valid, judged on the second.  The rule is in README (stage 121).
 
-    python probe121.py --enwik8 PATH/enwik8 --keep A.keep B.keep [--classes 256 2048]
+    python probe121.py --enwik8 PATH/enwik8 --keep A.keep B.keep [--classes 256 2048] [--own 256]
+
+--own N (a check after the first run, see README): the N most frequent words each get a class of their own, as in
+class-based models of words, where the first run put all words like "the", "of", "and" into one class.
 """
 import argparse
 import os
@@ -56,8 +59,9 @@ def vocabulary(words, train_end):
     return ids, count, ntrain
 
 
-def classes(ids, count, ntrain, C, top_ctx=2000, top_words=50000, dim=64, min_count=3, seed=0, iters=30):
-    """Class of every word number: 0..C-1, C for rare words, C + 1 for words not in the training text."""
+def classes(ids, count, ntrain, C, top_ctx=2000, top_words=50000, dim=64, min_count=3, seed=0, iters=30, own=0):
+    """Class of every word number: 0..C-1, C for rare words, C + 1 for words not in the training text; with own > 0,
+    the own most frequent words each get a class of their own, C + 2 ..."""
     V = len(count)
     order = np.argsort(-count, kind="stable")
     rank = np.empty(V, np.int64)
@@ -106,6 +110,8 @@ def classes(ids, count, ntrain, C, top_ctx=2000, top_words=50000, dim=64, min_co
     ok = np.flatnonzero(count >= min_count)
     cls[ok] = np.concatenate([np.argmax(E[ok[r:r + 8192]] @ cent.T, axis=1) for r in range(0, len(ok), 8192)])
     cls[count == 0] = C + 1
+    if own:
+        cls[order[:own]] = C + 2 + np.arange(own)
     return cls, top
 
 
@@ -140,6 +146,7 @@ def main():
     ap.add_argument("--enwik8", required=True)
     ap.add_argument("--keep", nargs="+", required=True)
     ap.add_argument("--classes", type=int, nargs="+", default=[256, 2048])
+    ap.add_argument("--own", type=int, default=0, help="the N most frequent words each get a class of their own")
     args = ap.parse_args()
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "1")))
     data = open(args.enwik8, "rb").read()
@@ -160,14 +167,15 @@ def main():
     memories = {"words": memory(words, x, train_pos, valid_pos, {1: W, 2: W, 3: W}, t0, "words")}
     vw = np.arange(len(words.starts)) >= ntrain
     for C in args.classes:
-        cls, top = classes(ids, count, ntrain, C)
+        cls, top = classes(ids, count, ntrain, C, own=args.own)
         occ = cls[ids].astype(U) + U(16)
         share_new = (cls[ids][vw] == C + 1).mean()
         share_rare = (cls[ids][vw] == C).mean()
-        sizes = np.bincount(cls[ids][:ntrain], minlength=C + 2)[:C]
-        log("  %d classes from the %d most frequent words: in the text after training %.1f %% of words new, %.1f %% "
-            "rare; occurrences per class median %d, largest %d (%.0f s)" % (
-                C, top, 100 * share_new, 100 * share_rare, int(np.median(sizes)), int(sizes.max()), time.time() - t0))
+        sizes = np.bincount(cls[ids][:ntrain], minlength=C + 2 + args.own)[:C]
+        log("  %d classes (and %d words of their own) from the %d most frequent words: in the text after training "
+            "%.1f %% of words new, %.1f %% rare; occurrences per class median %d, largest %d (%.0f s)" % (
+                C, args.own, top, 100 * share_new, 100 * share_rare, int(np.median(sizes)), int(sizes.max()),
+                time.time() - t0))
         memories["classes%d" % C] = memory(words, x, train_pos, valid_pos, {1: occ, 2: occ, 3: occ}, t0,
                                            "classes%d" % C)
         memories["mixed%d" % C] = memory(words, x, train_pos, valid_pos, {1: W, 2: occ, 3: occ}, t0,
