@@ -1,0 +1,17 @@
+probe122: valid 1000000 bytes; contexts asked for by order: 4:34280 8:433203 12:768958 16:895257 24:957792 32:975217 (3 s)
+  enwik8__dev-dm-256-e11-second.keep: cell 1.2666 bits on valid (30 s)
+  enwik8__dev-dm-256-e11-second-seed1.keep: cell 1.2656 bits on valid (57 s)
+  own 90 MB (90 MB counted): contexts of valid seen by order 4:0.999 8:0.908 12:0.633 16:0.344 24:0.101 32:0.052 (127 s)
+PROBE122 enwik8__dev-dm-256-e11-second.keep own 90 MB      second half: cell 1.2462, with the memory 1.2460: 0.01 % fewer bits (first byte of a word 0.02 %, other 0.01 %); lambda 1:0 2:0 3:0 4:0 5:0 6:0.02
+PROBE122 enwik8__dev-dm-256-e11-second-seed1.keep own 90 MB      second half: cell 1.2451, with the memory 1.2449: 0.01 % fewer bits (first byte of a word 0.02 %, other 0.01 %); lambda 1:0 2:0 3:0 4:0 5:0 6:0.02
+  foreign 90 MB (90 MB counted): contexts of valid seen by order 4:0.999 8:0.901 12:0.624 16:0.335 24:0.095 32:0.048 (195 s)
+PROBE122 enwik8__dev-dm-256-e11-second.keep foreign 90 MB  second half: cell 1.2462, with the memory 1.2417: 0.36 % fewer bits (first byte of a word 0.49 %, other 0.27 %); lambda 1:0 2:0 3:0 4:0.01 5:0.05 6:0.4
+PROBE122 enwik8__dev-dm-256-e11-second-seed1.keep foreign 90 MB  second half: cell 1.2451, with the memory 1.2408: 0.35 % fewer bits (first byte of a word 0.47 %, other 0.26 %); lambda 1:0 2:0 3:0 4:0.01 5:0.05 6:0.4
+  foreign 270 MB (270 MB counted): contexts of valid seen by order 4:0.999 8:0.937 12:0.717 16:0.433 24:0.139 32:0.071 (334 s)
+PROBE122 enwik8__dev-dm-256-e11-second.keep foreign 270 MB second half: cell 1.2462, with the memory 1.2306: 1.25 % fewer bits (first byte of a word 1.63 %, other 0.99 %); lambda 1:0 2:0 3:0.01 4:0.02 5:0.1 6:0.5
+PROBE122 enwik8__dev-dm-256-e11-second-seed1.keep foreign 270 MB second half: cell 1.2451, with the memory 1.2297: 1.23 % fewer bits (first byte of a word 1.62 %, other 0.97 %); lambda 1:0 2:0 3:0.01 4:0.02 5:0.1 6:0.5
+  foreign 900 MB (900 MB counted): contexts of valid seen by order 4:1.000 8:0.958 12:0.784 16:0.518 24:0.184 32:0.095 (857 s)
+PROBE122 enwik8__dev-dm-256-e11-second.keep foreign 900 MB second half: cell 1.2462, with the memory 1.2158: 2.44 % fewer bits (first byte of a word 3.01 %, other 2.04 %); lambda 1:0 2:0.01 3:0.01 4:0.02 5:0.1 6:0.6
+PROBE122 enwik8__dev-dm-256-e11-second-seed1.keep foreign 900 MB second half: cell 1.2451, with the memory 1.2151: 2.41 % fewer bits (first byte of a word 3.00 %, other 2.00 %); lambda 1:0 2:0.01 3:0.01 4:0.02 5:0.1 6:0.6
+PROBE122 means of the seeds: own 90 MB 0.01 %, foreign 90 MB 0.35 %, foreign 270 MB 1.24 %, foreign 900 MB 2.42 %
+PROBE122 decision: foreign 900 MB 2.42 %, own (control) 0.01 %: build the foreign memory into the cell
