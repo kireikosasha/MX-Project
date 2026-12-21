@@ -5,6 +5,7 @@ test, and the bits of each place are put in buckets:
   * the kind of the byte: the first byte of a word (a letter or digit after anything else), the rest of a word, a
     space, anything else (punctuation, markup, line ends);
   * the longest context of the foreign memory that was met at that place (none, 8, 12, 16, 24 or 32 bytes);
+  * names and numbers: the first byte of a word in capitals, of a word in lower case, a digit, anything else;
   * with and without the places in long verbatim copies of the foreign text (mask124.py).
 
 For each bucket: its share of the places, the bits of both cells, and its share of the whole gain.  The questions and
@@ -30,6 +31,7 @@ import slow116  # noqa: E402
 from cache114 import lm  # noqa: E402
 
 KINDS = ("word start", "word rest", "space", "other")
+FACTS = ("Capital start", "lower start", "digit", "rest")
 TOPS = ("none", "8", "12", "16", "24", "32")
 LN2 = math.log(2)
 
@@ -47,6 +49,18 @@ def kinds_of(raw):
     out[x == 32] = 2
     out[w & ~before] = 0
     out[w & before] = 1
+    return out
+
+
+def facts_of(raw, kinds):
+    """0 the first byte of a word that is a capital letter (names, places), 1 the first byte of a word in lower case,
+    2 any digit (dates, numbers), 3 anything else."""
+    x = np.frombuffer(raw, np.uint8)
+    out = np.full(len(x), 3, np.int8)
+    start = kinds == 0
+    out[start & (x >= 65) & (x <= 90)] = 0
+    out[start & (x >= 97) & (x <= 122)] = 1
+    out[(x >= 48) & (x <= 57)] = 2
     return out
 
 
@@ -114,6 +128,7 @@ def main():
     mask = np.load(args.mask)
     assert len(mask) == hi - lo, "the mask is not of the test"
     kinds = kinds_of(data[lo:hi])
+    facts = facts_of(data[lo:hi], kinds)
     ll_with, top = read(args.with_, data, lo, hi)
     ll_without, _ = read(args.without, data, lo, hi)
     a, b = -ll_with / LN2, -ll_without / LN2
@@ -124,6 +139,7 @@ def main():
     for title, keep in (("all places of the test", everywhere), ("without the long copies", ~mask)):
         table("WHERE127 %s, by the kind of byte" % title, kinds, KINDS, a, b, keep)
         table("WHERE127 %s, by the longest foreign context met" % title, top, TOPS, a, b, keep)
+        table("WHERE127 %s, names and numbers" % title, facts, FACTS, a, b, keep)
     words = kinds == 0
     table("WHERE127 the first bytes of words, by the longest foreign context met", top, TOPS, a, b, words)
     lm.log("where127 done")
