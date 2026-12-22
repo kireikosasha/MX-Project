@@ -29,11 +29,16 @@ def read(name):
 
 
 def main():
-    sizes = {}
-    for path in sorted(glob.glob(os.path.join(HERE, "data", "tables", "size-*", "bytes.txt"))):
-        sizes[os.path.basename(os.path.dirname(path))] = int(open(path).read())
+    sizes = {}  # from the logs of build134.py: the tables themselves are removed after the readings
+    for path in sorted(glob.glob(os.path.join(HERE, "logs", "build134-*.log"))):
+        for line in open(path):
+            m = re.search(r"build134 (size-\d+) saved: (\d+) bytes of foreign text read", line)
+            if m:
+                assert sizes.setdefault(m.group(1), int(m.group(2))) == int(m.group(2)), line
     names = sorted(sizes, key=sizes.get)
-    at900 = [n for n in names if sizes[n] == 900 * MB][0]
+    # the snapshots are cut at the ends of the pieces, so "900 MB" holds 899.88 MB: the nearest one is taken
+    at900 = min(names, key=lambda n: abs(sizes[n] - 900 * MB))
+    assert abs(sizes[at900] - 900 * MB) < MB, sizes[at900]
     whole = names[-1]
     mid = min(names, key=lambda n: abs(sizes[n] - 2700 * MB))
     for split in ("test", "valid"):
