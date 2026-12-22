@@ -1,0 +1,9 @@
+width   weights with / without    valid with / without   gain     without the long copies
+dm-256    1364441 / 1306706         1.1439 / 1.2535        8.74 %  1.1541 / 1.2527   7.87 %
+dm-128     516185 / 480210          1.1629 / 1.2751        8.80 %  1.1732 / 1.2743   7.93 %
+dm-64      251801 / 226706          1.1684 / 1.2827        8.91 %  1.1788 / 1.2818   8.04 %
+
+A. dm-128 with the encyclopedia (516185 weights) against dm-256 without it (1.2531): -7.20 % -> replaces the width
+A. dm-64 with the encyclopedia (251801 weights) against dm-256 without it (1.2531): -6.76 % -> replaces the width
+B. the gain at dm-64 (8.91 %) against dm-256, seed 0 (8.74 %): +0.17 points -> the same within 1 point; dm-128: 8.80 %
+C. dm-128 with the encyclopedia (1.1629) against dm-2048 with the second layer without it (1.1834, 33 epochs): -1.73 % -> not worse
