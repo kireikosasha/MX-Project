@@ -1,0 +1,15 @@
+check: the oldest 90 MB counted by order138.py read the test at 1.1608 (stage 134: 1.1608); the oldest 900 MB 1.0926, the whole text 1.0306
+the standard test, dm-256 of stage 124; in brackets without the 9.29 % of places that a query has seen or that stand in long copies:
+  search     90 MB  1.1498 (1.1910)  -0.95 % against the oldest 90 MB (1.1608); reads as 130 MB of the oldest
+  search    270 MB  1.1190 (1.1594)  -0.81 % against the oldest 270 MB (1.1281); reads as 366 MB of the oldest
+  search    900 MB  1.0860 (1.1248)  -0.60 % against the oldest 900 MB (1.0926); reads as 1109 MB of the oldest
+  random     90 MB  1.1815 (1.2190)  +1.78 % against the oldest 90 MB (1.1608); reads as less than 45 MB of the oldest
+  random    270 MB  1.1595 (1.1968)  +2.78 % against the oldest 270 MB (1.1281); reads as 94 MB of the oldest
+  random    900 MB  1.1249 (1.1614)  +2.96 % against the oldest 900 MB (1.0926); reads as 300 MB of the oldest
+  youngest  900 MB  1.1529 (1.1874)  +5.52 % against the oldest 900 MB (1.0926); reads as 117 MB of the oldest
+  the oldest 900 MB 1.0926 (1.1315), the whole 8.12 GB 1.0306 (1.0667)
+  A: the search stands in for a part of the counting (f = 0.41: random 1.1249, found 1.0860, whole 1.0306)
+  B: at 900 MB the found pages are -3.46 % from the random ones, -0.60 % from the oldest, the youngest +5.52 % from the oldest
+  C: without the places a query has seen and the long copies f = 0.39
+  D: valid, enwik8__dev-dm-256-e11-foreign.keep: random 1.1964, found 1.1497, whole 1.0857: f = 0.42 (without the seen places and the long copies 0.36)
+  D: valid, enwik8__dev-dm-64-e11-foreign.keep: random 1.2227, found 1.1750, whole 1.1077: f = 0.41 (without the seen places and the long copies 0.36)
