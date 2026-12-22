@@ -1,0 +1,393 @@
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+epoch 1: enwik8, piece 0..8 MB (pass 1), features ready in 443 s
+step   200 of 42966  bits 1.2988  20448 bytes a second
+step   400 of 42966  bits 1.2566  22070 bytes a second
+step   600 of 42966  bits 1.2139  22834 bytes a second
+step   800 of 42966  bits 1.2447  23178 bytes a second
+step  1000 of 42966  bits 1.2910  23340 bytes a second
+step  1200 of 42966  bits 1.2189  22938 bytes a second
+step  1400 of 42966  bits 1.1858  22835 bytes a second
+step  1600 of 42966  bits 1.1559  22789 bytes a second
+step  1800 of 42966  bits 1.1464  22468 bytes a second
+epoch 1  valid of enwik8 1.2249, of ruwik8 0.8108
+epoch 1  valid bits 1.0178
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 1
+epoch 2: ruwik8, piece 0..8 MB (pass 1), features ready in 273 s
+step  2000 of 42966  bits 0.8892  24362 bytes a second
+step  2200 of 42966  bits 0.7055  26241 bytes a second
+step  2400 of 42966  bits 0.6632  26703 bytes a second
+step  2600 of 42966  bits 0.6787  27034 bytes a second
+step  2800 of 42966  bits 0.6698  27036 bytes a second
+step  3000 of 42966  bits 0.6568  26955 bytes a second
+step  3200 of 42966  bits 0.6713  27273 bytes a second
+step  3400 of 42966  bits 0.6476  27546 bytes a second
+step  3600 of 42966  bits 0.6585  27604 bytes a second
+step  3800 of 42966  bits 0.6879  27527 bytes a second
+epoch 2  valid of enwik8 1.2444, of ruwik8 0.7249
+epoch 2  valid bits 0.9847
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 2
+epoch 3: enwik8, piece 8..16 MB (pass 1), features ready in 289 s
+step  4000 of 42966  bits 1.1449  21942 bytes a second
+step  4200 of 42966  bits 1.1945  23750 bytes a second
+step  4400 of 42966  bits 1.1866  24693 bytes a second
+step  4600 of 42966  bits 1.1688  24646 bytes a second
+step  4800 of 42966  bits 1.1318  25023 bytes a second
+step  5000 of 42966  bits 1.1563  24619 bytes a second
+step  5200 of 42966  bits 1.1761  24083 bytes a second
+step  5400 of 42966  bits 1.2167  23778 bytes a second
+step  5600 of 42966  bits 1.1455  23413 bytes a second
+step  5800 of 42966  bits 1.1912  23325 bytes a second
+epoch 3  valid of enwik8 1.1996, of ruwik8 0.7497
+epoch 3  valid bits 0.9747
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 3
+epoch 4: ruwik8, piece 8..16 MB (pass 1), features ready in 283 s
+step  6000 of 42966  bits 0.7605  23356 bytes a second
+step  6200 of 42966  bits 0.6687  23114 bytes a second
+step  6400 of 42966  bits 0.6730  22255 bytes a second
+step  6600 of 42966  bits 0.6752  22530 bytes a second
+step  6800 of 42966  bits 0.7013  22646 bytes a second
+step  7000 of 42966  bits 0.7017  22833 bytes a second
+step  7200 of 42966  bits 0.7141  22602 bytes a second
+step  7400 of 42966  bits 0.6928  22504 bytes a second
+step  7600 of 42966  bits 0.7125  22450 bytes a second
+step  7800 of 42966  bits 0.7076  22389 bytes a second
+epoch 4  valid of enwik8 1.2205, of ruwik8 0.7069
+epoch 4  valid bits 0.9637
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 4
+epoch 5: enwik8, piece 16..24 MB (pass 1), features ready in 331 s
+step  8000 of 42966  bits 1.2040  26545 bytes a second
+step  8200 of 42966  bits 1.1829  26097 bytes a second
+step  8400 of 42966  bits 1.2069  25725 bytes a second
+step  8600 of 42966  bits 1.1345  25698 bytes a second
+step  8800 of 42966  bits 1.1082  26059 bytes a second
+step  9000 of 42966  bits 1.1788  26323 bytes a second
+step  9200 of 42966  bits 1.1632  26449 bytes a second
+step  9400 of 42966  bits 1.0817  26764 bytes a second
+step  9600 of 42966  bits 1.0984  27228 bytes a second
+epoch 5  valid of enwik8 1.1848, of ruwik8 0.7277
+epoch 5  valid bits 0.9562
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 5
+epoch 6: ruwik8, piece 16..24 MB (pass 1), features ready in 282 s
+step  9800 of 42966  bits 0.9427  22929 bytes a second
+step 10000 of 42966  bits 0.7043  24073 bytes a second
+step 10200 of 42966  bits 0.7138  24074 bytes a second
+step 10400 of 42966  bits 0.6979  25067 bytes a second
+step 10600 of 42966  bits 0.6738  24865 bytes a second
+step 10800 of 42966  bits 0.6967  25168 bytes a second
+step 11000 of 42966  bits 0.7299  25970 bytes a second
+step 11200 of 42966  bits 0.7201  26380 bytes a second
+step 11400 of 42966  bits 0.6950  26396 bytes a second
+step 11600 of 42966  bits 0.7236  26006 bytes a second
+epoch 6  valid of enwik8 1.2096, of ruwik8 0.7013
+epoch 6  valid bits 0.9555
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 6
+epoch 7: enwik8, piece 24..32 MB (pass 1), features ready in 283 s
+step 11800 of 42966  bits 1.1161  27854 bytes a second
+step 12000 of 42966  bits 1.2047  27944 bytes a second
+step 12200 of 42966  bits 1.1939  28310 bytes a second
+step 12400 of 42966  bits 1.1399  28323 bytes a second
+step 12600 of 42966  bits 1.1301  28607 bytes a second
+step 12800 of 42966  bits 1.2143  28364 bytes a second
+step 13000 of 42966  bits 1.2084  28383 bytes a second
+step 13200 of 42966  bits 1.1200  28637 bytes a second
+step 13400 of 42966  bits 1.1556  29057 bytes a second
+step 13600 of 42966  bits 1.1387  29283 bytes a second
+epoch 7  valid of enwik8 1.1757, of ruwik8 0.7207
+epoch 7  valid bits 0.9482
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 7
+epoch 8: ruwik8, piece 24..32 MB (pass 1), features ready in 243 s
+step 13800 of 42966  bits 0.7080  30522 bytes a second
+step 14000 of 42966  bits 0.7029  31148 bytes a second
+step 14200 of 42966  bits 0.6513  31572 bytes a second
+step 14400 of 42966  bits 0.6793  31514 bytes a second
+step 14600 of 42966  bits 0.6397  31392 bytes a second
+step 14800 of 42966  bits 0.6777  31694 bytes a second
+step 15000 of 42966  bits 0.5942  31789 bytes a second
+step 15200 of 42966  bits 0.6256  31829 bytes a second
+step 15400 of 42966  bits 0.6514  31841 bytes a second
+step 15600 of 42966  bits 0.6400  31877 bytes a second
+epoch 8  valid of enwik8 1.1994, of ruwik8 0.6928
+epoch 8  valid bits 0.9461
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 8
+epoch 9: enwik8, piece 32..40 MB (pass 1), features ready in 258 s
+step 15800 of 42966  bits 1.1890  31470 bytes a second
+step 16000 of 42966  bits 1.1867  30064 bytes a second
+step 16200 of 42966  bits 1.1030  30930 bytes a second
+step 16400 of 42966  bits 1.1595  30973 bytes a second
+step 16600 of 42966  bits 1.1050  30816 bytes a second
+step 16800 of 42966  bits 1.1100  30698 bytes a second
+step 17000 of 42966  bits 1.1176  30290 bytes a second
+step 17200 of 42966  bits 1.1607  29911 bytes a second
+step 17400 of 42966  bits 1.1126  29596 bytes a second
+epoch 9  valid of enwik8 1.1707, of ruwik8 0.7092
+epoch 9  valid bits 0.9400
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 9
+epoch 10: ruwik8, piece 32..40 MB (pass 1), features ready in 224 s
+step 17600 of 42966  bits 0.9879  30065 bytes a second
+step 17800 of 42966  bits 0.7352  31966 bytes a second
+step 18000 of 42966  bits 0.6984  32781 bytes a second
+step 18200 of 42966  bits 0.7332  32686 bytes a second
+step 18400 of 42966  bits 0.6812  32620 bytes a second
+step 18600 of 42966  bits 0.6953  32728 bytes a second
+step 18800 of 42966  bits 0.6825  32727 bytes a second
+step 19000 of 42966  bits 0.6833  32671 bytes a second
+step 19200 of 42966  bits 0.6978  32664 bytes a second
+step 19400 of 42966  bits 0.7092  32579 bytes a second
+epoch 10  valid of enwik8 1.1886, of ruwik8 0.6901
+epoch 10  valid bits 0.9393
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 10
+epoch 11: enwik8, piece 40..48 MB (pass 1), features ready in 243 s
+step 19600 of 42966  bits 1.0049  29113 bytes a second
+step 19800 of 42966  bits 1.0895  30147 bytes a second
+step 20000 of 42966  bits 1.1683  30476 bytes a second
+step 20200 of 42966  bits 1.1612  30757 bytes a second
+step 20400 of 42966  bits 1.1690  30826 bytes a second
+step 20600 of 42966  bits 1.1437  30700 bytes a second
+step 20800 of 42966  bits 1.1798  30089 bytes a second
+step 21000 of 42966  bits 1.2289  29697 bytes a second
+step 21200 of 42966  bits 1.2078  29685 bytes a second
+step 21400 of 42966  bits 1.1975  29329 bytes a second
+epoch 11  valid of enwik8 1.1642, of ruwik8 0.7040
+epoch 11  valid bits 0.9341
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 11
+epoch 12: ruwik8, piece 40..48 MB (pass 1), features ready in 233 s
+step 21600 of 42966  bits 0.7155  28007 bytes a second
+step 21800 of 42966  bits 0.6794  28357 bytes a second
+step 22000 of 42966  bits 0.6594  28151 bytes a second
+step 22200 of 42966  bits 0.6865  28439 bytes a second
+step 22400 of 42966  bits 0.7011  29005 bytes a second
+step 22600 of 42966  bits 0.7111  28791 bytes a second
+step 22800 of 42966  bits 0.6843  28721 bytes a second
+step 23000 of 42966  bits 0.6866  28935 bytes a second
+step 23200 of 42966  bits 0.6896  29194 bytes a second
+step 23400 of 42966  bits 0.6941  29310 bytes a second
+epoch 12  valid of enwik8 1.1842, of ruwik8 0.6807
+epoch 12  valid bits 0.9324
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 12
+epoch 13: enwik8, piece 48..56 MB (pass 1), features ready in 261 s
+step 23600 of 42966  bits 1.1039  30851 bytes a second
+step 23800 of 42966  bits 1.1176  31637 bytes a second
+step 24000 of 42966  bits 1.1371  32030 bytes a second
+step 24200 of 42966  bits 1.1652  32139 bytes a second
+step 24400 of 42966  bits 1.1781  32078 bytes a second
+step 24600 of 42966  bits 1.1623  32230 bytes a second
+step 24800 of 42966  bits 1.1582  32349 bytes a second
+step 25000 of 42966  bits 1.1299  32349 bytes a second
+step 25200 of 42966  bits 1.1409  32491 bytes a second
+epoch 13  valid of enwik8 1.1607, of ruwik8 0.6935
+epoch 13  valid bits 0.9271
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 13
+epoch 14: ruwik8, piece 48..56 MB (pass 1), features ready in 223 s
+step 25400 of 42966  bits 1.0312  27533 bytes a second
+step 25600 of 42966  bits 0.6177  31083 bytes a second
+step 25800 of 42966  bits 0.5684  31116 bytes a second
+step 26000 of 42966  bits 0.6000  31056 bytes a second
+step 26200 of 42966  bits 0.5559  31043 bytes a second
+step 26400 of 42966  bits 0.5827  30862 bytes a second
+step 26600 of 42966  bits 0.5721  30175 bytes a second
+step 26800 of 42966  bits 0.5631  30106 bytes a second
+step 27000 of 42966  bits 0.5396  29913 bytes a second
+step 27200 of 42966  bits 0.5720  29830 bytes a second
+epoch 14  valid of enwik8 1.1757, of ruwik8 0.6804
+epoch 14  valid bits 0.9281
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 14
+epoch 15: enwik8, piece 56..64 MB (pass 1), features ready in 273 s
+step 27400 of 42966  bits 0.9229  30697 bytes a second
+step 27600 of 42966  bits 1.1075  31121 bytes a second
+step 27800 of 42966  bits 1.1322  31212 bytes a second
+step 28000 of 42966  bits 1.1425  30263 bytes a second
+step 28200 of 42966  bits 1.1679  29548 bytes a second
+step 28400 of 42966  bits 1.1750  29911 bytes a second
+step 28600 of 42966  bits 1.1333  29779 bytes a second
+step 28800 of 42966  bits 1.1954  29884 bytes a second
+step 29000 of 42966  bits 1.1400  29729 bytes a second
+step 29200 of 42966  bits 1.1184  29858 bytes a second
+epoch 15  valid of enwik8 1.1536, of ruwik8 0.6898
+epoch 15  valid bits 0.9217
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 15
+epoch 16: ruwik8, piece 56..64 MB (pass 1), features ready in 239 s
+step 29400 of 42966  bits 0.6836  30776 bytes a second
+step 29600 of 42966  bits 0.6588  31014 bytes a second
+step 29800 of 42966  bits 0.6052  30315 bytes a second
+step 30000 of 42966  bits 0.6336  28214 bytes a second
+step 30200 of 42966  bits 0.6279  28056 bytes a second
+step 30400 of 42966  bits 0.6496  27741 bytes a second
+step 30600 of 42966  bits 0.6071  26937 bytes a second
+step 30800 of 42966  bits 0.6292  26534 bytes a second
+step 31000 of 42966  bits 0.6267  26341 bytes a second
+step 31200 of 42966  bits 0.6212  25642 bytes a second
+epoch 16  valid of enwik8 1.1669, of ruwik8 0.6709
+epoch 16  valid bits 0.9189
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 16
+epoch 17: enwik8, piece 64..72 MB (pass 1), features ready in 302 s
+step 31400 of 42966  bits 1.0752  23905 bytes a second
+step 31600 of 42966  bits 1.1520  24219 bytes a second
+step 31800 of 42966  bits 1.1203  23992 bytes a second
+step 32000 of 42966  bits 1.0683  24587 bytes a second
+step 32200 of 42966  bits 1.1185  25101 bytes a second
+step 32400 of 42966  bits 1.1497  25012 bytes a second
+step 32600 of 42966  bits 1.0968  25363 bytes a second
+step 32800 of 42966  bits 1.0528  26077 bytes a second
+step 33000 of 42966  bits 1.0868  26591 bytes a second
+step 33200 of 42966  bits 1.1112  27043 bytes a second
+epoch 17  valid of enwik8 1.1514, of ruwik8 0.6803
+epoch 17  valid bits 0.9158
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 17
+epoch 18: ruwik8, piece 64..72 MB (pass 1), features ready in 242 s
+step 33400 of 42966  bits 0.6874  30615 bytes a second
+step 33600 of 42966  bits 0.6327  30972 bytes a second
+step 33800 of 42966  bits 0.6537  31060 bytes a second
+step 34000 of 42966  bits 0.6394  31014 bytes a second
+step 34200 of 42966  bits 0.6113  31140 bytes a second
+step 34400 of 42966  bits 0.6286  31195 bytes a second
+step 34600 of 42966  bits 0.6246  31299 bytes a second
+step 34800 of 42966  bits 0.6193  31197 bytes a second
+step 35000 of 42966  bits 0.6494  31151 bytes a second
+epoch 18  valid of enwik8 1.1609, of ruwik8 0.6699
+epoch 18  valid bits 0.9154
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 18
+epoch 19: enwik8, piece 72..80 MB (pass 1), features ready in 299 s
+step 35200 of 42966  bits 0.9642  27585 bytes a second
+step 35400 of 42966  bits 1.1226  27667 bytes a second
+step 35600 of 42966  bits 1.1799  27808 bytes a second
+step 35800 of 42966  bits 1.1474  28249 bytes a second
+step 36000 of 42966  bits 1.1208  28844 bytes a second
+step 36200 of 42966  bits 1.1647  29416 bytes a second
+step 36400 of 42966  bits 1.1378  29777 bytes a second
+step 36600 of 42966  bits 1.1339  29925 bytes a second
+step 36800 of 42966  bits 1.1021  30047 bytes a second
+step 37000 of 42966  bits 1.1460  30083 bytes a second
+epoch 19  valid of enwik8 1.1491, of ruwik8 0.6742
+epoch 19  valid bits 0.9116
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 19
+epoch 20: ruwik8, piece 72..80 MB (pass 1), features ready in 224 s
+step 37200 of 42966  bits 0.7457  29251 bytes a second
+step 37400 of 42966  bits 0.6232  28886 bytes a second
+step 37600 of 42966  bits 0.6405  28143 bytes a second
+step 37800 of 42966  bits 0.6415  28756 bytes a second
+step 38000 of 42966  bits 0.6475  28992 bytes a second
+step 38200 of 42966  bits 0.6395  28621 bytes a second
+step 38400 of 42966  bits 0.6541  29046 bytes a second
+step 38600 of 42966  bits 0.6353  29173 bytes a second
+step 38800 of 42966  bits 0.6048  29338 bytes a second
+step 39000 of 42966  bits 0.6408  29539 bytes a second
+epoch 20  valid of enwik8 1.1546, of ruwik8 0.6684
+epoch 20  valid bits 0.9115
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 20
+epoch 21: enwik8, piece 80..88 MB (pass 1), features ready in 301 s
+step 39200 of 42966  bits 1.1398  31738 bytes a second
+step 39400 of 42966  bits 1.1549  31838 bytes a second
+step 39600 of 42966  bits 1.1676  31898 bytes a second
+step 39800 of 42966  bits 1.1938  31783 bytes a second
+step 40000 of 42966  bits 1.1867  31720 bytes a second
+step 40200 of 42966  bits 1.1091  31554 bytes a second
+step 40400 of 42966  bits 1.1252  31530 bytes a second
+step 40600 of 42966  bits 1.1192  31532 bytes a second
+step 40800 of 42966  bits 1.1359  31428 bytes a second
+step 41000 of 42966  bits 1.1870  31403 bytes a second
+epoch 21  valid of enwik8 1.1420, of ruwik8 0.6720
+epoch 21  valid bits 0.9070
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+text ruwik8 sha256 9bbff8acbee899604758d872f341fe6768ded3f6cbda9cd8e0b0371bc52bd1a6: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory ../stage136/data/cache-ru, foreign tables ../stage136/data/foreign-ru
+mix137: 22 epochs, the texts take turns; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for both
+model dm  weights 1364441
+continued after epoch 21
+epoch 22: ruwik8, piece 80..88 MB (pass 1), features ready in 223 s
+step 41200 of 42966  bits 0.5803  31907 bytes a second
+step 41400 of 42966  bits 0.5754  32339 bytes a second
+step 41600 of 42966  bits 0.5741  32394 bytes a second
+step 41800 of 42966  bits 0.5622  32512 bytes a second
+step 42000 of 42966  bits 0.6001  32420 bytes a second
+step 42200 of 42966  bits 0.5537  32728 bytes a second
+step 42400 of 42966  bits 0.6035  32708 bytes a second
+step 42600 of 42966  bits 0.5821  32777 bytes a second
+step 42800 of 42966  bits 0.5637  32962 bytes a second
+epoch 22  valid of enwik8 1.1487, of ruwik8 0.6670
+epoch 22  valid bits 0.9078
+kept the weights of epoch 21
+valid of enwik8 without the long copies (0.90 % of valid): 1.1521 bits
+valid of ruwik8 without the long copies (0.31 % of valid): 0.6738 bits
+RESULT mix137 enwik8+ruwik8 foreign-s256-depth2-dm-256-e22 weights 1364441 valid 1.1420 and 0.6720 minutes 221.8

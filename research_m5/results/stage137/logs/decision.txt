@@ -1,0 +1,7 @@
+dm-256, 1364441 weights; M is taught on both texts in turn (22 epochs), E and R on one (11 epochs):
+  the English valid: M 1.1420, E 1.1439; without the long copies 1.1521 and 1.1541
+  the Russian valid: M 0.6720, R 0.6746; without the long copies 0.6738 and 0.6762; the test 0.7244 and 0.7276
+  A: the second language costs the reader nothing (within the spread of seeds) (the price is -0.28 %)
+  B: on English M is -0.17 % from the native reader, on Russian -0.39 %
+  C: without the long copies the price is -0.26 %
+  D: the Russian valid by the reader taught only on English 0.7968 (+18.11 % from R); the English valid by the reader taught only on Russian 1.2551 (+9.72 % from E)
