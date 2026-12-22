@@ -1,0 +1,29 @@
+WHERE133 enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep with cache-foreign-big against enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep with cache-foreign on test: bits 1.0926 -> 1.0306 (-5.68 %)
+  pages: 628, of them 402 with 1000 places or more; 394 of these read better (98.0 %), all pages: 557 of 628
+  the 3 pages with the largest gain hold 7.4 % of the gain and 2.9 % of the places
+  the 10 pages with the largest gain hold 18.9 % of the gain and 9.1 % of the places
+    Indira Gandhi                                 31284 places, bits 1.0907 -> 0.7959,   3.0 % of the gain
+    Irish Civil War                               34698 places, bits 1.1421 -> 0.9215,   2.5 % of the gain
+    James Bond                                    78694 places, bits 1.1009 -> 1.0225,   2.0 % of the gain
+    Illinois                                      40857 places, bits 0.8378 -> 0.6879,   2.0 % of the gain
+    Intelligence quotient                         51863 places, bits 1.1857 -> 1.0728,   1.9 % of the gain
+    International Criminal Tribunal for the form  24487 places, bits 1.1992 -> 0.9798,   1.7 % of the gain
+    Internet Explorer                             28195 places, bits 1.1563 -> 0.9757,   1.6 % of the gain
+    Intelligent design                            77845 places, bits 0.9807 -> 0.9228,   1.5 % of the gain
+    List of intelligence agencies                 18830 places, bits 0.9937 -> 0.7644,   1.4 % of the gain
+    International Red Cross and Red Crescent Mov  68676 places, bits 1.0790 -> 1.0176,   1.4 % of the gain
+  the pages that lose the most:
+    Income                                         4845 places, bits 0.3559 -> 0.3654,  -0.0 % of the gain
+    Identity element                               3921 places, bits 0.9395 -> 0.9476,  -0.0 % of the gain
+    I.R.S.                                          530 places, bits 0.2640 -> 0.2882,  -0.0 % of the gain
+  only the foreign text knows (64)     3.43 % of places, bits 0.6069 -> 0.2653 (-56.29 %),  18.89 % of the gain
+  the rest                            96.57 % of places, bits 1.1099 -> 1.0578 (-4.70 %),  81.11 % of the gain
+  the context became longer           28.68 % of places, bits 1.1968 -> 1.0107 (-15.55 %),  85.99 % of the gain
+  the context is the same             71.32 % of places, bits 1.0507 -> 1.0386 (-1.16 %),  14.01 % of the gain
+  longest in the bigger memory: none   4.16 % of places, bits 1.7472 -> 1.7489 (+0.10 %),  -0.12 % of the gain
+  longest in the bigger memory: 8     13.53 % of places, bits 1.2890 -> 1.2541 (-2.70 %),   7.60 % of the gain
+  longest in the bigger memory: 12    22.05 % of places, bits 1.1920 -> 1.1555 (-3.06 %),  12.95 % of the gain
+  longest in the bigger memory: 16    34.29 % of places, bits 1.1205 -> 1.0771 (-3.88 %),  23.99 % of the gain
+  longest in the bigger memory: 24    12.08 % of places, bits 0.9375 -> 0.8687 (-7.34 %),  13.40 % of the gain
+  longest in the bigger memory: 32    13.89 % of places, bits 0.6140 -> 0.4254 (-30.71 %),  42.18 % of the gain
+where133 done

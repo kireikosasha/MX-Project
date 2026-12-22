@@ -1,0 +1,20 @@
+WHERE133 enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep with cache-foreign against enwik8__control124-bytes-s256-dm-256-e33.keep with no foreign memory on test: bits 1.1773 -> 1.0926 (-7.19 %)
+  pages: 628, of them 402 with 1000 places or more; 402 of these read better (100.0 %), all pages: 594 of 628
+  the 3 pages with the largest gain hold 6.5 % of the gain and 3.2 % of the places
+  the 10 pages with the largest gain hold 16.3 % of the gain and 9.2 % of the places
+    James Bond                                    78694 places, bits 1.2313 -> 1.1009,   2.4 % of the gain
+    Islamism                                      26207 places, bits 1.2578 -> 0.9093,   2.2 % of the gain
+    John F. Kennedy                               56677 places, bits 1.1482 -> 1.0063,   1.9 % of the gain
+    Intelligence quotient                         51863 places, bits 1.3322 -> 1.1857,   1.8 % of the gain
+    Indira Gandhi                                 31284 places, bits 1.3106 -> 1.0907,   1.6 % of the gain
+    Iran-Iraq War                                 51746 places, bits 1.3302 -> 1.2144,   1.4 % of the gain
+    Japan                                         46461 places, bits 1.2219 -> 1.0930,   1.4 % of the gain
+    Imperialism in Asia                           60385 places, bits 1.2269 -> 1.1403,   1.2 % of the gain
+    Irrational number                             18549 places, bits 1.0812 -> 0.8178,   1.2 % of the gain
+    International Criminal Court                  38108 places, bits 1.1503 -> 1.0223,   1.2 % of the gain
+  the pages that lose the most:
+    Iambic Pentameter                               391 places, bits 0.2418 -> 0.2820,  -0.0 % of the gain
+    Imaginary numbers                               392 places, bits 0.2536 -> 0.2893,  -0.0 % of the gain
+    Instantaneous-dipole induced-dipole attracti    423 places, bits 0.2216 -> 0.2529,  -0.0 % of the gain
+  only the foreign text knows (64)     3.43 % of places, bits 1.0301 -> 0.6069 (-41.08 %),  17.16 % of the gain
+  the rest                            96.57 % of places, bits 1.1825 -> 1.1099 (-6.14 %),  82.84 % of the gain

@@ -5,11 +5,11 @@ size named the tables are saved as they stand (the first piece end at which the 
 or beyond it).
 
 Only the contexts that valid and the standard test ask for are counted: a cell that is read asks for nothing else, and
-for these contexts the counts are the same as in the tables of stages 123 and 131.  So the tables are small and all
-five orders are counted in one process.
+for these contexts the counts are the same as in the tables of stages 123 and 131.  So the tables are small; with
+--orders one process counts some of the five orders, and several processes may write into the same folders.
 
     python build134.py --enwik8 PATH/enwik8 --enwik9 PATH/enwik9 --more PATH/more-clean.xml --out data/tables \
-        --sizes 45 90 270 900 1800 2700 4500
+        --sizes 45 90 270 900 1800 2700 4500 --orders 32
 """
 import argparse
 import os
@@ -86,21 +86,23 @@ def main():
     ap.add_argument("--more", required=True, help="the new pages of stage 131, cleaned (clean131.py)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--sizes", type=int, nargs="+", required=True, help="MB of foreign text; the whole text is always saved")
+    ap.add_argument("--orders", type=int, nargs="+", default=list(foreign123.ORDERS))
     args = ap.parse_args()
+    assert set(args.orders) <= set(foreign123.ORDERS)
     t0 = time.time()
     data = open(args.enwik8, "rb").read()
-    asked = {k: asked_contexts(data, k) for k in foreign123.ORDERS}
+    asked = {k: asked_contexts(data, k) for k in args.orders}
     del data
     lm.log("build134: contexts asked by valid and the test: %s (%.0f s)" % (
-        ", ".join("%d of %d bytes" % (len(asked[k]), k) for k in foreign123.ORDERS), time.time() - t0))
-    tables = {k: [np.zeros(0, np.uint64), np.zeros(0, np.int64), []] for k in foreign123.ORDERS}
+        ", ".join("%d of %d bytes" % (len(asked[k]), k) for k in args.orders), time.time() - t0))
+    tables = {k: [np.zeros(0, np.uint64), np.zeros(0, np.int64), []] for k in args.orders}
     sizes = sorted(s * MB for s in args.sizes)
     read = 0
     sources = ((args.enwik9, 100 * MB, 1000 * MB), (args.more, 0, os.path.getsize(args.more)))
     for path, start, end in sources:
         for raw in pieces(path, start, end):
             t = cache.Text(raw)
-            for k in foreign123.ORDERS:
+            for k in args.orders:
                 z = lm.context_of(t, k)
                 ctx = z >> U8
                 at = np.searchsorted(asked[k], ctx).clip(0, len(asked[k]) - 1)
