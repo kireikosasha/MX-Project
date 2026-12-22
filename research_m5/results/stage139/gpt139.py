@@ -153,6 +153,15 @@ def table(split, items, got, name):
         print("  %s by form, the whole answer likelier than not: %s" % (c, ", ".join(
             "%s %.1f %%" % (form, 100.0 * sum(f["form"].get(("whole", c, form), False) for f in facts) / len(facts))
             for form in ("plain", "link"))))
+    # for reading next to the cells, whatever the answer is cut into: what the whole answer costs
+    for c in CONDS:
+        for form in ("plain", "link"):
+            sums = sorted(g["sum"] for (p, _, _), g in zip(items, got) if p["cond"] == c and p["form"] == form)
+            if sums:
+                print("  %s, %s: the answer costs %.2f bits on average, the middle answer gets %.3f, "
+                      "more than 0.1 gets %.1f %% of the answers" % (
+                          c, form, -sum(sums) / len(sums) / math.log(2), math.exp(sums[len(sums) // 2]),
+                          100.0 * sum(x > math.log(0.1) for x in sums) / len(sums)))
 
 
 def main():
