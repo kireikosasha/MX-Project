@@ -15,6 +15,7 @@ import glob
 import json
 import math
 import os
+import re
 
 import numpy as np
 
@@ -25,11 +26,36 @@ DEV = "enwik8__dev-dm-256-e11-foreign"
 DEV0 = "enwik8__dev-dm-256-e11-bytes"
 HALF = math.log(0.5)
 CONDS = ("closed", "sentence", "page")
+MB = 10 ** 6
+REGION = dict(valid=(90 * MB, 91 * MB), test=(95 * MB, 100 * MB))
 
 
 def probes_of(split):
     with open(os.path.join(HERE, "data", "probes.jsonl")) as fh:
         return [p for p in map(json.loads, fh) if p["split"] == split]
+
+
+def region_of(split):
+    """The bytes of a split of the text, and a check that every answer stands where its record says."""
+    lo, hi = REGION[split]
+    with open(os.path.join(HERE, "data", "facts8"), "rb") as fh:
+        fh.seek(lo)
+        text = fh.read(hi - lo)
+    for p in probes_of(split):
+        answer = p["obj"].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+        assert text[p["at"]:p["at"] + p["length"]] == answer.encode(), "the text is not the one of probes.jsonl"
+    return text
+
+
+def in_place(ll, text):
+    """A check that the log-probabilities stand at the places of their bytes: the ">" that ends "<title" is sure for
+    any reader of enwik8, the first byte of a title is not.  A shift by one place either way swaps the two.  Returns
+    the mean probability of each."""
+    assert len(ll) == len(text), "the reading has %d places, the split %d" % (len(ll), len(text))
+    at = np.array([m.end() - 1 for m in re.finditer(rb"\n    <title>", text)])
+    sure, first = float(np.exp(ll[at]).mean()), float(np.exp(ll[at + 1]).mean())
+    assert sure > 0.9 and first < 0.5, "the probabilities are not at the places of their bytes: %.3f, %.3f" % (sure, first)
+    return sure, first
 
 
 def score(ll, probes):
@@ -68,13 +94,16 @@ def readings(split):
 
 def table(split):
     probes = probes_of(split)
-    rows = {}
+    text = region_of(split)
+    rows, placed = {}, []
     print("%s: %d facts of %d relations" % (split, len({p["uuid"] for p in probes}), len({p["relation"] for p in probes})))
     print("  %-52s %-11s %7s %9s %7s %14s %14s   %s" % (
         "cell", "library", "closed", "sentence", "page", "page, answer", "page, answer", "bits of the answer, plain"))
     print("  %-52s %-11s %7s %9s %7s %14s %14s   %s" % ("", "", "", "", "", "in it", "not in it", "closed / sentence / page"))
     for cell, library, path in readings(split):
-        facts = score(np.load(path), probes)
+        ll = np.load(path)
+        placed.append(in_place(ll, text))
+        facts = score(ll, probes)
         inside = lambda f: f["in_passage"]
         outside = lambda f: not f["in_passage"]
         r = dict(closed=share(facts, "written", "closed"), sentence=share(facts, "written", "sentence"),
@@ -85,6 +114,10 @@ def table(split):
         print("  %-52s %-11s %6.1f%% %8.1f%% %6.1f%% %8.1f%% of %-4d %7.1f%% of %-4d  %s" % (
             cell, library, r["closed"][0], r["sentence"][0], r["page"][0], r["page_in"][0], r["page_in"][1],
             r["page_out"][0], r["page_out"][1], bits))
+    if placed:
+        print("  check: the answers stand where probes.jsonl says; in every reading the \">\" that ends \"<title\" gets "
+              "%.3f or more of the probability, the first byte of a title %.3f or less" % (
+                  min(s for s, _ in placed), max(f for _, f in placed)))
     return probes, rows
 
 

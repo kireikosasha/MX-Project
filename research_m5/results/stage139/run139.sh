@@ -15,6 +15,21 @@ MAIN=../stage124/data/models/enwik8__rotate124-foreign-s256-depth2-dm-256-e33.ke
 BARE=../stage124/data/models/enwik8__control124-bytes-s256-dm-256-e33.keep
 DEV=../stage123/data/models/enwik8__dev-dm-256-e11-foreign.keep
 DEV0=../stage116/data/models/enwik8__dev-dm-256-e11-bytes.keep
+# The programs are checked on enwik8 itself first: the features prepare139.py makes for it must be those of the source,
+# and from them the debug cells must read its valid as they left their training (1.1439 with the library of stage 123,
+# 1.2535 without one).  score139.py checks at the end that the probabilities stand at the places of their bytes.
+if ! grep -q "^check passed" logs/check139.log 2>/dev/null; then
+  OMP_NUM_THREADS=4 python3 prepare139.py --text "$E8" --enwik8 "$E8" --source ../stage114/data/cache-standard \
+    --pairs-from $MAIN --cache data/cache-check --compare > logs/check-prepare139.log 2>&1 || exit 1
+  grep -q "compare: the features are the same as those of the source" logs/check-prepare139.log || exit 1
+  OMP_NUM_THREADS=4 python3 read139.py --text "$E8" --split valid --cache data/cache-check \
+    --foreign ../stage123/data/cache-foreign --out data/ll-check --keep $DEV $DEV0 > logs/check-read139.log 2>&1 || exit 1
+  grep -q "e11-foreign.keep .* reads enwik8 valid: 1.1439 bits" logs/check-read139.log || exit 1
+  grep -q "e11-bytes.keep .* reads enwik8 valid: 1.2535 bits" logs/check-read139.log || exit 1
+  python3 -c "import shutil; shutil.rmtree('data/cache-check'); shutil.rmtree('data/ll-check')" || exit 1
+  echo "check passed: the features of enwik8 are those of the source; its valid is read at 1.1439 and 1.2535" \
+    > logs/check139.log
+fi
 grep -q "^facts8: " logs/text139.log 2>/dev/null || python3 -I text139.py --lama "$LAMA" --enwik8 "$E8" --enwik9 "$E9" \
   --more "$MORE" --out data > logs/text139.log 2>&1 || exit 1
 grep -q "ready: " logs/prepare139.log 2>/dev/null || OMP_NUM_THREADS=4 python3 prepare139.py --text data/facts8 \
