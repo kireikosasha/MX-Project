@@ -4,6 +4,11 @@
 # the masks of long copies for the bigger text (mask131.py); then the debug runs of stage 123 (dm-256) and stage 125
 # (dm-64) with the bigger memory (rotate123.py, unchanged: 11 epochs, seed 0, valid only), the cells of 900 MB read on
 # the new mask (eval131.py) and the rules (decide131.py).
+#
+# Memory: a build needs about 7 GB while it collects the contexts enwik8 asks for and 2-6 GB after that, so two builds
+# never collect at once: the second of a pair starts when the first has its contexts.  (The first start of this script
+# ran orders 32 and 24 and the mask together from the beginning; the build of order 24 was killed for memory and was
+# started again.)  A build that is running already is waited for, a finished one is skipped.
 E8=${MX_ENWIK8:?set MX_ENWIK8 to the path of enwik8}
 E9=${MX_ENWIK9:?set MX_ENWIK9 to the path of enwik9}
 MORE=${MX_MORE:?set MX_MORE to the pages written by extract131.py}
@@ -11,25 +16,39 @@ cd "$(dirname "$0")"
 mkdir -p logs data/models data/cache-foreign-big
 B=data/cache-foreign-big
 S123=../stage123
-build() {  # build ORDER THREADS
-  grep -q "^.*build131 order $1: .* keys" logs/build-$1.log 2>/dev/null && return 0
-  OMP_NUM_THREADS=$2 python3 build131.py --enwik8 "$E8" --more "$MORE" --order $1 --base $S123/data/cache-foreign \
+built() { grep -q "build131 order $1: .* keys" logs/build-$1.log 2>/dev/null; }
+running() { pgrep -f "build131.py .*--order $1 " > /dev/null; }
+build() {  # build ORDER
+  built $1 && return 0
+  if running $1; then
+    while running $1; do sleep 20; done
+    built $1
+    return
+  fi
+  OMP_NUM_THREADS=1 python3 build131.py --enwik8 "$E8" --more "$MORE" --order $1 --base $S123/data/cache-foreign \
     --out $B > logs/build-$1.log 2>&1
 }
+pair() {  # pair A B: two orders at a time, B started when A has its asked contexts (or has ended)
+  build $1 & local p=$!
+  sleep 5
+  until grep -q "contexts asked by enwik8" logs/build-$1.log 2>/dev/null || ! kill -0 $p 2>/dev/null; do sleep 10; done
+  build $2 & local q=$!
+  wait $p
+  wait $q
+}
 mask() {
+  while pgrep -f "mask131.py " > /dev/null; do sleep 20; done
   grep -q "mask131 done" logs/mask131.log 2>/dev/null && return 0
   OMP_NUM_THREADS=1 python3 mask131.py --enwik8 "$E8" --enwik9 "$E9" --more "$MORE" --out data > logs/mask131.log 2>&1
 }
-# the two small orders and the mask together (three single-threaded jobs), the large orders one at a time
-build 32 1 & p1=$!
-build 24 1 & p2=$!
-mask & p3=$!
-wait $p1 || exit 1
-wait $p2 || exit 1
-wait $p3 || exit 1
-for k in 16 12 8; do
-  build $k 4 || exit 1
+mask & pm=$!
+pair 32 24
+pair 16 8
+build 12
+for k in 32 24 16 8 12; do  # whatever was killed is counted again, alone
+  build $k || exit 1
 done
+wait $pm || exit 1
 one() {  # one NAME SIZE
   local name=$1 log=logs/enwik8__$1.log
   until grep -q RESULT "$log" 2>/dev/null; do
