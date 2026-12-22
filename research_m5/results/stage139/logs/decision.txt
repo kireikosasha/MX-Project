@@ -1,0 +1,67 @@
+test: 1050 facts of 35 relations
+  cell                                                 library      closed  sentence    page   page, answer   page, answer   bits of the answer, plain
+                                                                                                      in it      not in it   closed / sentence / page
+  enwik8__control124-bytes-s256-dm-256-e33             none           0.0%      0.0%    0.0%      0.0% of 769      0.0% of 281   14.74 / 8.90 / 11.17
+  enwik8__rotate124-foreign-s256-depth2-dm-256-e33     size-00090     0.0%      0.1%    0.1%      0.1% of 769      0.0% of 281   14.57 / 8.65 / 11.06
+  enwik8__rotate124-foreign-s256-depth2-dm-256-e33     size-00900     0.0%      0.0%    0.2%      0.3% of 769      0.0% of 281   14.09 / 8.72 / 10.95
+  enwik8__rotate124-foreign-s256-depth2-dm-256-e33     size-08115     0.0%      0.0%    0.1%      0.1% of 769      0.0% of 281   13.47 / 8.69 / 10.76
+  enwik8__dev-dm-256-e11-bytes                         none           0.0%      0.2%    0.0%      0.0% of 769      0.0% of 281   14.87 / 8.85 / 11.07
+  enwik8__dev-dm-256-e11-foreign                       size-08115     0.0%      0.1%    0.3%      0.4% of 769      0.0% of 281   13.22 / 8.92 / 10.85
+  check: the answers stand where probes.jsonl says; in every reading the ">" that ends "<title" gets 1.000 or more of the probability, the first byte of a title 0.040 or less
+
+A: with the page of the subject before the question the cell with the whole library (size-08115) writes the answer of 0.1 % of the 769 facts whose page holds it -- it does not read a page (the control without a library: 0.0 %)
+B: with one sentence that states the fact before the question: 0.0 % of the 1050 facts -- it does not read a sentence (the control without a library: 0.0 %)
+C: closed book: 0.0 % with the whole library, 0.0 % without one (+0.0 points) -- the library does not answer facts
+D (for reading): closed book by the size of the library, main cell: size-00090 0.0 %, size-00900 0.0 %, size-08115 0.0 %
+   a guesser that names the commonest answer of each relation: 25.8 % of the facts; the answer stands in the subject for 14.8 %
+   written, main cell with the whole library: closed 0.0 %, sentence 0.0 %, page 0.1 %
+   the whole answer likelier than not, main cell with the whole library: closed 0.0 %, sentence 0.0 %, page 0.0 %
+   closed by form, main cell with the whole library: plain 0.0 %, link 0.0 %
+   page by form, main cell with the whole library: plain 0.0 %, link 0.1 %
+   by relation, main cell with the whole library (facts: closed / sentence / page / page with the answer in it):
+     P1001   30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 28
+     P101    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 18
+     P103    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 27
+     P108    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 21
+     P127    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 26
+     P1303   30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 21
+     P131    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 28
+     P1376   30:   0.0 % /   0.0 % /   3.3 % /   3.6 % of 28
+     P138    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 28
+     P1412   30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 13
+     P159    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 22
+     P17     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 26
+     P176    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 29
+     P178    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 27
+     P19     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 27
+     P20     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 15
+     P264    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 16
+     P276    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 23
+     P279    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 24
+     P30     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 21
+     P31     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 26
+     P36     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 25
+     P361    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 27
+     P364    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 22
+     P37     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 21
+     P39     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 21
+     P407    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 11
+     P449    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 27
+     P463    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 25
+     P47     30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 13
+     P495    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 24
+     P527    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 20
+     P530    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 2
+     P740    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 20
+     P937    30:   0.0 % /   0.0 % /   0.0 % /   0.0 % of 17
+
+valid: 210 facts of 35 relations
+  cell                                                 library      closed  sentence    page   page, answer   page, answer   bits of the answer, plain
+                                                                                                      in it      not in it   closed / sentence / page
+  enwik8__control124-bytes-s256-dm-256-e33             none           0.0%      0.0%    0.0%      0.0% of 150      0.0% of 60    14.87 / 9.06 / 11.38
+  enwik8__rotate124-foreign-s256-depth2-dm-256-e33     size-00090     0.0%      0.0%    0.5%      0.7% of 150      0.0% of 60    14.83 / 8.92 / 11.36
+  enwik8__rotate124-foreign-s256-depth2-dm-256-e33     size-00900     0.0%      0.0%    0.5%      0.7% of 150      0.0% of 60    14.42 / 8.94 / 11.34
+  enwik8__rotate124-foreign-s256-depth2-dm-256-e33     size-08115     0.0%      0.0%    0.5%      0.7% of 150      0.0% of 60    13.90 / 8.87 / 11.15
+  enwik8__dev-dm-256-e11-bytes                         none           0.0%      0.0%    0.0%      0.0% of 150      0.0% of 60    15.06 / 9.09 / 11.26
+  enwik8__dev-dm-256-e11-foreign                       size-08115     0.0%      0.0%    0.0%      0.0% of 150      0.0% of 60    13.61 / 9.13 / 11.21
+  check: the answers stand where probes.jsonl says; in every reading the ">" that ends "<title" gets 1.000 or more of the probability, the first byte of a title 0.038 or less
