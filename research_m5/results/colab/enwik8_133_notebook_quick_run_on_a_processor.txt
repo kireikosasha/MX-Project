@@ -1,0 +1,130 @@
+The notebook colab/enwik8_133.ipynb, all code cells run as a script on a processor (4 cores, no graphics card),
+on a fresh clone of the repository from GitHub (commit 8c985d2), on 22 December: with MX_QUICK=1 from 12:00 to
+12:03 UTC (3 minutes) and with MX_QUICK=2 from 12:03 to 12:17 UTC (14 minutes).  Nothing else ran on the processor
+except, for about three minutes of the second run, a one-thread check of another program at low priority.
+
+What was not as in Colab: the memory of the corpus (12 GB, about an hour to count) was not counted again -- the
+folder ROOT/big/cache-standard was a link to the one counted here before, so prepare133.py found it ready; enwik8
+and enwik9 were downloaded by the notebook and their sha256 checked; in the second run the dump of 30 November 2006
+was given by MX_DUMP (the file downloaded here before, its sha1 checked by the notebook) instead of downloaded again.
+
+Quick mode 1: the library counted over the first 90 MB of enwik9 after enwik8, one reading of the standard test by
+the cell of stage 124.  The number, 1.1608, is the one stage 134 read with its own tables at 90 MB (1.1608).
+Quick mode 2: the same, then the first 300 MB of new pages taken out of the dump, cleaned of the later versions and
+verbatim pieces of the pages of enwik8 (423 pages left out), and counted on top: 387.7 MB of foreign text, test
+1.1293.  Stage 134 has no point of this make (its 270 MB, all of enwik9, read 1.1281).  The full sizes (900 MB:
+1.0926, 8.12 GB: 1.0306) were not run through the notebook; the wide cell was not there, its step was skipped.
+
+The notebook has changed since the commit that was run: the decision of stage 134 is now printed with the others
+(it did not exist then), and the line of cell 7 that read "числа в весах: 1364502" now counts the weights alone
+(1364441; the other 61 numbers are two tables of whole numbers kept with the weights).
+
+########## MX_QUICK=1 ##########
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu
+быстрый режим: библиотека из 90 МБ enwik9 — вывод не в счёт
+
+===== cell 3 =====
+results/stage131/logs/decision.txt
+dm-256 (1364441 weights): valid 1.0854 with the bigger memory, 1.1439 with 900 MB: -5.11 %; without the long copies (0.90 % of valid) 1.0949 and 1.1541: -5.13 %
+  the gain of the encyclopedia over the cell without it (1.2535): 8.74 % with 900 MB, 13.41 % with the bigger memory
+  A: more text takes more bits
+dm-64 (251801 weights): valid 1.1208 with the bigger memory, 1.1684 with 900 MB: -4.07 %; without the long copies (0.90 % of valid) 1.1306 and 1.1788: -4.09 %
+  the gain of the encyclopedia over the cell without it (1.2827): 8.91 % with 900 MB, 12.62 % with the bigger memory
+  B: more text takes more bits
+
+results/stage133/logs/decision.txt
+check: the cell taught with 900 MB, read with 900 MB: valid 1.1439 (was 1.1439)
+enwik8__dev-dm-256-e11-foreign.keep read with the bigger library: valid 1.0857, without the long copies 1.0952
+  -5.09 % against 900 MB (1.1439); taught again: 1.0854 (-5.11 %); the swap takes 99 % of that gain
+  A: knowledge is added without teaching again
+enwik8__dev-dm-256-e11-foreign-seed1.keep read with the bigger library: valid 1.0960, without the long copies 1.1056
+enwik8__dev-dm-64-e11-foreign.keep read with the bigger library: valid 1.1077, without the long copies 1.1174
+back: enwik8__dev-dm-256-e11-big.keep (taught with the bigger library) read with 900 MB: valid 1.1527, without the long copies 1.1629
+enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep read with the bigger library: test 1.0306 (-5.67 % against 1.0926), without the long copies 1.0338
+  B: adds on the test without teaching again
+
+
+===== cell 5 =====
+enwik8 и enwik9 проверены
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+ready: ROOT/big/cache-standard
+
+===== cell 7 =====
+sha256 a3f8b1f32f314ba445335a4ed7e39ce34c3d6ea064ed0d68cf9f49c1ace279d0
+числа в весах: 1364502 | выучена с: ../stage123/data/cache-foreign | порядки: (8, 12, 16, 24, 32)
+
+===== cell 9 =====
+    90.0 МБ  size-00090
+
+===== cell 11 =====
+    90.0 МБ чужого текста: тест 1.1608
+
+===== cell 13 =====
+
+===== cell 15 =====
+
+===== cell 17 =====
+быстрый режим: одно чтение с библиотекой из 90 МБ, итог не в счёт
+
+===== cell 19 =====
+весов широкой ячейки нет — шаг пропущен
+
+
+########## MX_QUICK=2 ##########
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu
+быстрый режим: библиотека из 90 МБ enwik9 и 300 МБ новых страниц — вывод не в счёт
+
+===== cell 3 =====
+results/stage131/logs/decision.txt
+dm-256 (1364441 weights): valid 1.0854 with the bigger memory, 1.1439 with 900 MB: -5.11 %; without the long copies (0.90 % of valid) 1.0949 and 1.1541: -5.13 %
+  the gain of the encyclopedia over the cell without it (1.2535): 8.74 % with 900 MB, 13.41 % with the bigger memory
+  A: more text takes more bits
+dm-64 (251801 weights): valid 1.1208 with the bigger memory, 1.1684 with 900 MB: -4.07 %; without the long copies (0.90 % of valid) 1.1306 and 1.1788: -4.09 %
+  the gain of the encyclopedia over the cell without it (1.2827): 8.91 % with 900 MB, 12.62 % with the bigger memory
+  B: more text takes more bits
+
+results/stage133/logs/decision.txt
+check: the cell taught with 900 MB, read with 900 MB: valid 1.1439 (was 1.1439)
+enwik8__dev-dm-256-e11-foreign.keep read with the bigger library: valid 1.0857, without the long copies 1.0952
+  -5.09 % against 900 MB (1.1439); taught again: 1.0854 (-5.11 %); the swap takes 99 % of that gain
+  A: knowledge is added without teaching again
+enwik8__dev-dm-256-e11-foreign-seed1.keep read with the bigger library: valid 1.0960, without the long copies 1.1056
+enwik8__dev-dm-64-e11-foreign.keep read with the bigger library: valid 1.1077, without the long copies 1.1174
+back: enwik8__dev-dm-256-e11-big.keep (taught with the bigger library) read with 900 MB: valid 1.1527, without the long copies 1.1629
+enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep read with the bigger library: test 1.0306 (-5.67 % against 1.0926), without the long copies 1.0338
+  B: adds on the test without teaching again
+
+
+===== cell 5 =====
+enwik8 и enwik9 проверены
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+ready: ROOT/big/cache-standard
+
+===== cell 7 =====
+sha256 a3f8b1f32f314ba445335a4ed7e39ce34c3d6ea064ed0d68cf9f49c1ace279d0
+числа в весах: 1364502 | выучена с: ../stage123/data/cache-foreign | порядки: (8, 12, 16, 24, 32)
+
+===== cell 9 =====
+    90.0 МБ  size-00090
+
+===== cell 11 =====
+    90.0 МБ чужого текста: тест 1.1608
+
+===== cell 13 =====
+clean131: 423 pages and 4356606 bytes left out, 92918 pages and 297705662 bytes kept (0 s)
+
+===== cell 15 =====
+    90.0 МБ  size-00090
+   387.7 МБ  size-00388
+
+===== cell 17 =====
+    90.0 МБ чужого текста: тест 1.1608
+   387.7 МБ чужого текста: тест 1.1293
+быстрый режим: итог не в счёт
+
+===== cell 19 =====
+весов широкой ячейки нет — шаг пропущен
