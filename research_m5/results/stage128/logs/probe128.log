@@ -1,0 +1,37 @@
+  cell enwik8__dev-dm-256-e11-bytes.keep (bytes): 1.2535 bits on valid
+  cell enwik8__dev-dm-256-e11-bytes-seed1.keep (bytes): 1.2527 bits on valid
+  cell enwik8__dev-dm-256-e11-foreign.keep (foreign): 1.1439 bits on valid
+  cell enwik8__dev-dm-256-e11-foreign-seed1.keep (foreign): 1.1550 bits on valid
+probe128: valid 1000000 bytes; contexts asked for: w1:470817 w2:794582 4:34280 5:101264 6:200121 (52 s)
+  words own: contexts of valid seen w1:0.837 w2:0.473 (94 s)
+PROBE128 words own     cell enwik8__dev-dm-256-e11-bytes.keep (bytes) second half: 1.2330 -> 1.2330: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0
+PROBE128 words own     cell enwik8__dev-dm-256-e11-bytes-seed1.keep (bytes) second half: 1.2319 -> 1.2319: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0
+PROBE128 words own     cell enwik8__dev-dm-256-e11-foreign.keep (foreign) second half: 1.1248 -> 1.1248: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0
+PROBE128 words own     cell enwik8__dev-dm-256-e11-foreign-seed1.keep (foreign) second half: 1.1368 -> 1.1368: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0
+  words foreign: contexts of valid seen w1:0.913 w2:0.628 (539 s)
+PROBE128 words foreign cell enwik8__dev-dm-256-e11-bytes.keep (bytes) second half: 1.2330 -> 1.2197: 1.08 % fewer bits, without the long copies 0.98 %; lambda 1:0.02 2:0.15
+PROBE128 words foreign cell enwik8__dev-dm-256-e11-bytes-seed1.keep (bytes) second half: 1.2319 -> 1.2189: 1.06 % fewer bits, without the long copies 0.96 %; lambda 1:0.02 2:0.15
+PROBE128 words foreign cell enwik8__dev-dm-256-e11-foreign.keep (foreign) second half: 1.1248 -> 1.1249: -0.01 % fewer bits, without the long copies -0.00 %; lambda 1:0 2:0.01
+PROBE128 words foreign cell enwik8__dev-dm-256-e11-foreign-seed1.keep (foreign) second half: 1.1368 -> 1.1368: -0.01 % fewer bits, without the long copies -0.00 %; lambda 1:0 2:0.01
+  short own: contexts of valid seen 4:0.999 5:0.994 6:0.978 (564 s)
+PROBE128 short own     cell enwik8__dev-dm-256-e11-bytes.keep (bytes) second half: 1.2330 -> 1.2330: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0 3:0
+PROBE128 short own     cell enwik8__dev-dm-256-e11-bytes-seed1.keep (bytes) second half: 1.2319 -> 1.2319: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0 3:0
+PROBE128 short own     cell enwik8__dev-dm-256-e11-foreign.keep (foreign) second half: 1.1248 -> 1.1248: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0 3:0
+PROBE128 short own     cell enwik8__dev-dm-256-e11-foreign-seed1.keep (foreign) second half: 1.1368 -> 1.1368: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0 3:0
+  short foreign: contexts of valid seen 4:1.000 5:0.998 6:0.992 (843 s)
+PROBE128 short foreign cell enwik8__dev-dm-256-e11-bytes.keep (bytes) second half: 1.2330 -> 1.2330: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0.01 3:0
+PROBE128 short foreign cell enwik8__dev-dm-256-e11-bytes-seed1.keep (bytes) second half: 1.2319 -> 1.2319: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0.01 3:0
+PROBE128 short foreign cell enwik8__dev-dm-256-e11-foreign.keep (foreign) second half: 1.1248 -> 1.1248: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0.01 3:0
+PROBE128 short foreign cell enwik8__dev-dm-256-e11-foreign-seed1.keep (foreign) second half: 1.1368 -> 1.1368: 0.00 % fewer bits, without the long copies 0.00 %; lambda 1:0 2:0.01 3:0
+PROBE128 means of the seeds:
+  short foreign bytes   0.00 % (without the long copies 0.00 %)
+  short foreign foreign 0.00 % (without the long copies 0.00 %)
+  short own     bytes   0.00 % (without the long copies 0.00 %)
+  short own     foreign 0.00 % (without the long copies 0.00 %)
+  words foreign bytes   1.07 % (without the long copies 0.97 %)
+  words foreign foreign -0.01 % (without the long copies -0.00 %)
+  words own     bytes   0.00 % (without the long copies 0.00 %)
+  words own     foreign 0.00 % (without the long copies 0.00 %)
+PROBE128 A. words over the cell with the encyclopedia: foreign -0.01 %, own (control) 0.00 % -> leave
+PROBE128 B. short over the cell with the encyclopedia: foreign 0.00 %, own (control) 0.00 % -> leave
+probe128 done (843 s)

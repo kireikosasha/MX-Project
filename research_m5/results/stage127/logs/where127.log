@@ -1,0 +1,58 @@
+  enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep: test 1.0926
+  enwik8__control124-bytes-s256-dm-256-e33.keep: test 1.1773
+WHERE127 all places of the test, by the kind of byte
+  bucket        places   without      with     gain   of gain
+  word start    15.30%    3.1528    3.0091    4.56%     26.0%
+  word rest     59.06%    0.8703    0.7801   10.36%     62.9%
+  space         13.36%    0.4010    0.3788    5.55%      3.5%
+  other         12.28%    1.0360    0.9837    5.04%      7.6%
+  all          100.00%    1.1773    1.0926    7.19%
+WHERE127 all places of the test, by the longest foreign context met
+  bucket        places   without      with     gain   of gain
+  none           8.02%    1.6372    1.6535   -1.00%     -1.5%
+  8             20.31%    1.2710    1.2289    3.31%     10.1%
+  12            25.48%    1.2248    1.1630    5.04%     18.6%
+  16            28.68%    1.1645    1.0806    7.20%     28.4%
+  24             8.10%    0.9209    0.7991   13.22%     11.7%
+  32             9.40%    0.7132    0.4181   41.38%     32.8%
+  all          100.00%    1.1773    1.0926    7.19%
+WHERE127 all places of the test, names and numbers
+  bucket        places   without      with     gain   of gain
+  Capital start   3.22%    3.8696    3.6531    5.60%      8.2%
+  lower start   11.27%    2.9699    2.8499    4.04%     16.0%
+  digit          2.20%    2.5572    2.3381    8.57%      5.7%
+  rest          83.31%    0.7943    0.7231    8.96%     70.1%
+  all          100.00%    1.1773    1.0926    7.19%
+WHERE127 without the long copies, by the kind of byte
+  bucket        places   without      with     gain   of gain
+  word start    15.30%    3.1517    3.0186    4.22%     25.2%
+  word rest     59.05%    0.8702    0.7827   10.05%     63.8%
+  space         13.36%    0.4010    0.3800    5.25%      3.5%
+  other         12.29%    1.0349    0.9855    4.78%      7.5%
+  all          100.00%    1.1769    1.0960    6.88%
+WHERE127 without the long copies, by the longest foreign context met
+  bucket        places   without      with     gain   of gain
+  none           8.05%    1.6372    1.6535   -1.00%     -1.6%
+  8             20.37%    1.2710    1.2289    3.31%     10.6%
+  12            25.56%    1.2248    1.1630    5.04%     19.5%
+  16            28.78%    1.1645    1.0806    7.20%     29.8%
+  24             8.13%    0.9209    0.7991   13.22%     12.2%
+  32             9.11%    0.6932    0.4315   37.75%     29.5%
+  all          100.00%    1.1769    1.0960    6.88%
+WHERE127 without the long copies, names and numbers
+  bucket        places   without      with     gain   of gain
+  Capital start   3.22%    3.8685    3.6639    5.29%      8.1%
+  lower start   11.27%    2.9688    2.8594    3.69%     15.2%
+  digit          2.21%    2.5568    2.3418    8.41%      5.9%
+  rest          83.31%    0.7941    0.7254    8.66%     70.8%
+  all          100.00%    1.1769    1.0960    6.88%
+WHERE127 the first bytes of words, by the longest foreign context met
+  bucket        places   without      with     gain   of gain
+  none           6.41%    3.1362    3.1656   -0.94%     -1.3%
+  8             16.07%    3.2922    3.2552    1.12%      4.1%
+  12            24.40%    3.4061    3.3360    2.06%     11.9%
+  16            33.92%    3.3113    3.2060    3.18%     24.9%
+  24            10.13%    2.7095    2.5051    7.54%     14.4%
+  32             9.06%    2.1373    1.4087   34.09%     46.0%
+  all          100.00%    3.1528    3.0091    4.56%
+where127 done
