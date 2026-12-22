@@ -1,0 +1,22 @@
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+enwik8 rotate123: 11 epochs over 11 pieces of 8000000 bytes, valid 1000000, test 5000000 (standard) bytes
+stack  b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+foreign memory: orders 8 12 16 24 32 from data/cache-foreign-big
+model dm  weights 1364441
+epoch 1: piece 0..8 MB (pass 1), features ready in 264 s
+step   200 of 21483  bits 1.1743  24097 bytes a second
+step   400 of 21483  bits 1.0958  26504 bytes a second
+step   600 of 21483  bits 1.0687  28766 bytes a second
+step   800 of 21483  bits 1.1059  29452 bytes a second
+step  1000 of 21483  bits 1.1349  29535 bytes a second
+step  1200 of 21483  bits 1.0552  29760 bytes a second
+step  1400 of 21483  bits 1.0286  29794 bytes a second
+step  1600 of 21483  bits 1.0291  30244 bytes a second
+step  1800 of 21483  bits 0.9938  30399 bytes a second
+epoch 1  valid bits 1.0986
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+enwik8 rotate123: 11 epochs over 11 pieces of 8000000 bytes, valid 1000000, test 5000000 (standard) bytes
+stack  b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+foreign memory: orders 8 12 16 24 32 from data/cache-foreign-big
+model dm  weights 1364441
+continued after epoch 1
