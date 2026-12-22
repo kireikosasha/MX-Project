@@ -155,7 +155,7 @@ code(f'''
 KEEP = M5 + '/colab/cells/{CELL}'
 k = torch.load(KEEP, weights_only=True, map_location='cpu')
 print('sha256', digest(KEEP))
-print('числа в весах:', sum(v.numel() for v in k['model'].values()), '| выучена с:', k['foreign'], '| порядки:', k['orders'])
+print('весов:', sum(v.numel() for v in k['model'].values() if v.is_floating_point()), '| выучена с:', k['foreign'], '| порядки:', k['orders'])
 ''')
 md('''
 ## Библиотека из enwik9
