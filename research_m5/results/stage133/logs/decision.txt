@@ -1,0 +1,9 @@
+check: the cell taught with 900 MB, read with 900 MB: valid 1.1439 (was 1.1439)
+enwik8__dev-dm-256-e11-foreign.keep read with the bigger library: valid 1.0857, without the long copies 1.0952
+  -5.09 % against 900 MB (1.1439); taught again: 1.0854 (-5.11 %); the swap takes 99 % of that gain
+  A: knowledge is added without teaching again
+enwik8__dev-dm-256-e11-foreign-seed1.keep read with the bigger library: valid 1.0960, without the long copies 1.1056
+enwik8__dev-dm-64-e11-foreign.keep read with the bigger library: valid 1.1077, without the long copies 1.1174
+back: enwik8__dev-dm-256-e11-big.keep (taught with the bigger library) read with 900 MB: valid 1.1527, without the long copies 1.1629
+enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep read with the bigger library: test 1.0306 (-5.67 % against 1.0926), without the long copies 1.0338
+  B: adds on the test without teaching again
