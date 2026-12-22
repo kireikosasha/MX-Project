@@ -99,9 +99,12 @@ def read(model, tok, items, budget, limit):
             ids[j, :len(b) + len(a)] = torch.tensor(b + a)
             mask[j, :len(b) + len(a)] = 1
         with torch.no_grad():
-            logits = model(input_ids=ids, attention_mask=mask).logits
-        for j, (i, b, a, was_cut) in enumerate(batch):
-            lp = torch.log_softmax(logits[j, len(b) - 1:len(b) + len(a) - 1].double(), -1)
+            # the last layer for every place, the table of tokens only for the places of the answer: the table
+            # for a whole batch (12000 places by 50257 tokens) would take 2.4 GB
+            hidden = model.transformer(input_ids=ids, attention_mask=mask).last_hidden_state
+            answers = [model.lm_head(hidden[j, len(b) - 1:len(b) + len(a) - 1]) for j, (_, b, a, _) in enumerate(batch)]
+        for (i, b, a, was_cut), logits in zip(batch, answers):
+            lp = torch.log_softmax(logits.double(), -1)
             got = lp[torch.arange(len(a)), torch.tensor(a)]
             out[i] = dict(sum=got.sum().item(), least=got.min().item(),
                           greedy=bool((lp.argmax(-1) == torch.tensor(a)).all()), tokens=len(a), before=len(b),
@@ -126,7 +129,7 @@ def table(split, items, got, name):
 
     def share(key, cond, only=None):
         pick = [f for f in facts if only is None or only(f)]
-        return 100.0 * sum(f[key][cond] for f in pick) / len(pick) if pick else float("nan")
+        return 100.0 * sum(f[key].get(cond, False) for f in pick) / len(pick) if pick else float("nan")
 
     inside = [f for f in facts if f["in_passage"]]
     print("%s: %d facts of %d relations; %s" % (split, len(facts), len({f["relation"] for f in facts}), name))
@@ -148,7 +151,7 @@ def table(split, items, got, name):
             share(k, "page", lambda f: not f["in_passage"]), len(facts) - len(inside)))
     for c in ("closed", "page"):
         print("  %s by form, the whole answer likelier than not: %s" % (c, ", ".join(
-            "%s %.1f %%" % (form, 100.0 * sum(f["form"]["whole", c, form] for f in facts) / len(facts))
+            "%s %.1f %%" % (form, 100.0 * sum(f["form"].get(("whole", c, form), False) for f in facts) / len(facts))
             for form in ("plain", "link"))))
 
 
