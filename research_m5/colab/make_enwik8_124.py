@@ -205,7 +205,8 @@ def finished():
 while not finished():
     command = [sys.executable, S124 + '/rotate124.py', '--depth', '2', '--enwik8', f'{BIG}/enwik8',
                '--test', 'standard', '--cache', CACHE, '--foreign', FOREIGN, '--device', DEVICE,
-               '--point', f'{BIG}/enwik8__rotate124-{LABEL}.point'] + MASKS + OPTIONS
+               '--point', f'{BIG}/enwik8__rotate124-{LABEL}.point',
+               '--keep', f'{BIG}/enwik8__rotate124-{LABEL}.keep'] + MASKS + OPTIONS
     with open(log, 'a') as out:
         code = subprocess.call(command, stdout=out, stderr=subprocess.STDOUT, cwd=S124)
     lines = [l.strip() for l in open(log, errors='replace') if 'valid bits' in l or l.startswith('RESULT')]
