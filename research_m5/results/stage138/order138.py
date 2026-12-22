@@ -259,7 +259,8 @@ def count(args):
         fh = files[s]
         fh.seek(o)
         raw = fh.read(u)
-        assert raw.startswith(b"  <page>"), "not the start of a page at %d" % o
+        # the library begins in the middle of a page (enwik9 at 100 MB): its tail is the first "page" of the index
+        assert raw.startswith(b"  <page>") or (s == 0 and o == 100 * MB), "not the start of a page at %d" % o
         buf.append(raw if raw.endswith(b"\n") else raw + b"\n")
         held += len(buf[-1])
         if sizes and read + held >= sizes[0]:
