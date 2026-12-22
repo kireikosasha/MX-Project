@@ -7,7 +7,9 @@ link form.  The cells: the 33-epoch cell of stage 124 with the library (main) an
 11-epoch cells of stages 123 and 116 for reading.
 
     python score139.py            (reads data/probes.jsonl and data/ll/*.npy, prints the table and the rules)
+    python score139.py --show 12  (also the first facts of the test one by one, with the probability of each byte)
 """
+import argparse
 import collections
 import glob
 import json
@@ -91,7 +93,31 @@ def whole_library(rows, cell):
     return "size-%05d" % max(sizes) if sizes else None
 
 
+def show(probes, rows, lib, n):
+    """The first n facts of the test, each page of theirs: what the main cell with the whole library and its control
+    give to every byte of the answer."""
+    lls = {}
+    for (cell, library), label in (((MAIN, lib), "library"), ((BARE, "none"), "no library")):
+        lls[label] = np.load(os.path.join(HERE, "data", "ll", "%s__%s.test.npy" % (cell, library)))
+    seen = []
+    for p in probes:
+        if p["uuid"] not in seen:
+            seen.append(p["uuid"])
+    for uuid in seen[:n]:
+        mine = [p for p in probes if p["uuid"] == uuid]
+        print("   %s | %s | %s%s" % (mine[0]["relation"], mine[0]["sub"], mine[0]["obj"],
+                                    "" if mine[0]["in_passage"] else "   (the page does not hold the answer)"))
+        for p in mine:
+            for label, ll in lls.items():
+                seg = np.exp(ll[p["at"]:p["at"] + p["length"]].astype(np.float64))
+                print("      %-8s %-5s %-10s %s  %s" % (p["cond"], p["form"], label, "written" if (seg > 0.5).all() else "-      ",
+                                                       " ".join("%.2f" % v for v in seg)))
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--show", type=int, default=0)
+    args = ap.parse_args()
     probes, rows = table("test")
     lib = whole_library(rows, MAIN)
     assert lib is not None and (BARE, "none") in rows, "the readings of the main cell and of its control are needed"
@@ -133,6 +159,9 @@ def main():
             rel, len(fs), share(fs, "written", "closed")[0], share(fs, "written", "sentence")[0],
             share(fs, "written", "page")[0],
             ("%5.1f %% of %d" % (share(inside, "written", "page")[0], len(inside))) if inside else "-"))
+    if args.show:
+        print("   the first %d facts of the test, the probability of each byte of the answer:" % args.show)
+        show(probes, rows, lib, args.show)
     print()
     table("valid")
 

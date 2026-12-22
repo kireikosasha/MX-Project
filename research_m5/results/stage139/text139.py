@@ -127,7 +127,6 @@ def find_pages(path, start, end, wanted, found, n):
                 continue
             if len(p) >= 200:
                 found[title] = p
-        mm.close()
 
 
 def region(facts, pre, size, rng, first_id):
