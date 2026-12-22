@@ -1,0 +1,18 @@
+the Russian valid (0.31 % of it in long copies), dm-256, 11 epochs, seed 0:
+  taught on English, with the library (E)    valid 0.7968, without the long copies 0.7986; test 0.8409
+    the same, seed 1                         valid 0.7892, without the long copies 0.7910; test 0.8340
+    the same, 33 epochs (stage 124)          valid 0.8049, without the long copies 0.8068; test 0.8550
+    dm-64 (stage 125)                        valid 0.8151, without the long copies 0.8169; test 0.8596
+  taught on English, no library (E0)         valid 0.8749, without the long copies 0.8747; test 0.9427
+  taught on Russian, with the library (R)    valid 0.6746, without the long copies 0.6762; test 0.7276
+  taught on Russian, no library (R0)         valid 0.7312, without the long copies 0.7308; test 0.8057
+  A: the skill of the reader does not carry over (E is +18.11 % from R; R0 is +8.39 % from R)
+     seed 1 of E: +16.99 % from R, the same answer
+  B: the library works for the foreign-taught reader (its gain 8.93 %; for the native reader 7.74 %)
+  D: without the long copies E is +18.10 % from R
+the English valid:
+  taught on English, with the library (E)    valid 1.1439, without the long copies 1.1541
+  taught on English, no library (E0)         valid 1.2535, without the long copies 1.2527
+  taught on Russian, with the library (R)    valid 1.2551, without the long copies 1.2663
+  taught on Russian, no library (R0)         valid 1.3984, without the long copies 1.3977
+  C: back, the skill of the reader does not carry over (R is +9.72 % from E; E0 is +9.58 % from E)
