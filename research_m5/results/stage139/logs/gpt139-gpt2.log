@@ -1,0 +1,69 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2881.73it/s]
+GPT139 gpt2, 124439808 weights, up to 1024 tokens (1 s)
+  1188 of 5250 pages read, 10354 tokens (13 s)
+  1998 of 5250 pages read, 20150 tokens (22 s)
+  2331 of 5250 pages read, 28742 tokens (29 s)
+  2591 of 5250 pages read, 39408 tokens (37 s)
+  2805 of 5250 pages read, 50220 tokens (45 s)
+  3258 of 5250 pages read, 91831 tokens (76 s)
+  3601 of 5250 pages read, 162057 tokens (121 s)
+  4039 of 5250 pages read, 268179 tokens (190 s)
+  4431 of 5250 pages read, 374446 tokens (258 s)
+  4816 of 5250 pages read, 492378 tokens (334 s)
+  5222 of 5250 pages read, 643512 tokens (435 s)
+test: 1050 facts of 35 relations; gpt2, 124439808 weights
+  the answer takes 1.19 tokens on average (1.81 in the link form); the text before it up to 562 tokens; 0 pages were cut at the start to fit
+                                                    closed  sentence    page   page, answer   page, answer
+                                                                                      in it      not in it
+  the whole answer likelier than not                  0.5%      4.1%    6.4%      8.7% of 769      0.0% of 281 
+  every token more than a half                        0.5%      4.3%    6.9%      9.4% of 769      0.0% of 281 
+  every token the likeliest (greedy)                 14.1%     30.9%   43.8%     55.4% of 769     12.1% of 281 
+  closed by form, the whole answer likelier than not: plain 0.5 %, link 0.0 %
+  page by form, the whole answer likelier than not: plain 1.3 %, link 5.5 %
+  closed, plain: the answer costs 8.81 bits on average, the middle answer gets 0.003, more than 0.1 gets 11.0 % of the answers
+  closed, link: the answer costs 11.22 bits on average, the middle answer gets 0.000, more than 0.1 gets 2.3 % of the answers
+  sentence, plain: the answer costs 4.74 bits on average, the middle answer gets 0.055, more than 0.1 gets 36.9 % of the answers
+  page, plain: the answer costs 6.08 bits on average, the middle answer gets 0.020, more than 0.1 gets 24.4 % of the answers
+  page, link: the answer costs 5.53 bits on average, the middle answer gets 0.038, more than 0.1 gets 35.1 % of the answers
+   P39 closed   plain 'Giuseppe Cozza-Luzi has the position of' -> ' abbot': whole 0.000, the least token 0.000, -
+   P276 closed   plain 'Post-Soviet states is located in' -> ' Belarus': whole 0.002, the least token 0.002, -
+   P127 closed   plain 'Super Audio CD is owned by' -> ' Sony': whole 0.016, the least token 0.016, -
+   P101 closed   plain 'Edward B. Titchener works in the field of' -> ' psychology': whole 0.009, the least token 0.009, -
+   P740 closed   plain 'Napalm Death was founded in' -> ' Birmingham': whole 0.000, the least token 0.000, -
+   P36 closed   plain 'The capital of Uusimaa is' -> ' Helsinki': whole 0.000, the least token 0.000, -
+   P108 closed   plain 'Jon Ronson works for' -> ' BBC': whole 0.004, the least token 0.004, -
+   P108 closed   plain 'Stephen Mulhern works for' -> ' Heart': whole 0.000, the least token 0.000, -
+   P103 closed   plain 'The native language of Pietro Mennea is' -> ' Italian': whole 0.146, the least token 0.146, greedy
+   P131 closed   plain 'Irvine High School is located in' -> ' Irvine': whole 0.022, the least token 0.022, -
+   P1376 closed   plain 'Rio de Janeiro is the capital of' -> ' Brazil': whole 0.492, the least token 0.492, greedy
+   P407 closed   plain 'Immigrant Song was written in' -> ' English': whole 0.055, the least token 0.055, -
+GPT139 test done (445 s)
+  429 of 1050 pages read, 4536 tokens (452 s)
+  816 of 1050 pages read, 54656 tokens (492 s)
+valid: 210 facts of 35 relations; gpt2, 124439808 weights
+  the answer takes 1.23 tokens on average (1.87 in the link form); the text before it up to 506 tokens; 0 pages were cut at the start to fit
+                                                    closed  sentence    page   page, answer   page, answer
+                                                                                      in it      not in it
+  the whole answer likelier than not                  0.5%      3.3%    7.1%     10.0% of 150      0.0% of 60  
+  every token more than a half                        0.5%      3.3%    7.6%     10.7% of 150      0.0% of 60  
+  every token the likeliest (greedy)                 12.9%     23.8%   45.7%     60.7% of 150      8.3% of 60  
+  closed by form, the whole answer likelier than not: plain 0.5 %, link 0.0 %
+  page by form, the whole answer likelier than not: plain 1.9 %, link 6.7 %
+  closed, plain: the answer costs 8.70 bits on average, the middle answer gets 0.003, more than 0.1 gets 8.6 % of the answers
+  closed, link: the answer costs 11.07 bits on average, the middle answer gets 0.001, more than 0.1 gets 1.0 % of the answers
+  sentence, plain: the answer costs 4.86 bits on average, the middle answer gets 0.050, more than 0.1 gets 31.4 % of the answers
+  page, plain: the answer costs 5.96 bits on average, the middle answer gets 0.025, more than 0.1 gets 21.4 % of the answers
+  page, link: the answer costs 5.10 bits on average, the middle answer gets 0.048, more than 0.1 gets 36.2 % of the answers
+   P30 closed   plain 'Plana Peak is located in' -> ' Antarctica': whole 0.000, the least token 0.000, -
+   P127 closed   plain 'Bundesautobahn 6 is owned by' -> ' Germany': whole 0.017, the least token 0.017, -
+   P407 closed   plain 'Korrespondent was written in' -> ' Russian': whole 0.003, the least token 0.003, -
+   P740 closed   plain 'Long Fin Killie was founded in' -> ' Scotland': whole 0.000, the least token 0.000, -
+   P1376 closed   plain 'Port-au-Prince is the capital of' -> ' Haiti': whole 0.016, the least token 0.016, -
+   P449 closed   plain 'The Dick Van Dyke Show was originally aired on' -> ' CBS': whole 0.032, the least token 0.032, -
+   P30 closed   plain 'Annamalai University is located in' -> ' Asia': whole 0.000, the least token 0.000, -
+   P131 closed   plain 'Nanyang Technological University is located in' -> ' Singapore': whole 0.021, the least token 0.021, -
+   P131 closed   plain 'Jane Franklin Hall is located in' -> ' Tasmania': whole 0.000, the least token 0.000, -
+   P39 closed   plain 'Peter Chrysologus has the position of' -> ' archbishop': whole 0.004, the least token 0.005, -
+   P131 closed   plain 'Missouri Route 52 is located in' -> ' Missouri': whole 0.011, the least token 0.011, -
+   P37 closed   plain 'The official language of Togo is' -> ' French': whole 0.011, the least token 0.011, -
+GPT139 valid done (544 s)
