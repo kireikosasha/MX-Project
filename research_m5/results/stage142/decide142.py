@@ -6,6 +6,8 @@ school (data/ll of this stage) and with the pointer of stage 141 (its data/ll), 
     python decide142.py
 """
 import argparse
+import glob
+import json
 import math
 import os
 import re
@@ -38,6 +40,35 @@ def enwik8_of(folder, name):
         return None
     m = re.search(r"POINT141 .* reads \S+ \S+: the cell ([0-9.]+) bits a byte, with the pointer ([0-9.]+)", open(path).read())
     return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def no_threshold(sums):
+    """From the log-probabilities of whole answers: bits, the probability of the middle answer, the shares above 0.1
+    and above 0.5."""
+    sums = np.asarray(sums, dtype=np.float64)
+    return (-sums.mean() / LN2, math.exp(np.median(sums)), 100 * (sums > math.log(0.1)).mean(),
+            100 * (sums > math.log(0.5)).mean(), len(sums))
+
+
+def whole_answers(split, rows, new):
+    """For reading: the whole plain answer without a threshold, for the cell with each pointer and for GPT-2 (the
+    files of stage 139), known and new relations apart."""
+    probes = [p for p in score139.probes_of(split) if p["form"] == "plain"]
+    kinds = (("sentence", None, "with the sentence"), ("page", True, "with the page that holds the answer"))
+    of = {(p["uuid"], p["cond"]): p for p in probes}
+    readers = [(label, {(p["uuid"], p["cond"]): float(ll[p["at"]:p["at"] + p["length"]].astype(np.float64).sum())
+                        for p in probes}) for label, ll in rows if ll is not None]
+    for path in sorted(glob.glob(os.path.join(HERE, "..", "stage139", "data", "gpt139-*.%s.jsonl" % split))):
+        with open(path) as fh:
+            got = {(r["uuid"], r["cond"]): r["sum"] for r in map(json.loads, fh) if r["form"] == "plain"}
+        readers.append((os.path.basename(path)[len("gpt139-"):-len(".%s.jsonl" % split)], got))
+    for cond, need, name in kinds:
+        for group, pick in (("known relations", lambda p: p["relation"] not in new), ("new relations", lambda p: p["relation"] in new)):
+            keys = [k for k, p in of.items() if k[1] == cond and pick(p) and (need is None or p["in_passage"])]
+            print("  the whole plain answer %s, %s (%d facts):" % (name, group, len(keys)))
+            for label, got in readers:
+                print("      %-26s costs %5.2f bits, the middle answer gets %.3f, more than 0.1 gets %5.1f %%, more "
+                      "than 0.5 gets %5.1f %%" % ((label,) + no_threshold([got[k] for k in keys])[:4]))
 
 
 def word_of(v):
@@ -80,6 +111,7 @@ def main():
                           label, name, share(facts, "written", "closed", pick)[0], *share(facts, "written", "sentence", pick),
                           share(facts, "written", "page", pick)[0], *share(facts, "written", "page", inside),
                           bits["closed"], bits["sentence"], bits["page"]))
+        whole_answers(split, rows, new)
         facts = out.get((split, "the pointer of the school"))
         if facts and split == "test":
             print("  by relation, the pointer of the school (sentence / page with the answer in it; * new):")
