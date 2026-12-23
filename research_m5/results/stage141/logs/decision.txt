@@ -1,0 +1,74 @@
+test: 1050 facts
+  check: the cell alone gives what it gave in stage 139 (largest gap of a probability 0.00000)
+  library size-08115, the cell alone: written closed 0.0 %, sentence 0.0 %, page 0.1 %, page with the answer in it 0.1 % of 769
+      closed   plain: the answer costs 13.47 bits, the middle answer gets 0.000, more than 0.1 gets 0.1 %, more than 0.5 gets 0.0 % of 1050
+      closed   link : the answer costs 10.09 bits, the middle answer gets 0.001, more than 0.1 gets 0.1 %, more than 0.5 gets 0.0 % of 1050
+      sentence plain: the answer costs 8.69 bits, the middle answer gets 0.002, more than 0.1 gets 2.5 %, more than 0.5 gets 0.0 % of 1050
+      page     plain: the answer costs 10.76 bits, the middle answer gets 0.001, more than 0.1 gets 0.4 %, more than 0.5 gets 0.0 % of 1050
+      page     link : the answer costs 7.44 bits, the middle answer gets 0.009, more than 0.1 gets 3.8 %, more than 0.5 gets 0.0 % of 1050
+      page, the answer in it, plain: 9.75 bits, the middle answer 0.001, more than 0.1 0.5 %, more than 0.5 0.0 % of 769
+  library size-08115, with the pointer: written closed 0.0 %, sentence 0.0 %, page 0.0 %, page with the answer in it 0.0 % of 769
+      closed   plain: the answer costs 13.38 bits, the middle answer gets 0.000, more than 0.1 gets 0.1 %, more than 0.5 gets 0.0 % of 1050
+      closed   link : the answer costs 9.88 bits, the middle answer gets 0.001, more than 0.1 gets 1.2 %, more than 0.5 gets 0.0 % of 1050
+      sentence plain: the answer costs 8.07 bits, the middle answer gets 0.004, more than 0.1 gets 2.5 %, more than 0.5 gets 0.0 % of 1050
+      page     plain: the answer costs 9.93 bits, the middle answer gets 0.002, more than 0.1 gets 0.5 %, more than 0.5 gets 0.0 % of 1050
+      page     link : the answer costs 7.23 bits, the middle answer gets 0.011, more than 0.1 gets 4.5 %, more than 0.5 gets 0.0 % of 1050
+      page, the answer in it, plain: 8.61 bits, the middle answer 0.003, more than 0.1 0.7 %, more than 0.5 0.0 % of 769
+  check: the cell alone gives what it gave in stage 139 (largest gap of a probability 0.00000)
+  library size-00900, the cell alone: written closed 0.0 %, sentence 0.0 %, page 0.2 %, page with the answer in it 0.3 % of 769
+      closed   plain: the answer costs 14.09 bits, the middle answer gets 0.000, more than 0.1 gets 0.1 %, more than 0.5 gets 0.0 % of 1050
+      closed   link : the answer costs 10.63 bits, the middle answer gets 0.001, more than 0.1 gets 0.1 %, more than 0.5 gets 0.0 % of 1050
+      sentence plain: the answer costs 8.72 bits, the middle answer gets 0.002, more than 0.1 gets 2.4 %, more than 0.5 gets 0.0 % of 1050
+      page     plain: the answer costs 10.95 bits, the middle answer gets 0.001, more than 0.1 gets 0.4 %, more than 0.5 gets 0.0 % of 1050
+      page     link : the answer costs 7.63 bits, the middle answer gets 0.009, more than 0.1 gets 4.0 %, more than 0.5 gets 0.2 % of 1050
+      page, the answer in it, plain: 9.73 bits, the middle answer 0.002, more than 0.1 0.5 %, more than 0.5 0.0 % of 769
+  library size-00900, with the pointer: written closed 0.0 %, sentence 0.0 %, page 0.2 %, page with the answer in it 0.3 % of 769
+      closed   plain: the answer costs 13.98 bits, the middle answer gets 0.000, more than 0.1 gets 0.1 %, more than 0.5 gets 0.0 % of 1050
+      closed   link : the answer costs 10.43 bits, the middle answer gets 0.001, more than 0.1 gets 0.5 %, more than 0.5 gets 0.0 % of 1050
+      sentence plain: the answer costs 8.09 bits, the middle answer gets 0.004, more than 0.1 gets 2.5 %, more than 0.5 gets 0.0 % of 1050
+      page     plain: the answer costs 10.06 bits, the middle answer gets 0.002, more than 0.1 gets 0.5 %, more than 0.5 gets 0.0 % of 1050
+      page     link : the answer costs 7.30 bits, the middle answer gets 0.011, more than 0.1 gets 5.6 %, more than 0.5 gets 0.2 % of 1050
+      page, the answer in it, plain: 8.52 bits, the middle answer 0.003, more than 0.1 0.7 %, more than 0.5 0.0 % of 769
+  gpt2-medium  closed   plain: the answer costs 8.02 bits, the middle answer gets 0.005, more than 0.1 gets 17.0 %, more than 0.5 gets 3.3 % of 1050
+  gpt2-medium  closed   link : the answer costs 10.31 bits, the middle answer gets 0.001, more than 0.1 gets 6.5 %, more than 0.5 gets 0.2 % of 1050
+  gpt2-medium  sentence plain: the answer costs 4.43 bits, the middle answer gets 0.062, more than 0.1 gets 40.7 %, more than 0.5 gets 9.1 % of 1050
+  gpt2-medium  page     plain: the answer costs 5.55 bits, the middle answer gets 0.031, more than 0.1 gets 27.4 %, more than 0.5 gets 5.0 % of 1050
+  gpt2-medium  page     link : the answer costs 4.82 bits, the middle answer gets 0.065, more than 0.1 gets 41.0 %, more than 0.5 gets 8.5 % of 1050
+  gpt2         closed   plain: the answer costs 8.81 bits, the middle answer gets 0.003, more than 0.1 gets 11.0 %, more than 0.5 gets 0.5 % of 1050
+  gpt2         closed   link : the answer costs 11.22 bits, the middle answer gets 0.000, more than 0.1 gets 2.3 %, more than 0.5 gets 0.0 % of 1050
+  gpt2         sentence plain: the answer costs 4.74 bits, the middle answer gets 0.055, more than 0.1 gets 36.9 %, more than 0.5 gets 4.1 % of 1050
+  gpt2         page     plain: the answer costs 6.08 bits, the middle answer gets 0.020, more than 0.1 gets 24.4 %, more than 0.5 gets 1.3 % of 1050
+  gpt2         page     link : the answer costs 5.53 bits, the middle answer gets 0.038, more than 0.1 gets 35.1 %, more than 0.5 gets 5.5 % of 1050
+valid: 210 facts
+  check: the cell alone gives what it gave in stage 139 (largest gap of a probability 0.00000)
+  library size-08115, the cell alone: written closed 0.0 %, sentence 0.0 %, page 0.5 %, page with the answer in it 0.7 % of 150
+      closed   plain: the answer costs 13.90 bits, the middle answer gets 0.000, more than 0.1 gets 0.0 %, more than 0.5 gets 0.0 % of 210
+      closed   link : the answer costs 10.11 bits, the middle answer gets 0.001, more than 0.1 gets 0.5 %, more than 0.5 gets 0.0 % of 210
+      sentence plain: the answer costs 8.87 bits, the middle answer gets 0.003, more than 0.1 gets 1.4 %, more than 0.5 gets 0.0 % of 210
+      page     plain: the answer costs 11.15 bits, the middle answer gets 0.001, more than 0.1 gets 0.0 %, more than 0.5 gets 0.0 % of 210
+      page     link : the answer costs 7.51 bits, the middle answer gets 0.008, more than 0.1 gets 4.8 %, more than 0.5 gets 0.0 % of 210
+      page, the answer in it, plain: 9.72 bits, the middle answer 0.002, more than 0.1 0.0 %, more than 0.5 0.0 % of 150
+  library size-08115, with the pointer: written closed 0.0 %, sentence 0.0 %, page 0.0 %, page with the answer in it 0.0 % of 150
+      closed   plain: the answer costs 13.82 bits, the middle answer gets 0.000, more than 0.1 gets 0.0 %, more than 0.5 gets 0.0 % of 210
+      closed   link : the answer costs 9.91 bits, the middle answer gets 0.001, more than 0.1 gets 1.4 %, more than 0.5 gets 0.0 % of 210
+      sentence plain: the answer costs 8.20 bits, the middle answer gets 0.004, more than 0.1 gets 1.4 %, more than 0.5 gets 0.0 % of 210
+      page     plain: the answer costs 10.27 bits, the middle answer gets 0.002, more than 0.1 gets 0.5 %, more than 0.5 gets 0.0 % of 210
+      page     link : the answer costs 7.31 bits, the middle answer gets 0.011, more than 0.1 gets 5.7 %, more than 0.5 gets 0.0 % of 210
+      page, the answer in it, plain: 8.49 bits, the middle answer 0.004, more than 0.1 0.7 %, more than 0.5 0.0 % of 150
+  gpt2-medium  closed   plain: the answer costs 7.87 bits, the middle answer gets 0.006, more than 0.1 gets 13.8 %, more than 0.5 gets 2.4 % of 210
+  gpt2-medium  closed   link : the answer costs 10.07 bits, the middle answer gets 0.001, more than 0.1 gets 4.8 %, more than 0.5 gets 0.0 % of 210
+  gpt2-medium  sentence plain: the answer costs 4.64 bits, the middle answer gets 0.049, more than 0.1 gets 36.7 %, more than 0.5 gets 6.7 % of 210
+  gpt2-medium  page     plain: the answer costs 5.43 bits, the middle answer gets 0.036, more than 0.1 gets 25.2 %, more than 0.5 gets 4.8 % of 210
+  gpt2-medium  page     link : the answer costs 4.51 bits, the middle answer gets 0.082, more than 0.1 gets 45.2 %, more than 0.5 gets 10.0 % of 210
+  gpt2         closed   plain: the answer costs 8.70 bits, the middle answer gets 0.003, more than 0.1 gets 8.6 %, more than 0.5 gets 0.5 % of 210
+  gpt2         closed   link : the answer costs 11.07 bits, the middle answer gets 0.001, more than 0.1 gets 1.0 %, more than 0.5 gets 0.0 % of 210
+  gpt2         sentence plain: the answer costs 4.86 bits, the middle answer gets 0.049, more than 0.1 gets 31.4 %, more than 0.5 gets 3.3 % of 210
+  gpt2         page     plain: the answer costs 5.96 bits, the middle answer gets 0.025, more than 0.1 gets 21.4 %, more than 0.5 gets 1.9 % of 210
+  gpt2         page     link : the answer costs 5.10 bits, the middle answer gets 0.047, more than 0.1 gets 36.2 %, more than 0.5 gets 6.7 % of 210
+The rules of README (test, the cell of stage 124 with the library of 8.12 GB and the pointer)
+  A: with the sentence the answer is written for 0.0 % of 1050 facts (without the pointer 0.0 %): does not read a sentence
+  B: with the page the answer is written for 0.0 % of 769 facts whose answer is in it (without the pointer 0.1 %): does not read a page
+  C: the test of enwik8: 1.0926 without the pointer, 1.0810 with it (-1.06 %): the pointer helps plain reading too
+  D: the valid of enwik8: 1.1188 without the pointer, 1.1101 with it (-0.78 %)
+  D: closed book with the pointer: 0.0 % (without 0.0 %)
+  D: valid: sentence 0.0 % of 210, page with the answer in it 0.0 % of 150
