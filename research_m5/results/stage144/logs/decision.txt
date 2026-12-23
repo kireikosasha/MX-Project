@@ -1,0 +1,76 @@
+base         115330 weights: kept epoch 6 of 6, the dev part: written 49.7 % of the answers, an answer costs 1.80 bits, all bytes 0.3613 bits
+wide         263170 weights: kept epoch 6 of 6, the dev part: written 51.6 % of the answers, an answer costs 1.75 bits, all bytes 0.3656 bits
+prev4        378498 weights: kept epoch 6 of 6, the dev part: written 61.0 % of the answers, an answer costs 1.69 bits, all bytes 0.3628 bits
+prev4-wide   788482 weights: kept epoch 6 of 6, the dev part: written 62.3 % of the answers, an answer costs 1.68 bits, all bytes 0.3629 bits
+the chosen pointer (the most dev answers written; then the cheapest dev answer):
+prev4-wide
+test: the plain answers of stage 139
+  with the sentence, known relations (690 facts)
+    the cell alone                   written   0.0 %; the answer costs  8.73 bits, the middle answer gets 0.002, more than 0.1 gets   2.8 %
+    the pointer of stage 141         written   0.0 %; the answer costs  8.18 bits, the middle answer gets 0.003, more than 0.1 gets   2.8 %
+    the pointer of stage 142         written  45.4 %; the answer costs  1.88 bits, the middle answer gets 0.425, more than 0.1 gets  80.7 %
+    stage 144 base                   written  52.9 %; the answer costs  1.67 bits, the middle answer gets 0.514, more than 0.1 gets  83.6 %; 'none of them' gets 0.09, the words of the answer 0.50, the first choice is the answer at  63.8 %
+    stage 144 wide                   written  55.1 %; the answer costs  1.61 bits, the middle answer gets 0.538, more than 0.1 gets  84.1 %; 'none of them' gets 0.09, the words of the answer 0.52, the first choice is the answer at  66.4 %
+    stage 144 prev4                  written  61.6 %; the answer costs  1.56 bits, the middle answer gets 0.705, more than 0.1 gets  82.3 %; 'none of them' gets 0.03, the words of the answer 0.60, the first choice is the answer at  66.4 %
+    stage 144 prev4-wide (chosen)    written  60.7 %; the answer costs  1.57 bits, the middle answer gets 0.718, more than 0.1 gets  82.5 %; 'none of them' gets 0.03, the words of the answer 0.60, the first choice is the answer at  67.0 %
+    gpt2-medium                      the whole answer more than a half   9.3 %; the answer costs  4.62 bits, the middle answer gets 0.053, more than 0.1 gets  37.4 %
+    gpt2                             the whole answer more than a half   3.2 %; the answer costs  4.88 bits, the middle answer gets 0.049, more than 0.1 gets  36.7 %
+  with the sentence, new relations (360 facts)
+    the cell alone                   written   0.0 %; the answer costs  8.61 bits, the middle answer gets 0.002, more than 0.1 gets   1.9 %
+    the pointer of stage 141         written   0.0 %; the answer costs  7.86 bits, the middle answer gets 0.004, more than 0.1 gets   1.9 %
+    the pointer of stage 142         written  26.7 %; the answer costs  3.13 bits, the middle answer gets 0.148, more than 0.1 gets  59.7 %
+    stage 144 base                   written  30.6 %; the answer costs  3.11 bits, the middle answer gets 0.185, more than 0.1 gets  62.5 %; 'none of them' gets 0.44, the words of the answer 0.31, the first choice is the answer at  57.2 %
+    stage 144 wide                   written  30.6 %; the answer costs  3.07 bits, the middle answer gets 0.192, more than 0.1 gets  61.9 %; 'none of them' gets 0.44, the words of the answer 0.32, the first choice is the answer at  56.9 %
+    stage 144 prev4                  written  35.8 %; the answer costs  3.55 bits, the middle answer gets 0.147, more than 0.1 gets  56.9 %; 'none of them' gets 0.43, the words of the answer 0.36, the first choice is the answer at  55.3 %
+    stage 144 prev4-wide (chosen)    written  32.5 %; the answer costs  3.72 bits, the middle answer gets 0.139, more than 0.1 gets  53.3 %; 'none of them' gets 0.43, the words of the answer 0.34, the first choice is the answer at  54.2 %
+    gpt2-medium                      the whole answer more than a half   8.9 %; the answer costs  4.05 bits, the middle answer gets 0.084, more than 0.1 gets  46.9 %
+    gpt2                             the whole answer more than a half   5.8 %; the answer costs  4.48 bits, the middle answer gets 0.063, more than 0.1 gets  37.2 %
+  with the page that holds the answer, known relations (494 facts)
+    the cell alone                   written   0.0 %; the answer costs  9.74 bits, the middle answer gets 0.001, more than 0.1 gets   0.8 %
+    the pointer of stage 141         written   0.0 %; the answer costs  8.78 bits, the middle answer gets 0.003, more than 0.1 gets   0.8 %
+    the pointer of stage 142         written  29.6 %; the answer costs  2.86 bits, the middle answer gets 0.246, more than 0.1 gets  66.6 %
+    stage 144 base                   written  37.0 %; the answer costs  2.71 bits, the middle answer gets 0.284, more than 0.1 gets  68.4 %; 'none of them' gets 0.25, the words of the answer 0.38, the first choice is the answer at  59.1 %
+    stage 144 wide                   written  37.9 %; the answer costs  2.64 bits, the middle answer gets 0.300, more than 0.1 gets  70.2 %; 'none of them' gets 0.25, the words of the answer 0.38, the first choice is the answer at  57.9 %
+    stage 144 prev4                  written  50.8 %; the answer costs  2.44 bits, the middle answer gets 0.499, more than 0.1 gets  70.4 %; 'none of them' gets 0.17, the words of the answer 0.49, the first choice is the answer at  59.5 %
+    stage 144 prev4-wide (chosen)    written  52.6 %; the answer costs  2.52 bits, the middle answer gets 0.555, more than 0.1 gets  69.4 %; 'none of them' gets 0.18, the words of the answer 0.50, the first choice is the answer at  60.1 %
+    gpt2-medium                      the whole answer more than a half   7.7 %; the answer costs  4.80 bits, the middle answer gets 0.046, more than 0.1 gets  35.0 %
+    gpt2                             the whole answer more than a half   1.8 %; the answer costs  5.60 bits, the middle answer gets 0.028, more than 0.1 gets  28.7 %
+  with the page that holds the answer, new relations (275 facts)
+    the cell alone                   written   0.0 %; the answer costs  9.77 bits, the middle answer gets 0.001, more than 0.1 gets   0.0 %
+    the pointer of stage 141         written   0.0 %; the answer costs  8.30 bits, the middle answer gets 0.004, more than 0.1 gets   0.4 %
+    the pointer of stage 142         written  13.5 %; the answer costs  4.17 bits, the middle answer gets 0.081, more than 0.1 gets  44.7 %
+    stage 144 base                   written  18.5 %; the answer costs  4.35 bits, the middle answer gets 0.077, more than 0.1 gets  46.2 %; 'none of them' gets 0.56, the words of the answer 0.21, the first choice is the answer at  43.6 %
+    stage 144 wide                   written  19.6 %; the answer costs  4.19 bits, the middle answer gets 0.096, more than 0.1 gets  49.1 %; 'none of them' gets 0.55, the words of the answer 0.22, the first choice is the answer at  46.5 %
+    stage 144 prev4                  written  17.1 %; the answer costs  5.44 bits, the middle answer gets 0.024, more than 0.1 gets  33.8 %; 'none of them' gets 0.60, the words of the answer 0.18, the first choice is the answer at  37.8 %
+    stage 144 prev4-wide (chosen)    written  18.5 %; the answer costs  5.42 bits, the middle answer gets 0.018, more than 0.1 gets  32.0 %; 'none of them' gets 0.59, the words of the answer 0.19, the first choice is the answer at  39.3 %
+    gpt2-medium                      the whole answer more than a half   4.4 %; the answer costs  4.59 bits, the middle answer gets 0.047, more than 0.1 gets  32.7 %
+    gpt2                             the whole answer more than a half   1.8 %; the answer costs  4.92 bits, the middle answer gets 0.045, more than 0.1 gets  34.2 %
+  with the sentence, all relations (1050 facts)
+    the cell alone                   written   0.0 %; the answer costs  8.69 bits, the middle answer gets 0.002, more than 0.1 gets   2.5 %
+    the pointer of stage 141         written   0.0 %; the answer costs  8.07 bits, the middle answer gets 0.004, more than 0.1 gets   2.5 %
+    the pointer of stage 142         written  39.0 %; the answer costs  2.31 bits, the middle answer gets 0.325, more than 0.1 gets  73.5 %
+    stage 144 base                   written  45.2 %; the answer costs  2.16 bits, the middle answer gets 0.397, more than 0.1 gets  76.4 %; 'none of them' gets 0.21, the words of the answer 0.44, the first choice is the answer at  61.5 %
+    stage 144 wide                   written  46.7 %; the answer costs  2.11 bits, the middle answer gets 0.437, more than 0.1 gets  76.5 %; 'none of them' gets 0.21, the words of the answer 0.45, the first choice is the answer at  63.1 %
+    stage 144 prev4                  written  52.8 %; the answer costs  2.24 bits, the middle answer gets 0.547, more than 0.1 gets  73.6 %; 'none of them' gets 0.17, the words of the answer 0.52, the first choice is the answer at  62.6 %
+    stage 144 prev4-wide (chosen)    written  51.0 %; the answer costs  2.31 bits, the middle answer gets 0.503, more than 0.1 gets  72.5 %; 'none of them' gets 0.17, the words of the answer 0.51, the first choice is the answer at  62.6 %
+    gpt2-medium                      the whole answer more than a half   9.1 %; the answer costs  4.43 bits, the middle answer gets 0.062, more than 0.1 gets  40.7 %
+    gpt2                             the whole answer more than a half   4.1 %; the answer costs  4.74 bits, the middle answer gets 0.055, more than 0.1 gets  36.9 %
+  with the page that holds the answer, all relations (769 facts)
+    the cell alone                   written   0.0 %; the answer costs  9.75 bits, the middle answer gets 0.001, more than 0.1 gets   0.5 %
+    the pointer of stage 141         written   0.0 %; the answer costs  8.61 bits, the middle answer gets 0.003, more than 0.1 gets   0.7 %
+    the pointer of stage 142         written  23.8 %; the answer costs  3.33 bits, the middle answer gets 0.171, more than 0.1 gets  58.8 %
+    stage 144 base                   written  30.4 %; the answer costs  3.30 bits, the middle answer gets 0.191, more than 0.1 gets  60.5 %; 'none of them' gets 0.36, the words of the answer 0.31, the first choice is the answer at  53.6 %
+    stage 144 wide                   written  31.3 %; the answer costs  3.20 bits, the middle answer gets 0.206, more than 0.1 gets  62.7 %; 'none of them' gets 0.35, the words of the answer 0.32, the first choice is the answer at  53.8 %
+    stage 144 prev4                  written  38.8 %; the answer costs  3.51 bits, the middle answer gets 0.203, more than 0.1 gets  57.3 %; 'none of them' gets 0.32, the words of the answer 0.38, the first choice is the answer at  51.8 %
+    stage 144 prev4-wide (chosen)    written  40.4 %; the answer costs  3.56 bits, the middle answer gets 0.196, more than 0.1 gets  56.0 %; 'none of them' gets 0.32, the words of the answer 0.39, the first choice is the answer at  52.7 %
+    gpt2-medium                      the whole answer more than a half   6.5 %; the answer costs  4.72 bits, the middle answer gets 0.046, more than 0.1 gets  34.2 %
+    gpt2                             the whole answer more than a half   1.8 %; the answer costs  5.36 bits, the middle answer gets 0.034, more than 0.1 gets  30.7 %
+The rules of README (test, the pointer chosen by the dev part of the school: prev4-wide)
+  A: known relations, with the sentence: written 60.7 % of 690: reads
+  B: new relations, with the sentence: written 32.5 % of 360: in part
+  C: the answer with the sentence costs 2.31 bits (the pointer of stage 142: 2.31; 0.00 bits less): does not help
+  D: the test of enwik8: 1.0817 with the chosen pointer, 1.0810 with the pointer of stage 141 (+0.06 %), 1.0926 without a pointer: does not cost plain reading
+  E: the test of enwik8 with base: 1.0815
+  E: the test of enwik8 with wide: 1.0813
+  E: the test of enwik8 with prev4: 1.0818
+  E: with the page that holds the answer: known relations written 52.6 % (2.52 bits), new relations 18.5 % (5.42 bits)
