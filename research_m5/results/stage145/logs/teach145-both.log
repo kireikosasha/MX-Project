@@ -1,0 +1,14 @@
+POINT145 teach: a pointer of 788482 weights (mid 256, dim 128, 4 words before; the form of ../stage144/data/heads/prev4-wide.pt); the schools 1218694 + 1684310 points, the dev parts 1587 + 926 answers, plain text 2022522 points
+epoch 1 taught: 5669 blocks of the schools (the pointer takes 0.1522 and 0.1213 bits a point off), 2834 of plain text (0.0194) (690 s)
+epoch 1  dev: squad-valid: written 1.4 % of 1587, an answer costs 8.35 bits, all bytes 1.0568 bits; dev: written 30.2 % of 926, an answer costs 2.42 bits, all bytes 0.3659 bits; on average written 15.8 %, an answer costs 5.38 bits
+epoch 2 taught: 5669 blocks of the schools (the pointer takes 0.1887 and 0.1331 bits a point off), 2834 of plain text (0.0317) (631 s)
+epoch 2  dev: squad-valid: written 1.8 % of 1587, an answer costs 8.18 bits, all bytes 1.0529 bits; dev: written 44.2 % of 926, an answer costs 2.21 bits, all bytes 0.3649 bits; on average written 23.0 %, an answer costs 5.20 bits
+epoch 3 taught: 5669 blocks of the schools (the pointer takes 0.2091 and 0.1410 bits a point off), 2834 of plain text (0.0399) (602 s)
+epoch 3  dev: squad-valid: written 2.6 % of 1587, an answer costs 7.99 bits, all bytes 1.0510 bits; dev: written 50.1 % of 926, an answer costs 1.89 bits, all bytes 0.3632 bits; on average written 26.4 %, an answer costs 4.94 bits
+epoch 4 taught: 5669 blocks of the schools (the pointer takes 0.2288 and 0.1462 bits a point off), 2834 of plain text (0.0486) (601 s)
+epoch 4  dev: squad-valid: written 3.3 % of 1587, an answer costs 7.94 bits, all bytes 1.0489 bits; dev: written 54.2 % of 926, an answer costs 1.74 bits, all bytes 0.3621 bits; on average written 28.7 %, an answer costs 4.84 bits
+epoch 5 taught: 5669 blocks of the schools (the pointer takes 0.2485 and 0.1502 bits a point off), 2834 of plain text (0.0577) (596 s)
+epoch 5  dev: squad-valid: written 3.3 % of 1587, an answer costs 7.93 bits, all bytes 1.0481 bits; dev: written 54.4 % of 926, an answer costs 1.78 bits, all bytes 0.3619 bits; on average written 28.9 %, an answer costs 4.86 bits
+epoch 6 taught: 5669 blocks of the schools (the pointer takes 0.2626 and 0.1528 bits a point off), 2834 of plain text (0.0645) (606 s)
+epoch 6  dev: squad-valid: written 3.8 % of 1587, an answer costs 7.93 bits, all bytes 1.0481 bits; dev: written 56.8 % of 926, an answer costs 1.73 bits, all bytes 0.3618 bits; on average written 30.3 %, an answer costs 4.83 bits
+POINT145 teach done: kept epoch 6 of 6 (written 30.3 % of the dev answers on average, an answer costs 4.83 bits): data/heads/both.pt

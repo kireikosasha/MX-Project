@@ -1,0 +1,14 @@
+POINT145 teach: a pointer of 788482 weights (mid 256, dim 128, 4 words before; the form of ../stage144/data/heads/prev4-wide.pt); the schools 1218694 points, the dev parts 1587 answers, plain text 2022522 points
+epoch 1 taught: 2380 blocks of the schools (the pointer takes 0.1576 bits a point off), 1190 of plain text (0.0156) (300 s)
+epoch 1  dev: squad-valid: written 1.4 % of 1587, an answer costs 8.21 bits, all bytes 1.0580 bits; on average written 1.4 %, an answer costs 8.21 bits
+epoch 2 taught: 2380 blocks of the schools (the pointer takes 0.1928 bits a point off), 1190 of plain text (0.0254) (283 s)
+epoch 2  dev: squad-valid: written 1.4 % of 1587, an answer costs 8.04 bits, all bytes 1.0528 bits; on average written 1.4 %, an answer costs 8.04 bits
+epoch 3 taught: 2380 blocks of the schools (the pointer takes 0.2136 bits a point off), 1190 of plain text (0.0325) (272 s)
+epoch 3  dev: squad-valid: written 2.1 % of 1587, an answer costs 7.92 bits, all bytes 1.0493 bits; on average written 2.1 %, an answer costs 7.92 bits
+epoch 4 taught: 2380 blocks of the schools (the pointer takes 0.2334 bits a point off), 1190 of plain text (0.0373) (262 s)
+epoch 4  dev: squad-valid: written 2.6 % of 1587, an answer costs 7.81 bits, all bytes 1.0478 bits; on average written 2.6 %, an answer costs 7.81 bits
+epoch 5 taught: 2380 blocks of the schools (the pointer takes 0.2507 bits a point off), 1190 of plain text (0.0428) (254 s)
+epoch 5  dev: squad-valid: written 3.2 % of 1587, an answer costs 7.79 bits, all bytes 1.0469 bits; on average written 3.2 %, an answer costs 7.79 bits
+epoch 6 taught: 2380 blocks of the schools (the pointer takes 0.2627 bits a point off), 1190 of plain text (0.0453) (258 s)
+epoch 6  dev: squad-valid: written 3.6 % of 1587, an answer costs 7.84 bits, all bytes 1.0468 bits; on average written 3.6 %, an answer costs 7.84 bits
+POINT145 teach done: kept epoch 6 of 6 (written 3.6 % of the dev answers on average, an answer costs 7.84 bits): data/heads/squad.pt
