@@ -1,0 +1,106 @@
+test: 1050 facts; the relations the school does not ask: P1001 P108 P131 P1412 P176 P20 P279 P36 P37 P449 P495 P740
+  the cell alone             known relations written: closed   0.0 %, sentence   0.0 % of 690, page   0.1 %, page with the answer in it   0.2 % of 494; bits of the plain answer 13.79 / 8.73 / 10.85
+  the cell alone             new relations   written: closed   0.0 %, sentence   0.0 % of 360, page   0.0 %, page with the answer in it   0.0 % of 275; bits of the plain answer 12.84 / 8.61 / 10.61
+  the pointer of stage 141   known relations written: closed   0.0 %, sentence   0.0 % of 690, page   0.0 %, page with the answer in it   0.0 % of 494; bits of the plain answer 13.77 / 8.18 / 10.16
+  the pointer of stage 141   new relations   written: closed   0.0 %, sentence   0.0 % of 360, page   0.0 %, page with the answer in it   0.0 % of 275; bits of the plain answer 12.64 / 7.86 / 9.50
+  the pointer of the school  known relations written: closed   1.4 %, sentence  45.4 % of 690, page  21.2 %, page with the answer in it  29.6 % of 494; bits of the plain answer 13.41 / 1.88 / 6.26
+  the pointer of the school  new relations   written: closed   0.0 %, sentence  26.7 % of 360, page  10.3 %, page with the answer in it  13.5 % of 275; bits of the plain answer 11.72 / 3.13 / 6.49
+  the whole plain answer with the sentence, known relations (690 facts):
+      the cell alone             costs  8.73 bits, the middle answer gets 0.002, more than 0.1 gets   2.8 %, more than 0.5 gets   0.0 %
+      the pointer of stage 141   costs  8.18 bits, the middle answer gets 0.003, more than 0.1 gets   2.8 %, more than 0.5 gets   0.0 %
+      the pointer of the school  costs  1.88 bits, the middle answer gets 0.425, more than 0.1 gets  80.7 %, more than 0.5 gets  43.5 %
+      gpt2-medium                costs  4.62 bits, the middle answer gets 0.053, more than 0.1 gets  37.4 %, more than 0.5 gets   9.3 %
+      gpt2                       costs  4.88 bits, the middle answer gets 0.049, more than 0.1 gets  36.7 %, more than 0.5 gets   3.2 %
+  the whole plain answer with the sentence, new relations (360 facts):
+      the cell alone             costs  8.61 bits, the middle answer gets 0.002, more than 0.1 gets   1.9 %, more than 0.5 gets   0.0 %
+      the pointer of stage 141   costs  7.86 bits, the middle answer gets 0.004, more than 0.1 gets   1.9 %, more than 0.5 gets   0.0 %
+      the pointer of the school  costs  3.13 bits, the middle answer gets 0.148, more than 0.1 gets  59.7 %, more than 0.5 gets  26.1 %
+      gpt2-medium                costs  4.05 bits, the middle answer gets 0.084, more than 0.1 gets  46.9 %, more than 0.5 gets   8.9 %
+      gpt2                       costs  4.48 bits, the middle answer gets 0.063, more than 0.1 gets  37.2 %, more than 0.5 gets   5.8 %
+  the whole plain answer with the page that holds the answer, known relations (494 facts):
+      the cell alone             costs  9.74 bits, the middle answer gets 0.001, more than 0.1 gets   0.8 %, more than 0.5 gets   0.0 %
+      the pointer of stage 141   costs  8.78 bits, the middle answer gets 0.003, more than 0.1 gets   0.8 %, more than 0.5 gets   0.0 %
+      the pointer of the school  costs  2.86 bits, the middle answer gets 0.246, more than 0.1 gets  66.6 %, more than 0.5 gets  28.1 %
+      gpt2-medium                costs  4.80 bits, the middle answer gets 0.046, more than 0.1 gets  35.0 %, more than 0.5 gets   7.7 %
+      gpt2                       costs  5.60 bits, the middle answer gets 0.028, more than 0.1 gets  28.7 %, more than 0.5 gets   1.8 %
+  the whole plain answer with the page that holds the answer, new relations (275 facts):
+      the cell alone             costs  9.77 bits, the middle answer gets 0.001, more than 0.1 gets   0.0 %, more than 0.5 gets   0.0 %
+      the pointer of stage 141   costs  8.30 bits, the middle answer gets 0.004, more than 0.1 gets   0.4 %, more than 0.5 gets   0.0 %
+      the pointer of the school  costs  4.17 bits, the middle answer gets 0.081, more than 0.1 gets  44.7 %, more than 0.5 gets  13.1 %
+      gpt2-medium                costs  4.59 bits, the middle answer gets 0.047, more than 0.1 gets  32.7 %, more than 0.5 gets   4.4 %
+      gpt2                       costs  4.92 bits, the middle answer gets 0.045, more than 0.1 gets  34.2 %, more than 0.5 gets   1.8 %
+  by relation, the pointer of the school (sentence / page with the answer in it; * new):
+    *P1001   10.0 % /   0.0 % of 28
+     P101    33.3 % /  11.1 % of 18
+     P103    76.7 % /  74.1 % of 27
+    *P108     0.0 % /   0.0 % of 21
+     P127    56.7 % /  34.6 % of 26
+     P1303   16.7 % /   0.0 % of 21
+    *P131    60.0 % /  50.0 % of 28
+     P1376   43.3 % /  14.3 % of 28
+     P138    70.0 % /  32.1 % of 28
+    *P1412    0.0 % /   0.0 % of 13
+     P159    60.0 % /  31.8 % of 22
+     P17     46.7 % /  34.6 % of 26
+    *P176    46.7 % /  37.9 % of 29
+     P178    73.3 % /  66.7 % of 27
+     P19     66.7 % /  51.9 % of 27
+    *P20     26.7 % /   6.7 % of 15
+     P264    56.7 % /   0.0 % of 16
+     P276    60.0 % /  39.1 % of 23
+    *P279     6.7 % /   0.0 % of 24
+     P30     70.0 % /  57.1 % of 21
+     P31     40.0 % /  23.1 % of 26
+    *P36      0.0 % /   0.0 % of 25
+     P361    10.0 % /   3.7 % of 27
+     P364    70.0 % /  36.4 % of 22
+    *P37     50.0 % /  14.3 % of 21
+     P39     46.7 % /   9.5 % of 21
+     P407    43.3 % /   0.0 % of 11
+    *P449    10.0 % /   0.0 % of 27
+     P463    13.3 % /  44.0 % of 25
+     P47     23.3 % /  15.4 % of 13
+    *P495    53.3 % /  16.7 % of 24
+     P527    10.0 % /   5.0 % of 20
+     P530     6.7 % /   0.0 % of 2
+    *P740    56.7 % /  20.0 % of 20
+     P937    50.0 % /  11.8 % of 17
+valid: 210 facts; the relations the school does not ask: P1001 P108 P131 P1412 P176 P20 P279 P36 P37 P449 P495 P740
+  the cell alone             known relations written: closed   0.0 %, sentence   0.0 % of 138, page   0.7 %, page with the answer in it   1.1 % of 93; bits of the plain answer 13.98 / 8.89 / 11.13
+  the cell alone             new relations   written: closed   0.0 %, sentence   0.0 % of 72, page   0.0 %, page with the answer in it   0.0 % of 57; bits of the plain answer 13.74 / 8.85 / 11.19
+  the pointer of stage 141   known relations written: closed   0.0 %, sentence   0.0 % of 138, page   0.0 %, page with the answer in it   0.0 % of 93; bits of the plain answer 13.94 / 8.23 / 10.41
+  the pointer of stage 141   new relations   written: closed   0.0 %, sentence   0.0 % of 72, page   0.0 %, page with the answer in it   0.0 % of 57; bits of the plain answer 13.57 / 8.16 / 10.01
+  the pointer of the school  known relations written: closed   1.4 %, sentence  49.3 % of 138, page  25.4 %, page with the answer in it  37.6 % of 93; bits of the plain answer 13.36 / 1.66 / 6.63
+  the pointer of the school  new relations   written: closed   1.4 %, sentence  25.0 % of 72, page  19.4 %, page with the answer in it  24.6 % of 57; bits of the plain answer 12.76 / 3.30 / 6.43
+  the whole plain answer with the sentence, known relations (138 facts):
+      the cell alone             costs  8.89 bits, the middle answer gets 0.003, more than 0.1 gets   2.2 %, more than 0.5 gets   0.0 %
+      the pointer of stage 141   costs  8.23 bits, the middle answer gets 0.004, more than 0.1 gets   2.2 %, more than 0.5 gets   0.0 %
+      the pointer of the school  costs  1.66 bits, the middle answer gets 0.455, more than 0.1 gets  84.8 %, more than 0.5 gets  47.8 %
+      gpt2-medium                costs  4.94 bits, the middle answer gets 0.040, more than 0.1 gets  30.4 %, more than 0.5 gets   6.5 %
+      gpt2                       costs  5.00 bits, the middle answer gets 0.048, more than 0.1 gets  31.2 %, more than 0.5 gets   1.4 %
+  the whole plain answer with the sentence, new relations (72 facts):
+      the cell alone             costs  8.85 bits, the middle answer gets 0.002, more than 0.1 gets   0.0 %, more than 0.5 gets   0.0 %
+      the pointer of stage 141   costs  8.16 bits, the middle answer gets 0.004, more than 0.1 gets   0.0 %, more than 0.5 gets   0.0 %
+      the pointer of the school  costs  3.30 bits, the middle answer gets 0.146, more than 0.1 gets  62.5 %, more than 0.5 gets  25.0 %
+      gpt2-medium                costs  4.07 bits, the middle answer gets 0.099, more than 0.1 gets  48.6 %, more than 0.5 gets   6.9 %
+      gpt2                       costs  4.60 bits, the middle answer gets 0.061, more than 0.1 gets  31.9 %, more than 0.5 gets   6.9 %
+  the whole plain answer with the page that holds the answer, known relations (93 facts):
+      the cell alone             costs  9.54 bits, the middle answer gets 0.002, more than 0.1 gets   0.0 %, more than 0.5 gets   0.0 %
+      the pointer of stage 141   costs  8.47 bits, the middle answer gets 0.004, more than 0.1 gets   0.0 %, more than 0.5 gets   0.0 %
+      the pointer of the school  costs  2.53 bits, the middle answer gets 0.250, more than 0.1 gets  73.1 %, more than 0.5 gets  37.6 %
+      gpt2-medium                costs  4.75 bits, the middle answer gets 0.046, more than 0.1 gets  31.2 %, more than 0.5 gets   6.5 %
+      gpt2                       costs  5.58 bits, the middle answer gets 0.035, more than 0.1 gets  22.6 %, more than 0.5 gets   4.3 %
+  the whole plain answer with the page that holds the answer, new relations (57 facts):
+      the cell alone             costs 10.03 bits, the middle answer gets 0.001, more than 0.1 gets   0.0 %, more than 0.5 gets   0.0 %
+      the pointer of stage 141   costs  8.53 bits, the middle answer gets 0.004, more than 0.1 gets   1.8 %, more than 0.5 gets   0.0 %
+      the pointer of the school  costs  3.85 bits, the middle answer gets 0.122, more than 0.1 gets  54.4 %, more than 0.5 gets  21.1 %
+      gpt2-medium                costs  4.42 bits, the middle answer gets 0.063, more than 0.1 gets  31.6 %, more than 0.5 gets   7.0 %
+      gpt2                       costs  4.77 bits, the middle answer gets 0.047, more than 0.1 gets  33.3 %, more than 0.5 gets   0.0 %
+The rules of README (test of stage 139, the cell of stage 124 with the library of 8.12 GB)
+  A: known relations, new facts, with the sentence: written 45.4 % of 690 (the pointer of stage 141: 0.0 %): >= 20 -- partly
+  B: new relations, with the sentence: written 26.7 % of 360 (the pointer of stage 141: 0.0 %): >= 20 -- partly
+  C: known relations, with the page that holds the answer: written 29.6 % of 494
+  C: new relations, with the page that holds the answer: written 13.5 % of 275
+  D: the test of enwik8: 1.0809 with the pointer of the school, 1.0810 with the pointer of stage 141 (-0.01 %), 1.0926 without a pointer: the school does not cost plain reading
+  E: closed book: known relations 1.4 %, new relations 0.0 %
+  E: valid of stage 139, with the sentence: known 49.3 % of 138, new 25.0 % of 72
