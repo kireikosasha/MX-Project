@@ -104,10 +104,11 @@ def main():
     label, sums = mine[0][2], mine[0][3]
     got = line_of(sums, every)
     fewer, more = got[1] < t[1], got[0] > t[0]
-    verdict = "the pointer reads better" if fewer and more else "the pointer reads worse" if not fewer and not more else "mixed"
+    verdict = "the pointer reads better than the reference" if fewer and more else \
+        "the pointer reads worse than the reference" if not fewer and not more else "mixed"
     print("  B: the pointer the dev half chose is %s: written %.1f %% against every token more than a half %.1f %%; the "
-          "answer costs %.2f bits against %.2f; the whole answer more than a half %.1f %% against %.1f %% -- %s than "
-          "GPT-2 small after the same school" % (label, got[0], t[0], got[1], t[1], got[4], t[2], verdict))
+          "answer costs %.2f bits against %.2f; the whole answer more than a half %.1f %% against %.1f %% (the reference "
+          "is GPT-2 small after the same school): %s" % (label, got[0], t[0], got[1], t[1], got[4], t[2], verdict))
     print("  C: of the way from GPT-2 small before the school (%.2f bits) to after it (%.2f), the pointer (%.2f) stands "
           "at %.0f %%" % (s[1], t[1], got[1], 100 * (s[1] - got[1]) / (s[1] - t[1]) if s[1] != t[1] else float("nan")))
 
