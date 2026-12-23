@@ -1,0 +1,14 @@
+POINT146 teach: a pointer of 305602 weights (mid 256, dim 128, 4 words before, the search of the page with beginnings of words and relative strength, 3 words of the start of the line); the schools 1218694 points, the dev parts 1587 answers, plain text 2022522 points
+epoch 1 taught: 2380 blocks of the schools (the pointer takes 0.2409 bits a point off), 1190 of plain text (0.0119) (472 s)
+epoch 1  dev: dm-64-squad-valid: written 6.1 % of 1587, an answer costs 5.75 bits, all bytes 1.0745 bits; on average written 6.1 %, an answer costs 5.75 bits
+epoch 2 taught: 2380 blocks of the schools (the pointer takes 0.2896 bits a point off), 1190 of plain text (0.0228) (535 s)
+epoch 2  dev: dm-64-squad-valid: written 6.8 % of 1587, an answer costs 5.52 bits, all bytes 1.0673 bits; on average written 6.8 %, an answer costs 5.52 bits
+epoch 3 taught: 2380 blocks of the schools (the pointer takes 0.3087 bits a point off), 1190 of plain text (0.0303) (596 s)
+epoch 3  dev: dm-64-squad-valid: written 8.1 % of 1587, an answer costs 5.42 bits, all bytes 1.0653 bits; on average written 8.1 %, an answer costs 5.42 bits
+epoch 4 taught: 2380 blocks of the schools (the pointer takes 0.3225 bits a point off), 1190 of plain text (0.0350) (596 s)
+epoch 4  dev: dm-64-squad-valid: written 9.1 % of 1587, an answer costs 5.26 bits, all bytes 1.0627 bits; on average written 9.1 %, an answer costs 5.26 bits
+epoch 5 taught: 2380 blocks of the schools (the pointer takes 0.3338 bits a point off), 1190 of plain text (0.0395) (654 s)
+epoch 5  dev: dm-64-squad-valid: written 10.7 % of 1587, an answer costs 5.18 bits, all bytes 1.0619 bits; on average written 10.7 %, an answer costs 5.18 bits
+epoch 6 taught: 2380 blocks of the schools (the pointer takes 0.3409 bits a point off), 1190 of plain text (0.0432) (607 s)
+epoch 6  dev: dm-64-squad-valid: written 11.9 % of 1587, an answer costs 5.17 bits, all bytes 1.0613 bits; on average written 11.9 %, an answer costs 5.17 bits
+POINT146 teach done: kept epoch 6 of 6 (written 11.9 % of the dev answers on average, an answer costs 5.17 bits): data/heads/dm-64.pt

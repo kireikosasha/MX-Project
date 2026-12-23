@@ -1,0 +1,14 @@
+POINT146 teach: a pointer of 1019842 weights (mid 256, dim 128, 4 words before, the search of the page with beginnings of words and relative strength, 3 words of the start of the line); the schools 1218694 points, the dev parts 1587 answers, plain text 2022522 points
+epoch 1 taught: 2380 blocks of the schools (the pointer takes 0.2528 bits a point off), 1190 of plain text (0.0238) (637 s)
+epoch 1  dev: dm-256-seed1-squad-valid: written 8.1 % of 1587, an answer costs 5.39 bits, all bytes 1.0462 bits; on average written 8.1 %, an answer costs 5.39 bits
+epoch 2 taught: 2380 blocks of the schools (the pointer takes 0.3108 bits a point off), 1190 of plain text (0.0397) (666 s)
+epoch 2  dev: dm-256-seed1-squad-valid: written 10.3 % of 1587, an answer costs 5.18 bits, all bytes 1.0409 bits; on average written 10.3 %, an answer costs 5.18 bits
+epoch 3 taught: 2380 blocks of the schools (the pointer takes 0.3329 bits a point off), 1190 of plain text (0.0490) (743 s)
+epoch 3  dev: dm-256-seed1-squad-valid: written 12.7 % of 1587, an answer costs 5.08 bits, all bytes 1.0381 bits; on average written 12.7 %, an answer costs 5.08 bits
+epoch 4 taught: 2380 blocks of the schools (the pointer takes 0.3544 bits a point off), 1190 of plain text (0.0570) (728 s)
+epoch 4  dev: dm-256-seed1-squad-valid: written 12.6 % of 1587, an answer costs 4.96 bits, all bytes 1.0362 bits; on average written 12.6 %, an answer costs 4.96 bits
+epoch 5 taught: 2380 blocks of the schools (the pointer takes 0.3795 bits a point off), 1190 of plain text (0.0645) (721 s)
+epoch 5  dev: dm-256-seed1-squad-valid: written 14.2 % of 1587, an answer costs 4.92 bits, all bytes 1.0344 bits; on average written 14.2 %, an answer costs 4.92 bits
+epoch 6 taught: 2380 blocks of the schools (the pointer takes 0.3940 bits a point off), 1190 of plain text (0.0695) (627 s)
+epoch 6  dev: dm-256-seed1-squad-valid: written 14.6 % of 1587, an answer costs 4.98 bits, all bytes 1.0346 bits; on average written 14.6 %, an answer costs 4.98 bits
+POINT146 teach done: kept epoch 6 of 6 (written 14.6 % of the dev answers on average, an answer costs 4.98 bits): data/heads/dm-256-seed1.pt
