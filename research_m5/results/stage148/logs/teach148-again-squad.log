@@ -1,0 +1,14 @@
+POINT148 teach: a second reader of 92322 weights (a run of 48 words, both ways, 64 units, 1 layers, the states of the cell) on top of seek-squad.pt; the points that look: the schools 212873 of 1218694, plain text 34175 of 606720; the dev parts after the first reading: squad-valid: written 18.6 % of 1587, an answer costs 4.89 bits, all bytes 1.0300, the first choice is right at 35.9 %
+epoch 1 taught (137 s): the second reading takes 0.0107 bits off a point of the schools that looks, 0.0010 off one of plain text
+epoch 1  dev: squad-valid: written 22.7 % of 1587, an answer costs 4.64 bits, all bytes 1.0293, the first choice is right at 40.3 %; on average written 22.7 %, an answer costs 4.64 bits
+epoch 2 taught (141 s): the second reading takes 0.0309 bits off a point of the schools that looks, 0.0076 off one of plain text
+epoch 2  dev: squad-valid: written 23.8 % of 1587, an answer costs 4.54 bits, all bytes 1.0288, the first choice is right at 41.7 %; on average written 23.8 %, an answer costs 4.54 bits
+epoch 3 taught (151 s): the second reading takes 0.0492 bits off a point of the schools that looks, 0.0144 off one of plain text
+epoch 3  dev: squad-valid: written 25.6 % of 1587, an answer costs 4.47 bits, all bytes 1.0285, the first choice is right at 42.7 %; on average written 25.6 %, an answer costs 4.47 bits
+epoch 4 taught (121 s): the second reading takes 0.0691 bits off a point of the schools that looks, 0.0228 off one of plain text
+epoch 4  dev: squad-valid: written 26.0 % of 1587, an answer costs 4.46 bits, all bytes 1.0287, the first choice is right at 41.6 %; on average written 26.0 %, an answer costs 4.46 bits
+epoch 5 taught (118 s): the second reading takes 0.0893 bits off a point of the schools that looks, 0.0300 off one of plain text
+epoch 5  dev: squad-valid: written 26.7 % of 1587, an answer costs 4.48 bits, all bytes 1.0288, the first choice is right at 42.0 %; on average written 26.7 %, an answer costs 4.48 bits
+epoch 6 taught (122 s): the second reading takes 0.1020 bits off a point of the schools that looks, 0.0357 off one of plain text
+epoch 6  dev: squad-valid: written 27.0 % of 1587, an answer costs 4.49 bits, all bytes 1.0288, the first choice is right at 42.5 %; on average written 27.0 %, an answer costs 4.49 bits
+POINT148 teach done: kept epoch 6 of 6 (written 27.0 % of the dev answers on average, an answer costs 4.49 bits): data/heads/again-squad.pt
