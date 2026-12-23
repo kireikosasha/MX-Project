@@ -164,9 +164,10 @@ def main():
     if ("gpt2-medium", "squad") in table:
         g = table[("gpt2-medium", "squad")]
         d = g - a[1]
-        print("  F: GPT-2 medium on the same pages: the answer costs %.2f bits (%+.2f): %s" % (
-            g, -d, "reads better than GPT-2 medium" if d >= 0.5 else "worse than GPT-2 medium" if d <= -0.5 else
-            "level with GPT-2 medium"))
+        print("  F: GPT-2 medium on the same pages: the answer costs %.2f bits, with the pointer seek-both %.2f "
+              "(%.2f bits less): %s" % (
+                  g, a[1], d, "reads better than GPT-2 medium" if d >= 0.5 else "worse than GPT-2 medium" if d <= -0.5
+                  else "level with GPT-2 medium"))
     if ("seek-squad", "squad") in table:
         s = table[("seek-squad", "squad")]
         print("  G: the pointer seek-squad (the school of real questions only): real questions written %.1f %%, the "
