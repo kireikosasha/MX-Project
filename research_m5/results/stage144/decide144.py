@@ -89,6 +89,7 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--data", default=os.path.join(HERE, "data"))
     ap.add_argument("--logs", default=os.path.join(HERE, "logs"))
+    ap.add_argument("--rules", action="store_true", help="print the lines of the rules for another split too (a trial)")
     args = ap.parse_args()
     if args.choose:
         choose(args.logs)
@@ -150,11 +151,11 @@ def main():
         path = os.path.join(args.data, "ll", "%s.enwik8-test.npy" % name)
         if os.path.exists(path):
             plain[name] = -np.load(path).astype(np.float64).mean() / LN2
-    if args.split != "test":
+    if args.split != "test" and not args.rules:
         return
     mine = "stage 144 " + chosen
     word = lambda v: "reads" if v >= 50 else "in part" if v >= 20 else "does not read"
-    print("The rules of README (test, the pointer chosen by the dev part of the school: %s)" % chosen)
+    print("The rules of README (%s, the pointer chosen by the dev part of the school: %s)" % (args.split, chosen))
     a, b = table[(mine, "sentence", "known")], table[(mine, "sentence", "new")]
     print("  A: known relations, with the sentence: written %.1f %% of %d: %s" % (a[0], len(keys[("sentence", "known")]), word(a[0])))
     print("  B: new relations, with the sentence: written %.1f %% of %d: %s" % (b[0], len(keys[("sentence", "new")]), word(b[0])))
