@@ -1,0 +1,326 @@
+"""Writes colab/reader_153.ipynb, the notebook of stage 153: the pointer line made again from public files (enwik8,
+enwik9, SQuAD) with the library of the 900 MB of enwik9; the ready pointers read the real questions; on a graphics card
+wider second readers are taught in the whole school, and a transformer over bytes of the same weight is taught as a
+reference.  The kept cell of stage 124 and the ready pointers are in the repository (colab/cells/, colab/pointers/).
+
+    python colab/make_reader_153.py        (from research_m5/)
+"""
+import json
+import os
+
+S153 = 'results/stage153'
+CELL = 'enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep'
+assert os.path.exists('colab/cells/' + CELL)
+for name in ('seek-squad.pt', 'again-squad.pt', 'taken.jsonl'):
+    assert os.path.exists('colab/pointers/' + name), name
+# the first reading the new readers stand on: that of stage 151 if it was put into the repository (its dev half liked
+# it more than seek-squad), else seek-squad
+FIRST = next(n for n in ('whole-3', 'whole-1', 'seek-squad') if os.path.exists('colab/pointers/%s.pt' % n))
+
+
+def text_of(path):
+    return open(path).read().strip() if os.path.exists(path) else ''
+
+
+def rules_of(path):
+    """The lines of the rules of a decision."""
+    return '\n'.join(l for l in text_of(path).splitlines() if l.startswith('  ') and l[2:3].isupper() and ': ' in l[:6])
+
+
+whole = rules_of('results/stage151/logs/decision.txt')
+whole_md = ('**Вся школа на процессоре** (этап 151, `results/stage151/logs/decision.txt`):\n\n```\n' + whole
+            + '\n```\n') if whole else ''
+
+cells = []
+def md(t): cells.append({"cell_type": "markdown", "metadata": {}, "source": t.strip("\n").splitlines(True)})
+def code(t): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": t.strip("\n").splitlines(True)})
+
+md(f'''
+# Указатель: от публичных файлов до ответов на вопросы людей — и эталон того же веса
+
+Этап 153 (`research_m5/README.md`). Нужна видеокарта (хватит T4).
+
+**Что это.** Устройство из трёх частей, 2 476 605 весов на всё:
+
+- **ячейка** этапа 124 — LSTM по байтам с памятью корпуса и **библиотекой**: чужой текст той же Википедии (900 МБ
+  enwik9), сосчитанный без единого веса. 1 364 441 вес, `colab/cells/{CELL}`;
+- **первое чтение** — указатель, который у каждого слова ищет по странице, откуда его можно списать (1 019 842 веса,
+  `colab/pointers/{FIRST}.pt`);
+- **второе чтение** — маленький читатель, который перечитывает найденное место (92 322 веса,
+  `colab/pointers/again-squad.pt`).
+
+Ячейка учена только на enwik8; указатели — в «школе»: на абзацах обучающей части SQuAD с вопросами и ответами.
+Проверка — вопросы людей из проверочной части SQuAD (другие статьи), половина для отбора и тестовая половина.
+**Мера:** ответ «написан», если устройство даёт каждому его байту вероятность больше половины; рядом — сколько бит
+стоит ответ.
+
+**Что получилось на процессоре** (тестовая половина, 1 521 ответ, библиотека 8,12 ГБ):
+
+| кто | весов | написано | бит на ответ |
+|---|---|---|---|
+| ячейка одна | 1,36 млн | 0,1 % | 14,31 |
+| первое чтение (`seek-squad`) | 2,38 млн | 16,4 % | 5,35 |
+| оба чтения (`again-squad`) | 2,48 млн | 24,7 % | 5,02 |
+| GPT-2 small до школы | 124 млн | 0,3 % | 13,44 |
+| GPT-2 small после той же школы | 124 млн | 37,7 % | 4,24 |
+
+Указатель проходит 92 % пути GPT-2 по битам, имея 2 % его весов, но читает хуже. Разрыв сидит в выборе места;
+школа выбор кормит (первый выбор растёт на 3–6 пунктов за удвоение школы), ширина читателя и качество векторов слов —
+почти нет.
+
+{whole_md}
+**Что проверяет блокнот** (правила названы в README до единого замера):
+
+- **A — воспроизведение.** Вся цепочка от публичных файлов с библиотекой 900 МБ; готовые указатели на половине для
+  отбора должны дать 26,5 % написанных и 4,46 бита (в пределах 0,5 пункта и 0,03 бита).
+- **B — второй читатель на видеокарте.** `r64-one` (форма этапа 148, одна школа), `r64-all` (он же во всех пяти
+  школьных текстах — на процессоре это не помещается в память), `r256-all` (256 ячеек в два слоя). B1: вся школа
+  против одной; B2: ширина; B3: лучший против GPT-2 small после школы (37,7 % и 4,24 бита). Пороги — 4 пункта и
+  0,30 бита.
+- **C — эталон того же веса.** Трансформер по байтам, 2 504 000 весов, без памяти, библиотеки и поиска: учится с
+  нуля на тех же 90 МБ и в тех же школьных текстах, читает те же вопросы той же мерой. C1: устройство пишет на 10
+  пунктов больше и ответ дешевле на 0,50 бита — «на тот же вес читает вопросы заметно лучше». C2: тест enwik8
+  против ячейки без библиотеки (1,1773).
+- **D — цена для обычного чтения:** тест enwik8 с новым читателем против одного первого чтения.
+
+**Оговорки.** «На тот же вес» считает только веса: у устройства есть ещё сосчитанный текст (память корпуса — 12 ГБ на
+диске, таблицы библиотеки), у трансформера его нет — это и сравнивается, но по объёму хранения устройство больше.
+Эталон учится шесть проходов по 90 МБ (ячейка училась 33 эпохи); его кривая печатается. GPT-2 видел одну школу,
+читатели блокнота — пять. Одно зерно. На видеокарте этот блокнот до вас не запускался: программы проверены на
+процессоре на малом размере.
+
+**Что нужно.** Видеокарта с 15 ГБ памяти, около 12 ГБ памяти машины и около 35 ГБ диска (память корпуса — 12 ГБ,
+enwik9 — 1 ГБ, состояния ячейки на восьми текстах — 10 ГБ, сохранённое первое чтение — 5 ГБ). Время — по грубой
+оценке 4–6 часов: процессор считает память корпуса, таблицы, признаки и состояния (на двух ядрах — около трёх
+часов), видеокарта в это время учит эталон (час-два); потом читатели (минуты) и чтения. `MX_BIG` — папка, где всё
+остаётся (по умолчанию `/content/big153`; на подключённом диске нужно 35 ГБ свободного места): после обрыва сессии
+готовые шаги не повторяются, обучение эталона продолжается с места остановки. `MX_QUICK=1` — проверка, что всё
+запускается: библиотека 90 МБ, один новый школьный текст, 60 блоков на читателя, игрушечный эталон; числа не в счёт.
+`MX_TEXTS` — сколько новых школьных текстов из четырёх (по умолчанию все), `MX_PASSES` — проходов эталона по 90 МБ
+(по умолчанию 6).
+''')
+code(f'''
+import glob, hashlib, json, os, subprocess, sys, time, urllib.request, zipfile
+ROOT = os.environ.get('MX_ROOT', '/content')
+QUICK = int(os.environ.get('MX_QUICK') or 0)
+if os.path.exists(ROOT + '/MX-Project'):
+    if not os.environ.get('MX_NO_PULL'):
+        subprocess.run(['git', '-C', ROOT + '/MX-Project', 'pull', '-q'])
+else:
+    subprocess.run(['git', 'clone', '-q', 'https://github.com/kireikosasha/MX-Project', ROOT + '/MX-Project'], check=True)
+M5 = ROOT + '/MX-Project/research_m5'
+S133, S153 = M5 + '/results/stage133', M5 + '/results/stage153'
+BIG = os.environ.get('MX_BIG', ROOT + '/big153')
+WORK = BIG + ('/work153-quick' if QUICK else '/work153')
+os.makedirs(WORK, exist_ok=True)
+assert ' ' not in BIG, 'в пути MX_BIG не должно быть пробелов'
+import torch
+DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
+CORES = os.cpu_count() or 2
+TEXTS = int(os.environ.get('MX_TEXTS') or (1 if QUICK else 4))
+PASSES = float(os.environ.get('MX_PASSES') or 6)
+FIRST = '{FIRST}'
+print('ядер:', CORES, '| устройство:', DEVICE, '| новых школьных текстов:', TEXTS, '| первое чтение:', FIRST)
+if DEVICE == 'cuda':
+    print(torch.cuda.get_device_name(0), '| памяти видеокарты: %.1f ГБ' % (torch.cuda.get_device_properties(0).total_memory / 2 ** 30))
+elif not QUICK:
+    print('видеокарты нет: цепочка и воспроизведение (правило A) пройдут, читатели и эталон — нет')
+if QUICK:
+    print('быстрый режим: библиотека из 90 МБ enwik9, игрушечные обучения — числа не в счёт')
+ENV = dict(os.environ, MX_ENWIK8=BIG + '/enwik8', MX_ENWIK9=BIG + '/enwik9', MX_SQUAD=BIG + '/squad', MX_WORK=WORK,
+           MX_MEMORY=BIG + '/cache-standard', MX_KEEP=M5 + '/colab/cells/{CELL}',
+           MX_TAKEN=M5 + '/colab/pointers/taken.jsonl', MX_SEEK=M5 + '/colab/pointers/seek-squad.pt',
+           MX_AGAIN=M5 + '/colab/pointers/again-squad.pt', MX_FIRST=M5 + '/colab/pointers/' + FIRST + '.pt',
+           MX_TEXTS=str(TEXTS), MX_CORES=str(CORES), MX_QUICK=str(QUICK), MX_DEVICE=DEVICE)
+if QUICK:
+    ENV.update(MX_BLOCKS='60', MX_EPOCHS='2')
+
+def stream(command, cwd=None, log=None):
+    """One step: its lines are shown as they come (and kept in a log when one is named); it must end well."""
+    out = open(log, 'a') if log else None
+    job = subprocess.Popen(command, cwd=cwd, env=ENV, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
+    for line in job.stdout:
+        print(line, end='', flush=True)
+        if out:
+            out.write(line)
+            out.flush()
+    assert job.wait() == 0, (command, log)
+
+def digest(path, kind='sha256'):
+    h = hashlib.new(kind)
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 24), b''):
+            h.update(block)
+    return h.hexdigest()
+''')
+md('''
+## Публичные файлы
+
+enwik8 и enwik9 — с сайта автора (Mahoney), SQuAD v1.1 — со страницы набора; sha256 проверяется, первые 100 МБ enwik9
+должны совпасть с enwik8.
+''')
+code('''
+for name, want in (('enwik8', '2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8'),
+                   ('enwik9', '159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc')):
+    if not os.path.exists(f'{BIG}/{name}'):
+        urllib.request.urlretrieve(f'https://mattmahoney.net/dc/{name}.zip', f'{BIG}/{name}.zip')
+        zipfile.ZipFile(f'{BIG}/{name}.zip').extract(name, BIG)
+        os.remove(f'{BIG}/{name}.zip')
+    assert digest(f'{BIG}/{name}') == want, name + ' is not the file of the benchmark'
+with open(f'{BIG}/enwik8', 'rb') as a, open(f'{BIG}/enwik9', 'rb') as b:
+    assert a.read() == b.read(10 ** 8), 'enwik9 does not begin with enwik8'
+os.makedirs(f'{BIG}/squad', exist_ok=True)
+for name, want in (('train-v1.1.json', '3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955'),
+                   ('dev-v1.1.json', '95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9')):
+    if not os.path.exists(f'{BIG}/squad/{name}'):
+        urllib.request.urlretrieve('https://rajpurkar.github.io/SQuAD-explorer/dataset/' + name, f'{BIG}/squad/{name}')
+    assert digest(f'{BIG}/squad/{name}') == want, name + ' is not the file of SQuAD v1.1'
+print('enwik8, enwik9 и SQuAD v1.1 проверены')
+''')
+md(f'''
+## Ячейка и готовые указатели
+
+Веса из репозитория; они больше не меняются. Ячейка — этапа 124 (33 эпохи с библиотекой на 900 МБ, зерно 0).
+`seek-squad` (этап 146) и `again-squad` (этап 148) учились на процессоре в школе этапа 145.
+''')
+code(f'''
+for path in (ENV['MX_KEEP'], ENV['MX_SEEK'], ENV['MX_AGAIN'], ENV['MX_FIRST']):
+    k = torch.load(path, weights_only=True, map_location='cpu')
+    print('%-56s sha256 %s… чисел в файле: %d' % (os.path.basename(path), digest(path)[:16], sum(v.numel() for v in k['model'].values() if v.is_floating_point())))
+''')
+md('''
+## Школьные тексты
+
+`text145.py` и `text151.py` раскладывают абзацы SQuAD с вопросами по школьным текстам: каждый — enwik8, в котором
+последние 5 МБ заменены страницами школы (абзац и до пяти его вопросов с ответами). В первом тексте мегабайт 90–91
+заменён страницами проверочной части SQuAD — это вопросы, на которых всё меряется. Первый текст должен совпасть с
+текстом этапа 145 байт в байт.
+''')
+code('''
+stream(['bash', S153 + '/chain153.sh', 'texts'])
+SCHOOLS = [WORK + '/school/school8'] + sorted(glob.glob(WORK + '/school/school8-[2-9]'))
+same = digest(SCHOOLS[0]) == '03991d261d00f250aefc0079c0ba12a5491b8bc1094ed05eeae9a34013820f14'
+print('школьных текстов:', len(SCHOOLS), '| первый', 'совпал с текстом этапа 145' if same else 'НЕ совпал с текстом этапа 145')
+assert same
+''')
+md('''
+## Эталон того же веса начинает учиться
+
+Трансформер по байтам (`bytes153.py`): 8 слоёв, ширина 160, 4 головы, контекст 2 048 байт — 2 504 000 весов. Учится
+на видеокарте в фоне, пока процессор считает всё остальное: шесть проходов по 90 МБ enwik8, потом три прохода по
+страницам школы пополам с простым текстом. Его журнал — `MX_BIG/bytes153.log`; после обрыва сессии обучение
+продолжается с последнего сохранённого шага.
+''')
+code('''
+BYTES_LOG = BIG + ('/bytes153-quick.log' if QUICK else '/bytes153.log')
+BYTES_PID = ROOT + '/bytes153' + ('-quick' if QUICK else '') + '.pid'
+def bytes_done():
+    path = WORK + '/bytes/bytes.json'
+    return os.path.exists(path) and 'test_after' in json.load(open(path)) and os.path.exists(WORK + '/ll/bytes.enwik8-test.npy')
+def bytes_alive():
+    try:
+        pid = int(open(BYTES_PID).read())
+        os.kill(pid, 0)
+        return b'bytes153.py' in open('/proc/%d/cmdline' % pid, 'rb').read()
+    except (OSError, ValueError):
+        return False
+if bytes_done():
+    print('эталон уже выучен и прочитан')
+elif bytes_alive():
+    print('эталон уже учится')
+elif DEVICE == 'cuda' or QUICK:
+    command = [sys.executable, S153 + '/bytes153.py', '--enwik8', BIG + '/enwik8', '--schools'] + SCHOOLS + [
+        '--probes', WORK + '/school/school-probes.jsonl', '--work', WORK, '--passes', str(PASSES), '--device', DEVICE]
+    if QUICK:
+        command += ['--layers', '2', '--dim', '32', '--heads', '2', '--ctx', '128', '--batch', '8', '--steps', '60', '--evals', '2']
+    job = subprocess.Popen(command, cwd=S153, stdout=open(BYTES_LOG, 'a'), stderr=subprocess.STDOUT, start_new_session=True)
+    open(BYTES_PID, 'w').write(str(job.pid))
+    print('эталон учится в фоне, журнал:', BYTES_LOG)
+else:
+    print('видеокарты нет — эталон не учится')
+''')
+md('''
+## Память корпуса
+
+Память 90 МБ обучения и признаки `valid` и теста считаются теми же программами, что при обучении ячейки
+(`prepare133.py`); если в `MX_BIG` осталась папка `cache-standard` от прежних блокнотов, это уже есть.
+''')
+code('''
+stream([sys.executable, S133 + '/prepare133.py', BIG + '/enwik8', BIG + '/cache-standard'], S133, BIG + '/prepare133.log')
+''')
+md('''
+## Цепочка: библиотека, состояния ячейки, первое чтение
+
+`chain153.sh` — программы прежних этапов без изменений: таблицы библиотеки по 900 МБ enwik9 для всех текстов одним
+проходом; для каждого школьного текста — признаки из памяти корпуса и состояния ячейки на его страницах; состояния на
+простом тексте; сохранённое первое чтение каждого текста; чтение вопросов готовыми указателями. Готовые шаги не
+повторяются. Журналы — `MX_BIG/work153/logs/`.
+''')
+code('''
+stream(['bash', S153 + '/chain153.sh'], log=BIG + '/chain153.log')
+''')
+md('''
+## Воспроизведение: готовые указатели на половине для отбора
+
+На процессоре с библиотекой 900 МБ: `seek-squad` — 18,5 % написанных и 4,86 бита, `again-squad` — 26,5 % и 4,46;
+ячейка читает весь текст в 1,1323 бита на байт. Правило A само печатается в конце, вместе с остальными.
+''')
+code('''
+DECIDE = [sys.executable, S153 + '/decide153.py', '--work', WORK, '--first', ENV['MX_FIRST'], '--seek', ENV['MX_SEEK'], '--again', ENV['MX_AGAIN']]
+stream(DECIDE + ['--part', 'dev'], S153)
+''')
+md('''
+## Эталон доучивается
+
+Если трансформер ещё учится, блокнот ждёт его: читателям нужна память видеокарты.
+''')
+code('''
+shown = 0
+while bytes_alive():
+    lines = open(BYTES_LOG, errors='replace').read().splitlines() if os.path.exists(BYTES_LOG) else []
+    for line in lines[shown:]:
+        print(line, flush=True)
+    shown = len(lines)
+    time.sleep(60)
+if os.path.exists(BYTES_LOG):
+    print('\\n'.join(open(BYTES_LOG, errors='replace').read().splitlines()[shown:]))
+if DEVICE == 'cuda' or QUICK:
+    assert bytes_done(), 'эталон не доучился: см. ' + BYTES_LOG + ' и запустите ячейку «Эталон того же веса начинает учиться» ещё раз'
+''')
+md('''
+## Вторые читатели на видеокарте
+
+`reader153.py` учит трёх читателей поверх первого чтения: `r64-one` — форма этапа 148 в одной школе, `r64-all` — он же
+во всех школьных текстах, `r256-all` — 256 ячеек в два слоя. Эпоху каждого выбирает половина для отбора. Затем
+каждый читает вопросы программой этапа 148 (`point148.py read`, на процессоре), а тот, кого половина для отбора
+предпочтёт, — ещё и тест enwik8.
+''')
+code('''
+if DEVICE == 'cuda' or QUICK:
+    stream(['bash', S153 + '/readers153.sh'], log=BIG + '/readers153.log')
+else:
+    print('видеокарты нет — читатели не учатся')
+''')
+md('''
+## Итог
+
+Половина для отбора, затем тестовая половина и правила, названные в README до прогона. Текст итога остаётся в
+`MX_BIG/decision153.txt` — его и стоит прислать.
+''')
+code('''
+stream(DECIDE + ['--part', 'dev'], S153)
+print()
+out = BIG + ('/decision153-quick.txt' if QUICK else '/decision153.txt')
+if os.path.exists(out):
+    os.remove(out)
+stream(DECIDE, S153, out)
+if QUICK:
+    print('\\nбыстрый режим: числа не в счёт')
+''')
+
+nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"},
+                                   "kernelspec": {"display_name": "Python 3", "name": "python3"},
+                                   "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 0}
+json.dump(nb, open('colab/reader_153.ipynb', 'w'), ensure_ascii=False, indent=1)
+print('colab/reader_153.ipynb:', len(cells), 'cells; the first reading is', FIRST, '; with' if whole else '; without',
+      'the decision of stage 151')
