@@ -43,6 +43,7 @@ for f in "$E8" "$SQUAD/train-v1.1.json" "$SQUAD/dev-v1.1.json" "$TAKEN"; do
   [ -s "$f" ] || { echo "$f is not there"; exit 1; }
 done
 say() { echo "$(date -u +%H:%M:%S) $*"; }
+free_gb() { awk '/MemAvailable/ {print int($2 / 1048576)}' /proc/meminfo; }  # the memory that can be taken, GB
 
 # the school texts
 grep -q "^school8: " "$L/text145.log" 2>/dev/null || python3 -I $R/stage145/text145.py \
@@ -78,16 +79,22 @@ build() {  # build ORDER...
     --orders "$@" $SIZES > "$L/tables-$1.log" 2>&1
 }
 if ! [ -e "$W/tables/done" ]; then
-  if [ "$CORES" -ge 4 ]; then  # three processes: a process takes about 3 GB of memory
+  FREE=$(free_gb)
+  if [ "$CORES" -ge 4 ] && [ "$FREE" -ge 11 ]; then  # three processes: a process takes up to 4 GB of memory
     build 32 24 16 &
     build 12 &
     build 8 &
     wait
     GROUPS_OF="32 12 8"
-  else
+  elif [ "$FREE" -ge 10 ]; then
     build 32 24 16 &
     build 12 8 &
     wait
+    GROUPS_OF="32 12"
+  else  # the memory is short: one process after another
+    say "the tables are counted by one process at a time: $FREE GB of memory can be taken"
+    build 32 24 16
+    build 12 8
     GROUPS_OF="32 12"
   fi
   for g in $GROUPS_OF; do
@@ -152,6 +159,9 @@ collect() {  # collect TEXT STATES
 }
 AT=$CORES
 [ "$AT" -gt 3 ] && AT=3
+FREE=$(free_gb)
+[ "$AT" -gt $((FREE / 4)) ] && AT=$((FREE / 4))  # a process takes up to 4 GB of memory
+[ "$AT" -lt 1 ] && AT=1
 i=0
 for pair in squad-school:squad-school $(for n in $NUMS; do printf 'school-%s:school-%s ' "$n" "$n"; done) \
             plain:plain squad-valid:squad-valid; do
