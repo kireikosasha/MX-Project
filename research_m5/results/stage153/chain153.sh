@@ -13,8 +13,10 @@
 # folder everything is kept in (no spaces in its path).  MX_MEMORY: the memory of enwik8 (stage133/prepare133.py).
 # MX_KEEP: the kept cell.  MX_TAKEN: the subjects left out of the school (colab/pointers/taken.jsonl).  MX_SEEK and
 # MX_AGAIN: the ready pointers seek-squad and again-squad.  MX_FIRST: the first reading the new readers stand on
-# (default: MX_SEEK).  MX_TEXTS: how many of the four more school texts are made (default 4).  MX_CORES: the cores of
-# the machine (default 2).  MX_QUICK=1: a trial -- the library is 90 MB of enwik9, the test of enwik8 is not read.
+# (default: MX_SEEK).  MX_READY: a ready second reader taught on top of MX_FIRST (stage 151: again-more on whole-3);
+# it reads the real questions too.  MX_TEXTS: how many of the four more school texts are made (default 4).  MX_CORES:
+# the cores of the machine (default 2).  MX_QUICK=1: a trial -- the library is 90 MB of enwik9, the test of enwik8 is
+# not read.
 # A step that is done is not done again.  "bash chain153.sh texts" makes the school texts only (the memory of enwik8
 # is not needed for them).
 E8=${MX_ENWIK8:?the path of enwik8}
@@ -27,10 +29,11 @@ TAKEN=${MX_TAKEN:?the subjects left out of the school}
 SEEK=${MX_SEEK:?the ready pointer seek-squad}
 AGAIN=${MX_AGAIN:?the ready second reader again-squad}
 FIRST=${MX_FIRST:-$SEEK}
+READY=${MX_READY:-}
 TEXTS=${MX_TEXTS:-4}
 CORES=${MX_CORES:-2}
 QUICK=${MX_QUICK:-0}
-case "$W$E8$E9$SQUAD$MEM$KEEP$TAKEN$SEEK$AGAIN$FIRST" in *" "*) echo "a path has a space in it"; exit 1;; esac
+case "$W$E8$E9$SQUAD$MEM$KEEP$TAKEN$SEEK$AGAIN$FIRST$READY" in *" "*) echo "a path has a space in it"; exit 1;; esac
 case "$TEXTS" in 0|1|2|3|4) ;; *) echo "MX_TEXTS is 0..4"; exit 1;; esac
 cd "$(dirname "$0")" || exit 1
 R=..
@@ -59,7 +62,7 @@ if [ "$TEXTS" != 0 ]; then
 fi
 say "the school texts: school8 $(for n in $NUMS; do printf 'school8-%s ' "$n"; done)"
 [ "$1" = texts ] && exit 0
-for f in "$E9" "$MEM/meta.json" "$KEEP" "$SEEK" "$AGAIN" "$FIRST"; do
+for f in "$E9" "$MEM/meta.json" "$KEEP" "$SEEK" "$AGAIN" "$FIRST" ${READY:+"$READY"}; do
   [ -s "$f" ] || { echo "$f is not there"; exit 1; }
 done
 
@@ -195,6 +198,9 @@ read2 "$SEEK" "$AGAIN" squad-valid &
 wait
 if [ "$F" != "$(basename "$SEEK" .pt)" ]; then
   read1 "$FIRST" squad-valid || exit 1
+fi
+if [ -n "$READY" ]; then
+  read2 "$FIRST" "$READY" squad-valid || exit 1
 fi
 if [ "$QUICK" != 1 ]; then
   read1 "$FIRST" enwik8-test || exit 1

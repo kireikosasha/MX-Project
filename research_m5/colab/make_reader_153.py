@@ -7,6 +7,7 @@ reference.  The kept cell of stage 124 and the ready pointers are in the reposit
 """
 import json
 import os
+import re
 
 S153 = 'results/stage153'
 CELL = 'enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep'
@@ -16,6 +17,11 @@ for name in ('seek-squad.pt', 'again-squad.pt', 'taken.jsonl'):
 # the first reading the new readers stand on: that of stage 151 if it was put into the repository (its dev half liked
 # it more than seek-squad), else seek-squad
 FIRST = next(n for n in ('whole-3', 'whole-1', 'seek-squad') if os.path.exists('colab/pointers/%s.pt' % n))
+# the ready second reader of stage 151, taught on top of that first reading
+READY = 'again-more' if FIRST == 'whole-3' and os.path.exists('colab/pointers/again-more.pt') else ''
+SECOND = READY or 'again-squad'
+# its numbers on the dev half with the library of 900 MB, when the processor has measured them (decide153.py)
+seen = re.search(r'^READY_ON_THE_PROCESSOR = \(([\d.]+), ([\d.]+)\)', open(S153 + '/decide153.py').read(), re.M)
 
 
 def text_of(path):
@@ -30,6 +36,28 @@ def rules_of(path):
 whole = rules_of('results/stage151/logs/decision.txt')
 whole_md = ('**Вся школа на процессоре** (этап 151, `results/stage151/logs/decision.txt`):\n\n```\n' + whole
             + '\n```\n') if whole else ''
+
+if READY:
+    ready_rows = '''| первое чтение, вся школа (`whole-3`, этап 151) | 2,38 млн | 17,4 % | 4,91 |
+| оба чтения, вся школа (`again-more`, этап 151) | 2,48 млн | 29,8 % | 4,38 |
+'''
+    ready_word = '''После всей школы (этап 151: первое чтение — в пяти школьных текстах, второе — в трёх) от GPT-2 small
+устройство отделяют 0,14 бита за ответ и 8 пунктов написанных при 2 % его весов; GPT-2 при этом видел одну школу.
+Разрыв сидит в выборе места: первый выбор верен у 46,6 % ответов; школа выбор кормит, ширина читателя и качество
+векторов слов — почти нет.'''
+    ready_rule = ' Готовое устройство этапа 151 (`whole-3` и `again-more`) читает ту же половину: ' + (
+        'на процессоре с библиотекой 900 МБ — %s %% и %s бита, пределы те же.' % tuple(
+            g.replace('.', ',') for g in seen.groups()) if seen else
+        'с библиотекой 8,12 ГБ — 31,5 % и 3,93 бита; с библиотекой 900 МБ на процессоре оно ещё не читалось.')
+    ready_md = ('\n`whole-3` и `again-more` (этап 151) учились там же во всей школе: первое чтение — в пяти школьных '
+                'текстах, второе — в трёх.')
+else:
+    ready_rows = ''
+    ready_word = '''Указатель проходит 92 % пути GPT-2 по битам, имея 2 % его весов, но читает хуже. Разрыв сидит в выборе места;
+школа выбор кормит (первый выбор растёт на 3–6 пунктов за удвоение школы), ширина читателя и качество векторов слов —
+почти нет.'''
+    ready_rule = ''
+    ready_md = ''
 
 cells = []
 def md(t): cells.append({"cell_type": "markdown", "metadata": {}, "source": t.strip("\n").splitlines(True)})
@@ -47,7 +75,7 @@ md(f'''
 - **первое чтение** — указатель, который у каждого слова ищет по странице, откуда его можно списать (1 019 842 веса,
   `colab/pointers/{FIRST}.pt`);
 - **второе чтение** — маленький читатель, который перечитывает найденное место (92 322 веса,
-  `colab/pointers/again-squad.pt`).
+  `colab/pointers/{SECOND}.pt`).
 
 Ячейка учена только на enwik8; указатели — в «школе»: на абзацах обучающей части SQuAD с вопросами и ответами.
 Проверка — вопросы людей из проверочной части SQuAD (другие статьи), половина для отбора и тестовая половина.
@@ -61,18 +89,16 @@ md(f'''
 | ячейка одна | 1,36 млн | 0,1 % | 14,31 |
 | первое чтение (`seek-squad`) | 2,38 млн | 16,4 % | 5,35 |
 | оба чтения (`again-squad`) | 2,48 млн | 24,7 % | 5,02 |
-| GPT-2 small до школы | 124 млн | 0,3 % | 13,44 |
+{ready_rows}| GPT-2 small до школы | 124 млн | 0,3 % | 13,44 |
 | GPT-2 small после той же школы | 124 млн | 37,7 % | 4,24 |
 
-Указатель проходит 92 % пути GPT-2 по битам, имея 2 % его весов, но читает хуже. Разрыв сидит в выборе места;
-школа выбор кормит (первый выбор растёт на 3–6 пунктов за удвоение школы), ширина читателя и качество векторов слов —
-почти нет.
+{ready_word}
 
 {whole_md}
 **Что проверяет блокнот** (правила названы в README до единого замера):
 
 - **A — воспроизведение.** Вся цепочка от публичных файлов с библиотекой 900 МБ; готовые указатели на половине для
-  отбора должны дать 26,5 % написанных и 4,46 бита (в пределах 0,5 пункта и 0,03 бита).
+  отбора должны дать 26,5 % написанных и 4,46 бита (в пределах 0,5 пункта и 0,03 бита).{ready_rule}
 - **B — второй читатель на видеокарте.** `r64-one` (форма этапа 148, одна школа), `r64-all` (он же во всех пяти
   школьных текстах — на процессоре это не помещается в память), `r256-all` (256 ячеек в два слоя). B1: вся школа
   против одной; B2: ширина; B3: лучший против GPT-2 small после школы (37,7 % и 4,24 бита). Пороги — 4 пункта и
@@ -134,6 +160,9 @@ ENV = dict(os.environ, MX_ENWIK8=BIG + '/enwik8', MX_ENWIK9=BIG + '/enwik9', MX_
            MX_TAKEN=M5 + '/colab/pointers/taken.jsonl', MX_SEEK=M5 + '/colab/pointers/seek-squad.pt',
            MX_AGAIN=M5 + '/colab/pointers/again-squad.pt', MX_FIRST=M5 + '/colab/pointers/' + FIRST + '.pt',
            MX_TEXTS=str(TEXTS), MX_CORES=str(CORES), MX_QUICK=str(QUICK), MX_DEVICE=DEVICE)
+READY = '{READY}'
+if READY:
+    ENV['MX_READY'] = M5 + '/colab/pointers/' + READY + '.pt'
 if QUICK:
     ENV.update(MX_BLOCKS='60', MX_EPOCHS='2')
 
@@ -183,10 +212,10 @@ md(f'''
 ## Ячейка и готовые указатели
 
 Веса из репозитория; они больше не меняются. Ячейка — этапа 124 (33 эпохи с библиотекой на 900 МБ, зерно 0).
-`seek-squad` (этап 146) и `again-squad` (этап 148) учились на процессоре в школе этапа 145.
+`seek-squad` (этап 146) и `again-squad` (этап 148) учились на процессоре в школе этапа 145.{ready_md}
 ''')
 code(f'''
-for path in (ENV['MX_KEEP'], ENV['MX_SEEK'], ENV['MX_AGAIN'], ENV['MX_FIRST']):
+for path in [ENV['MX_KEEP'], ENV['MX_SEEK'], ENV['MX_AGAIN'], ENV['MX_FIRST']] + ([ENV['MX_READY']] if READY else []):
     k = torch.load(path, weights_only=True, map_location='cpu')
     print('%-56s sha256 %s… чисел в файле: %d' % (os.path.basename(path), digest(path)[:16], sum(v.numel() for v in k['model'].values() if v.is_floating_point())))
 ''')
@@ -276,6 +305,8 @@ md('''
 ''')
 code('''
 DECIDE = [sys.executable, S153 + '/decide153.py', '--work', WORK, '--first', ENV['MX_FIRST'], '--seek', ENV['MX_SEEK'], '--again', ENV['MX_AGAIN']]
+if READY:
+    DECIDE += ['--ready', ENV['MX_READY']]
 stream(DECIDE + ['--part', 'dev'], S153)
 ''')
 md('''
@@ -332,5 +363,5 @@ nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance":
                                    "kernelspec": {"display_name": "Python 3", "name": "python3"},
                                    "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 0}
 json.dump(nb, open('colab/reader_153.ipynb', 'w'), ensure_ascii=False, indent=1)
-print('colab/reader_153.ipynb:', len(cells), 'cells; the first reading is', FIRST, '; with' if whole else '; without',
-      'the decision of stage 151')
+print('colab/reader_153.ipynb:', len(cells), 'cells; the first reading is', FIRST, '; the ready second reader on it is',
+      READY or 'none', '; with' if whole else '; without', 'the decision of stage 151')

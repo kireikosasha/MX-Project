@@ -1,7 +1,8 @@
 """Stage 153: the answers by the rules of README.  The pointer line made again from public files with the library of
-the 900 MB of enwik9 (chain153.sh): the ready pointers seek-squad and again-squad; the second readers taught by
-reader153.py on top of a first reading (readers153.sh: r64-one, r64-all, r256-all); a transformer over bytes of the
-same weight (bytes153.py).  All read the real questions; the measure is that of stage 146.
+the 900 MB of enwik9 (chain153.sh): the ready pointers seek-squad and again-squad, and the ready second reader of
+stage 151 on top of its first reading (--ready); the second readers taught by reader153.py on top of a first reading
+(readers153.sh: r64-one, r64-all, r256-all); a transformer over bytes of the same weight (bytes153.py).  All read the
+real questions; the measure is that of stage 146.
 
     python decide153.py --work WORK --first FIRST.pt --choose   # the reader the dev half likes most (the last line)
     python decide153.py --work WORK --first FIRST.pt --seek SEEK.pt --again AGAIN.pt             # the test half
@@ -28,6 +29,8 @@ from decide145 import LENGTHS, LN2, line_of, show  # noqa: E402
 NEW = ("r64-one", "r64-all", "r256-all")
 CELL_WEIGHTS = 1364441
 ON_THE_PROCESSOR = (26.5, 4.46, 1.1323)  # again-squad on the dev half with the library of 900 MB; the cell, bits a byte
+READY_ON_THE_PROCESSOR = None  # the ready reader of stage 151 on the dev half with the library of 900 MB: (written, bits)
+READY_BIG = (31.5, 3.93)  # the same with the library of 8.12 GB (stage 151, the dev half)
 TUNED = (37.7, 4.24)  # stage 149, the test half: GPT-2 small after the school of stage 145
 BEFORE = (24.7, 5.02)  # stage 148, the test half: again-squad with the library of 8.12 GB
 CELL_ALONE, CELL_LIBRARY = 1.1773, 1.0926  # stage 124, the test of enwik8: without the library, with 900 MB
@@ -76,6 +79,7 @@ def main():
     ap.add_argument("--first", required=True, help="the first reading the new readers stand on")
     ap.add_argument("--seek", help="the ready pointer seek-squad")
     ap.add_argument("--again", help="the ready second reader again-squad")
+    ap.add_argument("--ready", help="a ready second reader taught on top of --first (stage 151)")
     ap.add_argument("--part", default="test", choices=("test", "dev"))
     ap.add_argument("--choose", action="store_true")
     args = ap.parse_args()
@@ -92,6 +96,9 @@ def main():
     if first != seek:
         readers.append((first, lambda t: ll(first, t), args.first, None))
     readers.append((again, lambda t: ll(again, t), args.again, args.seek))
+    ready = name_of(args.ready) if args.ready else None
+    if ready:
+        readers.append((ready, lambda t: ll(ready, t), args.ready, args.first))
     for name in NEW:
         readers.append((name, lambda t, name=name: ll(first + "." + name, t), new(name), args.first))
     readers.append(("the transformer of the same weight", lambda t: ll("bytes", t), None, None))
@@ -164,6 +171,17 @@ def main():
                   "repeated" if ok else "not repeated")))
     else:
         print("  A: the ready pointers have not read the questions")
+    if ready in dev:
+        w, b = dev[ready][:2]
+        if READY_ON_THE_PROCESSOR:
+            ok = abs(w - READY_ON_THE_PROCESSOR[0]) <= 0.5 and abs(b - READY_ON_THE_PROCESSOR[1]) <= 0.03
+            word = "(%.1f and %.2f on the processor with 900 MB): %s" % (
+                READY_ON_THE_PROCESSOR + ("repeated" if ok else "not repeated",))
+        else:
+            word = "(no number of the processor with 900 MB yet)"
+        print("  A: the ready device of stage 151 (%s on top of %s) on the dev half with this library: written %.1f %%, "
+              "the answer costs %.2f bits; with the library of 8.12 GB %.1f %% and %.2f %s" % (
+                  ready, first, w, b, READY_BIG[0], READY_BIG[1], word))
 
     def against(rule, a, b, words3):
         if a not in got or b not in got:
