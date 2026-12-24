@@ -1,0 +1,7 @@
+
+TUNE153 gpt2 on cpu, 124439808 weights: 40 pages of the taught parts of 5 school texts, 9973 tokens (0 pages cut to 1024 tokens), 6 batches an epoch; 40 answers of the dev half, 40 of the test half (2 s)
+before the school, the dev half: the answer costs 11.55 bits, every token more than a half 0.0 %, the whole answer more than a half 0.0 %, every token the likeliest 5.0 % (21 s)
+epoch 1 taught (95 s): a token of the school costs 4.593 bits; the dev half: the answer costs 7.62 bits, every token more than a half 7.5 %, the whole answer more than a half 5.0 %, every token the likeliest 15.0 % (117 s)
+kept epoch 1 of 1 (the dev half: the answer costs 7.62 bits) (117 s)
+dev half, 40 answers: the answer costs 7.62 bits, every token more than a half 7.5 %, the whole answer more than a half 5.0 %, every token the likeliest 15.0 %
+TUNE153 gpt2 done: 5 school texts, kept epoch 1 of 1 (117 s)

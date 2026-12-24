@@ -30,7 +30,7 @@ from decide145 import HALF, LENGTHS, LN2, gpt_line, line_of, show  # noqa: E402
 NEW = ("r64-one", "r64-all", "r256-all")
 CELL_WEIGHTS = 1364441
 ON_THE_PROCESSOR = (26.5, 4.46, 1.1323)  # again-squad on the dev half with the library of 900 MB; the cell, bits a byte
-READY_ON_THE_PROCESSOR = None  # the ready reader of stage 151 on the dev half with the library of 900 MB: (written, bits)
+READY_ON_THE_PROCESSOR = (30.7, 3.92)  # the ready reader of stage 151 on the dev half with the library of 900 MB: (written, bits)
 READY_BIG = (31.5, 3.93)  # the same with the library of 8.12 GB (stage 151, the dev half)
 TUNED = (37.7, 4.24)  # stage 149, the test half: GPT-2 small after the school of stage 145
 BEFORE = (24.7, 5.02)  # stage 148, the test half: again-squad with the library of 8.12 GB
