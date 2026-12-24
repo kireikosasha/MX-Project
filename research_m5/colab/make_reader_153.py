@@ -99,7 +99,7 @@ enwik9 — 1 ГБ, состояния ячейки на восьми текст�
 запускается: библиотека 90 МБ, один новый школьный текст, 60 блоков на читателя, игрушечный эталон; числа не в счёт,
 и тестовая половина вопросов в этом режиме не смотрится.
 `MX_TEXTS` — сколько новых школьных текстов из четырёх (по умолчанию все), `MX_PASSES` — проходов эталона по 90 МБ
-(по умолчанию 6).
+(по умолчанию 6), `MX_CORES` — сколько ядер занять (по умолчанию все).
 ''')
 code(f'''
 import glob, hashlib, json, os, subprocess, sys, time, urllib.request, zipfile
@@ -118,7 +118,7 @@ os.makedirs(WORK, exist_ok=True)
 assert ' ' not in BIG, 'в пути MX_BIG не должно быть пробелов'
 import torch
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
-CORES = os.cpu_count() or 2
+CORES = int(os.environ.get('MX_CORES') or os.cpu_count() or 2)
 TEXTS = int(os.environ.get('MX_TEXTS') or (1 if QUICK else 4))
 PASSES = float(os.environ.get('MX_PASSES') or 6)
 FIRST = '{FIRST}'
