@@ -1,8 +1,9 @@
 """Stage 153: the answers by the rules of README.  The pointer line made again from public files with the library of
 the 900 MB of enwik9 (chain153.sh): the ready pointers seek-squad and again-squad, and the ready second reader of
 stage 151 on top of its first reading (--ready); the second readers taught by reader153.py on top of a first reading
-(readers153.sh: r64-one, r64-all, r256-all); a transformer over bytes of the same weight (bytes153.py).  All read the
-real questions; the measure is that of stage 146.
+(readers153.sh: r64-one, r64-all, r256-all); a transformer over bytes of the same weight (bytes153.py); GPT-2 small
+taught in all the school texts (tune153.py: the reference of the whole school).  All read the real questions; the
+measure is that of stage 146, for GPT-2 that of stage 149.
 
     python decide153.py --work WORK --first FIRST.pt --choose   # the reader the dev half likes most (the last line)
     python decide153.py --work WORK --first FIRST.pt --seek SEEK.pt --again AGAIN.pt             # the test half
@@ -24,7 +25,7 @@ import decide144  # noqa: E402
 import point146  # noqa: E402
 import point148  # noqa: E402
 import states144  # noqa: E402
-from decide145 import LENGTHS, LN2, line_of, show  # noqa: E402
+from decide145 import HALF, LENGTHS, LN2, gpt_line, line_of, show  # noqa: E402
 
 NEW = ("r64-one", "r64-all", "r256-all")
 CELL_WEIGHTS = 1364441
@@ -80,6 +81,8 @@ def main():
     ap.add_argument("--seek", help="the ready pointer seek-squad")
     ap.add_argument("--again", help="the ready second reader again-squad")
     ap.add_argument("--ready", help="a ready second reader taught on top of --first (stage 151)")
+    ap.add_argument("--gpt", help="the answers of GPT-2 small after the whole school (tune153.py); default: "
+                                  "WORK/gpt153.jsonl")
     ap.add_argument("--part", default="test", choices=("test", "dev"))
     ap.add_argument("--choose", action="store_true")
     args = ap.parse_args()
@@ -131,6 +134,13 @@ def main():
         return probes, got, sums, len(wordy)
 
     probes, got, sums, wordy = measure(args.part)
+    gpt_path = args.gpt or os.path.join(work, "gpt153.jsonl")
+    gpt = {}
+    if os.path.exists(gpt_path):
+        with open(gpt_path) as fh:
+            gpt = {(r["uuid"], "squad"): r for r in map(json.loads, fh)}
+    whole = "GPT-2 small after the whole school"
+    gpt_all = bool(gpt) and all((p["uuid"], p["cond"]) in gpt for p in probes)
     sizes = sorted(glob.glob(os.path.join(work, "tables", "size-*", "bytes.txt")))
     print("the library is %s bytes of enwik9; the new readers stand on %s%s" % (
         open(sizes[-1]).read().strip() if sizes else "?", first, "; the dev half likes %s most" % best if best else ""))
@@ -140,11 +150,18 @@ def main():
         if line[5] is not None:
             text += "; the first choice is the first word of the answer at %5.1f %% (of %d)" % (line[5], wordy)
         print(text)
+    if gpt_all:
+        print(gpt_line(whole, gpt, [(p["uuid"], p["cond"]) for p in probes]))
+    elif gpt:
+        print("    %s has read %d of the answers of this half: not shown" % (
+            whole, sum((p["uuid"], p["cond"]) in gpt for p in probes)))
     for what, pick in LENGTHS:
         ks = [(p["uuid"], p["cond"]) for p in probes if pick(p["words"])]
         print("  answers of %s (%d)" % (what, len(ks)))
         for label in sums:
             print(show(label, line_of(sums[label], ks)))
+        if gpt_all:
+            print(gpt_line(whole, gpt, ks))
 
     print("the weights: the cell %d; %s" % (CELL_WEIGHTS, "; ".join(
         "%s %d" % (label, weights_of(head, under is None)) for label, _, head, under in readers if head is not None)))
@@ -206,6 +223,18 @@ def main():
         print("  B3: %s against the reference of stage 149 (GPT-2 small after the school of stage 145: %.1f %%, %.2f "
               "bits; again-squad of stage 148: %.1f %%, %.2f): written %.1f %%, the answer costs %.2f bits: %s" % (
                   best, TUNED[0], TUNED[1], BEFORE[0], BEFORE[1], w, b, word))
+        if gpt_all:
+            ks = [(p["uuid"], p["cond"]) for p in probes]
+            tw = 100 * float(np.mean([gpt[k]["least"] > HALF for k in ks]))
+            tb = -float(np.mean([gpt[k]["sum"] for k in ks])) / LN2
+            word = "reads better than the reference of the whole school" if w > tw and b < tb else \
+                "reads worse than the reference of the whole school" if w <= tw and b >= tb else "mixed"
+            print("  B4: %s against GPT-2 small after the whole school (every token more than a half %.1f %%, the "
+                  "answer costs %.2f bits; after the school of stage 145 alone %.1f %% and %.2f): written %.1f %% "
+                  "(%+.1f), the answer costs %.2f bits (%+.2f): %s" % (
+                      best, tw, tb, TUNED[0], TUNED[1], w, w - tw, b, b - tb, word))
+        else:
+            print("  B4: GPT-2 small after the whole school has not read the questions")
         mine = CELL_WEIGHTS + weights_of(args.first, True) + weights_of(new(best), False)
         other = "the transformer of the same weight"
         if other in got and note:
