@@ -10,7 +10,7 @@ from collections import Counter
 sys.path.insert(0, "/home/user/MX-Project/research_m5")
 import recall, rows
 
-LOGIC = "/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/logic"
+LOGIC = "scratch/logic"
 
 
 class Late(Exception):

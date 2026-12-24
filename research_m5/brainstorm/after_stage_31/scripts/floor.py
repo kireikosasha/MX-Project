@@ -16,7 +16,7 @@ import torch
 import recall, rows, soft
 
 torch.set_num_threads(1)
-LOGIC = "/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/logic"
+LOGIC = "scratch/logic"
 
 
 def load(path):

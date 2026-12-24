@@ -8,7 +8,7 @@ import torch
 import recall, rows, soft
 from soft import VALUE, SLOTS
 
-L = "/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/logic"
+L = "scratch/logic"
 
 
 def load(folder, k, n=40):

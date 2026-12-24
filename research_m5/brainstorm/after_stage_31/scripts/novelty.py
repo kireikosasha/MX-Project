@@ -2,7 +2,7 @@ import glob, json, os, sys
 sys.path.insert(0, "/home/user/MX-Project/research_m5")
 import rows, memory
 R = "/home/user/MX-Project/research_m5"
-LOGIC = "/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/logic"
+LOGIC = "scratch/logic"
 MEM = json.load(open(os.path.join(R, "memory.json")))
 taken = {"K": {2, 3, 9, 12}, "L": {2, 3, 7, 8, 9, 10}, "M2": {2, 3, 4, 8, 10, 12}}
 tot = {True: [0, 0, 0, 0], False: [0, 0, 0, 0]}

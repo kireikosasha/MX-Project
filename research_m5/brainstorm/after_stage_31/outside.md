@@ -79,4 +79,4 @@
 
 - Проверено сегодня по источникам: таблица UT (из PDF), числа EntNet и MemN2N при 1k, MLC, разбор HRM, итоги ARC Prize 2025, заметка о TRM, NS-CL, TabPFN, Dyna-bAbI, StepGame, вывод TerpreT.
 - По памяти: Gaunt 2017, ESBN, Williams, Zela, CLUTRR, условия у Garg и GPICL.
-- Файлы в `/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/brainstorm2/`: `outside_icl.py`, `outside_icl_names2.txt`, `outside_icl_plain.txt`; `dreamcheck.py` — чужой скрипт оттуда же, я его только запустил. В репозитории ничего не менялось.
+- Файлы в `scratch/brainstorm2/`: `outside_icl.py`, `outside_icl_names2.txt`, `outside_icl_plain.txt`; `dreamcheck.py` — чужой скрипт оттуда же, я его только запустил. В репозитории ничего не менялось.

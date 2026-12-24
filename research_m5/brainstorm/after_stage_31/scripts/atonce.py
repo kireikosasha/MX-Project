@@ -11,7 +11,7 @@ sys.path.insert(0, "/home/user/MX-Project/research_m5")
 import rows, records, memory, guess
 
 R = "/home/user/MX-Project/research_m5"
-LOGIC = "/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/logic"
+LOGIC = "scratch/logic"
 ASK = int(sys.argv[4]) if len(sys.argv) > 4 else 20
 MEM = json.load(open(os.path.join(R, "memory.json")))
 

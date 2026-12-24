@@ -5,11 +5,11 @@
 ## 0. Что я измерил (около 6 минут CPU)
 
 Скрипты:
-- `/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/brainstorm2/dreamcheck.py`
-- `/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/brainstorm2/support.py`
-- `/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/brainstorm2/gap.py`
-- `/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/brainstorm2/par.py`
-- `/tmp/claude-0/-home-user-MX-Project/ace7a071-a9eb-520e-b8a4-5dce652d6be1/scratchpad/brainstorm2/par2.py`
+- `scratch/brainstorm2/dreamcheck.py`
+- `scratch/brainstorm2/support.py`
+- `scratch/brainstorm2/gap.py`
+- `scratch/brainstorm2/par.py`
+- `scratch/brainstorm2/par2.py`
 
 1. **`mind.py` не выучил и собственные сны.** По его логу на снах грунта верно 66–67 % слов ответа, в последней трети рассказов 67–68 %: рассказы перед вопросом не помогают. Пол (`dreamcheck.py`): предсказатель, знающий только обычный ответ вида вопроса, даёт 43 % целых ответов и около 67 % слов (оценка грубая: вещь угадывается 1 из 5). Потолок: поиск `recall.py` на тех же снах объясняет всё в 48 задачах из 49, 96,4 % на проверке, 0,08 с на задачу. Значит, 26–29 % на чужих задачах — это «сеть не обучена», а не «перенос не вышел».
 2. **Сны не покрывают задачи людей** (`support.py`). Из 87 задач, взятых грунтом записей на 95 %+, только у 19 прочтение целиком лежит в том, что рисует `recall.drawn`. Вне снов: `lift` (25 задач), `isin` (13), `swap` (9), `second` (9), две части сразу (6), время (5), `trade` (5).
