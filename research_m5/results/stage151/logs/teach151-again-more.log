@@ -1,0 +1,14 @@
+POINT148 teach: a second reader of 92322 weights (a run of 48 words, both ways, 64 units, 1 layers, the states of the cell) on top of whole-3.pt; the points that look: the schools 213483 of 1218694 + 213436 of 1218956 + 215059 of 1219514, plain text 36992 of 606720; the dev parts after the first reading: squad-valid: written 20.6 % of 1587, an answer costs 4.49 bits, all bytes 1.0253, the first choice is right at 39.6 %
+epoch 1 taught (317 s): the second reading takes 0.0231 and 0.0235 and 0.0238 bits off a point of the schools that looks, 0.0010 off one of plain text
+epoch 1  dev: squad-valid: written 28.0 % of 1587, an answer costs 4.08 bits, all bytes 1.0235, the first choice is right at 46.2 %; on average written 28.0 %, an answer costs 4.08 bits
+epoch 2 taught (358 s): the second reading takes 0.0489 and 0.0480 and 0.0487 bits off a point of the schools that looks, 0.0046 off one of plain text
+epoch 2  dev: squad-valid: written 29.2 % of 1587, an answer costs 3.98 bits, all bytes 1.0228, the first choice is right at 47.8 %; on average written 29.2 %, an answer costs 3.98 bits
+epoch 3 taught (311 s): the second reading takes 0.0665 and 0.0662 and 0.0668 bits off a point of the schools that looks, 0.0094 off one of plain text
+epoch 3  dev: squad-valid: written 28.7 % of 1587, an answer costs 3.96 bits, all bytes 1.0225, the first choice is right at 48.6 %; on average written 28.7 %, an answer costs 3.96 bits
+epoch 4 taught (341 s): the second reading takes 0.0839 and 0.0835 and 0.0846 bits off a point of the schools that looks, 0.0158 off one of plain text
+epoch 4  dev: squad-valid: written 30.9 % of 1587, an answer costs 3.93 bits, all bytes 1.0223, the first choice is right at 48.6 %; on average written 30.9 %, an answer costs 3.93 bits
+epoch 5 taught (334 s): the second reading takes 0.0994 and 0.0997 and 0.1005 bits off a point of the schools that looks, 0.0212 off one of plain text
+epoch 5  dev: squad-valid: written 31.4 % of 1587, an answer costs 3.92 bits, all bytes 1.0223, the first choice is right at 49.4 %; on average written 31.4 %, an answer costs 3.92 bits
+epoch 6 taught (324 s): the second reading takes 0.1102 and 0.1106 and 0.1112 bits off a point of the schools that looks, 0.0250 off one of plain text
+epoch 6  dev: squad-valid: written 31.5 % of 1587, an answer costs 3.93 bits, all bytes 1.0223, the first choice is right at 49.3 %; on average written 31.5 %, an answer costs 3.93 bits
+POINT148 teach done: kept epoch 6 of 6 (written 31.5 % of the dev answers on average, an answer costs 3.93 bits): data/heads/again-more.pt
