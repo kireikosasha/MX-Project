@@ -30,8 +30,12 @@ from decide145 import HALF, LENGTHS, LN2, gpt_line, line_of, show  # noqa: E402
 NEW = ("r64-one", "r64-all", "r256-all")
 CELL_WEIGHTS = 1364441
 ON_THE_PROCESSOR = (26.5, 4.46, 1.1323)  # again-squad on the dev half with the library of 900 MB; the cell, bits a byte
-READY_ON_THE_PROCESSOR = (30.7, 3.92)  # the ready reader of stage 151 on the dev half with the library of 900 MB: (written, bits)
-READY_BIG = (31.5, 3.93)  # the same with the library of 8.12 GB (stage 151, the dev half)
+# the ready second readers on the dev half: (written, bits) on the processor with the library of 900 MB (None if not
+# measured), the same with the library of 8.12 GB, the stage
+READY_NUMBERS = {
+    "again-more": ((30.7, 3.92), (31.5, 3.93), 151),
+    "wide-more": ((31.3, 3.95), (32.2, 3.95), 154),
+}
 TUNED = (37.7, 4.24)  # stage 149, the test half: GPT-2 small after the school of stage 145
 BEFORE = (24.7, 5.02)  # stage 148, the test half: again-squad with the library of 8.12 GB
 CELL_ALONE, CELL_LIBRARY = 1.1773, 1.0926  # stage 124, the test of enwik8: without the library, with 900 MB
@@ -190,15 +194,17 @@ def main():
         print("  A: the ready pointers have not read the questions")
     if ready in dev:
         w, b = dev[ready][:2]
-        if READY_ON_THE_PROCESSOR:
-            ok = abs(w - READY_ON_THE_PROCESSOR[0]) <= 0.5 and abs(b - READY_ON_THE_PROCESSOR[1]) <= 0.03
-            word = "(%.1f and %.2f on the processor with 900 MB): %s" % (
-                READY_ON_THE_PROCESSOR + ("repeated" if ok else "not repeated",))
+        seen, big, stage = READY_NUMBERS.get(ready, (None, None, None))
+        if seen:
+            ok = abs(w - seen[0]) <= 0.5 and abs(b - seen[1]) <= 0.03
+            word = "(%.1f and %.2f on the processor with 900 MB): %s" % (seen + ("repeated" if ok else "not repeated",))
         else:
             word = "(no number of the processor with 900 MB yet)"
-        print("  A: the ready device of stage 151 (%s on top of %s) on the dev half with this library: written %.1f %%, "
-              "the answer costs %.2f bits; with the library of 8.12 GB %.1f %% and %.2f %s" % (
-                  ready, first, w, b, READY_BIG[0], READY_BIG[1], word))
+        print("  A: the ready device%s (%s on top of %s) on the dev half with this library: written %.1f %%, "
+              "the answer costs %.2f bits; %s %s" % (
+                  " of stage %d" % stage if stage else "", ready, first, w, b,
+                  "with the library of 8.12 GB %.1f %% and %.2f" % big if big else "no number with the library of "
+                  "8.12 GB", word))
 
     def against(rule, a, b, words3):
         if a not in got or b not in got:

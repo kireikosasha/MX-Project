@@ -17,11 +17,38 @@ for name in ('seek-squad.pt', 'again-squad.pt', 'taken.jsonl'):
 # the first reading the new readers stand on: that of stage 151 if it was put into the repository (its dev half liked
 # it more than seek-squad), else seek-squad
 FIRST = next(n for n in ('whole-3', 'whole-1', 'seek-squad') if os.path.exists('colab/pointers/%s.pt' % n))
-# the ready second reader of stage 151, taught on top of that first reading
-READY = 'again-more' if FIRST == 'whole-3' and os.path.exists('colab/pointers/again-more.pt') else ''
+# the ready second readers taught on top of that first reading, the latest first: the stage, the weights of the
+# reader, the test half with the library of 8.12 GB (written, bits, the first choice, bits to GPT-2 small after the
+# school), the dev half with it, a word on what the stage found
+DEVICES = {
+    'wide-more': dict(stage=154, weights=204706, written='29,9', bits='4,40', choice='44,7', gap='0,16',
+                      big='32,2 % и 3,95 бита',
+                      word=' Форма второго читателя не решает (этап 154): взгляд на слова вопроса, вдвое большая '
+                           'ширина и втрое больше эпох дали те же 30 % — на выученных страницах читатель пишет 40 %, '
+                           'ему не хватает школы, а не размера.'),
+    'again-more': dict(stage=151, weights=92322, written='29,8', bits='4,38', choice='46,6', gap='0,14',
+                       big='31,5 % и 3,93 бита', word=''),
+}
+READY = next((n for n in DEVICES if FIRST == 'whole-3' and os.path.exists('colab/pointers/%s.pt' % n)), '')
+DEVICE = DEVICES.get(READY)
 SECOND = READY or 'again-squad'
+SECOND_WEIGHTS = DEVICE['weights'] if DEVICE else 92322
+
+
+def spaced(n):
+    return format(n, ',').replace(',', ' ')
+
+
+def weights_word(n):
+    return 'вес' if n % 10 == 1 and n % 100 != 11 else 'веса' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'весов'
+
+
+def millions(n):
+    return ('%.2f' % (n / 1e6)).replace('.', ',') + ' млн'
+
+
 # its numbers on the dev half with the library of 900 MB, when the processor has measured them (decide153.py)
-seen = re.search(r'^READY_ON_THE_PROCESSOR = \(([\d.]+), ([\d.]+)\)', open(S153 + '/decide153.py').read(), re.M)
+seen = re.search(r'^    "%s": \(\(([\d.]+), ([\d.]+)\), ' % READY, open(S153 + '/decide153.py').read(), re.M) if READY else None
 
 
 def text_of(path):
@@ -38,19 +65,19 @@ whole_md = ('**Вся школа на процессоре** (этап 151, `res
             + '\n```\n') if whole else ''
 
 if READY:
-    ready_rows = '''| первое чтение, вся школа (`whole-3`, этап 151) | 2,38 млн | 17,4 % | 4,91 |
-| оба чтения, вся школа (`again-more`, этап 151) | 2,48 млн | 29,8 % | 4,38 |
-'''
-    ready_word = '''После всей школы (этап 151: первое чтение — в пяти школьных текстах, второе — в трёх) от GPT-2 small
-устройство отделяют 0,14 бита за ответ и 8 пунктов написанных при 2 % его весов; GPT-2 при этом видел одну школу.
-Разрыв сидит в выборе места: первый выбор верен у 46,6 % ответов; школа выбор кормит, ширина читателя и качество
-векторов слов — почти нет.'''
-    ready_rule = ' Готовое устройство этапа 151 (`whole-3` и `again-more`) читает ту же половину: ' + (
+    ready_rows = '''| первое чтение, вся школа (`whole-3`, этап 151) | 2,38 млн | 17,4 %% | 4,91 |
+| оба чтения, вся школа (`%s`, этап %d) | %s | %s %% | %s |
+''' % (READY, DEVICE['stage'], millions(1364441 + 1019842 + SECOND_WEIGHTS), DEVICE['written'], DEVICE['bits'])
+    ready_word = '''После всей школы (первое чтение — в пяти школьных текстах, второе — в трёх) от GPT-2 small
+устройство отделяют %s бита за ответ и 8 пунктов написанных при 2 %% его весов; GPT-2 при этом видел одну школу.
+Разрыв сидит в выборе места: первый выбор верен у %s %% ответов; школа выбор кормит, ширина читателя и качество
+векторов слов — почти нет.%s''' % (DEVICE['gap'], DEVICE['choice'], DEVICE['word'])
+    ready_rule = ' Готовое устройство (`whole-3` и `%s`, этап %d) читает ту же половину: ' % (READY, DEVICE['stage']) + (
         'на процессоре с библиотекой 900 МБ — %s %% и %s бита, пределы те же.' % tuple(
             g.replace('.', ',') for g in seen.groups()) if seen else
-        'с библиотекой 8,12 ГБ — 31,5 % и 3,93 бита; с библиотекой 900 МБ на процессоре оно ещё не читалось.')
-    ready_md = ('\n`whole-3` и `again-more` (этап 151) учились там же во всей школе: первое чтение — в пяти школьных '
-                'текстах, второе — в трёх.')
+        'с библиотекой 8,12 ГБ — %s; с библиотекой 900 МБ на процессоре оно ещё не читалось.' % DEVICE['big'])
+    ready_md = ('\n`whole-3` (этап 151) и `%s` (этап %d) учились там же во всей школе: первое чтение — в пяти школьных '
+                'текстах, второе — в трёх.' % (READY, DEVICE['stage']))
 else:
     ready_rows = ''
     ready_word = '''Указатель проходит 92 % пути GPT-2 по битам, имея 2 % его весов, но читает хуже. Разрыв сидит в выборе места;
@@ -68,13 +95,13 @@ md(f'''
 
 Этап 153 (`research_m5/README.md`). Нужна видеокарта (хватит T4).
 
-**Что это.** Устройство из трёх частей, 2 476 605 весов на всё:
+**Что это.** Устройство из трёх частей, {spaced(1364441 + 1019842 + SECOND_WEIGHTS)} весов на всё:
 
 - **ячейка** этапа 124 — LSTM по байтам с памятью корпуса и **библиотекой**: чужой текст той же Википедии (900 МБ
   enwik9), сосчитанный без единого веса. 1 364 441 вес, `colab/cells/{CELL}`;
 - **первое чтение** — указатель, который у каждого слова ищет по странице, откуда его можно списать (1 019 842 веса,
   `colab/pointers/{FIRST}.pt`);
-- **второе чтение** — маленький читатель, который перечитывает найденное место (92 322 веса,
+- **второе чтение** — маленький читатель, который перечитывает найденное место ({spaced(SECOND_WEIGHTS)} {weights_word(SECOND_WEIGHTS)},
   `colab/pointers/{SECOND}.pt`).
 
 Ячейка учена только на enwik8; указатели — в «школе»: на абзацах обучающей части SQuAD с вопросами и ответами.
