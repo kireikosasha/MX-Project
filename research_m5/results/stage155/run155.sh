@@ -94,7 +94,8 @@ fi
 collect() {  # collect TEXT STATES [--share S]
   local text=$1 states=$2
   shift 2
-  [ -s $DATA/cache/$text.npz ] && return 0
+  [ -L $DATA/cache/$text.npz ] && [ -s $DATA/cache/$text.npz ] && return 0  # kept by stage 151
+  grep -q "POINT148 collect " $LOGS/collect155-$text.log 2>/dev/null && [ -s $DATA/cache/$text.npz ] && return 0
   python3 $Q/point148.py collect --first $HEAD --counts $COUNTS --states $states --out $DATA/cache/$text.npz "$@" \
     > $LOGS/collect155-$text.log 2>&1
   grep -q "POINT148 collect " $LOGS/collect155-$text.log
