@@ -1,10 +1,11 @@
 #!/bin/bash
 # Stage 154 (named in README before the run): the second reader that reads more.  On top of whole-3 of stage 151 the
 # second reader of stage 148 (stage148/point148.py, unchanged) is taught in the same three school texts as again-more
-# of stage 151, from what stage 151 kept of the first reading, in three more forms:
+# of stage 151, from what stage 151 kept of the first reading, in four more forms:
 #   look-more   every word of the run looks at the first 24 words of the question (--attend 24);
 #   wide-more   128 units instead of 64 (--hidden 128);
-#   wide-look   both.
+#   wide-look   both;
+#   long-more   the reader of again-more itself with three times the rounds (18 instead of 6).
 # Each reads the real questions and the taught pages of the school of stage 145; the one the dev half likes most
 # reads the test of enwik8; the rules are applied (decide154.py).
 # The kept states of plain text and of the test of enwik8 were removed after stage 151; they are made again as
@@ -13,12 +14,14 @@
 # Needs the kept states of stages 145 and 151, the kept first readings of stage 151 (data/cache), whole-3 and
 # again-more of stage 151 with their readings.  MX_ENWIK8: enwik8.  A step that is done is not done again.
 # A trial of the whole script at a small size: MX_DATA=data-small MX_LOGS=logs-small MX_BLOCKS=40 MX_EPOCHS=1
-# MX_ONLY_DEV=1 (the taught pages and the test of enwik8 are not read then).
+# MX_ONLY_DEV=1 (the taught pages and the test of enwik8 are not read then; long-more gets three rounds).
 E8=${MX_ENWIK8:?the path of enwik8}
 DATA=${MX_DATA:-data}
 LOGS=${MX_LOGS:-logs}
 BLOCKS=${MX_BLOCKS:-0}
 EPOCHS=${MX_EPOCHS:-6}
+LONG=$((3 * EPOCHS))
+NAMES="look-more wide-more wide-look long-more"
 THREADS=${MX_THREADS:-4}
 cd "$(dirname "$0")" || exit 1
 case "$DATA:$LOGS" in data:logs|data-small:logs-small) ;; *) echo "unknown folders $DATA $LOGS"; exit 1;; esac
@@ -87,9 +90,10 @@ again() {  # again NAME FLAGS...
 again look-more --attend 24 || { echo "look-more failed"; exit 1; }
 again wide-more --hidden 128 || { echo "wide-more failed"; exit 1; }
 again wide-look --hidden 128 --attend 24 || { echo "wide-look failed"; exit 1; }
+again long-more --epochs $LONG || { echo "long-more failed"; exit 1; }  # the later --epochs is the one that counts
 python3 decide154.py --data $DATA --choose > $LOGS/choice.txt || exit 1
 BEST=$(tail -n 1 $LOGS/choice.txt)
-case "$BEST" in look-more|wide-more|wide-look) ;; *) echo "no reader is chosen"; exit 1;; esac
+case "$BEST" in look-more|wide-more|wide-look|long-more) ;; *) echo "no reader is chosen"; exit 1;; esac
 
 # the readings: the real questions, the taught pages of the school of stage 145, the test of enwik8
 export OMP_NUM_THREADS=1
@@ -98,23 +102,25 @@ read2() {  # read2 NAME STATES TEXT
   python3 $Q/point148.py read --first $FIRST --again $DATA/heads/$1.pt --counts $COUNTS --states $2 \
     --out $DATA/ll/$1.$3.npy > $LOGS/read154-$1-$3.log 2>&1
 }
-for name in look-more wide-more wide-look; do
+for name in $NAMES; do
   read2 $name $V squad-valid &
 done
 wait
-for name in look-more wide-more wide-look; do
+for name in $NAMES; do
   grep -q "POINT148 .* reads " $LOGS/read154-$name-squad-valid.log || exit 1
 done
 if [ "${MX_ONLY_DEV:-0}" = 1 ]; then
   python3 decide154.py --data $DATA --part dev | tee $LOGS/decision-dev.txt
   exit ${PIPESTATUS[0]}
 fi
-for name in look-more wide-more wide-look; do
-  read2 $name $T squad-school &
+for pair in "look-more wide-more" "wide-look long-more"; do  # two at a time: a reading of the school takes 2.5 GB
+  for name in $pair; do
+    read2 $name $T squad-school &
+  done
+  wait
 done
-wait
 read2 $BEST $P8 enwik8-test
-for name in look-more wide-more wide-look; do
+for name in $NAMES; do
   grep -q "POINT148 .* reads " $LOGS/read154-$name-squad-school.log || exit 1
 done
 grep -q "POINT148 .* reads " $LOGS/read154-$BEST-enwik8-test.log || exit 1

@@ -1,7 +1,7 @@
 """Stage 154: the answers by the rules of README.  The second reader of stage 148 (point148.py, unchanged) on top of
-whole-3 of stage 151, taught in the same three school texts as again-more of stage 151, in three more forms:
+whole-3 of stage 151, taught in the same three school texts as again-more of stage 151, in four more forms:
 look-more (every word of the run looks at the first 24 words of the question), wide-more (128 units instead of 64),
-wide-look (both).  All read the real questions and the taught pages of the school of stage 145; the one the dev half
+wide-look (both), long-more (the reader of again-more with three times the rounds).  All read the real questions and the taught pages of the school of stage 145; the one the dev half
 likes most reads the test of enwik8.
 
     python decide154.py --choose   # which of the new readers the dev half likes most (the last line is its name)
@@ -27,7 +27,7 @@ from decide145 import LENGTHS, LN2, line_of, show  # noqa: E402
 
 FIRST = "whole-3"
 BASE = "again-more"
-NEW = ("look-more", "wide-more", "wide-look")
+NEW = ("look-more", "wide-more", "wide-look", "long-more")
 TUNED = (37.7, 4.24)  # stage 149, the test half: GPT-2 small after the school of stage 145
 CELL_WEIGHTS = 1364441
 
@@ -176,6 +176,8 @@ def main():
                                 "the wider reader with the look lifts the second reading"))
     print("     the look and the width apart give %+.1f points and %+.2f bits together, at once %+.1f and %+.2f" % (
         a[0] + b[0], a[1] + b[1], c[0], c[1]))
+    step("R", "long-more", ("three times the rounds do not lift the second reading", "lift it weakly",
+                            "three times the rounds lift the second reading"))
     top = best if better else BASE
     w, bits = new[top][:2]
     half = ((TUNED[0] + 29.8) / 2, (TUNED[1] + 4.38) / 2)
