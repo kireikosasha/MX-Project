@@ -1,0 +1,42 @@
+the trial of run151.sh at a small size: the peak memory of every process
+build151.py 16                                               pid 31182    resident 2.62 GB, anonymous 2.55 GB
+build151.py 24                                               pid 31183    resident 2.51 GB, anonymous 2.43 GB
+build151.py 32                                               pid 31184    resident 2.67 GB, anonymous 2.59 GB
+build151.py 12                                               pid 31528    resident 2.63 GB, anonymous 2.55 GB
+build151.py 8                                                pid 31529    resident 2.47 GB, anonymous 2.39 GB
+prepare139.py cache-school-2                                 pid 31604    resident 4.91 GB, anonymous 3.56 GB
+states144.py school-2                                        pid 31678    resident 5.06 GB, anonymous 4.43 GB
+prepare139.py cache-school-3                                 pid 31701    resident 4.95 GB, anonymous 3.20 GB
+states144.py school-3                                        pid 31741    resident 5.07 GB, anonymous 4.43 GB
+teach150.py whole-1.pt                                       pid 31771    resident 3.60 GB, anonymous 3.20 GB
+teach150.py whole-3.pt                                       pid 31793    resident 3.60 GB, anonymous 3.15 GB
+point148.py collect squad-school.npz                         pid 31863    resident 2.72 GB, anonymous 1.70 GB
+point148.py collect school-2.npz                             pid 31864    resident 2.75 GB, anonymous 1.68 GB
+point148.py collect school-3.npz                             pid 31865    resident 2.78 GB, anonymous 1.71 GB
+point148.py collect squad-valid.npz                          pid 31974    resident 0.85 GB, anonymous 0.57 GB
+point148.py collect plain.npz                                pid 31975    resident 3.63 GB, anonymous 1.92 GB
+point148.py teach again-one.pt                               pid 32025    resident 4.51 GB, anonymous 3.55 GB
+point148.py teach again-more.pt                              pid 32050    resident 8.02 GB, anonymous 5.02 GB
+point146.py read whole-1.pt                                  pid 32084    resident 0.78 GB, anonymous 0.49 GB
+point146.py read whole-3.pt                                  pid 32085    resident 0.76 GB, anonymous 0.48 GB
+point148.py read again-one.squad-valid.npy                   pid 32086    resident 0.82 GB, anonymous 0.54 GB
+point148.py read again-more.squad-valid.npy                  pid 32087    resident 0.84 GB, anonymous 0.55 GB
+point146.py read whole-3.pt                                  pid 32122    resident 2.37 GB, anonymous 1.66 GB
+point146.py read whole-1.pt                                  pid 32123    resident 2.36 GB, anonymous 1.29 GB
+point146.py read seek-squad.pt                               pid 32124    resident 2.36 GB, anonymous 1.29 GB
+point148.py read again-squad.squad-school.npy                pid 32233    resident 2.42 GB, anonymous 1.34 GB
+point148.py read again-one.squad-school.npy                  pid 32234    resident 2.42 GB, anonymous 1.35 GB
+point148.py read again-more.squad-school.npy                 pid 32235    resident 2.42 GB, anonymous 1.35 GB
+point148.py read again-more.enwik8-test.npy                  pid 32385    resident 2.51 GB, anonymous 1.40 GB
+point146.py read whole-3.pt                                  pid 32386    resident 2.45 GB, anonymous 1.34 GB
+decide151.py                                                 pid 32537    resident 2.73 GB, anonymous 1.65 GB
+build151.py 8                                                pid 32563    resident 2.63 GB, anonymous 2.56 GB
+build134.py 8                                                pid 32564    resident 2.29 GB, anonymous 2.22 GB
+the least memory the machine had left: 9.46 GB
+
+a first reading with five schools (the school of stage 145 five times, 30 blocks)
+TEACH150 teach: a pointer of 1019842 weights (mid 256, dim 128, 4 words before); 30 of the 11900 blocks of the schools (15360 points of 1218694 + 1218694 + 1218694 + 1218694 + 1218694), passed 1 times a round; the dev parts 1587 answers, plain text 2022522 points
+round 1 taught: 30 steps on the schools (the pointer takes 0.0539 and 0.0497 and 0.0447 and 0.0597 and 0.0489 bits a point off), 15 on plain text (-0.0145) (84 s)
+round 1  dev: squad-valid: written 0.0 % of 1587, an answer costs 11.95 bits, all bytes 1.0833 bits; on average written 0.0 %, an answer costs 11.95 bits
+TEACH150 teach done: kept round 1 of 1 (written 0.0 % of the dev answers on average, an answer costs 11.95 bits): five.pt
+exit 0, peak memory of the program 5.36 GB
