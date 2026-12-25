@@ -1,0 +1,32 @@
+the pages the device was never taught on (the test half of the valid megabyte): 1424 questions, each alone on its page
+    plain                                        written  27.0 %; the answer costs  4.96 bits; the first choice is the first word of the answer at  42.3 %; the cell alone pays 15.14 bits; the middle weight of "none of them" is 0.005
+    swap                                         written  25.4 %; the answer costs  5.07 bits; the first choice is the first word of the answer at  39.4 %; the cell alone pays 14.97 bits; the middle weight of "none of them" is 0.006
+    made                                         written  33.8 %; the answer costs  4.36 bits; the first choice is the first word of the answer at  48.3 %; the cell alone pays 14.87 bits; the middle weight of "none of them" is 0.007
+    of the 384 answers written on the plain page 240 are written on the page of swap too (62.5 %); 121 are written only there
+    of the 384 answers written on the plain page 325 are written on the page of made too (84.6 %); 156 are written only there
+    with a digit   ( 270): written plain  38.9 %, swap  30.4 %, made  40.4 %
+    capitalised    ( 471): written plain  33.1 %, swap  34.0 %, made  34.8 %
+    the rest       ( 683): written plain  18.0 %, swap  17.4 %, made  30.5 %
+    the answer stands once in the paragraph  (1272): written plain  25.2 %, swap  23.8 %, made  32.2 %
+    the answer stands there more than once   ( 152): written plain  42.1 %, swap  38.2 %, made  47.4 %
+    answers of one word                      ( 410): written plain  44.4 %, swap  38.5 %, made  48.8 %
+    answers of two or three words            ( 587): written plain  25.2 %, swap  25.6 %, made  32.7 %
+    longer answers                           ( 427): written plain  12.6 %, swap  12.4 %, made  20.8 %
+the pages the second reader was taught on (the school text 3): 1433 questions, each alone on its page
+    plain                                        written  35.1 %; the answer costs  3.84 bits; the first choice is the first word of the answer at  50.5 %; the cell alone pays 14.63 bits; the middle weight of "none of them" is 0.005
+    swap                                         written  32.7 %; the answer costs  4.12 bits; the first choice is the first word of the answer at  46.0 %; the cell alone pays 14.37 bits; the middle weight of "none of them" is 0.005
+    made                                         written  38.2 %; the answer costs  3.68 bits; the first choice is the first word of the answer at  55.4 %; the cell alone pays 14.63 bits; the middle weight of "none of them" is 0.005
+    of the 503 answers written on the plain page 347 are written on the page of swap too (69.0 %); 121 are written only there
+    of the 503 answers written on the plain page 406 are written on the page of made too (80.7 %); 141 are written only there
+    with a digit   ( 345): written plain  41.7 %, swap  35.4 %, made  37.7 %
+    capitalised    ( 521): written plain  41.1 %, swap  43.2 %, made  41.5 %
+    the rest       ( 567): written plain  25.6 %, swap  21.3 %, made  35.4 %
+    the answer stands once in the paragraph  (1308): written plain  33.5 %, swap  31.3 %, made  36.5 %
+    the answer stands there more than once   ( 125): written plain  52.0 %, swap  46.4 %, made  56.0 %
+    answers of one word                      ( 479): written plain  52.8 %, swap  44.7 %, made  52.2 %
+    answers of two or three words            ( 596): written plain  34.1 %, swap  33.6 %, made  36.4 %
+    longer answers                           ( 358): written plain  13.1 %, swap  15.1 %, made  22.3 %
+The rules of README (the ready device: whole-6 and five; the library of 900 MB)
+  E: on a page it was never taught on the device writes 25.4 % of the answers swapped in and 27.0 % of the answers of the page as it is (0.94 of it); the answer costs 5.07 bits against 4.96: the device follows the page
+  N: it writes 33.8 % of the made strings (1.25 of the plain page); the answer costs 4.36 bits: the device reads what stands nowhere as well
+  T: on a page the reader was taught on it writes 32.7 % of the answers swapped in and 35.1 % of the answers it was taught (0.93 of it; made strings 38.2 %, 1.09): what was taught is not in the way of the edit
