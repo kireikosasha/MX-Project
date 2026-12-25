@@ -1,0 +1,14 @@
+words (the test half, the page given, 1521 answers): written 30.8 %; the first word is written at 33.8 %
+    answers of 1 word  ( 452): the first word 46.9 %, the whole answer 46.9 %
+    answers of 2 words ( 386): the first word 38.9 %, the whole answer 36.3 %
+    answers of 3 words ( 235): the first word 29.8 %, the whole answer 25.1 %
+    answers longer     ( 448): the first word 18.3 %, the whole answer 12.9 %
+    word 2, when all before it is written: the space before it gets more than a half at 93.0 % of 302; then the word is written at 95.0 % of 281
+    word 3, when all before it is written: the space before it gets more than a half at 99.2 % of 127; then the word is written at 96.8 % of 126
+    word 4, when all before it is written: the space before it gets more than a half at 98.4 % of 63; then the word is written at 96.8 % of 62
+    word from 5, when all before it is written: the space before it gets more than a half at 100.0 % of 117; then the word is written at 98.3 % of 117
+misses (the test half, 1501 answers that begin with a word): the first choice is the first word of the answer at 46.9 %; the word is not among the candidates at 0.7 %; a miss at 52.4 %
+    of the 787 misses: the chosen word is a later word of the answer at 21.2 %; it is 1 word from the right one at 19.2 %, 2 at 8.9 %, 3-5 at 17.8 %, 6-15 at 29.0 %, further at 25.2 %; no end of a sentence between them at 71.8 %
+    the right word is the second choice at 30.0 % of the misses, third to fifth at 28.5 %, lower at 41.6 %
+    of all the answers: the first word is among the first 2 choices at 62.6 %, among the first 5 at 77.5 %
+greedy (the test half, 1521 answers): written (every byte more than a half) 30.8 %; the first choice is the first word and every byte after that word gets more than a half: 41.4 %

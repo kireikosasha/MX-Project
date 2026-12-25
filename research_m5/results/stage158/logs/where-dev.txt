@@ -1,0 +1,20 @@
+words (the dev half, the page given, 1587 answers): written 33.3 %; the first word is written at 35.9 %
+    answers of 1 word  ( 536): the first word 44.8 %, the whole answer 44.8 %
+    answers of 2 words ( 477): the first word 39.0 %, the whole answer 36.3 %
+    answers of 3 words ( 237): the first word 35.0 %, the whole answer 30.0 %
+    answers longer     ( 337): the first word 17.8 %, the whole answer 13.1 %
+    word 2, when all before it is written: the space before it gets more than a half at 93.9 % of 329; then the word is written at 96.4 % of 309
+    word 3, when all before it is written: the space before it gets more than a half at 97.6 % of 125; then the word is written at 98.4 % of 122
+    word 4, when all before it is written: the space before it gets more than a half at 98.0 % of 49; then the word is written at 97.9 % of 48
+    word from 5, when all before it is written: the space before it gets more than a half at 100.0 % of 76; then the word is written at 96.1 % of 76
+misses (the dev half, 1575 answers that begin with a word): the first choice is the first word of the answer at 48.9 %; the word is not among the candidates at 1.2 %; a miss at 49.9 %
+    of the 786 misses: the chosen word is a later word of the answer at 16.3 %; it is 1 word from the right one at 17.2 %, 2 at 8.0 %, 3-5 at 16.3 %, 6-15 at 29.9 %, further at 28.6 %; no end of a sentence between them at 71.8 %
+    the right word is the second choice at 31.6 % of the misses, third to fifth at 28.0 %, lower at 40.5 %
+    of all the answers: the first word is among the first 2 choices at 64.6 %, among the first 5 at 78.6 %
+greedy (the dev half, 1587 answers): written (every byte more than a half) 33.3 %; the first choice is the first word and every byte after that word gets more than a half: 43.5 %
+laws (the dev half, 1575 answers that begin with a word; counted over 85489 questions of the training set, no teaching): the first choice is the first word of the answer / the right words get more than a half of the weight
+    the device as it is: 48.9 % / 38.5 %
+    the law of the kind of the answer, to the power: 0.25: 50.0 % / 40.2 %; 0.50: 50.7 % / 41.6 %; 0.75: 49.8 % / 42.1 %; 1.00: 50.1 % / 42.7 %; 1.25: 49.5 % / 42.8 %
+    the law of the place alone: 0.25: 48.6 % / 39.2 %; 0.50: 48.1 % / 39.2 %; 0.75: 48.3 % / 39.2 %; 1.00: 48.0 % / 39.1 %
+    both laws (the kind to the power 0.5): 0.25: 50.5 % / 42.5 %; 0.50: 50.9 % / 43.0 %; 0.75: 51.0 % / 43.0 %
+    a plain sharpening of the weights of the candidates (their logarithms times T): 1.25: 48.9 % / 42.1 %; 1.50: 48.9 % / 43.9 %; 2.00: 48.9 % / 44.9 %; 3.00: 48.9 % / 44.8 %
