@@ -1,0 +1,44 @@
+every question alone on its page (alone8 of stage 162), the library of 900 MB: 1521 answers of the test half
+    the first reading alone            written  16.3 %; the answer costs  5.42 bits
+        by the place of the question on its page in the school: 1: 27.3 %, 2: 16.5 %, 3: 11.1 %, 4: 12.9 %, 5: 11.0 %
+    five                                         written  27.7 %; the answer costs  4.94 bits; the first choice is the first word of the answer at  42.4 %
+        by the place of the question on its page in the school: 1: 38.4 %, 2: 29.1 %, 3: 25.5 %, 4: 21.4 %, 5: 20.1 %
+        answers of one word            ( 452): written  45.4 %
+        answers of two or three words  ( 621): written  25.9 %
+        longer answers                 ( 448): written  12.3 %
+    asis                                         written  25.2 %; the answer costs  5.20 bits; the first choice is the first word of the answer at  40.2 %
+        by the place of the question on its page in the school: 1: 35.8 %, 2: 26.2 %, 3: 22.5 %, 4: 20.0 %, 5: 17.7 %
+        answers of one word            ( 452): written  41.6 %
+        answers of two or three words  ( 621): written  23.5 %
+        longer answers                 ( 448): written  10.9 %
+    shuf                                         written  25.8 %; the answer costs  4.87 bits; the first choice is the first word of the answer at  41.5 %
+        by the place of the question on its page in the school: 1: 31.7 %, 2: 25.6 %, 3: 24.0 %, 4: 23.4 %, 5: 23.0 %
+        answers of one word            ( 452): written  40.3 %
+        answers of two or three words  ( 621): written  26.6 %
+        longer answers                 ( 448): written  10.3 %
+the questions as in the school (find8 of stage 156, the page given), the library of 900 MB: 1521 answers of the test half
+    the first reading alone            written  18.9 %; the answer costs  4.82 bits
+        by the place of the question on its page in the school: 1: 27.3 %, 2: 18.8 %, 3: 13.2 %, 4: 17.6 %, 5: 15.8 %
+    three                                        written  29.9 %; the answer costs  4.35 bits; the first choice is the first word of the answer at  45.7 %
+        by the place of the question on its page in the school: 1: 36.6 %, 2: 30.0 %, 3: 27.6 %, 4: 26.8 %, 5: 26.8 %
+        answers of one word            ( 452): written  44.7 %
+        answers of two or three words  ( 621): written  31.1 %
+        longer answers                 ( 448): written  13.4 %
+    five                                         written  30.8 %; the answer costs  4.26 bits; the first choice is the first word of the answer at  46.9 %
+        by the place of the question on its page in the school: 1: 39.0 %, 2: 30.3 %, 3: 30.3 %, 4: 26.4 %, 5: 25.4 %
+        answers of one word            ( 452): written  46.9 %
+        answers of two or three words  ( 621): written  32.0 %
+        longer answers                 ( 448): written  12.9 %
+    asis                                         written  28.7 %; the answer costs  4.53 bits; the first choice is the first word of the answer at  45.2 %
+        by the place of the question on its page in the school: 1: 35.5 %, 2: 28.2 %, 3: 25.8 %, 4: 26.1 %, 5: 26.8 %
+        answers of one word            ( 452): written  43.1 %
+        answers of two or three words  ( 621): written  29.3 %
+        longer answers                 ( 448): written  13.4 %
+    shuf                                         written  26.6 %; the answer costs  4.63 bits; the first choice is the first word of the answer at  43.4 %
+        by the place of the question on its page in the school: 1: 31.4 %, 2: 26.2 %, 3: 24.0 %, 4: 25.8 %, 5: 24.4 %
+        answers of one word            ( 452): written  38.5 %
+        answers of two or three words  ( 621): written  29.1 %
+        longer answers                 ( 448): written  10.9 %
+The rule of README (the test half of the real questions, every question alone on its page)
+  S: shuf (the questions of a page of its school in a random order) writes 25.8 % of the answers, asis (the same school as it is) 25.2 % (+0.7); the answer costs 4.87 bits against 5.20; the first choice is right at 41.5 % against 40.2 % (+1.3): a school without the hint of the place lifts the reading of a question that stands alone a little
+     where the questions stand as in the school: shuf 26.6 %, asis 28.7 % (-2.2); 4.63 bits against 4.53; the first choice 43.4 % against 45.2 %
