@@ -1,0 +1,23 @@
+the paragraph of the question is given: 1521 answers of the test half on 344 pages; the paragraph of the question for 100.0 %, a paragraph of its article for 100.0 %, a paragraph with the answer in it for 100.0 %
+    the cell alone                     written   0.1 %; the answer costs 13.92 bits, the middle answer gets 0.000, more than 0.1 gets   0.5 %, more than a half   0.1 %
+    whole-6                            written  18.9 %; the answer costs  4.82 bits, the middle answer gets 0.066, more than 0.1 gets  43.9 %, more than a half  15.1 %; the first choice is the first word of the answer at  39.2 % (of 1501)
+    five                               written  30.8 %; the answer costs  4.26 bits, the middle answer gets 0.127, more than 0.1 gets  52.6 %, more than a half  26.2 %; the first choice is the first word of the answer at  46.9 % (of 1501)
+      the paragraph of the question was found (1521) written  30.8 %; the answer costs  4.26 bits, the middle answer gets 0.127, more than 0.1 gets  52.6 %, more than a half  26.2 %
+the paragraph is found among all the paragraphs of SQuAD: 1521 answers of the test half on 636 pages; the paragraph of the question for 73.1 %, a paragraph of its article for 86.7 %, a paragraph with the answer in it for 75.5 %
+    the cell alone                     written   0.1 %; the answer costs 19.64 bits, the middle answer gets 0.000, more than 0.1 gets   0.3 %, more than a half   0.1 %
+    whole-6                            written  13.4 %; the answer costs 13.79 bits, the middle answer gets 0.021, more than 0.1 gets  33.8 %, more than a half  11.2 %; the first choice is the first word of the answer at  30.5 % (of 1501)
+    five                               written  24.3 %; the answer costs 13.66 bits, the middle answer gets 0.033, more than 0.1 gets  39.9 %, more than a half  20.4 %; the first choice is the first word of the answer at  36.4 % (of 1501)
+      the paragraph of the question was found (1112) written  32.5 %; the answer costs  4.17 bits, the middle answer gets 0.134, more than 0.1 gets  53.6 %, more than a half  27.2 %
+      another paragraph, the answer stands in it (37) written  21.6 %; the answer costs  5.79 bits, the middle answer gets 0.021, more than 0.1 gets  29.7 %, more than a half  18.9 %
+      another paragraph, the answer is not in it (372) written   0.0 %; the answer costs 42.79 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+the paragraph is found among the paragraphs of the articles of the dev set: 1521 answers of the test half on 529 pages; the paragraph of the question for 78.4 %, a paragraph of its article for 94.7 %, a paragraph with the answer in it for 80.6 %
+    the cell alone                     written   0.1 %; the answer costs 18.50 bits, the middle answer gets 0.000, more than 0.1 gets   0.4 %, more than a half   0.1 %
+    whole-6                            written  15.2 %; the answer costs 12.05 bits, the middle answer gets 0.033, more than 0.1 gets  36.4 %, more than a half  12.6 %; the first choice is the first word of the answer at  33.2 % (of 1501)
+    five                               written  26.5 %; the answer costs 11.80 bits, the middle answer gets 0.048, more than 0.1 gets  42.9 %, more than a half  22.4 %; the first choice is the first word of the answer at  39.4 % (of 1501)
+      the paragraph of the question was found (1193) written  33.2 %; the answer costs  4.13 bits, the middle answer gets 0.144, more than 0.1 gets  54.0 %, more than a half  28.2 %
+      another paragraph, the answer stands in it (33) written  21.2 %; the answer costs  6.08 bits, the middle answer gets 0.021, more than 0.1 gets  27.3 %, more than a half  15.2 %
+      another paragraph, the answer is not in it (295) written   0.0 %; the answer costs 43.48 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+The rules of README (the test half of the real questions, the library of 900 MB)
+  the control: with the paragraph given the device writes 30.8 % and the answer costs 4.26 bits; the same pages of the school with the library of 900 MB gave 30.9 % and 4.26: repeated
+  A: the paragraph found among all of SQuAD: written 24.3 % against 30.8 % with the paragraph given (0.79 of it), the answer costs 13.66 bits against 4.26: the search holds the reading
+  B: the library of the articles of the questions against all of SQuAD: written 26.5 % against 24.3 % (+2.2), the answer costs 11.80 bits against 13.66: a library ten times larger costs a little
