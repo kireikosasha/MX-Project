@@ -108,10 +108,10 @@ collect shuf $DATA/states/shuf &
 c1=$!
 collect asis $DATA/states/asis &
 c2=$!
-collect plain $PLAIN --share 0.3 &
+collect alone $ALONE/states/alone &
 c3=$!
 wait $c1 $c2 $c3 || true
-collect alone $ALONE/states/alone || true
+collect plain $PLAIN --share 0.3 || true
 for text in shuf asis plain alone; do
   [ -s $DATA/cache/$text.npz ] || { echo "the first reading of $text is not kept: $LOGS/collect-$text.log"; exit 1; }
 done
