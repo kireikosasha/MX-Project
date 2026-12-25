@@ -1,0 +1,32 @@
+the loop over up to 2 pages, the test half, 1521 answers (the threshold is chosen on the dev half)
+  three reads, itself judges; the threshold 0.02:
+      the first page                             written  24.3 %; the answer costs 13.55 bits; the first choice is the first word of the answer at  36.0 %
+      up to 2 pages                              written  24.5 %; the answer costs 14.65 bits; the first choice is the first word of the answer at  36.3 %; 162 answers are taken from a later page, the answer stands in 49 of those
+      the page with the least "none"             written  24.1 %; the answer costs 18.46 bits; the first choice is the first word of the answer at  34.6 %; 467 answers are taken from a later page, the answer stands in 125 of those
+      if it took the first page with the answer  written  26.6 %; the answer costs 10.56 bits; the first choice is the first word of the answer at  39.5 %
+  three reads, found judges; the threshold 0.02:
+      the first page                             written  24.3 %; the answer costs 13.55 bits; the first choice is the first word of the answer at  36.0 %
+      up to 2 pages                              written  25.0 %; the answer costs 13.53 bits; the first choice is the first word of the answer at  36.8 %; 41 answers are taken from a later page, the answer stands in 28 of those
+      the page with the least "none"             written  26.0 %; the answer costs 14.34 bits; the first choice is the first word of the answer at  37.8 %; 344 answers are taken from a later page, the answer stands in 134 of those
+      if it took the first page with the answer  written  26.6 %; the answer costs 10.56 bits; the first choice is the first word of the answer at  39.5 %
+  five reads, itself judges; the threshold 0.20:
+      the first page                             written  24.3 %; the answer costs 13.66 bits; the first choice is the first word of the answer at  36.4 %
+      up to 2 pages                              written  24.3 %; the answer costs 14.08 bits; the first choice is the first word of the answer at  36.3 %; 31 answers are taken from a later page, the answer stands in 8 of those
+      the page with the least "none"             written  23.3 %; the answer costs 19.99 bits; the first choice is the first word of the answer at  33.6 %; 502 answers are taken from a later page, the answer stands in 116 of those
+      if it took the first page with the answer  written  26.6 %; the answer costs 10.60 bits; the first choice is the first word of the answer at  40.0 %
+  five reads, found judges; the threshold 0.20:
+      the first page                             written  24.3 %; the answer costs 13.66 bits; the first choice is the first word of the answer at  36.4 %
+      up to 2 pages                              written  25.2 %; the answer costs 13.25 bits; the first choice is the first word of the answer at  37.7 %; 95 answers are taken from a later page, the answer stands in 50 of those
+      the page with the least "none"             written  26.0 %; the answer costs 14.40 bits; the first choice is the first word of the answer at  38.4 %; 344 answers are taken from a later page, the answer stands in 134 of those
+      if it took the first page with the answer  written  26.6 %; the answer costs 10.60 bits; the first choice is the first word of the answer at  40.0 %
+  found reads, itself judges; the threshold 0.02:
+      the first page                             written  21.2 %; the answer costs 12.62 bits; the first choice is the first word of the answer at  35.5 %
+      up to 2 pages                              written  22.0 %; the answer costs 12.65 bits; the first choice is the first word of the answer at  36.1 %; 41 answers are taken from a later page, the answer stands in 28 of those
+      the page with the least "none"             written  23.1 %; the answer costs 13.46 bits; the first choice is the first word of the answer at  37.2 %; 344 answers are taken from a later page, the answer stands in 134 of those
+      if it took the first page with the answer  written  23.0 %; the answer costs 10.02 bits; the first choice is the first word of the answer at  38.9 %
+silence on the first page, the test half: where the judge's weight of "none of them" is above a half the answer is left to the cell; 1521 answers, 372 pages without the answer
+  three reads, itself judges: the device answers 1482 answers (97.4 %) and writes 24.8 % of them (the first choice is the first word at 36.9 %); of all the answers it writes 24.2 % (24.3 % with no silence), 1 written answers are lost; it leaves 39 pages, 43.6 % of them have no answer, that is 4.6 % of the pages without the answer; the answer costs 13.59 bits (13.55 with no silence)
+  three reads, found judges: the device answers 1220 answers (80.2 %) and writes 29.6 % of them (the first choice is the first word at 43.2 %); of all the answers it writes 23.7 % (24.3 % with no silence), 8 written answers are lost; it leaves 301 pages, 72.1 % of them have no answer, that is 58.3 % of the pages without the answer; the answer costs 13.31 bits (13.55 with no silence)
+  five reads, itself judges: the device answers 1480 answers (97.3 %) and writes 24.9 % of them (the first choice is the first word at 37.1 %); of all the answers it writes 24.2 % (24.3 % with no silence), 1 written answers are lost; it leaves 41 pages, 41.5 % of them have no answer, that is 4.6 % of the pages without the answer; the answer costs 13.69 bits (13.66 with no silence)
+  five reads, found judges: the device answers 1220 answers (80.2 %) and writes 29.5 % of them (the first choice is the first word at 43.6 %); of all the answers it writes 23.7 % (24.3 % with no silence), 9 written answers are lost; it leaves 301 pages, 72.1 % of them have no answer, that is 58.3 % of the pages without the answer; the answer costs 13.30 bits (13.66 with no silence)
+  found reads, itself judges: the device answers 1220 answers (80.2 %) and writes 26.4 % of them (the first choice is the first word at 42.5 %); of all the answers it writes 21.2 % (21.2 % with no silence), 1 written answers are lost; it leaves 301 pages, 72.1 % of them have no answer, that is 58.3 % of the pages without the answer; the answer costs 12.92 bits (12.62 with no silence)

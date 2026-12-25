@@ -1,0 +1,24 @@
+the paragraph of the question is given: 1587 answers of the dev half; the paragraph of the question for 100.0 %, a paragraph with the answer in it for 100.0 %
+    three                                        written  31.6 %; the answer costs  3.96 bits; the first choice is the first word of the answer at  48.0 %
+    found                                        written  28.8 %; the answer costs  4.21 bits; the first choice is the first word of the answer at  48.1 %
+the paragraph is found among all the paragraphs of SQuAD: 1587 answers of the dev half; the paragraph of the question for 69.9 %, a paragraph with the answer in it for 72.7 %
+    three                                        written  24.4 %; the answer costs 13.81 bits; the first choice is the first word of the answer at  36.6 %
+    found                                        written  22.1 %; the answer costs 12.69 bits; the first choice is the first word of the answer at  36.4 %
+the paragraph is found among the paragraphs of the articles of the dev set: 1587 answers of the dev half; the paragraph of the question for 76.7 %, a paragraph with the answer in it for 79.3 %
+    three                                        written  26.6 %; the answer costs 11.25 bits; the first choice is the first word of the answer at  39.2 %
+    found                                        written  24.1 %; the answer costs 10.53 bits; the first choice is the first word of the answer at  39.4 %
+the second paragraph the search finds among all of SQuAD: 1587 answers of the dev half; the paragraph of the question for 9.1 %, a paragraph with the answer in it for 15.6 %
+    three                                        written   3.2 %; the answer costs 34.48 bits; the first choice is the first word of the answer at   6.3 %
+    found                                        written   2.1 %; the answer costs 30.83 bits; the first choice is the first word of the answer at   5.8 %
+knowing (the page found among all of SQuAD, the dev half): 1109 pages of the question, 434 pages without the answer
+    three    the weight of "none of them" where the answer begins: the middle one is 0.004 on the pages of the question (above a half at 0.4 %) and 0.018 on the pages without the answer (above a half at 1.2 %); a page without the answer gets more of it at 71.5 %; there the answer costs 40.24 bits, the cell alone 34.86 (+5.38)
+    found    the weight of "none of them" where the answer begins: the middle one is 0.027 on the pages of the question (above a half at 6.0 %) and 0.613 on the pages without the answer (above a half at 59.4 %); a page without the answer gets more of it at 89.8 %; there the answer costs 35.67 bits, the cell alone 34.86 (+0.81)
+the loop (the first of up to 2 pages where the weight of "none of them" is below a threshold; the threshold is chosen on the dev half, so here it is seen on the answers it was chosen by)
+    three, the threshold 0.02:
+      the first page                             written  24.4 %; the answer costs 13.81 bits; the first choice is the first word of the answer at  36.6 %
+      up to 2 pages                              written  24.6 %; the answer costs 15.18 bits; the first choice is the first word of the answer at  35.8 %; 190 answers are taken from a later page, the answer stands in 45 of those; the answer stands in 69.3 % of the pages taken (72.7 % of the first pages)
+      if it took the first page with the answer  written  26.1 %; the answer costs 10.82 bits; the first choice is the first word of the answer at  39.8 %
+    found, the threshold 0.02:
+      the first page                             written  22.1 %; the answer costs 12.69 bits; the first choice is the first word of the answer at  36.4 %
+      up to 2 pages                              written  23.3 %; the answer costs 12.41 bits; the first choice is the first word of the answer at  37.4 %; 57 answers are taken from a later page, the answer stands in 39 of those; the answer stands in 73.6 % of the pages taken (72.7 % of the first pages)
+      if it took the first page with the answer  written  23.3 %; the answer costs 10.15 bits; the first choice is the first word of the answer at  39.4 %
