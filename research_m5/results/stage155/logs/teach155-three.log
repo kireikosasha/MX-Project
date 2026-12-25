@@ -1,0 +1,16 @@
+/home/user/MX-Project/research_m5/results/stage155/reader155.py:57: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  self.table = torch.from_numpy(table).to(tables)
+READER153: a second reader of 204706 weights (a run of 48 words, both ways, 128 units, 1 layers, the states of the cell) on top of whole-6.pt, on cpu (the states on cpu); the points that look: the schools 223366 of 1218694 + 223240 of 1218956 + 224823 of 1219514, plain text 47508 of 606720; loaded in 22 s
+epoch 1 taught (476 s): the second reading takes 0.0190 and 0.0187 and 0.0186 bits off a point of the schools that looks, 0.0006 off one of plain text
+epoch 1  dev: squad-valid: written 29.1 % of 1587, an answer costs 4.11 bits, all bytes 1.0239, the first choice is right at 45.7 %; on average written 29.1 %, an answer costs 4.11 bits
+epoch 2 taught (502 s): the second reading takes 0.0405 and 0.0403 and 0.0418 bits off a point of the schools that looks, 0.0039 off one of plain text
+epoch 2  dev: squad-valid: written 29.8 % of 1587, an answer costs 3.97 bits, all bytes 1.0232, the first choice is right at 47.2 %; on average written 29.8 %, an answer costs 3.97 bits
+epoch 3 taught (478 s): the second reading takes 0.0568 and 0.0563 and 0.0584 bits off a point of the schools that looks, 0.0083 off one of plain text
+epoch 3  dev: squad-valid: written 30.7 % of 1587, an answer costs 3.94 bits, all bytes 1.0231, the first choice is right at 47.9 %; on average written 30.7 %, an answer costs 3.94 bits
+epoch 4 taught (494 s): the second reading takes 0.0767 and 0.0766 and 0.0779 bits off a point of the schools that looks, 0.0151 off one of plain text
+epoch 4  dev: squad-valid: written 31.8 % of 1587, an answer costs 3.93 bits, all bytes 1.0229, the first choice is right at 47.6 %; on average written 31.8 %, an answer costs 3.93 bits
+epoch 5 taught (500 s): the second reading takes 0.0983 and 0.0989 and 0.1003 bits off a point of the schools that looks, 0.0209 off one of plain text
+epoch 5  dev: squad-valid: written 32.0 % of 1587, an answer costs 3.96 bits, all bytes 1.0230, the first choice is right at 47.3 %; on average written 32.0 %, an answer costs 3.96 bits
+epoch 6 taught (521 s): the second reading takes 0.1150 and 0.1143 and 0.1165 bits off a point of the schools that looks, 0.0251 off one of plain text
+epoch 6  dev: squad-valid: written 32.7 % of 1587, an answer costs 3.99 bits, all bytes 1.0232, the first choice is right at 47.2 %; on average written 32.7 %, an answer costs 3.99 bits
+READER153 teach done: kept epoch 6 of 6 (written 32.7 % of the dev answers on average, an answer costs 3.99 bits): data/heads/three.pt
