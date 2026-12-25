@@ -1,0 +1,31 @@
+the library is ? bytes of enwik9; the new readers stand on whole-6
+real questions, the test half: 1521 answers of 344 pages
+    the cell alone                     written   0.1 %; the answer costs 13.93 bits, the middle answer gets 0.000, more than 0.1 gets   0.5 %, more than a half   0.1 %
+    seek-squad                         written  15.4 %; the answer costs  5.30 bits, the middle answer gets 0.049, more than 0.1 gets  38.5 %, more than a half  11.8 %; the first choice is the first word of the answer at  35.3 % (of 1501)
+    whole-6                            written  18.9 %; the answer costs  4.82 bits, the middle answer gets 0.066, more than 0.1 gets  43.7 %, more than a half  15.1 %; the first choice is the first word of the answer at  39.2 % (of 1501)
+    again-squad                        written  24.8 %; the answer costs  4.99 bits, the middle answer gets 0.067, more than 0.1 gets  44.1 %, more than a half  21.0 %; the first choice is the first word of the answer at  38.7 % (of 1501)
+    five                               written  30.9 %; the answer costs  4.26 bits, the middle answer gets 0.126, more than 0.1 gets  52.7 %, more than a half  26.1 %; the first choice is the first word of the answer at  47.0 % (of 1501)
+  answers of one word (452)
+    seek-squad                         written  26.8 %; the answer costs  3.39 bits, the middle answer gets 0.176, more than 0.1 gets  60.2 %, more than a half  25.2 %
+    whole-6                            written  32.7 %; the answer costs  3.05 bits, the middle answer gets 0.224, more than 0.1 gets  66.4 %, more than a half  31.0 %
+    again-squad                        written  37.2 %; the answer costs  3.16 bits, the middle answer gets 0.248, more than 0.1 gets  63.1 %, more than a half  36.5 %
+    five                               written  46.9 %; the answer costs  2.69 bits, the middle answer gets 0.381, more than 0.1 gets  71.0 %, more than a half  44.7 %
+  answers of two or three words (621)
+    seek-squad                         written  14.5 %; the answer costs  4.96 bits, the middle answer gets 0.056, more than 0.1 gets  39.8 %, more than a half   8.9 %
+    whole-6                            written  16.7 %; the answer costs  4.54 bits, the middle answer gets 0.074, more than 0.1 gets  44.9 %, more than a half  12.2 %
+    again-squad                        written  25.4 %; the answer costs  4.53 bits, the middle answer gets 0.084, more than 0.1 gets  48.0 %, more than a half  20.6 %
+    five                               written  32.2 %; the answer costs  3.88 bits, the middle answer gets 0.163, more than 0.1 gets  56.5 %, more than a half  26.4 %
+  answers of four words and more (448)
+    seek-squad                         written   5.1 %; the answer costs  7.72 bits, the middle answer gets 0.008, more than 0.1 gets  15.0 %, more than a half   2.2 %
+    whole-6                            written   7.8 %; the answer costs  6.98 bits, the middle answer gets 0.015, more than 0.1 gets  19.2 %, more than a half   3.1 %
+    again-squad                        written  11.4 %; the answer costs  7.48 bits, the middle answer gets 0.011, more than 0.1 gets  19.6 %, more than a half   5.8 %
+    five                               written  12.9 %; the answer costs  6.39 bits, the middle answer gets 0.029, more than 0.1 gets  29.0 %, more than a half   6.9 %
+the weights: the cell 1364441; seek-squad 1019842; whole-6 1019842; again-squad 92322; five 204706
+The rules of README (the test half of the real questions, the test of enwik8)
+  A: the ready pointers on the dev half with this library: written 26.5 % (26.5 on the processor with 900 MB), the answer costs 4.46 bits (4.46), the cell reads the text at 1.1323 bits a byte (1.1323): repeated
+  A: the ready device of stage 155 (five on top of whole-6) on the dev half with this library: written 33.3 %, the answer costs 3.88 bits; with the library of 8.12 GB 34.4 % and 3.88 (33.3 and 3.88 on the processor with 900 MB): repeated
+  B1: r64-all or r64-one has not read the questions
+  B2: r256-all or r64-all has not read the questions
+  B3, C1: no new reader has read the questions
+  C2: the transformer of the same weight has not read the test of enwik8
+  D: the test of enwik8 is not read

@@ -14,22 +14,37 @@ CELL = 'enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep'
 assert os.path.exists('colab/cells/' + CELL)
 for name in ('seek-squad.pt', 'again-squad.pt', 'taken.jsonl'):
     assert os.path.exists('colab/pointers/' + name), name
-# the first reading the new readers stand on: that of stage 151 if it was put into the repository (its dev half liked
-# it more than seek-squad), else seek-squad
-FIRST = next(n for n in ('whole-3', 'whole-1', 'seek-squad') if os.path.exists('colab/pointers/%s.pt' % n))
-# the ready second readers taught on top of that first reading, the latest first: the stage, the weights of the
-# reader, the test half with the library of 8.12 GB (written, bits, the first choice, bits to GPT-2 small after the
-# school), the dev half with it, a word on what the stage found
+# the first reading the new readers stand on: the latest one the dev half liked that was put into the repository
+# (stage 155, then stage 151), else seek-squad; its stage and the test half with the library of 8.12 GB
+FIRSTS = {
+    'whole-6': dict(stage=155, written='19,3', bits='4,88'),
+    'whole-3': dict(stage=151, written='17,4', bits='4,91'),
+}
+FIRST = next(n for n in ('whole-6', 'whole-3', 'whole-1', 'seek-squad') if os.path.exists('colab/pointers/%s.pt' % n))
+# the ready second readers, the latest first: the first reading under it, the stage, the weights of the reader, the
+# test half with the library of 8.12 GB (written, bits, the first choice, bits to GPT-2 small after the school), the
+# dev half with it, where the two readings were taught, what feeds the choice, a word on what the stage found, the
+# stage whose rules the head of the notebook quotes
+OLD_TAUGHT = 'первое чтение — в пяти школьных текстах, второе — в трёх'
+OLD_FEEDS = 'школа выбор кормит, ширина читателя и качество\nвекторов слов — почти нет.'
 DEVICES = {
-    'wide-more': dict(stage=154, weights=204706, written='29,9', bits='4,40', choice='44,7', gap='0,16',
-                      big='32,2 % и 3,95 бита',
+    'five': dict(first='whole-6', stage=155, weights=204706, written='30,1', bits='4,32', choice='47,0', gap='0,08',
+                 big='34,4 % и 3,88 бита', rules=155,
+                 taught='первое чтение — шесть раундов по пяти школьным текстам, второе — во всех пяти',
+                 feeds='новые страницы школы выбор кормят\n(этап 150), а больше той же школы — нет.',
+                 word=' Этапы 154 и 155: ширина читателя, взгляд на слова вопроса, втрое больше эпох, вдвое больше '
+                      'раундов первому чтению и все пять текстов второму оставили те же 30 % — всё лишнее уходит в '
+                      'выученные страницы (там первый выбор верен у 61,5 %). Школа SQuAD исчерпана; нужны страницы, '
+                      'которых устройство не видело.'),
+    'wide-more': dict(first='whole-3', stage=154, weights=204706, written='29,9', bits='4,40', choice='44,7', gap='0,16',
+                      big='32,2 % и 3,95 бита', rules=151, taught=OLD_TAUGHT, feeds=OLD_FEEDS,
                       word=' Форма второго читателя не решает (этап 154): взгляд на слова вопроса, вдвое большая '
                            'ширина и втрое больше эпох дали те же 30 % — на выученных страницах читатель пишет 40 %, '
                            'ему не хватает школы, а не размера.'),
-    'again-more': dict(stage=151, weights=92322, written='29,8', bits='4,38', choice='46,6', gap='0,14',
-                       big='31,5 % и 3,93 бита', word=''),
+    'again-more': dict(first='whole-3', stage=151, weights=92322, written='29,8', bits='4,38', choice='46,6', gap='0,14',
+                       big='31,5 % и 3,93 бита', rules=151, taught=OLD_TAUGHT, feeds=OLD_FEEDS, word=''),
 }
-READY = next((n for n in DEVICES if FIRST == 'whole-3' and os.path.exists('colab/pointers/%s.pt' % n)), '')
+READY = next((n for n, d in DEVICES.items() if d['first'] == FIRST and os.path.exists('colab/pointers/%s.pt' % n)), '')
 DEVICE = DEVICES.get(READY)
 SECOND = READY or 'again-squad'
 SECOND_WEIGHTS = DEVICE['weights'] if DEVICE else 92322
@@ -60,24 +75,26 @@ def rules_of(path):
     return '\n'.join(l for l in text_of(path).splitlines() if l.startswith('  ') and l[2:3].isupper() and ': ' in l[:6])
 
 
-whole = rules_of('results/stage151/logs/decision.txt')
-whole_md = ('**Вся школа на процессоре** (этап 151, `results/stage151/logs/decision.txt`):\n\n```\n' + whole
-            + '\n```\n') if whole else ''
+RULES = DEVICE['rules'] if DEVICE else 151
+whole = rules_of('results/stage%d/logs/decision.txt' % RULES)
+whole_md = ('**Вся школа на процессоре** (этап %d, `results/stage%d/logs/decision.txt`):\n\n```\n' % (RULES, RULES)
+            + whole + '\n```\n') if whole else ''
 
 if READY:
-    ready_rows = '''| первое чтение, вся школа (`whole-3`, этап 151) | 2,38 млн | 17,4 %% | 4,91 |
+    ready_rows = '''| первое чтение, вся школа (`%s`, этап %d) | 2,38 млн | %s %% | %s |
 | оба чтения, вся школа (`%s`, этап %d) | %s | %s %% | %s |
-''' % (READY, DEVICE['stage'], millions(1364441 + 1019842 + SECOND_WEIGHTS), DEVICE['written'], DEVICE['bits'])
-    ready_word = '''После всей школы (первое чтение — в пяти школьных текстах, второе — в трёх) от GPT-2 small
+''' % (FIRST, FIRSTS[FIRST]['stage'], FIRSTS[FIRST]['written'], FIRSTS[FIRST]['bits'],
+       READY, DEVICE['stage'], millions(1364441 + 1019842 + SECOND_WEIGHTS), DEVICE['written'], DEVICE['bits'])
+    ready_word = '''После всей школы (%s) от GPT-2 small
 устройство отделяют %s бита за ответ и 8 пунктов написанных при 2 %% его весов; GPT-2 при этом видел одну школу.
-Разрыв сидит в выборе места: первый выбор верен у %s %% ответов; школа выбор кормит, ширина читателя и качество
-векторов слов — почти нет.%s''' % (DEVICE['gap'], DEVICE['choice'], DEVICE['word'])
-    ready_rule = ' Готовое устройство (`whole-3` и `%s`, этап %d) читает ту же половину: ' % (READY, DEVICE['stage']) + (
+Разрыв сидит в выборе места: первый выбор верен у %s %% ответов; %s%s''' % (
+        DEVICE['taught'], DEVICE['gap'], DEVICE['choice'], DEVICE['feeds'], DEVICE['word'])
+    ready_rule = ' Готовое устройство (`%s` и `%s`, этап %d) читает ту же половину: ' % (FIRST, READY, DEVICE['stage']) + (
         'на процессоре с библиотекой 900 МБ — %s %% и %s бита, пределы те же.' % tuple(
             g.replace('.', ',') for g in seen.groups()) if seen else
         'с библиотекой 8,12 ГБ — %s; с библиотекой 900 МБ на процессоре оно ещё не читалось.' % DEVICE['big'])
-    ready_md = ('\n`whole-3` (этап 151) и `%s` (этап %d) учились там же во всей школе: первое чтение — в пяти школьных '
-                'текстах, второе — в трёх.' % (READY, DEVICE['stage']))
+    ready_md = ('\n`%s` (этап %d) и `%s` (этап %d) учились там же во всей школе: %s.' % (
+        FIRST, FIRSTS[FIRST]['stage'], READY, DEVICE['stage'], DEVICE['taught']))
 else:
     ready_rows = ''
     ready_word = '''Указатель проходит 92 % пути GPT-2 по битам, имея 2 % его весов, но читает хуже. Разрыв сидит в выборе места;
@@ -127,7 +144,7 @@ md(f'''
 - **A — воспроизведение.** Вся цепочка от публичных файлов с библиотекой 900 МБ; готовые указатели на половине для
   отбора должны дать 26,5 % написанных и 4,46 бита (в пределах 0,5 пункта и 0,03 бита).{ready_rule}
 - **B — второй читатель на видеокарте.** `r64-one` (форма этапа 148, одна школа), `r64-all` (он же во всех пяти
-  школьных текстах — на процессоре это не помещается в память), `r256-all` (256 ячеек в два слоя). B1: вся школа
+  школьных текстах; на процессоре в пяти текстах учился только `five`, этап 155), `r256-all` (256 ячеек в два слоя). B1: вся школа
   против одной; B2: ширина; B3: лучший против GPT-2 small после одной школы (37,7 % и 4,24 бита). Пороги — 4 пункта
   и 0,30 бита. B4: тот же читатель против GPT-2 small, доученного здесь же во всей школе (`tune153.py`, рецепт этапа
   149): дешевле ответ и больше написанных — «читает лучше эталона всей школы», дороже и меньше — «хуже», иначе —
@@ -421,4 +438,4 @@ nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance":
                                    "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 0}
 json.dump(nb, open('colab/reader_153.ipynb', 'w'), ensure_ascii=False, indent=1)
 print('colab/reader_153.ipynb:', len(cells), 'cells; the first reading is', FIRST, '; the ready second reader on it is',
-      READY or 'none', '; with' if whole else '; without', 'the decision of stage 151')
+      READY or 'none', '; with' if whole else '; without', 'the decision of stage %d' % RULES)

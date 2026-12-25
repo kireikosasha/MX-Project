@@ -35,6 +35,7 @@ ON_THE_PROCESSOR = (26.5, 4.46, 1.1323)  # again-squad on the dev half with the 
 READY_NUMBERS = {
     "again-more": ((30.7, 3.92), (31.5, 3.93), 151),
     "wide-more": ((31.3, 3.95), (32.2, 3.95), 154),
+    "five": ((33.3, 3.88), (34.4, 3.88), 155),
 }
 TUNED = (37.7, 4.24)  # stage 149, the test half: GPT-2 small after the school of stage 145
 BEFORE = (24.7, 5.02)  # stage 148, the test half: again-squad with the library of 8.12 GB
