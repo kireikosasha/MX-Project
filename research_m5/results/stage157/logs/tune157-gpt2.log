@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1993.80it/s]
+TUNE157 no page: 3538 pages, 3863143 characters with the paragraphs, 1259287 without them (2 s)
+TUNE149 gpt2, 124439808 weights: 3538 pages of the taught part, 283878 tokens (0 pages cut to 1024 tokens), 143 batches an epoch; 1587 answers of the dev half, 1521 of the test half (3 s)
+  413 of 1587 pages read, 7563 tokens (16 s)
+  910 of 1587 pages read, 28333 tokens (40 s)
+  1253 of 1587 pages read, 50510 tokens (62 s)
+before the school, the dev half: the answer costs 25.39 bits, the whole answer more than a half 0.1 %, every token the likeliest 0.6 % (93 s)
+  epoch 1: 100 of 143 batches, a token costs 4.873 bits (705 s) (798 s)
+  413 of 1587 pages read, 7563 tokens (1126 s)
+  910 of 1587 pages read, 28333 tokens (1148 s)
+  1253 of 1587 pages read, 50510 tokens (1169 s)
+epoch 1 taught (1104 s): a token of the school costs 4.797 bits; the dev half: the answer costs 21.03 bits, the whole answer more than a half 0.1 %, every token the likeliest 2.2 % (1198 s)
+  epoch 2: 100 of 143 batches, a token costs 4.381 bits (705 s) (1903 s)
+  413 of 1587 pages read, 7563 tokens (2209 s)
+  910 of 1587 pages read, 28333 tokens (2230 s)
+  1253 of 1587 pages read, 50510 tokens (2251 s)
+epoch 2 taught (1081 s): a token of the school costs 4.388 bits; the dev half: the answer costs 21.09 bits, the whole answer more than a half 0.1 %, every token the likeliest 2.6 % (2279 s)
+  epoch 3: 100 of 143 batches, a token costs 4.234 bits (692 s) (2971 s)
+  413 of 1587 pages read, 7563 tokens (3278 s)
+  910 of 1587 pages read, 28333 tokens (3297 s)
+  1253 of 1587 pages read, 50510 tokens (3310 s)
+epoch 3 taught (1048 s): a token of the school costs 4.246 bits; the dev half: the answer costs 21.10 bits, the whole answer more than a half 0.1 %, every token the likeliest 2.3 % (3327 s)
+kept epoch 1 of 3 (the dev half: the answer costs 21.03 bits) (3327 s)
+  413 of 1521 pages read, 7819 tokens (3334 s)
+  889 of 1521 pages read, 28437 tokens (3347 s)
+  1219 of 1521 pages read, 50686 tokens (3360 s)
+dev half, 1587 answers: the answer costs 21.03 bits, the whole answer more than a half 0.1 %, every token the likeliest 2.2 %
+test half, 1521 answers: the answer costs 26.31 bits, the whole answer more than a half 0.0 %, every token the likeliest 1.6 %
+TUNE149 gpt2 done (3376 s)

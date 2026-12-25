@@ -1,0 +1,8 @@
+real questions, the test half: 1521 answers, 344 of them the first question of a page
+GPT-2 small, no page                         written   0.1 %; the answer costs 26.31 bits, the whole answer more than a half   0.0 %, every token the likeliest   1.6 % (1521)
+  the first question of a page               written   0.0 %; the answer costs 26.97 bits, the whole answer more than a half   0.0 %, every token the likeliest   1.5 % (344)
+  the later questions of a page              written   0.1 %; the answer costs 26.11 bits, the whole answer more than a half   0.0 %, every token the likeliest   1.6 % (1177)
+GPT-2 small, the page given (stage 149)      written  37.7 %; the answer costs  4.24 bits, the whole answer more than a half  34.8 %, every token the likeliest  47.6 % (1521)
+the device of stage 156 (2,588,989 weights): the page given: written 30.8 %, the answer costs 4.26 bits; the page found by the search: written 24.3 %, 13.66 bits
+The rule of README (the test half of the real questions)
+  A: GPT-2 small with no page writes 0.1 % of the answers, the device with the page it found 24.3 % (0.00 of it): the weights do not stand in for the page
