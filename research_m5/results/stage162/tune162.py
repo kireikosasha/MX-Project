@@ -130,7 +130,7 @@ def main():
     ap.add_argument("--budget", type=int, default=2048, help="tokens in a batch of the teaching, padding counted")
     ap.add_argument("--read-budget", type=int, default=12000)
     ap.add_argument("--pages", type=int, default=0, help="a quick check: only the first N pages are taught")
-    ap.add_argument("--first", type=int, default=0, help="a quick check: only the first N answers of a text are read")
+    ap.add_argument("--first", type=int, default=0, help="a quick check: only the first N answers of every way and half are read")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
@@ -164,7 +164,13 @@ def main():
             continue
         items = items_of(text, probes, where, conds)
         if args.first:
-            items = items[:args.first]
+            seen, some = {}, []
+            for it in items:
+                key = (it[0]["cond"], it[0]["part"])
+                seen[key] = seen.get(key, 0) + 1
+                if seen[key] <= args.first:
+                    some.append(it)
+            items = some
         got = T.read(model, tok, items, args.read_budget, limit, device)
         with open(out + ".new", "w") as fh:
             for (p, _, _), g in zip(items, got):
