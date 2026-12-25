@@ -1,0 +1,61 @@
+The question alone on its page
+    the dev half, 1587 answers
+        the device: five                                  28.2 % ( 4.49 bits)   by the place in the school: 41.7 32.1 23.6 21.3 20.3
+        the device: asis of stage 164                     26.0 % ( 4.75 bits)   by the place in the school: 38.1 29.2 21.5 18.8 20.7
+        the device: shuf of stage 164                     26.2 % ( 4.38 bits)   by the place in the school: 32.4 27.7 24.8 21.3 24.1
+        the reference, the school as it is (stage 162)    33.0 % ( 4.46 bits; greedy  42.0 %)   by the place in the school: 47.3 33.9 26.0 27.3 29.1
+        the reference, the school without the hint        35.2 % ( 4.04 bits; greedy  46.4 %)   by the place in the school: 43.5 37.8 31.3 29.2 33.3
+    the test half, 1521 answers
+        the device: five                                  27.7 % ( 4.94 bits)   by the place in the school: 38.4 29.1 25.5 21.4 20.1
+        the device: asis of stage 164                     25.2 % ( 5.20 bits)   by the place in the school: 35.8 26.2 22.5 20.0 17.7
+        the device: shuf of stage 164                     25.8 % ( 4.87 bits)   by the place in the school: 31.7 25.6 24.0 23.4 23.0
+        the reference, the school as it is (stage 162)    30.4 % ( 5.18 bits; greedy  39.6 %)   by the place in the school: 39.0 30.9 30.9 25.8 21.5
+        the reference, the school without the hint        33.4 % ( 4.71 bits; greedy  43.1 %)   by the place in the school: 35.2 34.7 36.0 31.5 26.8
+The layout of the school (up to five questions on a page, in the order people wrote them; the page given)
+    the dev half, 1587 answers
+        the device: five                                  33.3 % ( 3.88 bits)   by the place in the school: 41.4 34.8 31.3 29.5 28.0
+        the reference, the school as it is (stage 162)    40.0 % ( 3.61 bits; greedy  50.3 %)   by the place in the school: 47.3 40.2 37.0 36.4 38.7
+        the reference, the school without the hint        38.9 % ( 3.71 bits; greedy  48.8 %)   by the place in the school: 43.5 40.8 36.7 34.8 38.3
+    the test half, 1521 answers
+        the device: five                                  30.8 % ( 4.26 bits)   by the place in the school: 39.0 30.3 30.3 26.4 25.4
+        the reference, the school as it is (stage 162)    37.7 % ( 4.24 bits; greedy  47.6 %)   by the place in the school: 39.0 38.2 41.1 36.6 30.6
+        the reference, the school without the hint        37.0 % ( 4.31 bits; greedy  46.4 %)   by the place in the school: 35.2 39.7 40.5 37.6 29.2
+The page a search found among all the paragraphs of SQuAD (up to five questions on a page)
+    the dev half, 1587 answers
+        the device: five                                  25.3 % (13.96 bits)
+        the reference, the school as it is (stage 162)    29.9 % (11.12 bits; greedy  37.1 %)
+        the reference, the school without the hint        29.0 % (11.10 bits; greedy  36.5 %)
+    the test half, 1521 answers
+        the device: five                                  24.3 % (13.66 bits)
+        the reference, the school as it is (stage 162)    27.0 % (11.44 bits; greedy  33.8 %)
+        the reference, the school without the hint        26.2 % (11.45 bits; greedy  33.3 %)
+The page a search found among the articles of the questions (up to five questions on a page)
+    the dev half, 1587 answers
+        the device: five                                  27.4 % (11.34 bits)
+        the reference, the school as it is (stage 162)    32.5 % ( 8.98 bits; greedy  40.2 %)
+        the reference, the school without the hint        31.6 % ( 8.96 bits; greedy  39.4 %)
+    the test half, 1521 answers
+        the device: five                                  26.5 % (11.80 bits)
+        the reference, the school as it is (stage 162)    29.7 % ( 9.98 bits; greedy  37.2 %)
+        the reference, the school without the hint        29.5 % ( 9.99 bits; greedy  36.9 %)
+The page that was edited, plain (the test half, every question alone on its page)
+    all, 1424 answers
+        the device: five                                  27.0 % ( 4.96 bits)
+        the reference, the school as it is (stage 162)    30.3 % ( 5.22 bits; greedy  39.3 %)
+        the reference, the school without the hint        33.0 % ( 4.77 bits; greedy  42.8 %)
+The page that was edited, swap (the test half, every question alone on its page)
+    all, 1424 answers
+        the device: five                                  25.4 % ( 5.07 bits)
+        the reference, the school as it is (stage 162)    20.3 % ( 7.62 bits; greedy  29.4 %)
+        the reference, the school without the hint        23.2 % ( 7.12 bits; greedy  30.5 %)
+The page that was edited, made (the test half, every question alone on its page)
+    all, 1424 answers
+        the device: five                                  33.8 % ( 4.36 bits)
+        the reference, the school as it is (stage 162)    25.0 % ( 7.14 bits; greedy  35.0 %)
+        the reference, the school without the hint        26.0 % ( 6.76 bits; greedy  36.2 %)
+The rules of README (the test half)
+  R: alone on its page the reference of the school without the hint writes 33.4 % of the answers, the reference of the school as it is 30.4 % (+3.0): a school without the hint of the place lifts the reference alone a little
+     the dev half: 35.2 % and 33.0 % (+2.2)
+  H: the reader of the device that writes the most on the dev half is five (28.2 % there); on the test half it writes 27.7 % and the reference of the school without the hint 33.4 % (+5.7 for the reference): alone, the reference taught without the hint reads a little better
+  F: with the page found among all the paragraphs of SQuAD the device writes 24.3 % and the reference of the school without the hint 26.2 % (+2.0; the reference of stage 162 27.0 %): on a found page the device reads level with it
+  E: the reference of the school without the hint writes 23.2 % of the answers swapped in and 33.0 % of the answers of the page as it is (0.70 of it; the reference of stage 162 0.67, the device 0.94); made strings 0.79 (0.83, 1.25): it follows the page by a half
