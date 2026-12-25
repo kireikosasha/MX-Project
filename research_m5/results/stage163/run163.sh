@@ -162,6 +162,32 @@ for pair in cross.find few.find then.find cross.squad-valid; do
 done
 say "the real questions are read"
 
+# Added after the naming, before the run, with no rule: the same readers read every question alone on its page
+# (alone8 of stage 162).  The look after stage 161: on a page of the school the place of a question says where its
+# answer stands; alone it says nothing.
+ALONE=$R/stage162/data
+if [ -e $ALONE/states/alone/done ] && [ -s $ALONE/alone-probes.jsonl ] && [ -s $ALONE/ll/five.alone.npy ]; then
+  r0=""
+  if ! grep -q "POINT146 .* reads " $LOGS/read-whole-6-alone.log 2>/dev/null || ! [ -s $DATA/ll/whole-6.alone.npy ]; then
+    OMP_NUM_THREADS=1 python3 $R/stage146/point146.py read --counts $COUNTS --states $ALONE/states/alone \
+      --head $FIRST --out $DATA/ll/whole-6.alone.npy > $LOGS/read-whole-6-alone.log 2>&1 &
+    r0=$!
+  fi
+  read2 cross alone $ALONE/states/alone &
+  r1=$!
+  read2 few alone $ALONE/states/alone &
+  r2=$!
+  read2 then alone $ALONE/states/alone &
+  r3=$!
+  wait $r0 $r1 $r2 $r3 || true
+  for pair in whole-6.alone cross.alone few.alone then.alone; do
+    [ -s $DATA/ll/$pair.npy ] || { echo "the reading failed: $pair"; exit 1; }
+  done
+  say "the questions alone are read"
+else
+  say "alone8 of stage 162 is not there: the questions alone are not read"
+fi
+
 OMP_NUM_THREADS=4 python3 decide163.py --part dev > $LOGS/decision-dev.txt 2> $LOGS/decision-dev.err \
   || { echo "decide163.py failed: $LOGS/decision-dev.err"; exit 1; }
 OMP_NUM_THREADS=4 python3 decide163.py > $LOGS/decision.txt 2> $LOGS/decision.err \

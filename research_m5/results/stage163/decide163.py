@@ -3,7 +3,9 @@
 of this stage -- cross (a text of questions made of sentences from elsewhere, text163.py; no question of a person),
 few (a sixteenth of the first school text of real questions) and then (begins from cross, then is taught as few).
 They read the real questions with the page given: the way "given" of find8 of stage 156 (the library of 900 MB, as
-the text of this stage), and cross reads the valid megabyte of the school too (the library of 8.12 GB).
+the text of this stage), and cross reads the valid megabyte of the school too (the library of 8.12 GB).  With no
+rule (added after the naming, before the run): the readers of this stage and five read every question alone on its
+page (alone8 of stage 162), where the place of a question says nothing about the place of its answer.
 
     python decide163.py --part dev
     python decide163.py            # the test half and the rules
@@ -46,6 +48,7 @@ def main():
     ap.add_argument("--probes", default=os.path.join(R, "stage145", "data", "school-probes.jsonl"))
     ap.add_argument("--find", default=os.path.join(R, "stage156", "data"))
     ap.add_argument("--holes", default=os.path.join(R, "stage160", "data"), help="the reader of holes alone")
+    ap.add_argument("--alone", default=os.path.join(R, "stage162", "data"), help="alone8, its states and probes")
     args = ap.parse_args()
     heads = os.path.join(R, "stage155", "data", "heads")
     ll155, ll156, ll158 = (os.path.join(R, s, "data", "ll") for s in ("stage155", "stage156", "stage158"))
@@ -89,6 +92,29 @@ def main():
                 some = [p for p in probes if pick(p)]
                 print("        %-30s (%4d): written %5.1f %%" % (said, len(some), D.numbers(got, some)[0]))
         del points, words
+    lone = (("five", os.path.join(D.POINTERS, "five.pt"), os.path.join(args.alone, "ll", "five.alone.npy")),
+            ("cross", here("cross"), os.path.join(mine, "cross.alone.npy")),
+            ("few", here("few"), os.path.join(mine, "few.alone.npy")),
+            ("then", here("then"), os.path.join(mine, "then.alone.npy")))
+    whole = os.path.join(mine, "whole-6.alone.npy")
+    if all(os.path.exists(f) for f in [whole] + [r[2] for r in lone]):
+        with open(os.path.join(args.alone, "alone-probes.jsonl")) as fh:
+            probes = [p for p in map(json.loads, fh) if p["part"] == args.part]
+        points = states144.load(os.path.join(args.alone, "states", "alone"))
+        words = point146.Words(points, counts)
+        print("no rule: every question alone on its page (alone8 of stage 162), the library of 900 MB: %d answers of "
+              "the %s half" % (len(probes), args.part))
+        print("    %-34s written %5.1f %%; the answer costs %5.2f bits" % (
+            ("the first reading alone",) + first_alone(np.load(whole), probes)))
+        for name, path, ll in lone:
+            got = D.read(path, head, [(points, words, probes, np.load(ll))])
+            print(D.show(name, D.numbers(got, probes)))
+            print("        by the place of the question on its page in the school: %s" % ", ".join(
+                "%d: %.1f %%" % (nth + 1, D.numbers(got, [p for p in probes if p["nth"] == nth])[0])
+                for nth in range(5)))
+        del points, words
+    else:
+        print("no rule: the questions alone (alone8 of stage 162) are not read")
     if args.part != "test":
         return
     f, d = alone[3][0], lines[("three", 3)]
