@@ -31,8 +31,10 @@ NEW = ("r64-one", "r64-all", "r256-all")
 CELL_WEIGHTS = 1364441
 ON_THE_PROCESSOR = (26.5, 4.46, 1.1323)  # again-squad on the dev half with the library of 900 MB; the cell, bits a byte
 # the ready second readers on the dev half: (written, bits) on the processor with the library of 900 MB (None if not
-# measured), the same with the library of 8.12 GB, the stage
+# measured), the same with the library of 8.12 GB, the stage.  shuf5 stands on first5 (stage 168: both taught with
+# no hint of the place); it was never read with the library of 8.12 GB
 READY_NUMBERS = {
+    "shuf5": ((32.1, 4.01), None, 168),
     "again-more": ((30.7, 3.92), (31.5, 3.93), 151),
     "wide-more": ((31.3, 3.95), (32.2, 3.95), 154),
     "five": ((33.3, 3.88), (34.4, 3.88), 155),

@@ -15,12 +15,15 @@ assert os.path.exists('colab/cells/' + CELL)
 for name in ('seek-squad.pt', 'again-squad.pt', 'taken.jsonl'):
     assert os.path.exists('colab/pointers/' + name), name
 # the first reading the new readers stand on: the latest one the dev half liked that was put into the repository
-# (stage 155, then stage 151), else seek-squad; its stage and the test half with the library of 8.12 GB
+# (stage 168, then stage 155, then stage 151), else seek-squad; its stage and the test half with the library of
+# 8.12 GB (first5, taught with no hint of the place, was never read with that library)
 FIRSTS = {
+    'first5': dict(stage=168),
     'whole-6': dict(stage=155, written='19,3', bits='4,88'),
     'whole-3': dict(stage=151, written='17,4', bits='4,91'),
 }
-FIRST = next(n for n in ('whole-6', 'whole-3', 'whole-1', 'seek-squad') if os.path.exists('colab/pointers/%s.pt' % n))
+FIRST = next(n for n in ('first5', 'whole-6', 'whole-3', 'whole-1', 'seek-squad')
+             if os.path.exists('colab/pointers/%s.pt' % n))
 # the ready second readers, the latest first: the first reading under it, the stage, the weights of the reader, the
 # test half with the library of 8.12 GB (written, bits, the first choice, bits to GPT-2 small after the school), the
 # dev half with it, where the two readings were taught, what feeds the choice, a word on what the stage found, the
@@ -28,6 +31,11 @@ FIRST = next(n for n in ('whole-6', 'whole-3', 'whole-1', 'seek-squad') if os.pa
 OLD_TAUGHT = 'первое чтение — в пяти школьных текстах, второе — в трёх'
 OLD_FEEDS = 'школа выбор кормит, ширина читателя и качество\nвекторов слов — почти нет.'
 DEVICES = {
+    # stage 168: both readings taught from nothing in five school texts whose questions stand in a random order on
+    # every page; read with the library of 900 MB only; the stages whose rules the head of the notebook quotes
+    'shuf5': dict(first='first5', stage=168, weights=204706, rules=(168, 169, 170), nohint=1,
+                  taught='оба чтения — с нуля в пяти школьных текстах, где вопросы каждой страницы стоят в случайном '
+                         'порядке: первое — шесть раундов, второе — шесть эпох'),
     'five': dict(first='whole-6', stage=155, weights=204706, written='30,1', bits='4,32', choice='47,0', gap='0,08',
                  big='34,4 % и 3,88 бита', rules=155,
                  taught='первое чтение — шесть раундов по пяти школьным текстам, второе — во всех пяти',
@@ -48,6 +56,14 @@ READY = next((n for n, d in DEVICES.items() if d['first'] == FIRST and os.path.e
 DEVICE = DEVICES.get(READY)
 SECOND = READY or 'again-squad'
 SECOND_WEIGHTS = DEVICE['weights'] if DEVICE else 92322
+# a device taught with no hint of the place: the school of the notebook has no hint either (MX_NOHINT=0: as it is)
+NOHINT = int(bool(DEVICE and DEVICE.get('nohint')))
+# the device before it: the latest one with the numbers of the library of 8.12 GB (the rows of the first table)
+BEFORE = next((n for n, d in DEVICES.items() if 'written' in d and os.path.exists('colab/pointers/%s.pt' % n)
+               and os.path.exists('colab/pointers/%s.pt' % d['first'])), '')
+# the judge of stage 169: a second reader that only says whether a page holds the answer, on its own first reading
+JUDGE_FIRST = 'whole-6'
+JUDGE = 'found' if all(os.path.exists('colab/pointers/%s.pt' % n) for n in ('found', JUDGE_FIRST)) else ''
 
 
 def spaced(n):
@@ -76,15 +92,84 @@ def rules_of(path):
 
 
 RULES = DEVICE['rules'] if DEVICE else 151
-whole = rules_of('results/stage%d/logs/decision.txt' % RULES)
-whole_md = ('**Вся школа на процессоре** (этап %d, `results/stage%d/logs/decision.txt`):\n\n```\n' % (RULES, RULES)
-            + whole + '\n```\n') if whole else ''
+if isinstance(RULES, tuple):
+    TITLES = {168: 'Школа в раскладке дела', 169: 'Судья отдельно от читателя', 170: 'Правка страницы'}
+    whole = [(n, rules_of('results/stage%d/logs/decision.txt' % n)) for n in RULES]
+    whole_md = '\n'.join('**%s на процессоре** (этап %d, `results/stage%d/logs/decision.txt`):\n\n```\n%s\n```\n' % (
+        TITLES[n], n, n, r) for n, r in whole if r)
+    RULES_WORD = 'the decisions of stages ' + ', '.join(str(n) for n, r in whole if r)
+    whole = bool(whole_md)
+    if whole:  # the lines were printed before the device of stage 168 became the ready one
+        whole_md = ('В строках правил ниже `shuf5` и «the new device» — устройство блокнота, а `five` и «the ready '
+                    'device» — прежнее устройство.\n\n' + whole_md)
+else:
+    whole = rules_of('results/stage%d/logs/decision.txt' % RULES)
+    whole_md = ('**Вся школа на процессоре** (этап %d, `results/stage%d/logs/decision.txt`):\n\n```\n' % (RULES, RULES)
+                + whole + '\n```\n') if whole else ''
+    RULES_WORD = 'the decision of stage %d' % RULES
 
-if READY:
-    ready_rows = '''| первое чтение, вся школа (`%s`, этап %d) | 2,38 млн | %s %% | %s |
+def rows_of(first, name):
+    d = DEVICES[name]
+    return '''| первое чтение, вся школа (`%s`, этап %d) | 2,38 млн | %s %% | %s |
 | оба чтения, вся школа (`%s`, этап %d) | %s | %s %% | %s |
-''' % (FIRST, FIRSTS[FIRST]['stage'], FIRSTS[FIRST]['written'], FIRSTS[FIRST]['bits'],
-       READY, DEVICE['stage'], millions(1364441 + 1019842 + SECOND_WEIGHTS), DEVICE['written'], DEVICE['bits'])
+''' % (first, FIRSTS[first]['stage'], FIRSTS[first]['written'], FIRSTS[first]['bits'],
+       name, d['stage'], millions(1364441 + 1019842 + d['weights']), d['written'], d['bits'])
+
+
+stages_word = judge_md = school_md = nohint_md = b3_word = ''
+five_word = 'на процессоре в пяти текстах учился только `five`, этап 155'
+if READY and NOHINT:
+    assert BEFORE, 'the device before this one is not in the repository'
+    H = DEVICES[BEFORE]
+    stages_word = '; устройство, школа и судья — этапов 164–171'
+    five_word = 'на процессоре в пяти текстах учились `five`, этап 155, и `shuf5`, этап 168'
+    school_md = (' Вопросы каждой страницы школы стоят в случайном порядке — школа без подсказки места (этапы 164–168; '
+                 '`MX_NOHINT=0` вернёт школу как есть).')
+    b3_word = (' Число B3 — из школы как есть (этап 149); эталон, ученный без подсказки места, в этой раскладке '
+               'пишет 37,0 % при 4,31 бита (этап 165).')
+    nohint_md = (' `MX_NOHINT=0` — школа как есть, с вопросами страницы в том порядке, в каком их писали люди; у неё '
+                 'своя рабочая папка и свои журналы.')
+    if JUDGE:
+        judge_md = '''
+Рядом стоит **судья** (`colab/pointers/%s.pt`, этапы 158 и 169): второй читатель того же размера на своём первом
+чтении (`%s`), ученный узнавать страницу без ответа. Он ничего не пишет, а говорит, отвечать ли по этой странице;
+вместе со своим первым чтением это ещё %s весов.
+''' % (JUDGE, JUDGE_FIRST, millions(1019842 + 204706))
+    ready_rows = rows_of(H['first'], BEFORE)
+    silence = ('''С отдельным судьёй устройство молчит там, где судья не видит на странице ответа: отвечает на 71 % вопросов
+и пишет 31,7 % из них, теряя 27 написанных ответов из 369 (этап 169). ''' if JUDGE else '')
+    ready_word = '''Это раскладка школы: на странице до пяти вопросов в том порядке, в каком их писали люди. После всей школы
+от GPT-2 small прежнее устройство (`<OLD1>` и `<OLD2>`) отделяют <GAP> бита за ответ и 8 пунктов написанных при 2 % его
+весов. Но этап 161 нашёл, что в такой раскладке место вопроса на странице подсказывает место ответа, и оба
+читателя это выучили. В деле вопрос приходит один — и дальше всё меряется там, где подсказки нет.
+
+**Устройство блокнота** — `<NEW1>` и `<NEW2>` (этап <STAGE>): <TAUGHT>.
+Тестовая половина, библиотека 900 МБ, доля написанных ответов:
+
+| кто | весов | вопрос один, страница дана | вопрос один, страница найдена поиском | раскладка школы |
+|---|---|---|---|---|
+| прежнее устройство (`<OLD1>`, `<OLD2>`) | 2,59 млн | 27,7 % | 22,3 % | 30,8 % |
+| устройство блокнота (`<NEW1>`, `<NEW2>`) | <WEIGHTS> | **30,2 %** | **24,3 %** | 30,1 % |
+| GPT-2 small после школы без подсказки места (этап 165) | 124 млн | 33,4 % | 24,7 % | 37,0 % |
+
+На странице, которую нашёл поиск без весов, устройство стоит вплотную к GPT-2 small при 2 % его весов (0,4 пункта;
+по парам ответов не различимо); там, где страница дана, эталон читает лучше на 3,2 пункта. <SILENCE>Знание лежит на странице: чужой ответ, вписанный в абзац вместо своего, устройство пишет в 0,93 случаев от своего
+(27,9 % при 30,1 %; этап 170) — чаще, чем GPT-2 small (23,2 %), хотя страницу как есть тот читает лучше (33,0 %).'''
+    for token, word in (('<OLD1>', H['first']), ('<OLD2>', BEFORE), ('<GAP>', H['gap']), ('<NEW1>', FIRST),
+                        ('<NEW2>', READY), ('<STAGE>', str(DEVICE['stage'])), ('<TAUGHT>', DEVICE['taught']),
+                        ('<WEIGHTS>', millions(1364441 + 1019842 + SECOND_WEIGHTS)), ('<SILENCE>', silence)):
+        ready_word = ready_word.replace(token, word)
+    ready_rule = ' Устройство блокнота (`%s` и `%s`, этап %d) читает ту же половину: ' % (FIRST, READY, DEVICE['stage']) + (
+        'на процессоре с библиотекой 900 МБ — %s %% и %s бита, пределы те же.' % tuple(
+            g.replace('.', ',') for g in seen.groups()) if seen else
+        'с библиотекой 900 МБ на процессоре оно её ещё не читало.')
+    ready_md = ('\n`%s` и `%s` (этап %d) учились с нуля в школе без подсказки места: %s. `%s` (этап %d) и `%s` '
+                '(этап %d) — прежнее устройство, из школы как есть.' % (
+                    FIRST, READY, DEVICE['stage'], DEVICE['taught'], H['first'], FIRSTS[H['first']]['stage'], BEFORE,
+                    H['stage'])) + (' `%s` — судья (этап 158): на первом чтении `%s`.' % (JUDGE, JUDGE_FIRST)
+                                    if JUDGE else '')
+elif READY:
+    ready_rows = rows_of(FIRST, READY)
     ready_word = '''После всей школы (%s) от GPT-2 small
 устройство отделяют %s бита за ответ и 8 пунктов написанных при 2 %% его весов; GPT-2 при этом видел одну школу.
 Разрыв сидит в выборе места: первый выбор верен у %s %% ответов; %s%s''' % (
@@ -103,6 +188,24 @@ else:
     ready_rule = ''
     ready_md = ''
 
+TRIPLE_BULLET = '''- **Тройка в деле (этапы 156–162, последний раздел).** На процессоре устройство прошло три проверки: поиск без
+  весов находит абзац вопроса среди всех абзацев SQuAD для 73 % вопросов, и с найденной страницей устройство пишет
+  24,3 % ответов (с данной — 30,8 %); чужой ответ, вписанный в абзац вместо своего, оно пишет в 0,94 случаев от
+  своего — знание лежит на странице, а не в весах. Блокнот собирает эти тексты заново (вопрос в одиночку, найденная
+  страница, правленая страница), устройство их читает, а GPT-2 small, доученный в одной школе, читает то же самое.
+  Правила G, F, E — в README, этап 162. На процессоре (эталон учен в одной школе из пяти): в одиночку устройство
+  пишет 27,7 % ответов, эталон 30,4 %; с найденной страницей — 24,3 % и 27,0 %; чужой ответ на правленой
+  странице — 25,4 % и 20,3 %. Эталон, ученный в школе, где вопросы страницы стоят в случайном порядке (этап 165),
+  в одиночку пишет 33,4 %, с найденной страницей 26,2 %, чужой ответ — 23,2 %.'''
+if READY and NOHINT:
+    TRIPLE_BULLET = '''- **Тройка в деле (этапы 156–171, последний раздел).** В деле вопрос приходит один, страницу находит поиск без
+  весов, страницу могут править, а ответа на найденной странице может не быть. Блокнот собирает эти тексты заново,
+  устройство их читает, GPT-2 small, доученный в той же школе, читает то же самое, а судья говорит, где молчать.
+  На процессоре (эталон учен в одной школе из пяти): в одиночку устройство пишет 30,2 % ответов, эталон 33,4 %; на
+  странице, найденной первой, — 24,3 % и 24,7 %; с молчанием по судье устройство отвечает на 71 % вопросов и пишет
+  31,7 % из них; чужой ответ, вписанный в абзац вместо своего, — 27,9 % и 23,2 %. Правила G, F, E названы в
+  README в этапе 162 и печатаются теми же словами.'''
+
 cells = []
 def md(t): cells.append({"cell_type": "markdown", "metadata": {}, "source": t.strip("\n").splitlines(True)})
 def code(t): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": t.strip("\n").splitlines(True)})
@@ -110,7 +213,7 @@ def code(t): cells.append({"cell_type": "code", "metadata": {}, "execution_count
 md(f'''
 # Указатель: от публичных файлов до ответов на вопросы людей — и эталон того же веса
 
-Этап 153 (`research_m5/README.md`). Нужна видеокарта (хватит T4).
+Этап 153 (`research_m5/README.md`){stages_word}. Нужна видеокарта (хватит T4).
 
 **Что это.** Устройство из трёх частей, {spaced(1364441 + 1019842 + SECOND_WEIGHTS)} весов на всё:
 
@@ -120,8 +223,8 @@ md(f'''
   `colab/pointers/{FIRST}.pt`);
 - **второе чтение** — маленький читатель, который перечитывает найденное место ({spaced(SECOND_WEIGHTS)} {weights_word(SECOND_WEIGHTS)},
   `colab/pointers/{SECOND}.pt`).
-
-Ячейка учена только на enwik8; указатели — в «школе»: на абзацах обучающей части SQuAD с вопросами и ответами.
+{judge_md}
+Ячейка учена только на enwik8; указатели — в «школе»: на абзацах обучающей части SQuAD с вопросами и ответами.{school_md}
 Проверка — вопросы людей из проверочной части SQuAD (другие статьи), половина для отбора и тестовая половина.
 **Мера:** ответ «написан», если устройство даёт каждому его байту вероятность больше половины; рядом — сколько бит
 стоит ответ.
@@ -144,9 +247,9 @@ md(f'''
 - **A — воспроизведение.** Вся цепочка от публичных файлов с библиотекой 900 МБ; готовые указатели на половине для
   отбора должны дать 26,5 % написанных и 4,46 бита (в пределах 0,5 пункта и 0,03 бита).{ready_rule}
 - **B — второй читатель на видеокарте.** `r64-one` (форма этапа 148, одна школа), `r64-all` (он же во всех пяти
-  школьных текстах; на процессоре в пяти текстах учился только `five`, этап 155), `r256-all` (256 ячеек в два слоя). B1: вся школа
+  школьных текстах; {five_word}), `r256-all` (256 ячеек в два слоя). B1: вся школа
   против одной; B2: ширина; B3: лучший против GPT-2 small после одной школы (37,7 % и 4,24 бита). Пороги — 4 пункта
-  и 0,30 бита. B4: тот же читатель против GPT-2 small, доученного здесь же во всей школе (`tune153.py`, рецепт этапа
+  и 0,30 бита.{b3_word} B4: тот же читатель против GPT-2 small, доученного здесь же во всей школе (`tune153.py`, рецепт этапа
   149): дешевле ответ и больше написанных — «читает лучше эталона всей школы», дороже и меньше — «хуже», иначе —
   «смешанно».
 - **C — эталон того же веса.** Трансформер по байтам, 2 504 000 весов, без памяти, библиотеки и поиска: учится с
@@ -154,15 +257,7 @@ md(f'''
   пунктов больше и ответ дешевле на 0,50 бита — «на тот же вес читает вопросы заметно лучше». C2: тест enwik8
   против ячейки без библиотеки (1,1773).
 - **D — цена для обычного чтения:** тест enwik8 с новым читателем против одного первого чтения.
-- **Тройка в деле (этапы 156–162, последний раздел).** На процессоре устройство прошло три проверки: поиск без
-  весов находит абзац вопроса среди всех абзацев SQuAD для 73 % вопросов, и с найденной страницей устройство пишет
-  24,3 % ответов (с данной — 30,8 %); чужой ответ, вписанный в абзац вместо своего, оно пишет в 0,94 случаев от
-  своего — знание лежит на странице, а не в весах. Блокнот собирает эти тексты заново (вопрос в одиночку, найденная
-  страница, правленая страница), устройство их читает, а GPT-2 small, доученный в одной школе, читает то же самое.
-  Правила G, F, E — в README, этап 162. На процессоре (эталон учен в одной школе из пяти): в одиночку устройство
-  пишет 27,7 % ответов, эталон 30,4 %; с найденной страницей — 24,3 % и 27,0 %; чужой ответ на правленой
-  странице — 25,4 % и 20,3 %. Эталон, ученный в школе, где вопросы страницы стоят в случайном порядке (этап 165),
-  в одиночку пишет 33,4 %, с найденной страницей 26,2 %, чужой ответ — 23,2 %.
+{TRIPLE_BULLET}
 
 **Оговорки.** «На тот же вес» считает только веса: у устройства есть ещё сосчитанный текст (память корпуса — 12 ГБ на
 диске, таблицы библиотеки), у трансформера его нет — это и сравнивается, но по объёму хранения устройство больше.
@@ -182,21 +277,26 @@ enwik9 — 1 ГБ, состояния ячейки на восьми текст�
 запускается: библиотека 90 МБ, один новый школьный текст, 60 блоков на читателя, игрушечный эталон; числа не в счёт,
 и тестовая половина вопросов в этом режиме не смотрится.
 `MX_TEXTS` — сколько новых школьных текстов из четырёх (по умолчанию все), `MX_PASSES` — проходов эталона по 90 МБ
-(по умолчанию 6), `MX_CORES` — сколько ядер занять (по умолчанию все).
+(по умолчанию 6), `MX_CORES` — сколько ядер занять (по умолчанию все). Потоки шагов ждут во сне
+(`OMP_WAIT_POLICY=PASSIVE`, если не задано иное): эталон учится в фоне рядом с цепочкой, и потоки, ждущие в цикле,
+при тесноте замедляли шаг в разы (проверка этапа 171).{nohint_md}
 ''')
 code(f'''
 import glob, hashlib, json, os, re, subprocess, sys, time, urllib.request, zipfile
 ROOT = os.environ.get('MX_ROOT', '/content')
 QUICK = int(os.environ.get('MX_QUICK') or 0)
+NOHINT = int(os.environ.get('MX_NOHINT') or {NOHINT})
 if os.path.exists(ROOT + '/MX-Project'):
     if not os.environ.get('MX_NO_PULL'):
         subprocess.run(['git', '-C', ROOT + '/MX-Project', 'pull', '-q'])
 else:
     subprocess.run(['git', 'clone', '-q', 'https://github.com/kireikosasha/MX-Project', ROOT + '/MX-Project'], check=True)
 M5 = ROOT + '/MX-Project/research_m5'
-S133, S153, S162 = M5 + '/results/stage133', M5 + '/results/stage153', M5 + '/results/stage162'
+S133, S153, S171 = M5 + '/results/stage133', M5 + '/results/stage153', M5 + '/results/stage171'
 BIG = os.environ.get('MX_BIG', ROOT + '/big153')
-WORK = BIG + ('/work153-quick' if QUICK else '/work153')
+NH = '-nohint' if NOHINT else ''
+TAG = ('-quick' if QUICK else '') + NH
+WORK = BIG + '/work153' + TAG
 os.makedirs(WORK, exist_ok=True)
 assert ' ' not in BIG, 'в пути MX_BIG не должно быть пробелов'
 import torch
@@ -212,6 +312,8 @@ elif not QUICK:
     print('видеокарты нет: цепочка и воспроизведение (правило A) пройдут, читатели и эталон — нет')
 if QUICK:
     print('быстрый режим: библиотека из 90 МБ enwik9, игрушечные обучения — числа не в счёт')
+print('школа без подсказки места: вопросы каждой страницы школы стоят в случайном порядке' if NOHINT else
+      'школа как есть: вопросы страницы стоят в том порядке, в каком их писали люди')
 ENV = dict(os.environ, MX_ENWIK8=BIG + '/enwik8', MX_ENWIK9=BIG + '/enwik9', MX_SQUAD=BIG + '/squad', MX_WORK=WORK,
            MX_MEMORY=BIG + '/cache-standard', MX_KEEP=M5 + '/colab/cells/{CELL}',
            MX_TAKEN=M5 + '/colab/pointers/taken.jsonl', MX_SEEK=M5 + '/colab/pointers/seek-squad.pt',
@@ -220,8 +322,13 @@ ENV = dict(os.environ, MX_ENWIK8=BIG + '/enwik8', MX_ENWIK9=BIG + '/enwik9', MX_
 READY = '{READY}'
 if READY:
     ENV['MX_READY'] = M5 + '/colab/pointers/' + READY + '.pt'
+JUDGE = '{JUDGE}'
+if JUDGE:
+    ENV.update(MX_JUDGE=M5 + '/colab/pointers/' + JUDGE + '.pt', MX_JUDGE_FIRST=M5 + '/colab/pointers/{JUDGE_FIRST}.pt')
 if QUICK:
     ENV.update(MX_BLOCKS='60', MX_EPOCHS='2')
+# эталон учится в фоне рядом с шагами цепочки: потоки, которые ждут в цикле, при тесноте замедляют шаг в разы
+ENV.setdefault('OMP_WAIT_POLICY', 'PASSIVE')
 
 def stream(command, cwd=None, log=None):
     """One step: its lines are shown as they come (and kept in a log when one is named); it must end well."""
@@ -272,7 +379,10 @@ md(f'''
 `seek-squad` (этап 146) и `again-squad` (этап 148) учились на процессоре в школе этапа 145.{ready_md}
 ''')
 code(f'''
-for path in [ENV['MX_KEEP'], ENV['MX_SEEK'], ENV['MX_AGAIN'], ENV['MX_FIRST']] + ([ENV['MX_READY']] if READY else []):
+POINTERS = [ENV['MX_KEEP'], ENV['MX_SEEK'], ENV['MX_AGAIN'], ENV['MX_FIRST']] + ([ENV['MX_READY']] if READY else [])
+if JUDGE:
+    POINTERS += [ENV['MX_JUDGE_FIRST'], ENV['MX_JUDGE']]
+for path in dict.fromkeys(POINTERS):
     k = torch.load(path, weights_only=True, map_location='cpu')
     print('%-56s sha256 %s… чисел в файле: %d' % (os.path.basename(path), digest(path)[:16], sum(v.numel() for v in k['model'].values() if v.is_floating_point())))
 ''')
@@ -286,9 +396,13 @@ md('''
 ''')
 code('''
 stream(['bash', S153 + '/chain153.sh', 'texts'])
+if NOHINT:
+    stream([sys.executable, '-I', S153 + '/nohint153.py', '--school', WORK + '/school'])
 SCHOOLS = [WORK + '/school/school8'] + sorted(glob.glob(WORK + '/school/school8-[2-9]'))
-same = digest(SCHOOLS[0]) == '03991d261d00f250aefc0079c0ba12a5491b8bc1094ed05eeae9a34013820f14'
-print('школьных текстов:', len(SCHOOLS), '| первый', 'совпал с текстом этапа 145' if same else 'НЕ совпал с текстом этапа 145')
+WANT, STAGE = (('8f3c5c0febd9f782b4aca7259d563c899f6a88584c64a48ae818e42b873d48e6', 164) if NOHINT else
+               ('03991d261d00f250aefc0079c0ba12a5491b8bc1094ed05eeae9a34013820f14', 145))
+same = digest(SCHOOLS[0]) == WANT
+print('школьных текстов:', len(SCHOOLS), '| первый', ('совпал с текстом этапа %d' if same else 'НЕ совпал с текстом этапа %d') % STAGE)
 assert same
 ''')
 md('''
@@ -300,8 +414,8 @@ md('''
 продолжается с последнего сохранённого шага.
 ''')
 code('''
-BYTES_LOG = BIG + ('/bytes153-quick.log' if QUICK else '/bytes153.log')
-BYTES_PID = ROOT + '/bytes153' + ('-quick' if QUICK else '') + '.pid'
+BYTES_LOG = BIG + '/bytes153' + TAG + '.log'
+BYTES_PID = ROOT + '/bytes153' + TAG + '.pid'
 def bytes_done():
     path = WORK + '/bytes/bytes.json'
     return os.path.exists(path) and 'test_after' in json.load(open(path)) and os.path.exists(WORK + '/ll/bytes.enwik8-test.npy')
@@ -352,7 +466,7 @@ md('''
 повторяются. Журналы — `MX_BIG/work153/logs/`.
 ''')
 code('''
-stream(['bash', S153 + '/chain153.sh'], log=BIG + '/chain153.log')
+stream(['bash', S153 + '/chain153.sh'], log=BIG + '/chain153' + NH + '.log')
 ''')
 md('''
 ## Воспроизведение: готовые указатели на половине для отбора
@@ -394,7 +508,7 @@ md('''
 ''')
 code('''
 if DEVICE == 'cuda' or QUICK:
-    stream(['bash', S153 + '/readers153.sh'], log=BIG + '/readers153.log')
+    stream(['bash', S153 + '/readers153.sh'], log=BIG + '/readers153' + NH + '.log')
 else:
     print('видеокарты нет — читатели не учатся')
 ''')
@@ -407,7 +521,7 @@ GPT-2 small (124 млн весов) на процессоре видел одн�
 скачиваются с Hugging Face; `MX_GPT` — папка с файлами модели, если они уже есть.
 ''')
 code('''
-GPT_OUT, GPT_LOG = WORK + '/gpt153.jsonl', BIG + ('/tune153-quick.log' if QUICK else '/tune153.log')
+GPT_OUT, GPT_LOG = WORK + '/gpt153.jsonl', BIG + '/tune153' + TAG + '.log'
 try:
     import transformers
     have = True
@@ -431,7 +545,7 @@ md('''
 `MX_BIG/decision153.txt` — его и стоит прислать.
 ''')
 code('''
-out = BIG + ('/decision153-quick.txt' if QUICK else '/decision153.txt')
+out = BIG + '/decision153' + TAG + '.txt'
 if os.path.exists(out):
     os.remove(out)
 stream(DECIDE + ['--part', 'dev'], S153, out)
@@ -441,7 +555,64 @@ else:
     print()
     stream(DECIDE, S153, out)
 ''')
-md('''
+TRIPLE_NEW = '''
+## Тройка в деле: поиск, чтение, правка, молчание — рядом с эталоном
+
+Этапы 156–171. До сих пор страница была дана, и на ней стояло до пяти вопросов. В деле вопрос приходит один,
+страницу находит поиск, страницу могут править, а ответа на найденной странице может не быть. `triple171.sh`
+собирает четыре текста: каждый вопрос в одиночку на своей странице (`stage162/text162.py`); страницы, найденные
+поиском без весов (BM25, `stage156/text156.py`); каждый вопрос в одиночку на странице, найденной для него первой
+(`stage168/text168.py`); правленая страница — как есть, с чужим ответом и с выдуманной строкой
+(`stage159/text159.py`). Ячейка с библиотекой читает их (ещё один проход по enwik9 ради таблиц), устройство пишет
+ответы. GPT-2 small учится рецептом этапа 149 в первом школьном тексте (`stage162/tune162.py`) — в той же школе,
+что устройство, — и читает те же ответы. Журнал и итог — `MX_BIG/triple171*.log`. Правила G (в одиночку), F
+(найденная страница) и E (правка) названы в README в этапе 162 и печатаются теми же словами; найденную первой
+страницу и молчание печатает `silence171.py` рядом с числами процессора. По оценке без прогона — два-три часа
+сверх остального и ещё 1,5 ГБ диска на состояния четвёртого текста. В быстром режиме собирается только текст «в
+одиночку», и правила не применяются.
+
+Почему «в одиночку» — главное число. Этап 161 показал: на странице школы вопросы стоят в том порядке, в каком их
+писали люди, — от начала абзаца к концу, — и число строк над вопросом подсказывает, где стоит ответ (связь места
+вопроса с местом ответа — 0,6). Прежнее устройство эту примету выучило: вопросы, стоявшие в школе первыми, оно
+писало в одиночку в 38,7 % случаев, пятые — в 19,6 %. Школа блокнота её не даёт: вопросы каждой страницы стоят в
+случайном порядке (`nohint153.py`; `MX_NOHINT=0` вернёт школу как есть). Итог печатает долю по месту, которое
+вопрос занимал в школе людей, — и у устройства, и у эталона.
+
+Что вышло на процессоре (этапы 165 и 168–170; тестовая половина, библиотека 900 МБ; эталон учен в одной школе
+из пяти, без подсказки места). Доля написанных ответов:
+
+| где | устройство блокнота | прежнее устройство | GPT-2 small |
+|---|---|---|---|
+| вопрос один, страница дана | 30,2 % | 27,7 % | 33,4 % |
+| вопрос один, страница найдена первой | 24,3 % | 22,3 % | 24,7 % |
+| раскладка школы | 30,1 % | 30,8 % | 37,0 % |
+| правленая страница: как есть | 30,1 % | 27,0 % | 33,0 % |
+| правленая страница: чужой ответ | 27,9 % | 25,4 % | 23,2 % |
+| правленая страница: выдуманная строка | 38,3 % | 33,8 % | 26,0 % |
+
+Устройство, ученное без подсказки, читает вопрос в одиночку лучше прежнего (+2,5 пункта) и на найденной странице
+тоже (+2,0), ничего не теряя в раскладке школы; вся прибавка — на вопросах, которые в школе людей стояли не
+первыми. На найденной странице оно стоит вплотную к эталону (0,4 пункта при 2 % его весов; по парам ответов не
+различимо). Знание лежит на странице: чужой ответ, вписанный в абзац вместо своего, устройство пишет в 0,93 случаев от своего
+(27,9 % при 30,1 %; этап 170) — чаще, чем GPT-2 small (23,2 %), хотя страницу как есть тот читает лучше (33,0 %).
+
+Молчание (этап 169). Поиск находит страницу с ответом для 75,5 % вопросов; на остальных отвечать нечем. Судья —
+второй читатель `found`, ученный в этапе 158 узнавать страницу без ответа, — говорит только, есть ли на странице
+ответ. Если устройство молчит там, где вес «никому» у судьи больше половины, оно отвечает на 70,9 % вопросов и
+пишет 31,7 % из них (из всех вопросов без судьи — 24,3 %); теряются 27 написанных ответов из 369. Сам читатель
+себе не судья: по своему весу «никому» он молчит на 3 % вопросов. Выбирать из трёх найденных страниц по
+наименьшему весу судья не умеет (+0,4 пункта при потолке +2,6 у прежнего устройства), поэтому устройство читает
+страницу, найденную первой. Судья стоит на своём первом чтении (`whole-6`): на первом чтении устройства блокнота
+он не учился.
+
+Школа без учителя (этапы 163 и 167, на процессоре). Вопросы делает программа из самой библиотеки: предложение
+одного абзаца с вынутым куском, а страница — другой абзац, найденный поиском, где тот же кусок стоит в других
+словах. Второй читатель, ученный только на них, вопросы людей читает плохо: 8,3 % ответов против 18,9 % вовсе без
+второго читателя. Но после такой школы ему хватает шестнадцатой части школьного текста (около 950 вопросов людей),
+чтобы писать 25,2 % ответов; без неё те же 950 вопросов дают 20,6 %. С целым школьным текстом вопросов людей такая
+школа читателя уже не поднимает (этап 167). В блокноте её нет.
+'''
+md(TRIPLE_NEW if READY and NOHINT else '''
 ## Тройка в деле: поиск, чтение, правка — рядом с эталоном
 
 Этапы 156–162. До сих пор страница была дана, и на ней стояло до пяти вопросов. В деле вопрос приходит один,
@@ -481,7 +652,7 @@ F (найденная страница) и E (правка) названы в RE
 писать 25,2 % ответов; без неё те же 950 вопросов дают 20,6 %. В блокноте такой школы пока нет.
 ''')
 code('''
-TRIPLE_LOG = BIG + ('/triple162-quick.log' if QUICK else '/triple162.log')
+TRIPLE_LOG = BIG + '/triple171' + TAG + '.log'
 if not READY:
     print('готового второго читателя в репозитории нет — тройка не читается')
 else:
@@ -493,7 +664,7 @@ else:
     if not reference:
         print('нет видеокарты или библиотеки transformers — эталон не учится, устройство читает одно')
     ENV.update(MX_REFERENCE='1' if reference else '0', MX_GPT_PYTHON=sys.executable)
-    stream(['bash', S162 + '/triple162.sh'], log=TRIPLE_LOG)
+    stream(['bash', S171 + '/triple171.sh'], log=TRIPLE_LOG)
 ''')
 
 nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": [], "gpuType": "T4"},
@@ -501,4 +672,5 @@ nb = {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance":
                                    "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 0}
 json.dump(nb, open('colab/reader_153.ipynb', 'w'), ensure_ascii=False, indent=1)
 print('colab/reader_153.ipynb:', len(cells), 'cells; the first reading is', FIRST, '; the ready second reader on it is',
-      READY or 'none', '; with' if whole else '; without', 'the decision of stage %d' % RULES)
+      READY or 'none', '; with' if whole else '; without', RULES_WORD, '; the judge is', JUDGE or 'none',
+      '; the school has no hint of the place' if NOHINT else '; the school is as it is')
