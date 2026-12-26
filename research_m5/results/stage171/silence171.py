@@ -2,7 +2,8 @@
 
 sole8 (text168.py of stage 168) holds every real question alone under the paragraph a search with no weights found
 first for it among all the paragraphs of SQuAD.  The device reads it (point148.py read); the reference, when it has
-read it, stands beside (gpt162.sole.jsonl of tune162.py).  Then the judge -- a second reader taught in stage 158 to
+read it, stands beside (gpt162.sole.jsonl of tune162.py).  Then the judge -- a second reader taught (found in stage
+158, deed in stage 172) to
 know a page without the answer, standing on the first reading it was taught on -- gives its weight of "none of them"
 where the answer begins; where that weight is above a half the device does not answer (the rule M of stage 169).
 The reader as its own judge is printed beside it.
@@ -32,11 +33,17 @@ import point146  # noqa: E402
 import states144  # noqa: E402
 
 D = J.D
-# stage 169 on the processor with the library of 900 MB, the judge found on whole-6: the reader -> the half -> (the
-# share of the questions answered, written among those, written among all)
+# on the processor with the library of 900 MB: the judge -> (its stage, the reader -> the half -> (the share of the
+# questions answered, written among those, written among all)).  found stands on whole-6 (stage 169), deed on first5
+# (stage 172)
 SEEN = {
-    "five": {"dev": (67.1, 30.4, 21.8), "test": (70.9, 29.6, 22.3)},
-    "shuf5": {"dev": (67.1, 33.7, 25.4), "test": (70.9, 31.7, 24.3)},
+    "found": (169, {
+        "five": {"dev": (67.1, 30.4, 21.8), "test": (70.9, 29.6, 22.3)},
+        "shuf5": {"dev": (67.1, 33.7, 25.4), "test": (70.9, 31.7, 24.3)},
+    }),
+    "deed": (172, {
+        "shuf5": {"dev": (75.7, 31.9, 25.4), "test": (77.8, 29.8, 24.3)},
+    }),
 }
 # the reference of stage 165 (GPT-2 small after a school with no hint of the place) on sole8, read in stage 168
 REFERENCE = "the reference on the processor: taught with no hint of the place (stage 165) the test half 24.7 %, " \
@@ -110,10 +117,12 @@ def main():
             if rows:
                 print("    %s, the %s half: %s" % ("the judge" if who == "the judge" else "the reader as its own judge",
                                                    part, silence(got, none[who], rows)))
-    if name in SEEN and "the judge" in none:
-        print("    on the processor (stage 169, the library of 900 MB, %s): the test half -- answers %.1f %% of the "
+    judge = os.path.basename(args.judge)
+    stage, seen = SEEN.get(judge[:-3] if judge.endswith(".pt") else judge, (0, {}))
+    if name in seen and "the judge" in none:
+        print("    on the processor (stage %d, the library of 900 MB, %s): the test half -- answers %.1f %% of the "
               "questions, writes %.1f %% of them against %.1f %% of all; the dev half -- %.1f %%, %.1f %% against "
-              "%.1f %%" % ((name,) + SEEN[name]["test"] + SEEN[name]["dev"]))
+              "%.1f %%" % ((stage, name) + seen[name]["test"] + seen[name]["dev"]))
     if args.some:
         print("    a trial: the numbers do not count")
 

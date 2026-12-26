@@ -1,0 +1,38 @@
+the pages of the search, the test half, 1521 questions, each alone on its page: the answer stands in the page found 1 / 2 / 3 for 75.5 / 15.3 / 6.6 % of the questions; in one of the first 1 / 2 / 3 for 75.5 / 84.0 / 86.5 %
+  shuf5 on first5 reads:
+      the first page                             written  24.3 %; the answer costs 13.90 bits; the first choice is the first word of the answer at  36.0 %
+      if it took the first page with the answer (of 2) written  26.8 %; the answer costs 10.72 bits; the first choice is the first word of the answer at  39.6 %
+      if it took the first page with the answer (of 3) written  27.4 %; the answer costs  9.78 bits; the first choice is the first word of the answer at  40.7 %
+  found judges:
+      the least "none" of the first 2            written  24.7 %; the answer costs 16.69 bits; the first choice is the first word of the answer at  35.7 %; 411 answers are taken from a later page, the answer stands in 142 of those
+    the first page and the least "none" of 2: of 1521 answers both ways wrote 338, only the first page 31, only the page taken 38 (+0.46 points; a split this uneven by chance: 0.4704)
+      the least "none" of the first 3            written  23.9 %; the answer costs 18.66 bits; the first choice is the first word of the answer at  34.2 %; 538 answers are taken from a later page, the answer stands in 150 of those
+    the first page and the least "none" of 3: of 1521 answers both ways wrote 320, only the first page 49, only the page taken 43 (-0.39 points; a split this uneven by chance: 0.6024)
+      the loop, the threshold 0.10               written  25.6 %; the answer costs 14.36 bits; the first choice is the first word of the answer at  36.8 %; 126 answers are taken from a later page, the answer stands in 56 of those; 2.17 pages are judged for a question
+    the first page and the loop: of 1521 answers both ways wrote 365, only the first page 4, only the page taken 25 (+1.38 points; a split this uneven by chance: 0.0001)
+    the same loop, silent when no page of the three is below the threshold: the device answers 718 questions (47.2 %) and writes 38.3 % of them (275); of all the questions 18.1 %
+    silence on the first page ("none" above a half): the device answers 1079 questions (70.9 %) and writes 31.7 % of them (342); of all the questions it writes 22.5 % (24.3 % with no silence), 27 written answers are lost; it leaves 442 pages, 54.3 % of them have no answer, that is 64.5 % of the 372 pages without the answer
+    how far apart the judge keeps the pages (a pair of pages: the share where the first has less "none"): a page with the answer and a page without it, found 1 / 2 / 3: 81.1 / 73.7 / 66.5 %; on the first page, an answer the device writes and one it does not: 75.7 %
+  deed judges:
+      the least "none" of the first 2            written  25.2 %; the answer costs 14.31 bits; the first choice is the first word of the answer at  37.6 %; 331 answers are taken from a later page, the answer stands in 129 of those
+    the first page and the least "none" of 2: of 1521 answers both ways wrote 347, only the first page 22, only the page taken 36 (+0.92 points; a split this uneven by chance: 0.0869)
+      the least "none" of the first 3            written  25.4 %; the answer costs 15.25 bits; the first choice is the first word of the answer at  37.8 %; 431 answers are taken from a later page, the answer stands in 154 of those
+    the first page and the least "none" of 3: of 1521 answers both ways wrote 342, only the first page 27, only the page taken 44 (+1.12 points; a split this uneven by chance: 0.0568)
+      the loop, the threshold 0.05               written  25.5 %; the answer costs 13.23 bits; the first choice is the first word of the answer at  37.5 %; 52 answers are taken from a later page, the answer stands in 41 of those; 2.31 pages are judged for a question
+    the first page and the loop: of 1521 answers both ways wrote 366, only the first page 3, only the page taken 22 (+1.25 points; a split this uneven by chance: 0.0002)
+    the same loop, silent when no page of the three is below the threshold: the device answers 558 questions (36.7 %) and writes 43.4 % of them (242); of all the questions 15.9 %
+    silence on the first page ("none" above a half): the device answers 1184 questions (77.8 %) and writes 29.8 % of them (353); of all the questions it writes 23.2 % (24.3 % with no silence), 16 written answers are lost; it leaves 337 pages, 61.4 % of them have no answer, that is 55.6 % of the 372 pages without the answer
+    how far apart the judge keeps the pages (a pair of pages: the share where the first has less "none"): a page with the answer and a page without it, found 1 / 2 / 3: 84.5 / 76.0 / 68.1 %; on the first page, an answer the device writes and one it does not: 75.9 %
+  at one number of answers (1079, as many as found answers): by found the device writes 31.7 % of them (342), by deed 31.9 % (344); the answer stands in the page of 87.8 % and 88.2 % of them
+    the 760 surest questions (50 %): by found written 37.2 %, by deed 37.5 %
+    the 913 surest questions (60 %): by found written 33.6 %, by deed 34.3 %
+    the 1065 surest questions (70 %): by found written 31.7 %, by deed 32.1 %
+    the 1217 surest questions (80 %): by found written 29.3 %, by deed 29.3 %
+    the 1369 surest questions (90 %): by found written 26.5 %, by deed 26.6 %
+  the judge deed as a reader (no rule):
+      deed reads the page found 1                written  18.3 %; the answer costs 13.04 bits; the first choice is the first word of the answer at  33.2 %; shuf5 writes 24.3 %
+    the first page: both write 251, only shuf5 118, only deed 27 (-5.98 points; a split this uneven by chance: 0.0000)
+The rules of README (the test half, 1521 answers; shuf5 on first5 reads, deed on first5 judges)
+  S: of the 1079 questions the device answers by found it writes 31.7 % (342); of the 1079 it answers by deed it writes 31.9 % (344): +0.19 points: the judge taught in the layout of the deed keeps silent as exactly
+  L: the first page 24.3 % (369 of 1521), the loop by deed (the threshold 0.05 of the dev half) 25.5 % (388): +1.25 points: the loop takes the next page a little
+  R: the first page 24.3 % (369 of 1521), the page where deed's "none" is the least of three 25.4 % (386): +1.12 points: the judge chooses the page a little
