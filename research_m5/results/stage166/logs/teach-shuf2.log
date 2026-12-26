@@ -1,0 +1,16 @@
+/home/user/MX-Project/research_m5/results/stage166/../stage155/reader155.py:57: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  self.table = torch.from_numpy(table).to(tables)
+READER153: a second reader of 204706 weights (a run of 48 words, both ways, 128 units, 1 layers, the states of the cell) on top of first-shuf.pt, on cpu (the states on cpu); the points that look: the schools 214216 of 1218694, plain text 35263 of 606720; loaded in 12 s
+epoch 1 taught (173 s): the second reading takes 0.0092 bits off a point of the schools that looks, 0.0004 off one of plain text
+epoch 1  dev: alone: written 22.2 % of 1587, an answer costs 4.76 bits, all bytes 0.7942, the first choice is right at 38.5 %; on average written 22.2 %, an answer costs 4.76 bits
+epoch 2 taught (184 s): the second reading takes 0.0318 bits off a point of the schools that looks, 0.0076 off one of plain text
+epoch 2  dev: alone: written 24.2 % of 1587, an answer costs 4.63 bits, all bytes 0.7939, the first choice is right at 40.8 %; on average written 24.2 %, an answer costs 4.63 bits
+epoch 3 taught (184 s): the second reading takes 0.0519 bits off a point of the schools that looks, 0.0178 off one of plain text
+epoch 3  dev: alone: written 26.1 % of 1587, an answer costs 4.58 bits, all bytes 0.7940, the first choice is right at 40.4 %; on average written 26.1 %, an answer costs 4.58 bits
+epoch 4 taught (188 s): the second reading takes 0.0762 bits off a point of the schools that looks, 0.0294 off one of plain text
+epoch 4  dev: alone: written 26.4 % of 1587, an answer costs 4.56 bits, all bytes 0.7940, the first choice is right at 41.4 %; on average written 26.4 %, an answer costs 4.56 bits
+epoch 5 taught (193 s): the second reading takes 0.1047 bits off a point of the schools that looks, 0.0452 off one of plain text
+epoch 5  dev: alone: written 27.2 % of 1587, an answer costs 4.57 bits, all bytes 0.7940, the first choice is right at 41.5 %; on average written 27.2 %, an answer costs 4.57 bits
+epoch 6 taught (184 s): the second reading takes 0.1258 bits off a point of the schools that looks, 0.0576 off one of plain text
+epoch 6  dev: alone: written 27.9 % of 1587, an answer costs 4.60 bits, all bytes 0.7941, the first choice is right at 42.3 %; on average written 27.9 %, an answer costs 4.60 bits
+READER153 teach done: kept epoch 6 of 6 (written 27.9 % of the dev answers on average, an answer costs 4.60 bits): data/heads/shuf2.pt
