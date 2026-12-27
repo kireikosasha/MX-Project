@@ -1,13 +1,15 @@
 """Stage 178: the decision of the notebook.  The answers the third readers gave (stage177/span177.py read) and the
 answers the reference wrote by itself (stage176/gen176.py) are scored by the rules of SQuAD against every answer
 people gave; the reader is chosen by the dev half of the questions alone, and the rules of the stages 175 (A, B, C,
-D, V) and 176 (E, F, G) are read on the test half, in their words.  Two rules are the notebook's own: H -- the
+D, V) and 176 (E, F, G) are read on the test half, in their words; so are the rules on the reader that gets nothing
+of the first and the second reading (free): P of stage 177 on the dev half, N and M of stage 179 on the test half.
+Two rules are the notebook's own: H -- the
 third reading of the processor is repeated (the exact match of span and of look on the test half of the questions
 alone within 2.0 points of stage 175), K -- a bigger reader (the best of big, wide and long against the better of
 span and look on the dev half).
 
-    python decide178.py --data DIR --gold gold.json --readers span look [big wide long] --alone PROBES LL
-                        [--sole PROBES LL] [--reference DIR] [--part dev]
+    python decide178.py --data DIR --gold gold.json --readers span look free [big wide long longfree]
+                        --alone PROBES LL [--sole PROBES LL] [--reference DIR] [--part dev]
 
 DIR/answers/READER.TEXT.jsonl: the answers of a reader; LL: what the device kept of its reading of the text (the
 log-probability of every byte); --reference DIR: DIR/gpt176.TEXT.jsonl.  --part dev: a trial, no rule is decided.
@@ -27,7 +29,9 @@ from span175 import scores_of  # noqa: E402
 HALF = math.log(0.5)
 WHAT = dict(span="goes over the words", look="also looks at the words of the question",
             big="looks at the words of the question, 256 units in two layers",
-            wide="big that gets 256 numbers of a word, not 64", long="wide, taught three times as long")
+            wide="big that gets 256 numbers of a word, not 64", long="wide, taught three times as long",
+            free="look that gets nothing of the first and the second reading",
+            longfree="long that gets nothing of the first and the second reading")
 BIGGER = ("big", "wide", "long")
 PAGE = dict(alone="the question alone under its page", sole="the question alone under the page a search found")
 SAME, WINDOW, LOGISTIC, HOLDS, CLEANS, HELPS, ENDS = 3.0, 20.2, 51.0, 0.75, 3.0, 2.0, 90.0
@@ -105,6 +109,12 @@ def main():
         d = dev["look"][0] - dev["span"][0]
         print("  V: looking at the words of the question %s (%+.1f points of the exact match on the dev half; the "
               "threshold is %.1f)" % ("helps" if d >= HELPS else "hurts" if d <= -HELPS else "changes little", d, HELPS))
+    if "free" in dev and "look" in dev:
+        d = dev["free"][0] - dev["look"][0]
+        print("  P: %s (free %+.1f points of the exact match to look on the dev half; the threshold is %.1f)" % (
+            "the two readings are in the way of the third" if d >= HELPS else
+            "the third reading stands on the two readings" if d <= -HELPS else
+            "the third reading does without the two readings", d, HELPS))
     print()
     res = {}
     for text, _, _ in texts:
@@ -184,6 +194,14 @@ def main():
                                         "the reference does not always end its answers", a["ended"], ENDS))
     else:
         print("  E, F, G: not decided -- the reference has not written")
+    if "free" in args.readers and "look" in args.readers:
+        for rule, text, where in (("N", "alone", "on its own page"), ("M", "sole", "on the page a search found")):
+            if (text, "test") in res:
+                d = marks("free", text, "test")[0] - marks("look", text, "test")[0]
+                print("  %s: %s %s (free %+.1f points of the exact match to look; the threshold is %.1f)" % (
+                    rule, where, "the two readings are in the way of the answer" if d >= HELPS else
+                    "the answer needs the two readings" if d <= -HELPS else "the answer does without the two readings",
+                    d, HELPS))
     seen = [(r, marks(r, "alone", "test")[0]) for r in args.readers if r in SEEN]
     if seen:
         print("  H: the third reading of the processor is %s (%s; the threshold is %.1f points)" % (
