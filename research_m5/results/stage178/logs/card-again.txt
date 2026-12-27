@@ -1,0 +1,43 @@
+20:00:01 SPAN175 collect squad-school: 15328 answers, the answer is a run of at most 16 words among the candidates at 14662 of them (95.7 %), 18666 runs; a page gives 184 candidates on average; the device gives "none of them" 0.04 of the w
+20:00:01 SPAN175 collect school-2: 15308 answers, the answer is a run of at most 16 words among the candidates at 14687 of them (95.9 %), 18488 runs; a page gives 184 candidates on average; the device gives "none of them" 0.03 of the weigh
+20:00:01 SPAN175 collect alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on average; the device gives "none of them" 0.03 of the weight on a
+20:00:01 SPAN175 collect sole: 3108 answers, the answer is a run of at most 16 words among the candidates at 2240 of them (72.1 %), 2664 runs; a page gives 164 candidates on average; the device gives "none of them" 0.04 of the weight on av
+20:00:06 big: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+20:04:11 big: SPAN177 teach done: kept epoch 1 of 1 (the exact match 21.4 %, F1 35.6 % of the dev half): SCRATCH/try178/nbq/big/work
+20:04:15 wide: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+20:08:37 wide: SPAN177 teach done: kept epoch 1 of 1 (the exact match 26.8 %, F1 39.5 % of the dev half): SCRATCH/try178/nbq/big/work
+20:08:42 long: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+20:22:27 long: SPAN177 teach done: kept epoch 3 of 3 (the exact match 44.8 %, F1 56.1 % of the dev half): SCRATCH/try178/nbq/big/work
+20:22:33 longfree: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+20:35:24 longfree: SPAN177 teach done: kept epoch 3 of 3 (the exact match 23.1 %, F1 29.3 % of the dev half): SCRATCH/try178/nbq/big/work
+20:35:25 big on alone: the card failed the reading, it goes on the processor
+20:35:44 big on sole: the card failed the reading, it goes on the processor
+20:36:02 wide on alone: the card failed the reading, it goes on the processor
+20:36:23 wide on sole: the card failed the reading, it goes on the processor
+20:36:44 long on alone: the card failed the reading, it goes on the processor
+20:37:06 long on sole: the card failed the reading, it goes on the processor
+20:37:28 longfree on alone: the card failed the reading, it goes on the processor
+20:37:49 longfree on sole: the card failed the reading, it goes on the processor
+20:38:09 the readers have given their answers: big wide long longfree
+20:38:09 the reference does not write (MX_REFERENCE=0, no transformers or no weights of the triple)
+Stage 178: the device gives its answers by itself (the third reading of stage 175) next to the reference that writes its answers by itself (stage 176)
+
+  the dev half of the questions alone (the reader is chosen here):
+    big   (looks at the words of the question, 256 units in two layers): the exact match  21.4 %, F1  35.6 % of 1587 answers
+    wide  (big that gets 256 numbers of a word, not 64): the exact match  26.8 %, F1  39.5 % of 1587 answers
+    long  (wide, taught three times as long): the exact match  44.8 %, F1  56.1 % of 1587 answers
+    longfree (long that gets nothing of the first and the second reading): the exact match  23.1 %, F1  29.3 % of 1587 answers
+  the reader taken is long
+
+  alone (the question alone under its page):
+    the dev  half, 1587 questions: the exact match  44.8 %, F1  56.1 %; the device followed the answer (every byte more than a half) at  31.8 %; both at 25.6 %; the answer is a run among the candidates at 97.7 %
+        big  : the exact match  21.4 %, F1  35.6 %
+        wide : the exact match  26.8 %, F1  39.5 %
+        longfree: the exact match  23.1 %, F1  29.3 %
+  sole (the question alone under the page a search found):
+    the dev  half, 1587 questions: the exact match  34.2 %, F1  42.4 %; the device followed the answer (every byte more than a half) at  24.0 %; both at 19.6 %; the answer is a run among the candidates at 71.3 %
+        big  : the exact match  16.3 %, F1  27.3 %
+        wide : the exact match  20.4 %, F1  29.6 %
+        longfree: the exact match  16.9 %, F1  21.6 %
+  a trial: the test half is not read, no rule is decided
+20:38:11 span178 done

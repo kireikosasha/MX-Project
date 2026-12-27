@@ -1,0 +1,53 @@
+19:23:42 the texts of the triple: alone find sole
+19:26:57 the tables of the library: 89996702 bytes of enwik9 counted
+19:34:47 find: the states of the cell are kept
+19:41:52 sole: the states of the cell are kept
+19:56:11 the device has read: alone find sole
+19:58:20 the reference has read: kept epoch 1 of 1 (the dev half: the answer costs 7.89 bits) (68 s)
+The layout of the school (up to five questions on a page; the page given)
+    the dev half, 1587 answers: the device writes  20.0 % ( 4.19 bits); the reference writes   7.5 % ( 7.89 bits; greedy  12.5 %) [40 read by both]
+    the test half, 1521 answers: the device writes  37.5 % ( 3.29 bits); the reference writes   2.5 % ( 8.69 bits; greedy  15.0 %) [40 read by both]
+    stage 149 (the same teaching): the test half 37.7 %, greedy 47.6 %; the dev half 40.0 %, greedy 50.3 %
+The page a search found (up to five questions on a page, as in stage 156)
+    among all the paragraphs of SQuAD, the dev half, 1587 answers: the device writes  17.5 % (16.06 bits); the reference writes   2.5 % (14.24 bits; greedy   7.5 %) [40 read by both]
+        the paragraph of the question was found (1109): the device writes  23.1 % ( 3.61 bits); the reference writes   3.8 % ( 8.15 bits; greedy  11.5 %) [26 read by both]
+        another paragraph ( 478): the device writes   7.1 % (39.19 bits); the reference writes   0.0 % (25.55 bits; greedy   0.0 %) [14 read by both]
+    among all the paragraphs of SQuAD, the test half, 1521 answers: the device writes  30.0 % (11.44 bits); the reference writes   0.0 % (13.00 bits; greedy   5.0 %) [40 read by both]
+        the paragraph of the question was found (1112): the device writes  36.4 % ( 3.33 bits); the reference writes   0.0 % ( 9.27 bits; greedy   6.1 %) [33 read by both]
+        another paragraph ( 409): the device writes   0.0 % (49.70 bits); the reference writes   0.0 % (30.58 bits; greedy   0.0 %) [7 read by both]
+    among the articles of the questions, the dev half, 1587 answers: the device writes  22.5 % (13.62 bits); the reference writes   2.5 % (13.17 bits; greedy   7.5 %) [40 read by both]
+        the paragraph of the question was found (1217): the device writes  29.6 % ( 3.72 bits); the reference writes   3.7 % ( 8.82 bits; greedy   7.4 %) [27 read by both]
+        another paragraph ( 370): the device writes   7.7 % (34.19 bits); the reference writes   0.0 % (22.21 bits; greedy   7.7 %) [13 read by both]
+    among the articles of the questions, the test half, 1521 answers: the device writes  30.0 % (12.09 bits); the reference writes   0.0 % (12.95 bits; greedy   5.0 %) [40 read by both]
+        the paragraph of the question was found (1193): the device writes  38.7 % ( 3.28 bits); the reference writes   0.0 % ( 9.48 bits; greedy   6.5 %) [31 read by both]
+        another paragraph ( 328): the device writes   0.0 % (42.46 bits); the reference writes   0.0 % (24.88 bits; greedy   0.0 %) [9 read by both]
+The question alone on its page
+    the dev half, 1587 answers: the device writes  25.0 % ( 4.26 bits); the reference writes   0.0 % (11.82 bits; greedy   0.0 %) [40 read by both]
+        the question stands 1 on its page in the school (336): the device writes  37.5 % ( 2.66 bits); the reference writes   0.0 % ( 8.05 bits; greedy   0.0 %) [8 read by both]
+        the question stands 2 on its page in the school (336): the device writes  25.0 % ( 4.90 bits); the reference writes   0.0 % (12.74 bits; greedy   0.0 %) [8 read by both]
+        the question stands 3 on its page in the school (335): the device writes   0.0 % ( 5.14 bits); the reference writes   0.0 % (13.07 bits; greedy   0.0 %) [8 read by both]
+        the question stands 4 on its page in the school (319): the device writes  50.0 % ( 2.56 bits); the reference writes   0.0 % (12.32 bits; greedy   0.0 %) [8 read by both]
+        the question stands 5 on its page in the school (261): the device writes  12.5 % ( 6.05 bits); the reference writes   0.0 % (12.93 bits; greedy   0.0 %) [8 read by both]
+    the test half, 1521 answers: the device writes  37.5 % ( 3.33 bits); the reference writes   0.0 % (13.80 bits; greedy   5.0 %) [40 read by both]
+        the question stands 1 on its page in the school (344): the device writes  30.0 % ( 3.10 bits); the reference writes   0.0 % (11.72 bits; greedy   0.0 %) [10 read by both]
+        the question stands 2 on its page in the school (340): the device writes  44.4 % ( 1.80 bits); the reference writes   0.0 % (13.14 bits; greedy  11.1 %) [9 read by both]
+        the question stands 3 on its page in the school (333): the device writes  44.4 % ( 5.05 bits); the reference writes   0.0 % (15.22 bits; greedy   0.0 %) [9 read by both]
+        the question stands 4 on its page in the school (295): the device writes  28.6 % ( 4.28 bits); the reference writes   0.0 % (16.42 bits; greedy   0.0 %) [7 read by both]
+        the question stands 5 on its page in the school (209): the device writes  40.0 % ( 2.17 bits); the reference writes   0.0 % (12.95 bits; greedy  20.0 %) [5 read by both]
+    both halves, 3108 answers: the device writes  31.2 % ( 3.80 bits); the reference writes   0.0 % (12.81 bits; greedy   2.5 %) [80 read by both]
+        the first on its page in the school ( 680): the device writes  33.3 % ( 2.90 bits); the reference writes   0.0 % (10.09 bits; greedy   0.0 %) [18 read by both]
+        below other questions in the school (2428): the device writes  30.6 % ( 4.06 bits); the reference writes   0.0 % (13.60 bits; greedy   3.2 %) [62 read by both]
+Not everything is read (or a trial): the rules of README are not applied
+The question alone on the page a search found first (sole8 of stage 168)
+    the dev half, 1587 answers, the answer stands in the page of 72.7 % of them: the device writes  22.5 % (16.32 bits); the reference writes   0.0 % (16.68 bits; greedy   0.0 %) [40 read by both]
+    the test half, 1521 answers, the answer stands in the page of 75.5 % of them: the device writes  30.0 % (11.69 bits); the reference writes   0.0 % (17.45 bits; greedy   5.0 %) [40 read by both]
+    on the processor (stage 168, the library of 900 MB): shuf5 on first5 the test half 24.3 %, the dev half 25.4 %; five on whole-6 22.3 % and 21.8 %
+    the reference on the processor: taught with no hint of the place (stage 165) the test half 24.7 %, the dev half 27.2 %
+Silence by a judge kept apart (deed on first5): where its weight of "none of them" is above a half the device does not answer
+    the judge, the dev half: the device answers 1235 questions of 1587 (77.8 %) and writes 29.7 % of them; of all the questions it writes 24.0 %; 14 written answers are lost; it leaves 352 pages, 69.0 % of them have no answer, that is 56.0 % of the pages without the answer
+    the judge, the test half: the device answers 1194 questions of 1521 (78.5 %) and writes 29.3 % of them; of all the questions it writes 23.9 %; 14 written answers are lost; it leaves 327 pages, 62.7 % of them have no answer, that is 55.1 % of the pages without the answer
+    the reader as its own judge, the dev half: the device answers 1575 questions of 1587 (99.2 %) and writes 24.2 % of them; of all the questions it writes 24.0 %; 0 written answers are lost; it leaves 12 pages, 33.3 % of them have no answer, that is 0.9 % of the pages without the answer
+    the reader as its own judge, the test half: the device answers 1477 questions of 1521 (97.1 %) and writes 24.6 % of them; of all the questions it writes 23.9 %; 1 written answers are lost; it leaves 44 pages, 38.6 % of them have no answer, that is 4.6 % of the pages without the answer
+    on the processor (stage 172, the library of 900 MB, shuf5): the test half -- answers 77.8 % of the questions, writes 29.8 % of them against 24.3 % of all; the dev half -- 75.7 %, 31.9 % against 25.4 %
+    a trial: the numbers do not count
+19:58:47 triple171 done
