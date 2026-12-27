@@ -1,0 +1,29 @@
+Stage 175: the pointer gives a run of words -- a third reading that ends the answer
+
+  the dev half of the questions alone (the reader is chosen here):
+    span  (goes over the words): the exact match  53.5 %, F1  62.6 % of 1587 answers
+    look  (also looks at the words of the question): the exact match  54.3 %, F1  62.9 % of 1587 answers
+  V: the reader taken is look; looking at the words of the question changes little (+0.8 points of the exact match on the dev half; the threshold is 2.0)
+
+  alone (the question alone under its page):
+    the dev  half, 1587 questions: the exact match  54.3 %, F1  62.9 %; the device followed the answer (stage 168: every byte more than a half) at  32.7 %; both at 30.1 %
+        the answer is a run among the candidates at 97.7 % (the exact match there 55.1 %); the run begins where a right one does at 49.7 %, the device's first choice does at 47.0 %
+        the other reader (span): the exact match  53.5 %, F1  62.6 %; the reference (GPT-2 small of stage 165, 1587 answers): written 35.2 %, its first choice at every token of the answer 46.4 %
+    the test half, 1521 questions: the exact match  51.7 %, F1  61.0 %; the device followed the answer (stage 168: every byte more than a half) at  30.2 %; both at 28.0 %
+        the answer is a run among the candidates at 96.6 % (the exact match there 52.9 %); the run begins where a right one does at 46.9 %, the device's first choice does at 44.8 %
+        the other reader (span): the exact match  51.0 %, F1  60.5 %; the reference (GPT-2 small of stage 165, 1521 answers): written 33.4 %, its first choice at every token of the answer 43.1 %
+  sole (the question alone under the page a search found):
+    the dev  half, 1587 questions: the exact match  41.7 %, F1  47.9 %; the device followed the answer (stage 168: every byte more than a half) at  25.4 %; both at 23.5 %
+        the answer is a run among the candidates at 71.3 % (the exact match there 57.8 %); the run begins where a right one does at 37.9 %, the device's first choice does at 35.8 %
+        the other reader (span): the exact match  40.6 %, F1  47.3 %; the reference (GPT-2 small of stage 165, 1587 answers): written 27.2 %, its first choice at every token of the answer 35.5 %
+    the test half, 1521 questions: the exact match  39.6 %, F1  48.0 %; the device followed the answer (stage 168: every byte more than a half) at  24.3 %; both at 22.4 %
+        the answer is a run among the candidates at 72.8 % (the exact match there 53.4 %); the run begins where a right one does at 35.6 %, the device's first choice does at 34.6 %
+        the other reader (span): the exact match  39.2 %, F1  47.5 %; the reference (GPT-2 small of stage 165, 1521 answers): written 24.7 %, its first choice at every token of the answer 31.7 %
+
+  A: on its own page the device gives the answer more often than it followed it (the exact match 51.7 % against 30.2 % followed: +21.6 points; the threshold is 3.0)
+  B: F1 61.0 % is at the level of the logistic regression of the paper of SQuAD or above (the sliding window of the paper of SQuAD has 20.2 %, its logistic regression 51.0 %, on the whole dev set)
+  C: the search holds the answer: on the page a search found the exact match is 39.6 %, 0.76 of 51.7 % on the page given (the threshold is 0.75); the search finds the page of the question at 73.1 %: the exact match there 53.3 %, on the other pages 2.2 %
+  D: silence by the judge cleans the answers given: where the judge speaks ("none of them" at most a half: 1184 of 1521 questions, 77.8 %) the exact match is 47.8 % against 39.6 % of all (+8.2 points; the threshold is 3.0); of all the questions the device with the judge answers right 37.2 %; where the judge is silent the exact match would be 10.7 %
+
+  for reading: the exact match by the words of the first answer people gave (the test half, alone):
+    1 word: 63.7 % of 452; 2 words: 55.2 % of 386; 3 words: 48.9 % of 235; 4 words: 44.5 % of 128; at least 5 words: 35.6 % of 320
