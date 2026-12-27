@@ -1,0 +1,200 @@
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+the network starts with the weights of mix__dev-dm-256-e22-foreign.keep
+epoch 0  valid of elwik8 0.7726, of enwik8 1.1420
+epoch 1: elwik8, piece 0..8 MB (pass 1), features ready in 234 s
+step   200 of 21483  bits 0.6630  24267 bytes a second
+step   400 of 21483  bits 0.6579  24522 bytes a second
+step   600 of 21483  bits 0.6451  25152 bytes a second
+step   800 of 21483  bits 0.6718  25101 bytes a second
+step  1000 of 21483  bits 0.6693  24792 bytes a second
+step  1200 of 21483  bits 0.6837  24613 bytes a second
+step  1400 of 21483  bits 0.7034  24529 bytes a second
+step  1600 of 21483  bits 0.6628  24485 bytes a second
+step  1800 of 21483  bits 0.6300  24430 bytes a second
+epoch 1  valid of elwik8 0.7511, of enwik8 1.1989
+epoch 1  valid bits 0.7511
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 1
+epoch 2: elwik8, piece 8..16 MB (pass 1), features ready in 511 s
+step  2000 of 21483  bits 0.5988  23849 bytes a second
+step  2200 of 21483  bits 0.4756  23897 bytes a second
+step  2400 of 21483  bits 0.4983  23843 bytes a second
+step  2600 of 21483  bits 0.4871  23836 bytes a second
+step  2800 of 21483  bits 0.4537  23886 bytes a second
+step  3000 of 21483  bits 0.4578  23880 bytes a second
+step  3200 of 21483  bits 0.4483  23899 bytes a second
+step  3400 of 21483  bits 0.4516  23895 bytes a second
+step  3600 of 21483  bits 0.4543  23892 bytes a second
+step  3800 of 21483  bits 0.4957  23883 bytes a second
+epoch 2  valid of elwik8 0.7473, of enwik8 1.2050
+epoch 2  valid bits 0.7473
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 2
+epoch 3: elwik8, piece 16..24 MB (pass 1), features ready in 245 s
+step  4000 of 21483  bits 0.6111  23896 bytes a second
+step  4200 of 21483  bits 0.5983  23942 bytes a second
+step  4400 of 21483  bits 0.6279  24007 bytes a second
+step  4600 of 21483  bits 0.6236  24850 bytes a second
+step  4800 of 21483  bits 0.6334  24703 bytes a second
+step  5000 of 21483  bits 0.6102  26339 bytes a second
+step  5200 of 21483  bits 0.5760  27099 bytes a second
+step  5400 of 21483  bits 0.5592  27112 bytes a second
+step  5600 of 21483  bits 0.6220  27156 bytes a second
+step  5800 of 21483  bits 0.6238  26789 bytes a second
+epoch 3  valid of elwik8 0.7404, of enwik8 1.2015
+epoch 3  valid bits 0.7404
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 3
+epoch 4: elwik8, piece 24..32 MB (pass 1), features ready in 228 s
+step  6000 of 21483  bits 0.4895  25722 bytes a second
+step  6200 of 21483  bits 0.4855  27077 bytes a second
+step  6400 of 21483  bits 0.4817  30142 bytes a second
+step  6600 of 21483  bits 0.4689  30756 bytes a second
+step  6800 of 21483  bits 0.4519  30211 bytes a second
+step  7000 of 21483  bits 0.5036  29178 bytes a second
+step  7200 of 21483  bits 0.4945  28647 bytes a second
+step  7400 of 21483  bits 0.5153  28071 bytes a second
+step  7600 of 21483  bits 0.4933  28791 bytes a second
+step  7800 of 21483  bits 0.4502  29524 bytes a second
+epoch 4  valid of elwik8 0.7425, of enwik8 1.2080
+epoch 4  valid bits 0.7425
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 4
+epoch 5: elwik8, piece 32..40 MB (pass 1), features ready in 225 s
+step  8000 of 21483  bits 0.6100  24336 bytes a second
+step  8200 of 21483  bits 0.6607  24197 bytes a second
+step  8400 of 21483  bits 0.6927  24055 bytes a second
+step  8600 of 21483  bits 0.6915  24069 bytes a second
+step  8800 of 21483  bits 0.6603  24076 bytes a second
+step  9000 of 21483  bits 0.7001  24492 bytes a second
+step  9200 of 21483  bits 0.6495  24950 bytes a second
+step  9400 of 21483  bits 0.6215  25563 bytes a second
+step  9600 of 21483  bits 0.6199  25408 bytes a second
+epoch 5  valid of elwik8 0.7360, of enwik8 1.2037
+epoch 5  valid bits 0.7360
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 5
+epoch 6: elwik8, piece 40..48 MB (pass 1), features ready in 264 s
+step  9800 of 21483  bits 0.6551  23951 bytes a second
+step 10000 of 21483  bits 0.6165  25153 bytes a second
+step 10200 of 21483  bits 0.6555  24867 bytes a second
+step 10400 of 21483  bits 0.6864  24711 bytes a second
+step 10600 of 21483  bits 0.6744  24705 bytes a second
+step 10800 of 21483  bits 0.6732  24935 bytes a second
+step 11000 of 21483  bits 0.6516  25293 bytes a second
+step 11200 of 21483  bits 0.6541  25200 bytes a second
+step 11400 of 21483  bits 0.6567  25107 bytes a second
+step 11600 of 21483  bits 0.6730  25372 bytes a second
+epoch 6  valid of elwik8 0.7313, of enwik8 1.2010
+epoch 6  valid bits 0.7313
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 6
+epoch 7: elwik8, piece 48..56 MB (pass 1), features ready in 256 s
+step 11800 of 21483  bits 0.6935  23963 bytes a second
+step 12000 of 21483  bits 0.7252  24138 bytes a second
+step 12200 of 21483  bits 0.6608  24999 bytes a second
+step 12400 of 21483  bits 0.6990  25725 bytes a second
+step 12600 of 21483  bits 0.6915  27164 bytes a second
+step 12800 of 21483  bits 0.7119  26558 bytes a second
+step 13000 of 21483  bits 0.6510  26414 bytes a second
+step 13200 of 21483  bits 0.7039  26757 bytes a second
+step 13400 of 21483  bits 0.6901  27260 bytes a second
+step 13600 of 21483  bits 0.6850  27604 bytes a second
+epoch 7  valid of elwik8 0.7267, of enwik8 1.2018
+epoch 7  valid bits 0.7267
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 7
+epoch 8: elwik8, piece 56..64 MB (pass 1), features ready in 260 s
+step 13800 of 21483  bits 0.6318  24229 bytes a second
+step 14000 of 21483  bits 0.6430  24075 bytes a second
+step 14200 of 21483  bits 0.6597  23980 bytes a second
+step 14400 of 21483  bits 0.6863  24812 bytes a second
+step 14600 of 21483  bits 0.6361  24640 bytes a second
+step 14800 of 21483  bits 0.6514  24513 bytes a second
+step 15000 of 21483  bits 0.6354  24450 bytes a second
+step 15200 of 21483  bits 0.6645  24422 bytes a second
+step 15400 of 21483  bits 0.6065  24434 bytes a second
+step 15600 of 21483  bits 0.6506  24459 bytes a second
+epoch 8  valid of elwik8 0.7227, of enwik8 1.2011
+epoch 8  valid bits 0.7227
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 8
+epoch 9: elwik8, piece 64..72 MB (pass 1), features ready in 242 s
+step 15800 of 21483  bits 0.6701  24757 bytes a second
+step 16000 of 21483  bits 0.7085  24672 bytes a second
+step 16200 of 21483  bits 0.7187  24614 bytes a second
+step 16400 of 21483  bits 0.6677  24526 bytes a second
+step 16600 of 21483  bits 0.6988  24477 bytes a second
+step 16800 of 21483  bits 0.7178  24453 bytes a second
+step 17000 of 21483  bits 0.6749  24516 bytes a second
+step 17200 of 21483  bits 0.6988  24763 bytes a second
+step 17400 of 21483  bits 0.6666  24773 bytes a second
+epoch 9  valid of elwik8 0.7207, of enwik8 1.2018
+epoch 9  valid bits 0.7207
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 9
+epoch 10: elwik8, piece 72..80 MB (pass 1), features ready in 237 s
+step 17600 of 21483  bits 0.6957  23893 bytes a second
+step 17800 of 21483  bits 0.6906  24584 bytes a second
+step 18000 of 21483  bits 0.7106  24662 bytes a second
+step 18200 of 21483  bits 0.6705  24675 bytes a second
+step 18400 of 21483  bits 0.6656  24692 bytes a second
+step 18600 of 21483  bits 0.6577  24921 bytes a second
+step 18800 of 21483  bits 0.6298  24873 bytes a second
+step 19000 of 21483  bits 0.6606  24785 bytes a second
+step 19200 of 21483  bits 0.6265  24856 bytes a second
+step 19400 of 21483  bits 0.6811  24972 bytes a second
+epoch 10  valid of elwik8 0.7189, of enwik8 1.1954
+epoch 10  valid bits 0.7189
+text elwik8 sha256 500221465af11943de3a467a65784196e63e35bc25fe64b991f37d1ee12a0863: 11 pieces of 8000000 bytes, valid 1000000 bytes, memory data/cache-el, foreign tables data/foreign-el
+text enwik8 sha256 2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8: only read, valid 1000000 bytes, memory ../stage114/data/cache-standard, foreign tables ../stage123/data/cache-foreign
+more140: 11 epochs, taught on elwik8; the pairs of enwik8__dev-dm-256-e11-foreign.keep are used for every text
+model dm  weights 1364441
+continued after epoch 10
+epoch 11: elwik8, piece 80..88 MB (pass 1), features ready in 232 s
+step 19600 of 21483  bits 0.7031  25019 bytes a second
+step 19800 of 21483  bits 0.7454  24414 bytes a second
+step 20000 of 21483  bits 0.7295  24568 bytes a second
+step 20200 of 21483  bits 0.6836  25052 bytes a second
+step 20400 of 21483  bits 0.6751  27100 bytes a second
+step 20600 of 21483  bits 0.6609  28068 bytes a second
+step 20800 of 21483  bits 0.6713  28521 bytes a second
+step 21000 of 21483  bits 0.6501  28269 bytes a second
+step 21200 of 21483  bits 0.6751  27892 bytes a second
+step 21400 of 21483  bits 0.6795  27434 bytes a second
+epoch 11  valid of elwik8 0.7181, of enwik8 1.1977
+epoch 11  valid bits 0.7181
+kept the weights of epoch 11
+valid of elwik8 without the long copies (0.06 % of valid): 0.7184 bits
+valid of enwik8 without the long copies (0.90 % of valid): 1.2083 bits
+RESULT more140 elwik8 foreign-s256-depth2-dm-256-e11-from-mix__dev-dm-256-e22-foreign.keep weights 1364441 valid of elwik8 0.7181, of enwik8 1.1977 minutes 120.1

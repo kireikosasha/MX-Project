@@ -1,0 +1,14 @@
+dm-256, 1364441 weights; the Greek valid (elwik8), every cell with the Greek memory and the Greek library:
+  without teaching: E 0.8274 (the second seed 0.8208), R 0.7933, M 0.7726; taught on it from scratch (N) 0.7341
+  from N: E +12.71 %, R +8.06 %, M +5.24 %
+  A: two languages make the reader more general (M is -2.61 % from the better of E and R)
+  by epoch, the Greek valid:
+     N  0.7995 0.7842 0.7693 0.7685 0.7578 0.7510 0.7456 0.7403 0.7378 0.7353 0.7341
+     M+ 0.7511 0.7473 0.7404 0.7425 0.7360 0.7313 0.7267 0.7227 0.7207 0.7189 0.7181   (before: 0.7726)
+     R+ 0.7602 0.7567 0.7482   (before: 0.7933)
+  B1: the third language is learnt faster than from scratch (after the first 8 MB M+ is -6.05 % from N; N gets there after epoch 6)
+  B2: the reader of two languages learns the third faster than the reader of one (over the first three epochs M+ is -1.16 % from R+ on average)
+  C: it is better at the end too (the kept M+ 0.7181, N 0.7341: -2.18 %)
+  D: it forgets (the English valid of the kept M+ 1.1977 against 1.1420 of M: +4.88 %; 49 % of the way to the reader that was never taught English, 1.2551)
+     the English valid of M+ by epoch: 1.1420 1.1989 1.2050 1.2015 1.2080 1.2037 1.2010 1.2018 1.2011 1.2018 1.1954 1.1977
+  E: the Greek test: without teaching E 0.6634, R 0.6277, M 0.6110 (M is -2.66 % from the better); the kept M+ 0.5633, N 0.5771 (-2.39 %)
