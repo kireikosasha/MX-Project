@@ -159,16 +159,15 @@ if ! kept_all; then
   c2=$!
   collect t3 $BASE/t3/shuf-probes.jsonl &
   c3=$!
+  wait $c1 $c2 $c3 || true
   collect t4 $BASE/t4/shuf-probes.jsonl &
-  c4=$!
-  wait $c1 $c2 $c3 $c4 || true
-  collect t5 $BASE/t5/shuf-probes.jsonl &
   c1=$!
-  collect alone $ALONE/alone-probes.jsonl --judge $JUDGE &
+  collect t5 $BASE/t5/shuf-probes.jsonl &
   c2=$!
-  collect sole $SOLE/sole-probes.jsonl --judge $JUDGE &
+  collect alone $ALONE/alone-probes.jsonl --judge $JUDGE &
   c3=$!
   wait $c1 $c2 $c3 || true
+  collect sole $SOLE/sole-probes.jsonl --judge $JUDGE || true
   kept_all || { echo "what the readings give is not kept: $BLOGS/collect-*.log"; exit 1; }
 fi
 say "what the two readings give at the answers is kept: $(du -sm $BASE/cache | cut -f1) MB"

@@ -226,7 +226,10 @@ def load(path):
 def text_of(folder, path, counts):
     points = states144.load(folder)
     cache = load(path)
-    return points, cache, P.Words(points, counts), points.at[points.words]
+    words = P.Words(points, counts)
+    for name in ("cum", "bytes", "inside"):  # what only the mixture needs: 0.4 GB a school text
+        delattr(points, name)
+    return points, cache, words, points.at[points.words]
 
 
 def batch_of(span, text, sel):
