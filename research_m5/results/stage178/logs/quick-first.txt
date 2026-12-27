@@ -1,0 +1,155 @@
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu | новых школьных текстов: 1 | первое чтение: first5
+быстрый режим: библиотека из 90 МБ enwik9, игрушечные обучения — числа не в счёт
+школа без подсказки места: вопросы каждой страницы школы стоят в случайном порядке
+
+===== cell 3 =====
+enwik8, enwik9 и SQuAD v1.1 проверены
+
+===== cell 5 =====
+enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep    sha256 a3f8b1f32f314ba4… чисел в файле: 1364441
+seek-squad.pt                                            sha256 ed865408287a5c40… чисел в файле: 1020098
+again-squad.pt                                           sha256 5768f5d46da548ac… чисел в файле: 92322
+first5.pt                                                sha256 53e0e434b776b1c8… чисел в файле: 1020098
+shuf5.pt                                                 sha256 ef13c4e41a3e75d1… чисел в файле: 204706
+deed.pt                                                  sha256 559c67fc3dada12a… чисел в файле: 204706
+
+===== cell 7 =====
+12:47:39 the school texts: school8 school8-2 
+nohint153: school8: 3538 pages with 15328 questions (3468 pages with two questions or more); 11865 questions stand at another place than they did; the place of a question and the place of its answer in the paragraph: correlation 0.55 in the school text, -0.00 here; 100000000 bytes, the pages take 4999529 of 5000000; sha256 8f3c5c0febd9f782b4aca7259d563c899f6a88584c64a48ae818e42b873d48e6 (1 s)
+nohint153: school8-2: 3523 pages with 15308 questions (3465 pages with two questions or more); 11885 questions stand at another place than they did; the place of a question and the place of its answer in the paragraph: correlation 0.54 in the school text, 0.00 here; 100000000 bytes, the pages take 4999109 of 5000000; sha256 f426aa064ab691c3fef760a74bb7e918cbe15b10ccb17f37ece57af387996888 (2 s)
+nohint153 done: 2 texts without the hint of the place
+школьных текстов: 2 | первый совпал с текстом этапа 164
+
+===== cell 9 =====
+эталон учится в фоне, журнал: SCRATCH/try178/nbq/big/bytes153-quick-nohint.log
+BYTES153: a transformer over bytes of 33088 weights (2 layers, width 32, 2 heads, a context of 128 bytes) on cpu; 2 school texts, 1587 dev answers
+the language model: 60 steps of 8 windows of 128 bytes (0.00 passes over the 90 MB)
+  37060 bytes a second; the 40 steps left will take about 0 minutes
+
+
+===== cell 11 =====
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+ready: SCRATCH/try178/nbq/big/cache-standard
+
+===== cell 13 =====
+12:47:55 the school texts: school8 school8-2 
+12:53:16 the tables of the library: 89996702 bytes of enwik9 counted
+13:02:27 the school text 1: the states of the cell are kept
+13:10:29 the school text 2: the states of the cell are kept
+13:11:14 plain text: the states of the cell are kept
+13:24:46 the first reading of first5 is kept for every text
+13:33:43 chain153 done
+
+===== cell 15 =====
+the library is 89996702 bytes of enwik9; the new readers stand on first5
+real questions, the dev half: 1587 answers of 336 pages
+    the cell alone                     written   0.0 %; the answer costs 13.19 bits, the middle answer gets 0.000, more than 0.1 gets   0.6 %, more than a half   0.0 %
+    seek-squad                         written  17.8 %; the answer costs  4.83 bits, the middle answer gets 0.060, more than 0.1 gets  41.8 %, more than a half  13.4 %; the first choice is the first word of the answer at  35.6 % (of 1575)
+    first5                             written  20.5 %; the answer costs  4.55 bits, the middle answer gets 0.071, more than 0.1 gets  44.8 %, more than a half  16.2 %; the first choice is the first word of the answer at  38.7 % (of 1575)
+    again-squad                        written  27.3 %; the answer costs  4.42 bits, the middle answer gets 0.098, more than 0.1 gets  49.8 %, more than a half  23.1 %; the first choice is the first word of the answer at  42.3 % (of 1575)
+    shuf5                              written  31.3 %; the answer costs  3.98 bits, the middle answer gets 0.143, more than 0.1 gets  55.1 %, more than a half  27.3 %; the first choice is the first word of the answer at  47.0 % (of 1575)
+    the transformer of the same weight written   0.0 %; the answer costs 100.52 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+  answers of one word (536)
+    seek-squad                         written  26.3 %; the answer costs  3.60 bits, the middle answer gets 0.136, more than 0.1 gets  57.3 %, more than a half  24.3 %
+    first5                             written  29.9 %; the answer costs  3.27 bits, the middle answer gets 0.182, more than 0.1 gets  62.1 %, more than a half  27.6 %
+    again-squad                        written  36.8 %; the answer costs  3.29 bits, the middle answer gets 0.233, more than 0.1 gets  63.6 %, more than a half  34.3 %
+    shuf5                              written  42.2 %; the answer costs  2.85 bits, the middle answer gets 0.347, more than 0.1 gets  70.5 %, more than a half  40.1 %
+    the transformer of the same weight written   0.0 %; the answer costs 38.93 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+  answers of two or three words (714)
+    seek-squad                         written  16.9 %; the answer costs  4.66 bits, the middle answer gets 0.060, more than 0.1 gets  41.0 %, more than a half  10.5 %
+    first5                             written  19.5 %; the answer costs  4.47 bits, the middle answer gets 0.066, more than 0.1 gets  43.7 %, more than a half  13.4 %
+    again-squad                        written  28.4 %; the answer costs  4.14 bits, the middle answer gets 0.114, more than 0.1 gets  51.8 %, more than a half  23.0 %
+    shuf5                              written  32.4 %; the answer costs  3.77 bits, the middle answer gets 0.152, more than 0.1 gets  56.7 %, more than a half  27.0 %
+    the transformer of the same weight written   0.0 %; the answer costs 87.56 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+  answers of four words and more (337)
+    seek-squad                         written   6.2 %; the answer costs  7.14 bits, the middle answer gets 0.012, more than 0.1 gets  19.0 %, more than a half   2.1 %
+    first5                             written   7.7 %; the answer costs  6.74 bits, the middle answer gets 0.014, more than 0.1 gets  19.6 %, more than a half   3.9 %
+    again-squad                        written   9.8 %; the answer costs  6.82 bits, the middle answer gets 0.015, more than 0.1 gets  23.4 %, more than a half   5.6 %
+    shuf5                              written  11.9 %; the answer costs  6.23 bits, the middle answer gets 0.020, more than 0.1 gets  27.3 %, more than a half   7.4 %
+    the transformer of the same weight written   0.0 %; the answer costs 225.95 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+the weights: the cell 1364441; seek-squad 1019842; first5 1019842; again-squad 92322; shuf5 204706
+the transformer of the same weight: 33088 weights (2 layers, width 32, a context of 128 bytes), 6.00 passes over the 90 MB of enwik8 (valid on the way: 6.4270 6.0826), the school kept pass 3 of 3
+
+===== cell 17 =====
+BYTES153: a transformer over bytes of 33088 weights (2 layers, width 32, 2 heads, a context of 128 bytes) on cpu; 2 school texts, 1587 dev answers
+the language model: 60 steps of 8 windows of 128 bytes (0.00 passes over the 90 MB)
+  37060 bytes a second; the 40 steps left will take about 0 minutes
+  enwik8 1 of 2: the taught text 7.5521 bits a byte (running), valid 6.4270 (1 s)
+  enwik8 2 of 2: the taught text 6.9429 bits a byte (running), valid 6.0826 (182 s)
+the language model: valid 6.4270 6.0826; the test of enwik8 6.1359 bits a byte; the dev half before the school: written 0.0 %, an answer costs 107.98 bits
+the school: 60 steps, half of a window batch from the taught pages of 2 texts (0.00 passes), half from enwik8
+  the school, pass 1 of 3 (0 s): the dev half: written 0.0 % of 1587, an answer costs 103.43 bits, all bytes 5.7932
+  3145 bytes a second; the 40 steps left will take about 0 minutes
+  the school, pass 2 of 3 (7 s): the dev half: written 0.0 % of 1587, an answer costs 101.08 bits, all bytes 5.6502
+  the school, pass 3 of 3 (13 s): the dev half: written 0.0 % of 1587, an answer costs 100.52 bits, all bytes 5.6163
+BYTES153 done: 33088 weights; the school kept pass 3 of 3 (the dev half: written 0.0 %, 103.43 bits; written 0.0 %, 101.08 bits; written 0.0 %, 100.52 bits); the test of enwik8 6.1359 bits a byte before the school, 5.7489 after
+
+===== cell 19 =====
+13:35:21 r64-one: READER153 teach done: kept epoch 2 of 2 (written 21.4 % of the dev answers on average, an answer costs 4.54 bits): SCRATCH/try17
+13:36:52 r64-all: READER153 teach done: kept epoch 1 of 2 (written 21.6 % of the dev answers on average, an answer costs 4.53 bits): SCRATCH/try17
+13:42:11 r256-all: READER153 teach done: kept epoch 1 of 2 (written 21.8 % of the dev answers on average, an answer costs 4.53 bits): SCRATCH/try17
+13:50:55 the dev half likes r256-all most
+13:50:55 readers153 done
+
+===== cell 21 =====
+нет видеокарты или библиотеки transformers — GPT-2 small во всей школе не учится
+
+===== cell 23 =====
+the library is 89996702 bytes of enwik9; the new readers stand on first5; the dev half likes r256-all most
+real questions, the dev half: 1587 answers of 336 pages
+    the cell alone                     written   0.0 %; the answer costs 13.19 bits, the middle answer gets 0.000, more than 0.1 gets   0.6 %, more than a half   0.0 %
+    seek-squad                         written  17.8 %; the answer costs  4.83 bits, the middle answer gets 0.060, more than 0.1 gets  41.8 %, more than a half  13.4 %; the first choice is the first word of the answer at  35.6 % (of 1575)
+    first5                             written  20.5 %; the answer costs  4.55 bits, the middle answer gets 0.071, more than 0.1 gets  44.8 %, more than a half  16.2 %; the first choice is the first word of the answer at  38.7 % (of 1575)
+    again-squad                        written  27.3 %; the answer costs  4.42 bits, the middle answer gets 0.098, more than 0.1 gets  49.8 %, more than a half  23.1 %; the first choice is the first word of the answer at  42.3 % (of 1575)
+    shuf5                              written  31.3 %; the answer costs  3.98 bits, the middle answer gets 0.143, more than 0.1 gets  55.1 %, more than a half  27.3 %; the first choice is the first word of the answer at  47.0 % (of 1575)
+    r64-one                            written  21.4 %; the answer costs  4.54 bits, the middle answer gets 0.072, more than 0.1 gets  45.1 %, more than a half  16.6 %; the first choice is the first word of the answer at  38.8 % (of 1575)
+    r64-all                            written  21.6 %; the answer costs  4.53 bits, the middle answer gets 0.075, more than 0.1 gets  45.4 %, more than a half  16.8 %; the first choice is the first word of the answer at  38.8 % (of 1575)
+    r256-all                           written  21.8 %; the answer costs  4.53 bits, the middle answer gets 0.075, more than 0.1 gets  45.2 %, more than a half  16.9 %; the first choice is the first word of the answer at  38.7 % (of 1575)
+    the transformer of the same weight written   0.0 %; the answer costs 100.52 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+  answers of one word (536)
+    seek-squad                         written  26.3 %; the answer costs  3.60 bits, the middle answer gets 0.136, more than 0.1 gets  57.3 %, more than a half  24.3 %
+    first5                             written  29.9 %; the answer costs  3.27 bits, the middle answer gets 0.182, more than 0.1 gets  62.1 %, more than a half  27.6 %
+    again-squad                        written  36.8 %; the answer costs  3.29 bits, the middle answer gets 0.233, more than 0.1 gets  63.6 %, more than a half  34.3 %
+    shuf5                              written  42.2 %; the answer costs  2.85 bits, the middle answer gets 0.347, more than 0.1 gets  70.5 %, more than a half  40.1 %
+    r64-one                            written  31.0 %; the answer costs  3.25 bits, the middle answer gets 0.179, more than 0.1 gets  62.5 %, more than a half  28.7 %
+    r64-all                            written  31.3 %; the answer costs  3.25 bits, the middle answer gets 0.179, more than 0.1 gets  63.1 %, more than a half  28.7 %
+    r256-all                           written  31.3 %; the answer costs  3.25 bits, the middle answer gets 0.184, more than 0.1 gets  63.1 %, more than a half  28.7 %
+    the transformer of the same weight written   0.0 %; the answer costs 38.93 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+  answers of two or three words (714)
+    seek-squad                         written  16.9 %; the answer costs  4.66 bits, the middle answer gets 0.060, more than 0.1 gets  41.0 %, more than a half  10.5 %
+    first5                             written  19.5 %; the answer costs  4.47 bits, the middle answer gets 0.066, more than 0.1 gets  43.7 %, more than a half  13.4 %
+    again-squad                        written  28.4 %; the answer costs  4.14 bits, the middle answer gets 0.114, more than 0.1 gets  51.8 %, more than a half  23.0 %
+    shuf5                              written  32.4 %; the answer costs  3.77 bits, the middle answer gets 0.152, more than 0.1 gets  56.7 %, more than a half  27.0 %
+    r64-one                            written  20.3 %; the answer costs  4.46 bits, the middle answer gets 0.068, more than 0.1 gets  44.0 %, more than a half  13.6 %
+    r64-all                            written  20.3 %; the answer costs  4.46 bits, the middle answer gets 0.068, more than 0.1 gets  44.3 %, more than a half  13.9 %
+    r256-all                           written  20.9 %; the answer costs  4.46 bits, the middle answer gets 0.069, more than 0.1 gets  44.1 %, more than a half  14.1 %
+    the transformer of the same weight written   0.0 %; the answer costs 87.56 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+  answers of four words and more (337)
+    seek-squad                         written   6.2 %; the answer costs  7.14 bits, the middle answer gets 0.012, more than 0.1 gets  19.0 %, more than a half   2.1 %
+    first5                             written   7.7 %; the answer costs  6.74 bits, the middle answer gets 0.014, more than 0.1 gets  19.6 %, more than a half   3.9 %
+    again-squad                        written   9.8 %; the answer costs  6.82 bits, the middle answer gets 0.015, more than 0.1 gets  23.4 %, more than a half   5.6 %
+    shuf5                              written  11.9 %; the answer costs  6.23 bits, the middle answer gets 0.020, more than 0.1 gets  27.3 %, more than a half   7.4 %
+    r64-one                            written   8.6 %; the answer costs  6.74 bits, the middle answer gets 0.014, more than 0.1 gets  19.6 %, more than a half   3.9 %
+    r64-all                            written   8.6 %; the answer costs  6.73 bits, the middle answer gets 0.014, more than 0.1 gets  19.6 %, more than a half   3.9 %
+    r256-all                           written   8.6 %; the answer costs  6.72 bits, the middle answer gets 0.015, more than 0.1 gets  19.3 %, more than a half   3.9 %
+    the transformer of the same weight written   0.0 %; the answer costs 225.95 bits, the middle answer gets 0.000, more than 0.1 gets   0.0 %, more than a half   0.0 %
+the weights: the cell 1364441; seek-squad 1019842; first5 1019842; again-squad 92322; shuf5 204706; r64-one 92322; r64-all 92322; r256-all 1759650
+the transformer of the same weight: 33088 weights (2 layers, width 32, a context of 128 bytes), 6.00 passes over the 90 MB of enwik8 (valid on the way: 6.4270 6.0826), the school kept pass 3 of 3
+
+быстрый режим: числа не в счёт; тестовая половина вопросов в быстром режиме не читается
+
+===== cell 25 =====
+нет видеокарты или библиотеки transformers — эталон не учится, устройство читает одно
+13:51:23 the texts of the triple: alone
+13:54:54 the tables of the library: 89996702 bytes of enwik9 counted
+states144.py failed: SCRATCH/try178/nbq/big/work153-quick-nohint/triple/logs/states-alone.log
+Traceback (most recent call last):
+  File "SCRATCH/try178/nbq/nb.py", line 202, in <module>
+    stream(['bash', S171 + '/triple171.sh'], log=TRIPLE_LOG)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "SCRATCH/try178/nbq/nb.py", line 60, in stream
+    assert job.wait() == 0, (command, log)
+           ^^^^^^^^^^^^^^^
+AssertionError: (['bash', 'SCRATCH/try178/nbq/MX-Project/research_m5/results/stage171/triple171.sh'], 'SCRATCH/try178/nbq/big/triple171-quick-nohint.log')
