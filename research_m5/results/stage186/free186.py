@@ -131,7 +131,8 @@ def main():
     c.add_argument("--out", required=True)
     c.add_argument("--prefix", action="store_true", help="the search also matches words by their first bytes")
     c.add_argument("--relative", action="store_true", help="and tells a word how it stands against the best one")
-    c.add_argument("--dim", type=int, default=64, help="the width of what a pointer asked with (zeros here)")
+    c.add_argument("--dim", type=int, default=128,
+                   help="the width of what a pointer asks with (zeros here): 128, as the pointers of the device")
     c.add_argument("--longest", type=int, default=16)
     c.add_argument("--batch", type=int, default=64)
     s = sub.add_parser("same")
