@@ -5,7 +5,8 @@ it gives), how sure the judge is that the page has no answer (only for the devic
 score of the search is below the score of the first page, and which page it is.  Two kinds of choosers are fitted
 on the dev half: a sum with weights from a short list, and a logistic regression that tells a right answer from a
 wrong one.  The kind is taken by fitting on one half of the dev half and choosing on the other; the chooser of that
-kind is then fitted on the whole dev half, and the rules of README are read on the test half.
+kind is then fitted on the whole dev half, and the rules of README are read on the test half.  For reading, the
+regression also says where the device would keep silent (the answer is right with less than a half).
 
     python decide180.py --look PAGE1 PAGE2 PAGE3 [--blind PAGE1 PAGE2 PAGE3] --probes PROBES2 PROBES3
                         --reference gpt176.sole.jsonl --gold gold.json
@@ -185,6 +186,15 @@ def decide(name, what, pages3, gaps, pointers, reference):
         "the sum" if cr > cs else "the regression", test.marks(other)[0], test.marks(test.sure.argmax(1))[0],
         "; the page the judge finds an answer on the most %.1f %%" % test.marks(test.judge.argmax(1))[0]
         if pointers else ""))
+    # silence, for reading: the regression says how likely the answer of a page is right
+    likely = 1.0 / (1.0 + np.exp(-np.clip(test.features() @ w_reg, -30, 30)))
+    for label, taken, right in (("the first page only", one, e1), ("one of three pages", pick, e3)):
+        said = likely[rows, taken] >= 0.5
+        print("      for reading, silence (%s): where the regression gives the answer less than a half the device "
+              "keeps silent; it answers %d questions (%.1f %%), %.1f %% of them right; of all the questions it "
+              "answers %.1f %% right" % (label, int(said.sum()), 100.0 * said.mean(),
+                                         100.0 * right[said].mean() if said.any() else float("nan"),
+                                         100.0 * (right & said).mean()))
     ref = np.array([reference[u]["em"] for u in test.us]) > 0
     o3, orf = int((e3 & ~ref).sum()), int((ref & ~e3).sum())
     print("      the reference that writes by itself, on the first page only: %.1f %%; both right %d, only the device "
