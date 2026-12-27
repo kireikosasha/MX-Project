@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2463.17it/s]
+GEN176: the kept weights gpt165.pt write the answers, 40 tokens at most (3 s)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+SCRATCH/venv139/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+  edit: 200 of 4272 answers (68 s)
+  edit: 400 of 4272 answers (131 s)
+  edit: 600 of 4272 answers (193 s)
+  edit: 800 of 4272 answers (255 s)
+  edit: 1000 of 4272 answers (324 s)
+  edit: 1200 of 4272 answers (389 s)
+  edit: 1400 of 4272 answers (455 s)
+  edit: 1600 of 4272 answers (514 s)
+  edit: 1800 of 4272 answers (567 s)
+  edit: 2000 of 4272 answers (627 s)
+  edit: 2200 of 4272 answers (689 s)
+  edit: 2400 of 4272 answers (756 s)
+  edit: 2600 of 4272 answers (829 s)
+  edit: 2800 of 4272 answers (894 s)
+  edit: 3000 of 4272 answers (969 s)
+  edit: 3200 of 4272 answers (1049 s)
+  edit: 3400 of 4272 answers (1128 s)
+  edit: 3600 of 4272 answers (1210 s)
+  edit: 3800 of 4272 answers (1287 s)
+  edit: 4000 of 4272 answers (1366 s)
+  edit: 4200 of 4272 answers (1447 s)
+edit: 4272 answers written; the line ended at 99.4 % of them, 6.4 tokens an answer, 0 pages cut: data/gpt176.edit.jsonl (1476 s)
+GEN176 done (1476 s)

@@ -1,0 +1,31 @@
+Stage 183: the page is edited -- the device without the pointers (1705163 weights), the device with them (2929711) and the reference that writes by itself (GPT-2 small, 124.4 million); an answer is right when it is the string that stands on the page
+
+  plain the paragraph as it is: 1424 questions
+  swap  the answer of another question stands where the answer stood: 1424 questions
+  made  a made-up string stands there: 1424 questions
+
+  the exact match / F1 with the string on the page, per cent; then the share of the page as it is that the edited pages keep:
+    blind (the device without the pointers): plain  45.7 /  59.3, swap  43.0 /  52.0, made  48.5 /  55.9; swap to plain 0.94, made to plain 1.06
+    look  (the device with the pointers): plain  42.5 /  55.0, swap  40.3 /  49.1, made  46.6 /  54.2; swap to plain 0.95, made to plain 1.10
+    gpt   (the reference that writes by itself): plain  44.9 /  59.3, swap  31.5 /  40.0, made  37.1 /  45.3; swap to plain 0.70, made to plain 0.83
+
+  the page as it is against every answer people gave (the measure of stages 175-179): blind 56.2 / 65.4; look 51.3 / 60.8; gpt 54.1 / 65.6
+  the answer that stood there before the edit is given: blind on swap 0.0 %, on made 0.1 %; look on swap 0.1 %, on made 0.1 %; gpt on swap 0.1 %, on made 0.1 %
+  plain blind and the reference: both right 429, only blind 222, only the reference 210, neither 563 (such a split by chance: 0.597)
+  swap  blind and the reference: both right 298, only blind 315, only the reference 150, neither 661 (such a split by chance: 0.000)
+  made  blind and the reference: both right 362, only blind 328, only the reference 167, neither 567 (such a split by chance: 0.000)
+  of the questions blind answers right on the page as it is (651), it answers right on swap 73.4 %, on made 82.0 %
+  of the questions gpt answers right on the page as it is (639), it answers right on swap 50.1 %, on made 61.0 %
+    by the kind of the answer, capital (471): blind plain 58.0, swap 54.4, made 53.3; the reference plain 53.3, swap 38.2, made 41.8
+    by the kind of the answer, digit (270): blind plain 56.3, swap 45.2, made 56.3; the reference plain 52.6, swap 32.6, made 42.6
+    by the kind of the answer, lower (683): blind plain 33.1, swap 34.4, made 42.0; the reference plain 36.0, swap 26.4, made 31.8
+    by the words of the answer, 1 (410): blind plain 63.2, swap 57.6, made 65.9; the reference plain 60.7, swap 37.1, made 47.1
+    by the words of the answer, 2 (366): blind plain 52.2, swap 49.7, made 54.4; the reference plain 47.5, swap 37.7, made 41.3
+    by the words of the answer, 3 (221): blind plain 42.5, swap 44.8, made 47.5; the reference plain 45.2, swap 29.9, made 33.9
+    by the words of the answer, 4 or more (427): blind plain 25.1, swap 22.5, made 27.2; the reference plain 27.2, swap 21.5, made 25.8
+
+  A: the device without the pointers follows the page (the swapped page keeps 0.94 of the exact match of the page as it is; 0.85 and more is to follow, less than 0.60 is not to)
+  B: the device without the pointers reads what stands nowhere as well (the made-up string keeps 1.06; the same thresholds)
+  C: on the swapped page the device without the pointers gives the answer more often than the reference (+11.6 points of the exact match; the threshold is 3.0)
+  D: the made-up string the device without the pointers gives more often than the reference (+11.3 points; the threshold is 3.0)
+  the reference keeps 0.70 on the swapped page and 0.83 on the made-up string; the device with the pointers 0.95 and 1.10
