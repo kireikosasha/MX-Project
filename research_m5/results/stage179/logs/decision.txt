@@ -1,0 +1,21 @@
+Stage 179: the device without the pointers -- the frozen cell and the third reader that gets nothing of the first and the second reading (1705163 weights) -- next to the device of stage 175 (2929711 weights) and to the reference that writes by itself (GPT-2 small, 124.4 million)
+
+  the dev half (the epoch of both readers was chosen here), the exact match and F1, per cent:
+    alone (the question alone under its page), 1587 questions: without the pointers  57.0  65.5, with them  54.3  62.9 (+2.6)
+    sole  (the question alone under the page a search found), 1587 questions: without the pointers  42.7  49.2, with them  41.7  47.9 (+1.0)
+
+  the test half:
+    alone (the question alone under its page), 1521 questions:
+        without the pointers: the exact match  56.1 %, F1  65.4 %; the answer is in reach at 96.6 %, the run begins where a right one does at 50.5 %
+        with the pointers:    the exact match  51.7 %, F1  61.0 %; both right 688, only without 165, only with 99, neither 569 (such a split by chance: 0.000)
+        the reference:        the exact match  54.2 %, F1  66.0 %; both right 575, only without 278, only the reference 250, neither 418 (such a split by chance: 0.240)
+    sole (the question alone under the page a search found), 1521 questions:
+        without the pointers: the exact match  43.5 %, F1  51.6 %; the answer is in reach at 72.8 %, the run begins where a right one does at 39.0 %
+        with the pointers:    the exact match  39.6 %, F1  48.0 %; both right 527, only without 134, only with 75, neither 785 (such a split by chance: 0.000)
+        the reference:        the exact match  40.4 %, F1  50.2 %; both right 441, only without 220, only the reference 174, neither 686 (such a split by chance: 0.023)
+
+  N: on its own page the two readings are in the way of the answer (+4.3 points of the exact match to the device with them; the threshold is 2.0)
+  M: on the page a search found the two readings are in the way of the answer (+3.9 points; the threshold is 2.0)
+  Q: on its own page the device without the pointers gives the answer as often as the reference (+1.8 points of the exact match; the threshold is 3.0)
+  R: on the page a search found the device without the pointers gives the answer more often than the reference (+3.0 points of the exact match; the threshold is 3.0)
+  the weights: 1705163 without the pointers, 2929711 with them, 73 times fewer than the reference has
