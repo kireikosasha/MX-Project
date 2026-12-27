@@ -1,0 +1,11 @@
+Stage 176: the reference gives its answers by itself -- the same measure as the device of stage 175
+
+  alone (the question alone under its page), the test half, 1521 questions:
+    the reference (GPT-2 small of stage 165, 124.4 million weights): the exact match  54.2 %, F1  66.0 %; the line ended at 99.8 % of its answers, 5.5 tokens an answer, 0 pages cut
+  G: the reference ends its answers (99.8 % of the answers end with the end of a line before 40 tokens; the threshold is 90 %)
+    the device (the reader look of stage 175): the exact match  51.7 %, F1  61.0 %; both right 541, only the device 246, only the reference 284, neither 450
+  E: the device gives the answer as often as the reference (-2.5 points of the exact match; the threshold is 3.0)
+  sole (the question alone under the page a search found), the test half, 1521 questions:
+    the reference (GPT-2 small of stage 165, 124.4 million weights): the exact match  40.4 %, F1  50.2 %; the line ended at 99.8 % of its answers, 5.4 tokens an answer, 0 pages cut
+    the device (the reader look of stage 175): the exact match  39.6 %, F1  48.0 %; both right 412, only the device 190, only the reference 203, neither 716
+  F: the device gives the answer as often as the reference (-0.9 points of the exact match; the threshold is 3.0)
