@@ -233,9 +233,12 @@ fi
 python3 decide175.py --data $DATA --gold $BASE/gold.json > $LOGS/decision.txt 2> $LOGS/decision.err \
   || { echo "decide175.py failed: $LOGS/decision.err"; exit 1; }
 cat $LOGS/decision.txt
-# the states of the cell are not needed any more: the disk is short
-gone $BASE/states /stage175/data/states || exit 1
-for n in 2 3 4 5; do
-  gone $BASE/t$n/shuf8 /data/t2/shuf8 /data/t3/shuf8 /data/t4/shuf8 /data/t5/shuf8 || exit 1
-done
+# the states of the cell are not needed any more: the disk is short (MX_KEEP_STATES=1: they stay, with the school
+# texts, for what follows this stage, and who asked for them removes them)
+if [ "${MX_KEEP_STATES:-0}" != 1 ]; then
+  gone $BASE/states /stage175/data/states || exit 1
+  for n in 2 3 4 5; do
+    gone $BASE/t$n/shuf8 /data/t2/shuf8 /data/t3/shuf8 /data/t4/shuf8 /data/t5/shuf8 || exit 1
+  done
+fi
 say "run175 done"
