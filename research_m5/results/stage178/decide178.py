@@ -3,11 +3,11 @@ answers the reference wrote by itself (stage176/gen176.py) are scored by the rul
 people gave; the reader is chosen by the dev half of the questions alone, and the rules of the stages 175 (A, B, C,
 D, V) and 176 (E, F, G) are read on the test half, in their words.  Two rules are the notebook's own: H -- the
 third reading of the processor is repeated (the exact match of span and of look on the test half of the questions
-alone within 2.0 points of stage 175), K -- a bigger reader (big against the better of span and look on the dev
-half).
+alone within 2.0 points of stage 175), K -- a bigger reader (the best of big, wide and long against the better of
+span and look on the dev half).
 
-    python decide178.py --data DIR --gold gold.json --readers span look [big] --alone PROBES LL [--sole PROBES LL]
-                        [--reference DIR] [--part dev]
+    python decide178.py --data DIR --gold gold.json --readers span look [big wide long] --alone PROBES LL
+                        [--sole PROBES LL] [--reference DIR] [--part dev]
 
 DIR/answers/READER.TEXT.jsonl: the answers of a reader; LL: what the device kept of its reading of the text (the
 log-probability of every byte); --reference DIR: DIR/gpt176.TEXT.jsonl.  --part dev: a trial, no rule is decided.
@@ -26,7 +26,9 @@ from span175 import scores_of  # noqa: E402
 
 HALF = math.log(0.5)
 WHAT = dict(span="goes over the words", look="also looks at the words of the question",
-            big="looks at the words of the question, 256 units in two layers")
+            big="looks at the words of the question, 256 units in two layers",
+            wide="big that gets 256 numbers of a word, not 64", long="wide, taught three times as long")
+BIGGER = ("big", "wide", "long")
 PAGE = dict(alone="the question alone under its page", sole="the question alone under the page a search found")
 SAME, WINDOW, LOGISTIC, HOLDS, CLEANS, HELPS, ENDS = 3.0, 20.2, 51.0, 0.75, 3.0, 2.0, 90.0
 SEEN = dict(span=51.0, look=51.7)  # stage 175 on the processor: the exact match on the test half, the questions alone
@@ -189,11 +191,14 @@ def main():
             "; ".join("%s: the exact match %.1f %% against %.1f %% on the processor, %+.1f" % (r, m, SEEN[r], m - SEEN[r])
                       for r, m in seen), REPEATS))
     small = [dev[r][0] for r in ("span", "look") if r in dev]
-    if "big" in dev and small:
-        d = dev["big"][0] - max(small)
-        print("  K: a bigger reader %s (big %+.1f points of the exact match to the better of span and look on the dev "
-              "half; the threshold is %.1f)" % ("helps" if d >= HELPS else "hurts" if d <= -HELPS else "changes little",
-                                               d, HELPS))
+    bigger = [r for r in BIGGER if r in dev]
+    if bigger and small:
+        top = max(bigger, key=lambda r: (dev[r][0], dev[r][1]))
+        d = dev[top][0] - max(small)
+        print("  K: a bigger reader %s (the best of %s is %s: %+.1f points of the exact match to the better of span and "
+              "look on the dev half; the threshold is %.1f)" % (
+                  "helps" if d >= HELPS else "hurts" if d <= -HELPS else "changes little", ", ".join(bigger), top, d,
+                  HELPS))
 
 
 if __name__ == "__main__":

@@ -4,14 +4,15 @@
 #   what the two readings of the ready device (MX_FIRST, MX_READY) give at the answers of the school texts and of
 #   the texts "alone" and "sole" of the triple is collected (stage175/span175.py collect);
 #   the third readers are taught, on a graphics card if there is one (stage177/span177.py teach): span goes over
-#   the words of the page, look also compares every word with the words of the question, and on a card big is look
-#   with 256 units in two layers; the epoch of each is chosen by the dev half of the questions that stand alone;
+#   the words of the page, look also compares every word with the words of the question, and on a card three bigger
+#   ones: big is look with 256 units in two layers, wide is big that gets 256 numbers of a word and not 64, long is
+#   wide taught three times as long; the epoch of each is chosen by the dev half of the questions that stand alone;
 #   the readers give their answers (span177.py read); GPT-2 small of the triple (gpt162.pt) writes its answers by
 #   itself (stage176/gen176.py); decide178.py scores both sides by the rules of SQuAD and prints the rules of the
 #   stages 175 and 176 in their words.
 # The variables of triple171.sh (MX_WORK, MX_SQUAD, MX_FIRST, MX_READY, MX_JUDGE, MX_JUDGE_FIRST, MX_CORES, MX_QUICK,
 # MX_DEVICE, MX_GPT, MX_GPT_PYTHON, MX_REFERENCE), and: MX_SPAN_EPOCHS (default 5), MX_READERS (default: span look,
-# and big on a card).  The judge is asked only when it stands on the first reading of the device (MX_JUDGE_FIRST is
+# and big wide long on a card).  The judge is asked only when it stands on the first reading of the device (MX_JUDGE_FIRST is
 # MX_FIRST).  In a trial (MX_QUICK=1) a reader sees 20 blocks in one epoch, only the dev half is answered and the
 # reference writes 40 answers.  If the card fails a reader, the reader is taught on the processor.  A step that is
 # done is not done again.
@@ -144,7 +145,7 @@ fi
 if [ -n "${MX_READERS:-}" ]; then
   READERS=$MX_READERS
 elif [ "$CARD" = 1 ]; then
-  READERS="span look big"
+  READERS="span look big wide long"
 else
   READERS="span look"
 fi
@@ -162,18 +163,20 @@ if [ "$QUICK" = 1 ]; then
   PART="--part dev"
 fi
 teach() {  # teach NAME: a reader by its name
-  local name=$1 shape tables=same device=$DEVICE
+  local name=$1 shape tables=same device=$DEVICE epochs=$EPOCHS
   case "$name" in
     span) shape="";;
     look) shape="--attend 24";;
     big) shape="--attend 24 --hidden 256 --layers 2";;
-    *) echo "MX_READERS: span, look, big"; return 1;;
+    wide) shape="--attend 24 --hidden 256 --layers 2 --kd 256";;
+    long) shape="--attend 24 --hidden 256 --layers 2 --kd 256"; epochs=$((EPOCHS * 3));;
+    *) echo "MX_READERS: span, look, big, wide, long"; return 1;;
   esac
   grep -q "SPAN177 teach done" "$L/teach-$name.log" 2>/dev/null && [ -s "$D/heads/$name.pt" ] && return 0
   while :; do
     OMP_NUM_THREADS=$CORES python3 $R/stage177/span177.py teach --counts "$COUNTS" --school $STATES \
       --school-cache $CACHES --dev "$T/states/alone" --dev-cache "$D/cache/alone.npz" --gold "$D/gold.json" \
-      --epochs "$EPOCHS" $TRIAL --device "$device" --tables "$tables" --out "$D/heads/$name.pt" $shape \
+      --epochs "$epochs" $TRIAL --device "$device" --tables "$tables" --out "$D/heads/$name.pt" $shape \
       > "$L/teach-$name.log" 2>&1
     grep -q "SPAN177 teach done" "$L/teach-$name.log" && [ -s "$D/heads/$name.pt" ] && return 0
     [ "$device" = cpu ] && return 1
