@@ -1,0 +1,38 @@
+Stage 180: the device reads the three pages a search found first and takes one of the three answers
+
+with the pointers (the reader look of stage 175, the judge deed): 1587 questions of the dev half, 1521 of the test half
+  the dev half: the first page only: the exact match 41.7 %, F1 47.9 %; if the page with a right answer were always taken: 48.7 %
+      the page found second: the answer is in reach at 14.9 % of the questions, the answer given there is right at 6.6 %
+      the page found third: the answer is in reach at 8.9 % of the questions, the answer given there is right at 2.8 %
+  the sum, fitted on one half of the dev half and choosing on the other: 45.1 % (F1 51.6 %); fitted on all of it: the judge 3.0, a later page loses 0.0, the search 0.3 -- 45.1 % there
+  the regression, the same way: 44.7 % (F1 51.0 %); fitted on all of it: a constant +1.43; the reader is sure +1.43; the judge finds an answer +1.58; the gap of the search +0.17; the second page -0.96; the third page -1.50 -- 44.7 % there
+  the chooser taken is the sum
+  the test half:
+      the first page only:   the exact match  39.6 %, F1  48.0 %
+      one of three pages:    the exact match  42.5 %, F1  50.8 % (+3.0 points); both right 590, only with three pages 57, only with the first 12 (such a split by chance: 0.000)
+      290 answers (19.1 %) are taken from a later page: 66 of them are right, and the answer of the first page was right for 21 of them; the page taken is the second 199 times, the third 91 times
+      if the page with a right answer were always taken: 46.5 %; a right answer stands on a later page and not on the first for 6.9 % of the questions
+      for reading: the regression gives 41.7 %; the page the reader is the most sure of 33.0 %; the page the judge finds an answer on the most 41.0 %
+      for reading, silence (the first page only): where the regression gives the answer less than a half the device keeps silent; it answers 615 questions (40.4 %), 68.9 % of them right; of all the questions it answers 27.9 % right
+      for reading, silence (one of three pages): where the regression gives the answer less than a half the device keeps silent; it answers 616 questions (40.5 %), 69.6 % of them right; of all the questions it answers 28.2 % right
+      the reference that writes by itself, on the first page only: 40.4 %; both right 407, only the device 240, only the reference 208 (such a split by chance: 0.143)
+
+without the pointers (the reader blind of stage 177, no judge): 1587 questions of the dev half, 1521 of the test half
+  the dev half: the first page only: the exact match 42.7 %, F1 49.2 %; if the page with a right answer were always taken: 50.7 %
+      the page found second: the answer is in reach at 14.9 % of the questions, the answer given there is right at 7.5 %
+      the page found third: the answer is in reach at 8.9 % of the questions, the answer given there is right at 3.1 %
+  the sum, fitted on one half of the dev half and choosing on the other: 44.6 % (F1 51.2 %); fitted on all of it: the judge 0.0, a later page loses 0.0, the search 0.3 -- 44.6 % there
+  the regression, the same way: 44.2 % (F1 50.5 %); fitted on all of it: a constant +1.38; the reader is sure +1.80; the gap of the search +0.15; the second page -1.38; the third page -2.14 -- 44.2 % there
+  the chooser taken is the sum
+  the test half:
+      the first page only:   the exact match  43.5 %, F1  51.6 %
+      one of three pages:    the exact match  44.8 %, F1  52.7 % (+1.4 points); both right 646, only with three pages 36, only with the first 15 (such a split by chance: 0.005)
+      203 answers (13.3 %) are taken from a later page: 40 of them are right, and the answer of the first page was right for 19 of them; the page taken is the second 133 times, the third 70 times
+      if the page with a right answer were always taken: 50.0 %; a right answer stands on a later page and not on the first for 6.6 % of the questions
+      for reading: the regression gives 44.4 %; the page the reader is the most sure of 35.6 %
+      for reading, silence (the first page only): where the regression gives the answer less than a half the device keeps silent; it answers 613 questions (40.3 %), 69.8 % of them right; of all the questions it answers 28.1 % right
+      for reading, silence (one of three pages): where the regression gives the answer less than a half the device keeps silent; it answers 603 questions (39.6 %), 70.6 % of them right; of all the questions it answers 28.0 % right
+      the reference that writes by itself, on the first page only: 40.4 %; both right 432, only the device 250, only the reference 183 (such a split by chance: 0.001)
+
+  X: with the pointers, reading three pages lifts the answer (+3.0 points of the exact match to the first page only; the threshold is 2.0)
+  Y: without the pointers, reading three pages changes little (+1.4 points; the threshold is 2.0)
