@@ -1,0 +1,28 @@
+Stage 201: is the kind of thing a question asks for in the vectors of words counted from the library
+
+  school        the words of the school only; the kind is right at home (the questions of the school kept for the check): 74.2 %, 74.3 %, 73.9 %
+  counted-00090 vectors counted-00090.npz; the kind is right at home (the questions of the school kept for the check): 75.5 %, 75.2 %, 74.2 %
+  counted-00900 vectors counted-00900.npz; the kind is right at home (the questions of the school kept for the check): 75.5 %, 75.2 %, 74.1 %
+  given         vectors glove100.npz; the kind is right at home (the questions of the school kept for the check): 75.6 %, 75.3 %, 74.5 %
+
+  the dev part: the kind of the answer people gave is said right, per cent of the questions
+    RelationExtraction:     150 questions; always name: 67.3; school 83.8 (84.7, 82.7, 84.0); counted-00090 85.3 (86.0, 83.3, 86.7); counted-00900 86.9 (86.0, 86.0, 88.7); given 85.1 (83.3, 84.0, 88.0); the answers of the device are of that kind at 77.3; the answers of the reference are of that kind at 92.0
+      the first seed, counted-00900 against school: only counted-00900 right 7, only school 5 (such a split by chance: 0.774)
+    NaturalQuestionsShort:  150 questions; always name: 46.0; school 76.2 (76.7, 75.3, 76.7); counted-00090 77.1 (76.7, 79.3, 75.3); counted-00900 77.8 (78.0, 78.7, 76.7); given 76.0 (76.7, 76.7, 74.7); the answers of the device are of that kind at 74.0; the answers of the reference are of that kind at 74.7
+    DROP:                   119 questions; always name: 63.0; school 65.3 (64.7, 64.7, 66.4); counted-00090 68.6 (65.5, 70.6, 69.7); counted-00900 68.6 (68.1, 68.1, 69.7); given 68.9 (68.9, 69.7, 68.1); the answers of the device are of that kind at 63.9; the answers of the reference are of that kind at 69.7
+    HotpotQA:               150 questions; always name: 63.3; school 74.2 (72.7, 73.3, 76.7); counted-00090 76.7 (79.3, 74.7, 76.0); counted-00900 76.7 (79.3, 75.3, 75.3); given 76.7 (76.7, 76.0, 77.3); the answers of the device are of that kind at 76.0; the answers of the reference are of that kind at 85.3
+    BioASQ:                  81 questions; always name: 42.0; school 56.4 (54.3, 55.6, 59.3); counted-00090 44.4 (40.7, 45.7, 46.9); counted-00900 42.4 (39.5, 46.9, 40.7); given 42.8 (40.7, 40.7, 46.9); the answers of the device are of that kind at 54.3; the answers of the reference are of that kind at 67.9
+    in the middle of the 5 sets: school 71.2; counted-00090 70.4; counted-00900 70.5; given 69.9
+
+  the test part: the kind of the answer people gave is said right, per cent of the questions
+    RelationExtraction:    1350 questions; always name: 67.5; school 82.4 (81.9, 83.0, 82.4); counted-00090 85.1 (85.0, 83.9, 86.2); counted-00900 85.4 (85.4, 84.5, 86.1); given 84.1 (83.6, 82.3, 86.5); the answers of the device are of that kind at 77.3; the answers of the reference are of that kind at 91.0
+      the first seed, counted-00900 against school: only counted-00900 right 87, only school 39 (such a split by chance: 0.000)
+    NaturalQuestionsShort: 1350 questions; always name: 53.3; school 75.0 (75.0, 74.7, 75.3); counted-00090 75.2 (74.9, 75.9, 74.8); counted-00900 75.3 (75.1, 75.6, 75.1); given 76.2 (76.7, 76.1, 75.8); the answers of the device are of that kind at 77.1; the answers of the reference are of that kind at 73.8
+    DROP:                  1062 questions; always name: 60.9; school 64.0 (64.4, 63.7, 64.0); counted-00090 64.6 (63.8, 65.0, 65.1); counted-00900 64.4 (64.8, 64.1, 64.3); given 65.3 (64.7, 65.3, 65.7); the answers of the device are of that kind at 63.6; the answers of the reference are of that kind at 68.4
+    HotpotQA:              1350 questions; always name: 69.9; school 77.7 (77.6, 78.1, 77.4); counted-00090 79.3 (79.5, 78.9, 79.5); counted-00900 79.4 (80.0, 78.7, 79.6); given 79.5 (79.9, 79.0, 79.6); the answers of the device are of that kind at 75.6; the answers of the reference are of that kind at 86.7
+    BioASQ:                 721 questions; always common: 43.6; school 55.8 (51.9, 57.6, 57.8); counted-00090 49.4 (46.6, 50.8, 50.8); counted-00900 47.8 (42.9, 50.9, 49.5); given 48.0 (47.2, 48.3, 48.7); the answers of the device are of that kind at 59.8; the answers of the reference are of that kind at 66.6
+    in the middle of the 5 sets: school 71.0; counted-00090 70.7; counted-00900 70.4; given 70.6
+
+  V: the counted vectors carry a little of the kind of a thing (RelationExtraction, the test part: counted-00900 85.4 % against 82.4 % with the words of the school only; +2.9 points; 5.0 and more is to carry, 2.0 and less is not to)
+  G: vectors taught on a large text carry no more (RelationExtraction, the test part: given 84.1 % against 85.4 % of counted-00900; -1.2 points; 5.0 and more is more, 2.0 and less is no more)
+  for reading: the library grows: counted-00090 85.1 %, counted-00900 85.4 %
