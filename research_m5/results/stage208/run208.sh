@@ -11,7 +11,7 @@
 #
 #   MX_SQUAD     the folder with train-v1.1.json and dev-v1.1.json (the school texts 2..5 are made again)
 #   MX_KINDS     the kinds, in the order they are run (default: words letters)
-#   MX_DISK      MB of disk the states of one kind need (default 9000)
+#   MX_DISK      MB of disk the states of one kind need (default 7200; 1100 more when nothing is collected yet)
 #   MX_SMALL=1   a trial on the first 400000 bytes of the texts: one school text, 30 blocks of one epoch, the dev
 #                parts only, all in data-small and logs-small; no rule is read (MX_BYTES, MX_BLOCKS: a trial on
 #                less, to check the program)
@@ -156,8 +156,10 @@ for kind in $KINDS; do
   fi
   # 3. a reader of the shape of blind over what is said of the words, taught as blind was
   if ! taught $kind; then
-    [ $BYTES != 0 ] || [ "$(disk_mb)" -ge "${MX_DISK:-9000}" ] || [ -e $DATA/states/$kind/t5/done ] \
-      || { echo "only $(disk_mb) MB of disk for the states"; exit 1; }
+    need=${MX_DISK:-7200}
+    [ -s $DATA/cache/t5.npz ] || need=$((need + 1100))  # what is collected of the texts is kept once for the kinds
+    [ $BYTES != 0 ] || [ "$(disk_mb)" -ge $need ] || [ -e $DATA/states/$kind/t5/done ] \
+      || { echo "only $(disk_mb) MB of disk for the states of $kind, $need are needed"; exit 1; }
     t0=$(date +%s)
     for name in $SCHOOL alone; do
       states $kind $name || exit 1
