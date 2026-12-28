@@ -1,0 +1,39 @@
+Stage 205: whose states carry the breadth -- the reader of the device over the states of a small BERT that nobody taught to answer, next to the device (the same reader over the states of the cell)
+
+  the school of tiny: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of tiny: epoch 1 taught (1028 s): a right run costs 4.395 bits in the schools; the dev half: the exact match 54.2 %, F1 63.3 % of 1587 answers (1050 s)
+  the school of tiny: epoch 2 taught (957 s): a right run costs 3.235 bits in the schools; the dev half: the exact match 57.8 %, F1 66.7 % of 1587 answers (2006 s)
+  the school of tiny: epoch 3 taught (943 s): a right run costs 2.916 bits in the schools; the dev half: the exact match 60.0 %, F1 68.3 % of 1587 answers (2950 s)
+  the school of tiny: epoch 4 taught (1003 s): a right run costs 2.686 bits in the schools; the dev half: the exact match 60.0 %, F1 68.6 % of 1587 answers (3953 s)
+  the school of tiny: epoch 5 taught (901 s): a right run costs 2.538 bits in the schools; the dev half: the exact match 60.2 %, F1 68.9 % of 1587 answers (4855 s)
+  the school of tiny: SPAN177 teach done: kept epoch 5 of 5 (the exact match 60.2 %, F1 68.9 % of the dev half): data/heads/tiny.pt (4855 s)
+
+  at home (the questions of SQuAD alone under their pages), the exact match / F1:
+    the dev half, 1587 questions: cell 57.0 / 65.5; tiny 60.2 / 68.9; both right 740, only tiny 215, only cell 164 (such a split by chance: 0.010)
+    the test half, 1521 questions: cell 56.1 / 65.4; tiny 58.1 / 68.3; both right 706, only tiny 177, only cell 147 (such a split by chance: 0.107)
+
+  the questions of other people, the dev part, the exact match / F1:
+    RelationExtraction:     150 questions: cell  34.7 /  45.9; tiny  44.0 /  58.4; both right 38, only tiny 28, only cell 14 (such a split by chance: 0.044)
+    NaturalQuestionsShort:  150 questions: cell  23.3 /  34.1; tiny  19.3 /  34.6; both right 20, only tiny 9, only cell 15 (such a split by chance: 0.307)
+    DROP:                   119 questions: cell   5.0 /   9.1; tiny   7.6 /  13.6; both right 2, only tiny 7, only cell 4 (such a split by chance: 0.549)
+    HotpotQA:               150 questions: cell  22.0 /  29.7; tiny  17.3 /  25.6; both right 16, only tiny 10, only cell 17 (such a split by chance: 0.248)
+    BioASQ:                  81 questions: cell  22.2 /  32.9; tiny  16.0 /  25.7; both right 5, only tiny 8, only cell 13 (such a split by chance: 0.383)
+    in the middle of the five sets: cell 21.5; tiny 20.9
+    of what it answers at home (the dev half) a device keeps on the five sets: cell 0.38; tiny 0.35
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: cell 77.3, tiny 89.3; NaturalQuestionsShort: cell 74.0, tiny 75.3; DROP: cell 63.9, tiny 69.7; HotpotQA: cell 76.0, tiny 74.0; BioASQ: cell 54.3, tiny 45.7
+
+  the questions of other people, the test part, the exact match / F1:
+    RelationExtraction:    1350 questions: cell  39.2 /  48.6; tiny  41.0 /  53.1; both right 377, only tiny 177, only cell 152 (such a split by chance: 0.186)
+    NaturalQuestionsShort: 1350 questions: cell  28.9 /  38.1; tiny  30.1 /  42.1; both right 273, only tiny 133, only cell 117 (such a split by chance: 0.343)
+    DROP:                  1062 questions: cell   6.1 /   9.6; tiny   6.2 /  10.7; both right 31, only tiny 35, only cell 34 (such a split by chance: 1.000)
+    HotpotQA:              1350 questions: cell  18.6 /  27.9; tiny  19.2 /  27.4; both right 156, only tiny 103, only cell 95 (such a split by chance: 0.619)
+    BioASQ:                 721 questions: cell  28.0 /  39.0; tiny  25.1 /  35.3; both right 113, only tiny 68, only cell 89 (such a split by chance: 0.110)
+    in the middle of the five sets: cell 24.2; tiny 24.3
+    of what it answers at home (the test half) a device keeps on the five sets: cell 0.43; tiny 0.42
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: cell 77.3, tiny 78.9; NaturalQuestionsShort: cell 77.1, tiny 79.7; DROP: cell 63.6, tiny 68.4; HotpotQA: cell 75.6, tiny 77.3; BioASQ: cell 59.8, tiny 58.8
+
+  D: the states of a small net that has read much do not carry the breadth (of its 58.1 % at home the reader over them keeps 0.42 on the questions of other people, 24.3 % in the middle of the five sets; the device keeps 0.43 of its 56.1 %; 0.55 and more is to carry the breadth, 0.47 and less is not to)
+  F: over the states of the small net the reader answers the questions of other people as often as the device (+0.2 points of the exact match in the middle of the five sets: 24.3 % against 24.2 %; the threshold is 3.0)
+  H: at home it answers as often as the device (+2.0 points: 58.1 % against 56.1 % on the test half of the questions of SQuAD alone under their pages; the threshold is 3.0)
+  for reading: a set by a set, tiny against the cell: RelationExtraction +1.9, NaturalQuestionsShort +1.2, DROP +0.1, HotpotQA +0.6, BioASQ -2.9
+  for reading: the reference of stage 188 (GPT-2 small taught whole on SQuAD only, 124 million weights) keeps 0.60 of its 54.2 % at home: RelationExtraction 57.3, NaturalQuestionsShort 27.5, DROP 12.2, HotpotQA 33.6, BioASQ 33.0, 32.7 in the middle
