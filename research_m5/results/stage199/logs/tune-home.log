@@ -1,0 +1,7 @@
+TUNE199 on cpu (the states of the cell on cpu): the reader blind.pt of 340722 weights (epoch 5) is taught further on the answers of the schools that are runs among the candidates: shuf 14662 of 15328; 4 epochs, the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half of alone are for reading (7 s)
+epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers (10 s)
+epoch 1 taught (308 s): a right run costs 3.072 bits in the schools (shuf 3.072); the dev half: the exact match 56.5 %, F1 64.7 % of 1587 answers (319 s)
+epoch 2 taught (297 s): a right run costs 2.832 bits in the schools (shuf 2.832); the dev half: the exact match 56.0 %, F1 64.4 % of 1587 answers (616 s)
+epoch 3 taught (295 s): a right run costs 2.621 bits in the schools (shuf 2.621); the dev half: the exact match 56.0 %, F1 64.4 % of 1587 answers (911 s)
+epoch 4 taught (287 s): a right run costs 2.473 bits in the schools (shuf 2.473); the dev half: the exact match 55.7 %, F1 64.7 % of 1587 answers (1199 s)
+TUNE199 done: the weights after epoch 4 are kept (the exact match 55.7 %, F1 64.7 % of the dev half): data/heads/home.pt (1199 s)

@@ -1,0 +1,51 @@
+Stage 199: a school of several sets -- the reader of the device is taught further on questions of three other sets
+
+  blind: the reader of stage 177 as it is
+  mixed: taught further on SQuAD and three other sets
+  home:  taught further on SQuAD alone
+  the school of mixed: the answers of the schools that are runs among the candidates: shuf 14662 of 15328 + more-1 5057 of 5249 + more-2 3730 of 3788 + more-3 3095 of 3292; 4 epochs, the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half of alone are for reading
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers (19 s)
+    epoch 1 taught (543 s): a right run costs 3.650 bits in the schools (shuf 3.184, more-1 4.062, more-2 3.659, more-3 5.184); the dev half: the exact match 54.4 %, F1 62.2 % of 1587 answers (562 s)
+    epoch 2 taught (519 s): a right run costs 3.299 bits in the schools (shuf 2.966, more-1 3.616, more-2 2.941, more-3 4.797); the dev half: the exact match 54.4 %, F1 62.9 % of 1587 answers (1082 s)
+    epoch 3 taught (523 s): a right run costs 3.066 bits in the schools (shuf 2.760, more-1 3.364, more-2 2.649, more-3 4.536); the dev half: the exact match 55.3 %, F1 63.4 % of 1587 answers (1605 s)
+    epoch 4 taught (509 s): a right run costs 2.912 bits in the schools (shuf 2.614, more-1 3.227, more-2 2.464, more-3 4.359); the dev half: the exact match 55.1 %, F1 63.9 % of 1587 answers (2114 s)
+  the school of home: the answers of the schools that are runs among the candidates: shuf 14662 of 15328; 4 epochs, the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half of alone are for reading
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers (10 s)
+    epoch 1 taught (308 s): a right run costs 3.072 bits in the schools (shuf 3.072); the dev half: the exact match 56.5 %, F1 64.7 % of 1587 answers (319 s)
+    epoch 2 taught (297 s): a right run costs 2.832 bits in the schools (shuf 2.832); the dev half: the exact match 56.0 %, F1 64.4 % of 1587 answers (616 s)
+    epoch 3 taught (295 s): a right run costs 2.621 bits in the schools (shuf 2.621); the dev half: the exact match 56.0 %, F1 64.4 % of 1587 answers (911 s)
+    epoch 4 taught (287 s): a right run costs 2.473 bits in the schools (shuf 2.473); the dev half: the exact match 55.7 %, F1 64.7 % of 1587 answers (1199 s)
+
+  at home (the questions of SQuAD alone under their pages), the exact match / F1:
+    the dev half, 1587 questions: blind 57.0 / 65.5; mixed 55.1 / 63.9; home 55.7 / 64.7; mixed against blind: only mixed right 64, only blind 93 (such a split by chance: 0.025)
+    the test half, 1521 questions: blind 56.1 / 65.4; mixed 55.0 / 64.8; home 55.3 / 65.2; mixed against blind: only mixed right 70, only blind 86 (such a split by chance: 0.230)
+    the check: over the states of this stage blind gives the answer it gave in stage 177 at 3108 of 3108 questions
+
+  the questions of other people, the dev part, the exact match / F1:
+    RelationExtraction:     150 questions (in no school): blind  34.7 /  45.9; mixed  38.0 /  48.5; home  40.0 /  50.4; mixed against blind: both right 46, only mixed 11, only blind 6 (such a split by chance: 0.332)
+    NaturalQuestionsShort:  150 questions (in the school of mixed): blind  23.3 /  34.1; mixed  35.3 /  47.8; home  21.3 /  32.1; mixed against blind: both right 26, only mixed 27, only blind 9 (such a split by chance: 0.004)
+    DROP:                   119 questions (in no school): blind   5.0 /   9.1; mixed   5.0 /   8.7; home   5.0 /  10.0; mixed against blind: both right 5, only mixed 1, only blind 1 (such a split by chance: 1.000)
+    HotpotQA:               150 questions (in the school of mixed): blind  22.0 /  29.7; mixed  29.3 /  41.8; home  21.3 /  30.2; mixed against blind: both right 24, only mixed 20, only blind 9 (such a split by chance: 0.061)
+    BioASQ:                  81 questions (in no school): blind  22.2 /  32.9; mixed  21.0 /  31.9; home  29.6 /  38.2; mixed against blind: both right 14, only mixed 3, only blind 4 (such a split by chance: 1.000)
+    in the middle of the three sets with no question in a school: blind 20.6; mixed 21.3; home 24.9
+    in the middle of the two sets with questions in the school of mixed: blind 22.7; mixed 32.3; home 21.3
+    in the middle of the five sets: blind 21.5; mixed 25.7; home 23.5
+
+  the questions of other people, the test part, the exact match / F1:
+    RelationExtraction:    1350 questions (in no school): blind  39.2 /  48.6; mixed  38.8 /  49.0; home  38.3 /  47.9; mixed against blind: both right 464, only mixed 60, only blind 65 (such a split by chance: 0.721)
+    NaturalQuestionsShort: 1350 questions (in the school of mixed): blind  28.9 /  38.1; mixed  41.1 /  52.1; home  28.3 /  38.1; mixed against blind: both right 328, only mixed 227, only blind 62 (such a split by chance: 0.000)
+    DROP:                  1062 questions (in no school): blind   6.1 /   9.6; mixed   7.0 /  10.5; home   6.0 /   9.6; mixed against blind: both right 50, only mixed 24, only blind 15 (such a split by chance: 0.200)
+    HotpotQA:              1350 questions (in the school of mixed): blind  18.6 /  27.9; mixed  34.6 /  46.3; home  17.7 /  26.8; mixed against blind: both right 201, only mixed 266, only blind 50 (such a split by chance: 0.000)
+    BioASQ:                 721 questions (in no school): blind  28.0 /  39.0; mixed  29.4 /  40.9; home  27.7 /  39.8; mixed against blind: both right 166, only mixed 46, only blind 36 (such a split by chance: 0.320)
+    in the middle of the three sets with no question in a school: blind 24.4; mixed 25.1; home 24.0
+    in the middle of the two sets with questions in the school of mixed: blind 23.7; mixed 37.9; home 23.0
+    in the middle of the five sets: blind 24.2; mixed 30.2; home 23.6
+
+  the check: over the states of this stage blind gives the answer it gave in stage 188 at 6483 of 6483 questions; its exact match in the test part then and now: RelationExtraction 39.2 and 39.2, NaturalQuestionsShort 28.9 and 28.9, DROP 6.1 and 6.1, HotpotQA 18.6 and 18.6, BioASQ 28.0 and 28.0
+
+  U: a school of several sets does not teach to read the questions of other people (the three sets with no question in a school, the test part: mixed 25.1 % in the middle against 24.4 % of blind and 24.0 % of home; +0.6 points to the better of the two; 3.0 and more is to teach, 1.0 and less is not to)
+  V: the school teaches the sets it holds (the two sets with questions of their training files in the school, the test part: mixed 37.9 % in the middle against 23.7 % of blind and 23.0 % of home; +14.1 points to the better of the two; the threshold is 3.0)
+  S: the reader taught on several sets keeps the questions of SQuAD (the test half of the questions of SQuAD alone under their pages: 55.0 % against 56.1 % of blind, -1.1; home 55.3 %; a loss of 2.0 and more is to pay)
+  for reading: a set by a set, mixed against blind: RelationExtraction -0.4, NaturalQuestionsShort +12.2, DROP +0.8, HotpotQA +16.0, BioASQ +1.4; home against blind: RelationExtraction -0.9, NaturalQuestionsShort -0.6, DROP -0.1, HotpotQA -0.9, BioASQ -0.3
+  for reading: of what it answers at home a reader keeps on the five sets: blind 0.43, mixed 0.55, home 0.43; the reference of stage 188 (GPT-2 small taught on SQuAD only) kept 0.60 of its 54.2 %: RelationExtraction 57.3, NaturalQuestionsShort 27.5, DROP 12.2, HotpotQA 33.6, BioASQ 33.0
+  for reading: mixed against the reference in the middle: the three sets with no question in a school 25.1 % against 34.2 %, the two sets of the school 37.9 % against 30.6 %, the five 30.2 % against 32.7 %
