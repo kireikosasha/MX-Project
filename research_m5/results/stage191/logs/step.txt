@@ -1,0 +1,18 @@
+stage 191 start Mon Dec 28 13:35:02 UTC 2026, 12296 MB free
+13:41:31 the index (12296 MB were free): 21 pieces, 900000000 bytes of the library (387 s), 4519 MB, 388 s
+SAME191 head90: 46 of 46 files of the tables are the same (1981570 pairs of a context and a byte in the tables of the pass; 89996702 bytes of the library)
+13:43:18 head90: the pass 100 s, the index 7 s
+SAME191 pages90: 46 of 46 files of the tables are the same (638781 pairs of a context and a byte in the tables of the pass; 89996702 bytes of the library)
+13:44:52 pages90: the pass 90 s, the index 4 s
+SAME191 head900: 46 of 46 files of the tables are the same (3987302 pairs of a context and a byte in the tables of the pass; 900000000 bytes of the library)
+14:01:17 head900: the pass 961 s, the index 24 s
+STAGE 191: the library as an index
+  the index of all 900 MB of the library: 4519 MB on the disk, sorted in 388 s
+  the head of alone8, the library of 90 MB: 46 of 46 files of the tables are the same (1981570 pairs of a context and a byte); the pass 100 s, the index 7 s (14.3 times)
+  the made-up pages, the library of 90 MB: 46 of 46 files of the tables are the same (638781 pairs of a context and a byte); the pass 90 s, the index 4 s (22.5 times)
+  the head of alone8, the library of 900 MB: 46 of 46 files of the tables are the same (3987302 pairs of a context and a byte); the pass 961 s, the index 24 s (40.0 times)
+  E: the index answers as the pass (138 of 138 files of 3 pairs of tables are the same)
+  S: the library need not be read again: ten times cheaper and more (the head of alone8, the library of 900 MB: the pass takes 40.0 times the answer of the index, 961 s against 24 s; 10 and more: ten times, under 3: hardly)
+14:01:17 run191 done
+run191 exit 0 Mon Dec 28 14:01:17 UTC 2026, 7411 MB free
+stage 191 end Mon Dec 28 14:01:18 UTC 2026, 12285 MB free

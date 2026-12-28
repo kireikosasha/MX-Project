@@ -1,0 +1,7 @@
+STAGE 191: the library as an index
+  the index of all 900 MB of the library: 4519 MB on the disk, sorted in 388 s
+  the head of alone8, the library of 90 MB: 46 of 46 files of the tables are the same (1981570 pairs of a context and a byte); the pass 100 s, the index 7 s (14.3 times)
+  the made-up pages, the library of 90 MB: 46 of 46 files of the tables are the same (638781 pairs of a context and a byte); the pass 90 s, the index 4 s (22.5 times)
+  the head of alone8, the library of 900 MB: 46 of 46 files of the tables are the same (3987302 pairs of a context and a byte); the pass 961 s, the index 24 s (40.0 times)
+  E: the index answers as the pass (138 of 138 files of 3 pairs of tables are the same)
+  S: the library need not be read again: ten times cheaper and more (the head of alone8, the library of 900 MB: the pass takes 40.0 times the answer of the index, 961 s against 24 s; 10 and more: ten times, under 3: hardly)
