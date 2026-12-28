@@ -1,0 +1,15 @@
+the library: 20446 paragraphs of SQuAD (2013 of its dev set first); the 3108 questions use 5440 words, 10795 pieces, 17695 pairs (7 s)
+the check, the paragraphs of SQuAD alone: the search over the words finds the 10 pages of stage 182 in their order for 3108 of 3108 questions (the first page for 3108), the new search the 10 pages of stage 194 for 3108 (the first page for 3108) (13 s)
+the larger library: 23021 pages -- the paragraphs of SQuAD and 2575 paragraphs of 152 articles of enwik9 (its first 3000000 bytes); counts kept: 1259727 of words, 6735162 of pieces, 498272 of pairs (14 s)
+the larger library is searched: 3108 questions, two searches (20 s)
+base (20446 pages), words, the dev half (1587 questions): the paragraph of the question is the first found for 69.9 %, among the first 3 for 83.0 %, 10 for 91.7 %; the answer stands in the first page for 72.7 %, in one of 3 for 84.9 %; a paragraph of enwik9 is the first page for 0.0 %, of the first 3 pages 0.0 % are (20 s)
+base (20446 pages), seek, the dev half (1587 questions): the paragraph of the question is the first found for 76.1 %, among the first 3 for 86.8 %, 10 for 93.6 %; the answer stands in the first page for 78.6 %, in one of 3 for 88.7 %; a paragraph of enwik9 is the first page for 0.0 %, of the first 3 pages 0.0 % are (21 s)
+wide (23021 pages), words, the dev half (1587 questions): the paragraph of the question is the first found for 69.4 %, among the first 3 for 82.6 %, 10 for 91.2 %; the answer stands in the first page for 72.1 %, in one of 3 for 84.5 %; a paragraph of enwik9 is the first page for 1.8 %, of the first 3 pages 5.6 % are (21 s)
+wide (23021 pages), seek, the dev half (1587 questions): the paragraph of the question is the first found for 75.6 %, among the first 3 for 86.6 %, 10 for 93.4 %; the answer stands in the first page for 78.0 %, in one of 3 for 88.3 %; a paragraph of enwik9 is the first page for 1.2 %, of the first 3 pages 4.0 % are (21 s)
+wlib8-1: 4716 pages, they take 4999708 bytes of 5000000; sha256 de412f99558ef8a4a3bcbd167bdce790a8f376eb84d8d1d81d7f886fc6ddc00d (21 s)
+wlib8-2: 704 pages, they take 722506 bytes of 5000000; sha256 e93e2cef68d135c955357bda87d56798c783ea90494bb7b2a209fb87aca916e6 (21 s)
+WIDE196 done: the cell is to read 5420 pages in 2 texts (the 2013 pages of the questions, 2952 more paragraphs of SQuAD, 455 paragraphs of enwik9) of the 23021 pages of the library (21 s)
+
+real	0m21.414s
+user	0m20.597s
+sys	0m0.784s
