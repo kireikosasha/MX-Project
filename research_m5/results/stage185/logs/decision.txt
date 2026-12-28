@@ -1,0 +1,31 @@
+Stage 185: the library grows -- the paragraphs of enwik9 join the 20446 paragraphs of SQuAD a question looks for its page among; the device is the frozen cell and the third reader that gets nothing of the two readings (1705163 weights), the reference is GPT-2 small that writes by itself (124439808 weights)
+
+  the search (BM25 over words, no weights): 728033 paragraphs of enwik9; the check -- the search made again finds the page of sole8 for 3108 questions
+
+  the dev half (1587 questions):
+    base    20446 pages (the paragraphs of SQuAD alone (sole8)): the paragraph of the question is the first found for  69.9 %, among the first three for  83.0 %; the answer stands in the first page for  72.7 %; the first page is a paragraph of enwik9 for   0.0 %
+    mid     93250 pages (and every tenth paragraph of enwik9): the paragraph of the question is the first found for  62.1 %, among the first three for  75.9 %; the answer stands in the first page for  65.7 %; the first page is a paragraph of enwik9 for  20.3 %
+    wide   748479 pages (and every paragraph of enwik9): the paragraph of the question is the first found for  48.0 %, among the first three for  62.8 %; the answer stands in the first page for  53.5 %; the first page is a paragraph of enwik9 for  43.4 %
+    the device, the exact match / F1 against every answer people gave, per cent: base 42.7 / 49.2, mid 38.8 / 44.9, wide 31.4 / 37.1
+    mid: the page is the page of sole8 for 1234 questions (the device is right at 48.8 % of them on sole8 and at 48.8 % here); the page is another one for 353 (right at 21.2 % of them on sole8 and at 4.0 % here; the new page is a paragraph of enwik9 for 322, the answer stands in the new page as it is written for 30, the device is right on a paragraph of enwik9 at 9)
+    the device, base and mid: both right 607, only base 70, only mid 9, neither 901 (such a split by chance: 0.000)
+    wide: the page is the page of sole8 for 874 questions (the device is right at 53.1 % of them on sole8 and at 53.1 % here); the page is another one for 713 (right at 29.9 % of them on sole8 and at 4.8 % here; the new page is a paragraph of enwik9 for 689, the answer stands in the new page as it is written for 73, the device is right on a paragraph of enwik9 at 30)
+    the device, base and wide: both right 486, only base 191, only wide 12, neither 898 (such a split by chance: 0.000)
+
+  the test half (1521 questions):
+    base    20446 pages (the paragraphs of SQuAD alone (sole8)): the paragraph of the question is the first found for  73.1 %, among the first three for  84.7 %; the answer stands in the first page for  75.5 %; the first page is a paragraph of enwik9 for   0.0 %
+    mid     93250 pages (and every tenth paragraph of enwik9): the paragraph of the question is the first found for  65.3 %, among the first three for  78.2 %; the answer stands in the first page for  68.0 %; the first page is a paragraph of enwik9 for  17.3 %
+    wide   748479 pages (and every paragraph of enwik9): the paragraph of the question is the first found for  50.1 %, among the first three for  66.4 %; the answer stands in the first page for  55.6 %; the first page is a paragraph of enwik9 for  41.1 %
+    the device, the exact match / F1 against every answer people gave, per cent: base 43.5 / 51.6, mid 39.4 / 46.9, wide 32.3 / 39.1
+    mid: the page is the page of sole8 for 1220 questions (the device is right at 48.3 % of them on sole8 and at 48.3 % here); the page is another one for 301 (right at 23.9 % of them on sole8 and at 3.3 % here; the new page is a paragraph of enwik9 for 263, the answer stands in the new page as it is written for 21, the device is right on a paragraph of enwik9 at 5)
+    the device, base and mid: both right 593, only base 68, only mid 6, neither 854 (such a split by chance: 0.000)
+    wide: the page is the page of sole8 for 881 questions (the device is right at 52.1 % of them on sole8 and at 52.1 % here); the page is another one for 640 (right at 31.6 % of them on sole8 and at 5.2 % here; the new page is a paragraph of enwik9 for 625, the answer stands in the new page as it is written for 69, the device is right on a paragraph of enwik9 at 31)
+    the device, base and wide: both right 482, only base 179, only wide 10, neither 850 (such a split by chance: 0.000)
+
+  the reference on the test half, the exact match / F1: base 40.4 / 50.2, wide 29.6 / 37.8
+  wide, the device and the reference: both right 320, only the device 172, only the reference 130, neither 899 (such a split by chance: 0.018)
+  the reference, base and wide: both right 437, only base 178, only wide 13, neither 893 (such a split by chance: 0.000)
+
+  G: a library 37 times larger takes the answers of the device down (32.3 % against 43.5 %, -11.1 points; 10.0 points and more is down)
+  W: on the pages of the largest library the device gives the answer as often as the reference (32.3 % against 29.6 %, +2.8 points; the threshold is 3.0)
+  for reading: the paragraph of the question is the first found for 73.1, 65.3 and 50.1 % (base, mid, wide); the device answers 43.5, 39.4 and 32.3 %; a tenfold of pages costs the search 14.7 points and the device 7.1 points of the exact match (between base and wide); the reference loses 10.8 points between base and wide
