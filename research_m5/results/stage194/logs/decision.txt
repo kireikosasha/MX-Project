@@ -1,0 +1,30 @@
+Stage 194: the reader of three pages with the new search -- the pages of a question are found among 20446 paragraphs of SQuAD by BM25 over the words, the pieces of 4 signs of the words (x 0.50) and the pairs of words (x 0.25); the device is the frozen cell and the reader of stage 182 over a question and pages (1705164 weights), not taught again; the library and the questions are read once, before the search
+
+  the check -- the search over the words alone finds the first page of stage 182 for 3108 of 3108 questions, all its ten pages for 3108
+
+  the dev half (1587 questions):
+    the search by the words alone (stage 182): the page of the question is the first found for  69.9 %, among the first 3 for  83.0 %, 5 for  87.0 %, 10 for  91.7 %
+    the search by the words, the pieces and the pairs: the page of the question is the first found for  76.1 %, among the first 3 for  86.8 %, 5 for  90.8 %, 10 for  93.6 %
+    the check of the reading -- from the page of the question alone the reader gives the same answer as in stage 182 for 1587 of 1587 questions
+    the exact match / F1 against every answer people gave, per cent; its own page: 55.9 / 63.4
+      the first  1 pages found: the words alone 42.5 / 48.1, the new search 45.9 / 52.2 (+3.4 points of the exact match)
+      the first  3 pages found: the words alone 46.9 / 52.9, the new search 48.0 / 54.1 (+1.1 points of the exact match)
+      the first  5 pages found: the words alone 47.3 / 53.5, the new search 48.3 / 54.4 (+1.0 points of the exact match)
+      the first 10 pages found: the words alone 48.0 / 53.9, the new search 48.3 / 54.2 (+0.3 points of the exact match)
+    the page of the question is among the first 3 for 1378 questions (it was for 1317); the reader with 3 pages of the new search is right at 54.9 % of them and at 2.4 % of the other 209
+    the first 3 pages, the words alone and the new search: both right 728, only the words 16, only the new search 33, neither 810 (such a split by chance: 0.021)
+
+  the test half (1521 questions):
+    the search by the words alone (stage 182): the page of the question is the first found for  73.1 %, among the first 3 for  84.7 %, 5 for  87.6 %, 10 for  91.3 %
+    the search by the words, the pieces and the pairs: the page of the question is the first found for  78.2 %, among the first 3 for  88.9 %, 5 for  91.5 %, 10 for  94.0 %
+    the check of the reading -- from the page of the question alone the reader gives the same answer as in stage 182 for 1521 of 1521 questions
+    the exact match / F1 against every answer people gave, per cent; its own page: 54.8 / 63.5
+      the first  1 pages found: the words alone 42.7 / 49.9, the new search 45.4 / 52.6 (+2.6 points of the exact match)
+      the first  3 pages found: the words alone 45.9 / 53.4, the new search 46.5 / 54.3 (+0.6 points of the exact match)
+      the first  5 pages found: the words alone 45.5 / 53.2, the new search 46.2 / 53.9 (+0.7 points of the exact match)
+      the first 10 pages found: the words alone 45.8 / 53.4, the new search 45.9 / 53.7 (+0.1 points of the exact match)
+    the page of the question is among the first 3 for 1352 questions (it was for 1289); the reader with 3 pages of the new search is right at 51.9 % of them and at 3.0 % of the other 169
+    the first 3 pages, the words alone and the new search: both right 683, only the words 15, only the new search 24, neither 799 (such a split by chance: 0.200)
+
+  T: the search by pieces of words does not lift the reader of three pages (46.5 % of the answers against 45.9 % with the pages of the words alone, +0.6 points of the exact match; 3.0 points and more lifts, up to 1.0 does not)
+  for reading: the device with three pages of the new search gives 46.5 % of the answers; the reader of one page on the first page of the words alone (blind, sole8) 43.5 % (+3.0 points); GPT-2 small on that page (124439808 weights) 40.4 % (+6.0 points); with one page of the new search the same reader gives 45.4 % (+2.6 to one page of the words alone), with ten 45.9 %

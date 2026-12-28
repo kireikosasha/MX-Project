@@ -1,0 +1,31 @@
+Stage 182: a library read once.  The device is the frozen cell and a reader over a question and pages (1705164 weights, 73 times fewer than the reference has); the cell reads every page once, before any question, and every question once, apart from the pages
+
+  the dev half, 1587 questions; the exact match and F1, per cent:
+    its own page alone:         55.9  63.4; a run that is the answer is there at 97.7 %; it answers 82.0 % of the questions when it may say "no answer", right at 61.0 % of them
+    the first page found:       42.5  48.1; a run that is the answer is there at 71.3 %; it answers 76.4 % of the questions when it may say "no answer", right at 54.2 % of them
+    the first 3 pages found:    46.9  52.9; a run that is the answer is there at 83.3 %; it answers 86.5 % of the questions when it may say "no answer", right at 52.7 % of them; the answer is taken from a later page at 25.1 %, right at 25.1 % of them
+    the first 5 pages found:    47.3  53.5; a run that is the answer is there at 87.0 %; it answers 89.2 % of the questions when it may say "no answer", right at 51.6 % of them; the answer is taken from a later page at 29.4 %, right at 24.8 % of them
+    the first 10 pages found:   48.0  53.9; a run that is the answer is there at 91.4 %; it answers 93.1 % of the questions when it may say "no answer", right at 50.8 % of them; the answer is taken from a later page at 32.3 %, right at 26.7 % of them
+    blind: the question after the page (stages 177, 179),      its own page:          57.0  65.5; the library read once against it: both right 795, only the library 92, only blind 109, neither 591 (such a split by chance: 0.259)
+    blind: the question after the page (stages 177, 179),      the first page found:  42.7  49.2; the library read once against it: both right 597, only the library 77, only blind 80, neither 833 (such a split by chance: 0.873)
+    apart: the question read apart (stage 181),                its own page:          57.6  65.6; the library read once against it: both right 810, only the library 77, only apart 104, neither 596 (such a split by chance: 0.053)
+    apart: the question read apart (stage 181),                the first page found:  44.0  49.8; the library read once against it: both right 615, only the library 59, only apart 83, neither 830 (such a split by chance: 0.053)
+
+  the test half, 1521 questions; the exact match and F1, per cent:
+    its own page alone:         54.8  63.5; a run that is the answer is there at 96.6 %; it answers 80.5 % of the questions when it may say "no answer", right at 58.0 % of them
+    the first page found:       42.7  49.9; a run that is the answer is there at 72.8 %; it answers 76.7 % of the questions when it may say "no answer", right at 52.6 % of them
+    the first 3 pages found:    45.9  53.4; a run that is the answer is there at 83.6 %; it answers 86.3 % of the questions when it may say "no answer", right at 50.8 % of them; the answer is taken from a later page at 23.8 %, right at 23.5 % of them
+    the first 5 pages found:    45.5  53.2; a run that is the answer is there at 86.2 %; it answers 89.0 % of the questions when it may say "no answer", right at 49.3 % of them; the answer is taken from a later page at 27.5 %, right at 22.0 % of them
+    the first 10 pages found:   45.8  53.4; a run that is the answer is there at 89.7 %; it answers 92.6 % of the questions when it may say "no answer", right at 48.0 % of them; the answer is taken from a later page at 30.1 %, right at 21.8 % of them
+    blind: the question after the page (stages 177, 179),      its own page:          56.1  65.4; the library read once against it: both right 745, only the library 89, only blind 108, neither 579 (such a split by chance: 0.200)
+    blind: the question after the page (stages 177, 179),      the first page found:  43.5  51.6; the library read once against it: both right 581, only the library 69, only blind 80, neither 791 (such a split by chance: 0.413)
+    apart: the question read apart (stage 181),                its own page:          55.8  65.4; the library read once against it: both right 765, only the library 69, only apart 84, neither 603 (such a split by chance: 0.258)
+    apart: the question read apart (stage 181),                the first page found:  43.5  51.6; the library read once against it: both right 594, only the library 56, only apart 67, neither 804 (such a split by chance: 0.367)
+    the device with the pointers (stage 175),                  its own page:          51.7  61.0; the library read once against it: both right 665, only the library 169, only look 122, neither 565 (such a split by chance: 0.007)
+    the device with the pointers (stage 175),                  the first page found:  39.6  48.0; the library read once against it: both right 514, only the library 136, only look 88, neither 783 (such a split by chance: 0.002)
+    the reference: GPT-2 small writes by itself (stage 176),   its own page:          54.2  66.0; the library read once against it: both right 559, only the library 275, only gpt176 266, neither 421 (such a split by chance: 0.731)
+    the reference: GPT-2 small writes by itself (stage 176),   the first page found:  40.4  50.2; the library read once against it: both right 429, only the library 221, only gpt176 186, neither 685 (such a split by chance: 0.092)
+
+  H: the library read once holds the answer (the first page found, the library read once -0.7 points of the exact match to the reader that got the question after the page; the threshold is 2.0; both right 581, only the library 69, only blind 80, neither 791 (such a split by chance: 0.413))
+  K: reading more pages lifts the answer (the first 3 pages found +3.2 points of the exact match to the first one; the threshold is 2.0; both right 623, only 3 pages 75, only one page 27, neither 796 (such a split by chance: 0.000))
+  E: the device answers more often than the reference (the device with the first 3 pages found +5.5 points of the exact match to the reference with the first page found; the threshold is 3.0; both right 416, only the device 282, only the reference 199, neither 624 (such a split by chance: 0.000))
