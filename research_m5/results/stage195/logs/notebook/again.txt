@@ -1,0 +1,106 @@
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu
+видеокарты нет: учится один читатель pair, на процессоре
+быстрый режим: библиотека ячейки из 90 МБ enwik9, игрушечное обучение — числа не в счёт
+
+===== cell 3 =====
+enwik8, enwik9 и SQuAD v1.1 проверены
+
+===== cell 5 =====
+enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep
+sha256 a3f8b1f32f314ba4… | весов: 1364441 | ширина состояния: 256 | слоёв: 2
+
+===== cell 7 =====
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+ready: SCRATCH/try195/nbq/big/cache-standard
+
+===== cell 9 =====
+17:51:16 the questions: 79761 questions in apart-probes.jsonl take 4920209 bytes of the 5000000 of the test part ( (byte for byte the text of the processor)
+17:51:16 the library: 20446 pages (2013 of 47 articles of the dev set, 18433 of 434 articles of the training set), 15269265 bytes of paragraphs, 21590105 bytes with the heads of the pages, 5 texts (the pages and what the search over the words finds: as on the processor)
+17:51:16 the new search: the dev half (1587 questions): the page of the question is the first found for 76.1 %, among the first 3 for 86.8 %, 5 for 90.8 %, 10 for 93.6 % (the pages of the two halves: as on the processor)
+
+===== cell 11 =====
+17:51:17 the questions: 79761 questions in apart-probes.jsonl take 4920209 bytes of the 5000000 of the test part ( (byte for byte the text of the processor)
+17:51:17 the library: 20446 pages (2013 of 47 articles of the dev set, 18433 of 434 articles of the training set), 15269265 bytes of paragraphs, 21590105 bytes with the heads of the pages, 5 texts (the pages and what the search over the words finds: as on the processor)
+17:51:17 the new search: the dev half (1587 questions): the page of the question is the first found for 76.1 %, among the first 3 for 86.8 %, 5 for 90.8 %, 10 for 93.6 % (the pages of the two halves: as on the processor)
+17:51:17 the cell has read the questions and the library, once: apart lib-1 lib-2 lib-3 lib-4 lib-5 (5835 MB of states)
+
+===== cell 13 =====
+17:51:18 the questions: 79761 questions in apart-probes.jsonl take 4920209 bytes of the 5000000 of the test part ( (byte for byte the text of the processor)
+17:51:18 the library: 20446 pages (2013 of 47 articles of the dev set, 18433 of 434 articles of the training set), 15269265 bytes of paragraphs, 21590105 bytes with the heads of the pages, 5 texts (the pages and what the search over the words finds: as on the processor)
+17:51:18 the new search: the dev half (1587 questions): the page of the question is the first found for 76.1 %, among the first 3 for 86.8 %, 5 for 90.8 %, 10 for 93.6 % (the pages of the two halves: as on the processor)
+17:51:18 the cell has read the questions and the library, once: apart lib-1 lib-2 lib-3 lib-4 lib-5 (5835 MB of states)
+17:51:18 pair: a reader of 340723 weights (both ways, 128 units, 1 layer, looks at 24 words of the question; a run holds at most 16 words of a pa
+17:51:18 pair: teach done: kept epoch 1 of 1 (the exact match 0.8 %, F1 4.1 % of the dev half): SCRATCH
+17:51:18 the readers have given their answers: pair
+Stage 195: a library read once, made from public files -- the cell reads every page once, before any question, and every question once, apart from the pages; a search with no weights finds pages, a reader over the kept states gives the answer as a run of a page or says that there is no answer
+
+  the cell: enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep, 1364441 weights, its state is 256 wide
+  the library: 20446 pages; the tables of the cell took 6 minutes, the cell read the questions and the library in 39 minutes, once
+    pair: a reader of 340723 weights (kept epoch 1 of 1; taught on cpu with the pages of the words alone), the device 1705164 weights; 19.2 ms a question for 11 pages
+
+  the dev half (the epoch of a reader is chosen here):
+    the pages of the search over the words alone: the page of the question is the first found for 69.9 % of the questions, among the first 3 for 83.0 %, 5 for 87.0 %, 10 for 91.7 % (on the processor 69.9, 83.0, 87.0, 91.7)
+    the pages of the search by the words, the pieces of the words and the pairs of words: the page of the question is the first found for 76.1 % of the questions, among the first 3 for 86.8 %, 5 for 90.8 %, 10 for 93.6 % (on the processor 76.1, 86.8, 90.8, 93.6)
+    the pages of the search over the words alone, 1587 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5, 10 pages found:
+      pair:   2.3 /  11.1     1.7 /   8.5     0.8 /   4.1     0.5 /   3.2     0.2 /   1.7; with 3 pages it answers 100.0 % of the questions when it may say "no answer", right at 0.8 % of them
+      on the processor (the reader pair, the cell dm-256):  55.9 /  63.4    42.5 /  48.1    46.9 /  52.9    47.3 /  53.5    48.0 /  53.9
+    the pages of the search by the words, the pieces of the words and the pairs of words, 1587 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5, 10 pages found:
+      pair:   2.3 /  11.1     1.8 /   9.2     0.8 /   4.1     0.4 /   3.1     0.1 /   1.7; with 3 pages it answers 100.0 % of the questions when it may say "no answer", right at 0.8 % of them
+      on the processor (the reader pair, the cell dm-256):  55.9 /  63.4    45.9 /  52.2    48.0 /  54.1    48.3 /  54.4    48.3 /  54.2
+
+  a trial: the test half is not read, no rule is decided
+17:51:20 library195 done
+
+===== cell 15 =====
+pair, половина для отбора, три страницы нового поиска: точное совпадение у 13 из 1587 вопросов
+
+[Rhine] Which direction does two thirds of the Rhine flow outside of Germany?
+  устройство: 'the Emmerich Rhine Bridge, the longest' — со страницы 2 из найденных («Rhine») — нет
+  люди: 'west'
+
+[Steam engine] What does isobaric mean?
+  устройство: 'A' — со страницы 2 из найденных («Genome») — нет
+  люди: 'constant pressure'
+
+[Newcastle upon Tyne] How many times did Newcastle fight off the Scots during the 14th century?
+  устройство: '6' — со страницы 1 из найденных («Newcastle upon Tyne») — нет
+  люди: 'three times'; 'three'
+
+[American Broadcasting Company] When was the newsmagazine 20/20 first created?
+  устройство: '00' — со страницы 3 из найденных («CBC Television») — нет
+  люди: 'June 1978'
+
+[Fresno, California] How many people per square mile lived in Fresno in 2010?
+  устройство: '4/km²). The Census reported that 1,468' — со страницы 3 из найденных («Philadelphia») — нет
+  люди: '4,404.5 people'; '4,404.5'
+
+[Victoria and Albert Museum] What archival system is used for all material at the National Art Library?
+  устройство: 'EAD). The Victoria and Albert Museum' — со страницы 1 из найденных («Victoria and Albert Museum») — нет
+  люди: 'Encoded Archival Description'; 'Encoded Archival Description (EAD'; 'Encoded Archival Description (EAD)'
+
+[Fresno, California] What months out of the year is Woodward Park open?
+  устройство: '235' — со страницы 1 из найденных («Fresno, California») — нет
+  люди: 'April through October'; 'April through October, 6am to 10pm and November through March, 6am to 7pm'
+
+[Black Death] Which outbreak was associated with troops in the thirty years war?
+  устройство: '1655' — со страницы 1 из найденных («Black Death») — нет
+  люди: 'the Italian Plague of 1629–1631'; 'Italian Plague'
+
+[American Broadcasting Company] In what decade did ABC finish transitioning to color?
+  устройство: '1960, ABC' — со страницы 2 из найденных («American Broadcasting Company») — нет
+  люди: 'early 1970s'; '1970s'
+
+[Martin Luther] Why did he want to make the language accessible to people?
+  устройство: 'the' — со страницы 2 из найденных («Identity (social science)») — нет
+  люди: 'read it without hindrance'; 'may read it without hindrance'; 'removing impediments and difficulties so that other people may read it without hindrance'
+
+[Southern California] What is Southern California often abbreviated as?
+  устройство: '23' — со страницы 2 из найденных («Southern California») — нет
+  люди: 'SoCal'
+
+[French and Indian War] What was the objective of Royal Proclamation of 1763?
+  устройство: '1763' — со страницы 1 из найденных («French and Indian War») — нет
+  люди: 'outlined the division and administration of the newly conquered territory'; 'division and administration of the newly conquered territory'; 'division and administration'; 'the division and administration of the newly conquered territory'
+

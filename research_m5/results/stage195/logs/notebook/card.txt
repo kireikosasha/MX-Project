@@ -1,0 +1,37 @@
+17:51:22 the questions: 79761 questions in apart-probes.jsonl take 4920209 bytes of the 5000000 of the test part ( (byte for byte the text of the processor)
+17:51:22 the library: 20446 pages (2013 of 47 articles of the dev set, 18433 of 434 articles of the training set), 15269265 bytes of paragraphs, 21590105 bytes with the heads of the pages, 5 texts (the pages and what the search over the words finds: as on the processor)
+17:51:22 the new search: the dev half (1587 questions): the page of the question is the first found for 76.1 %, among the first 3 for 86.8 %, 5 for 90.8 %, 10 for 93.6 % (the pages of the two halves: as on the processor)
+17:51:22 the cell has read the questions and the library, once: apart lib-1 lib-2 lib-3 lib-4 lib-5 (5835 MB of states)
+17:51:22 pair: a reader of 340723 weights (both ways, 128 units, 1 layer, looks at 24 words of the question; a run holds at most 16 words of a pa
+17:51:22 pair: teach done: kept epoch 1 of 1 (the exact match 0.8 %, F1 4.1 % of the dev half): SCRATCH
+17:51:27 seek: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+17:52:29 seek: a reader of 340723 weights (both ways, 128 units, 1 layer, looks at 24 words of the question; a run holds at most 16 words of a pa
+17:52:29 seek: teach done: kept epoch 1 of 1 (the exact match 0.8 %, F1 4.4 % of the dev half): SCRATCH
+17:52:34 deep: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+17:55:46 deep: a reader of 3039603 weights (both ways, 256 units, 2 layers, looks at 24 words of the question; a run holds at most 16 words of a 
+17:55:46 deep: teach done: kept epoch 1 of 1 (the exact match 0.4 %, F1 2.0 % of the dev half): SCRATCH
+17:55:49 seek with the pages of seek: the card failed the reading, it goes on the processor
+17:56:39 deep with the pages of seek: the card failed the reading, it goes on the processor
+17:58:44 the readers have given their answers: pair seek deep
+Stage 195: a library read once, made from public files -- the cell reads every page once, before any question, and every question once, apart from the pages; a search with no weights finds pages, a reader over the kept states gives the answer as a run of a page or says that there is no answer
+
+  the cell: enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep, 1364441 weights, its state is 256 wide
+  the library: 20446 pages; the tables of the cell took 6 minutes, the cell read the questions and the library in 39 minutes, once
+    pair: a reader of 340723 weights (kept epoch 1 of 1; taught on cpu with the pages of the words alone), the device 1705164 weights; 19.2 ms a question for 11 pages
+    seek: a reader of 340723 weights (kept epoch 1 of 1; taught on cpu with the pages of the new search), the device 1705164 weights; 19.1 ms a question for 11 pages
+    deep: a reader of 3039603 weights (kept epoch 1 of 1; taught on cpu with the pages of the new search), the device 4404044 weights; 68.3 ms a question for 11 pages
+
+  the dev half (the epoch of a reader is chosen here):
+    the pages of the search over the words alone: the page of the question is the first found for 69.9 % of the questions, among the first 3 for 83.0 %, 5 for 87.0 %, 10 for 91.7 % (on the processor 69.9, 83.0, 87.0, 91.7)
+    the pages of the search by the words, the pieces of the words and the pairs of words: the page of the question is the first found for 76.1 % of the questions, among the first 3 for 86.8 %, 5 for 90.8 %, 10 for 93.6 % (on the processor 76.1, 86.8, 90.8, 93.6)
+    the pages of the search over the words alone, 1587 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5, 10 pages found:
+      pair:   2.3 /  11.1     1.7 /   8.5     0.8 /   4.1     0.5 /   3.2     0.2 /   1.7; with 3 pages it answers 100.0 % of the questions when it may say "no answer", right at 0.8 % of them
+      on the processor (the reader pair, the cell dm-256):  55.9 /  63.4    42.5 /  48.1    46.9 /  52.9    47.3 /  53.5    48.0 /  53.9
+    the pages of the search by the words, the pieces of the words and the pairs of words, 1587 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5, 10 pages found:
+      pair:   2.3 /  11.1     1.8 /   9.2     0.8 /   4.1     0.4 /   3.1     0.1 /   1.7; with 3 pages it answers 100.0 % of the questions when it may say "no answer", right at 0.8 % of them
+      seek:   2.5 /  11.9     1.6 /   9.6     0.8 /   4.4     0.4 /   3.4     0.1 /   1.9; with 3 pages it answers 100.0 % of the questions when it may say "no answer", right at 0.8 % of them
+      deep:   1.3 /   3.5     0.9 /   3.0     0.4 /   2.0     0.2 /   1.5     0.2 /   1.0; with 3 pages it answers 100.0 % of the questions when it may say "no answer", right at 0.4 % of them
+      on the processor (the reader pair, the cell dm-256):  55.9 /  63.4    45.9 /  52.2    48.0 /  54.1    48.3 /  54.4    48.3 /  54.2
+
+  a trial: the test half is not read, no rule is decided
+17:58:47 library195 done

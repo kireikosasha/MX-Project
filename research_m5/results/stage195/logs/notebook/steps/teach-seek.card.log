@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/user/MX-Project/research_m5/results/stage195/../stage182/pair182.py", line 438, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/MX-Project/research_m5/results/stage195/../stage182/pair182.py", line 434, in main
+    dict(teach=teach, read=read)[args.what](args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage195/../stage182/pair182.py", line 292, in teach
+    device, lib, questions, pairs, found = load(args, ("taught", "dev"))
+                                           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage195/../stage182/pair182.py", line 285, in load
+    lib = Library(args.lib, args.pages, counts, tables)
+  File "/home/user/MX-Project/research_m5/results/stage195/../stage182/pair182.py", line 83, in __init__
+    self.tables.append(torch.from_numpy(np.ascontiguousarray(points.table)).to(tables))
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
