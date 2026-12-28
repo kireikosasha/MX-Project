@@ -1,0 +1,46 @@
+stage 189 start Mon Dec 28 12:36:58 UTC 2026, 11951 MB free
+12:36:58 the texts are the texts of the processor
+12:40:03 the tables of the small library: 89996702 bytes of enwik9 counted, 331 MB
+12:45:05 the states of the cell are kept: STATES144 alone8 test: 5000000 bytes read by the cell at 0.8559 bits, 2270574 points, 544884 words, 2815458 states kept in data/st
+12:50:43 the states of the cell are kept: STATES144 sole8 test: 5000000 bytes read by the cell at 0.8479 bits, 2291191 points, 540934 words, 2832125 states kept in data/sta
+12:50:50 FREE186 collect alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on average; 20 numbers of the search a word, the states o
+12:50:57 FREE186 collect sole: 3108 answers, the answer is a run of at most 16 words among the candidates at 2240 of them (72.1 %), 2664 runs; a page gives 164 candidates on average; 20 numbers of the search a word, the states of
+12:51:05 SPAN177 blind.pt reads alone: 1587 answers given (epoch 5); the answer is in reach at 97.7 %, the run begins where a right one does at 52.9 %, the device's first choice does at 0.0 %: data-small/answers/blind.alone.jsonl (7 s)
+12:51:13 SPAN177 blind.pt reads sole: 1587 answers given (epoch 5); the answer is in reach at 71.3 %, the run begins where a right one does at 39.8 %, the device's first choice does at 0.0 %: data-small/answers/blind.sole.jsonl (6 s)
+Stage 189: the library at the reading of a page -- 90 MB of enwik9 in the place of 900 MB
+
+  the reader is blind of stage 177 as it is: taught with the library of 900 MB, not taught again
+
+  the dev half, the exact match / F1:
+    alone (under its own page), 1587 questions: 900 MB  57.0 /  65.5, 90 MB  57.7 /  65.4 (+0.7 points of the exact match); the same string at 1350 (85.1 %); both right 859, only with 900 MB 45, only with 90 MB 56 (such a split by chance: 0.320)
+    sole  (under the page the search found first), 1587 questions: 900 MB  42.7 /  49.2, 90 MB  43.3 /  49.1 (+0.6 points of the exact match); the same string at 1316 (82.9 %); both right 644, only with 900 MB 33, only with 90 MB 43 (such a split by chance: 0.302)
+
+  a trial: only the dev half is read; no rule is read
+12:51:15 run189 small done
+run189 small exit 0 Mon Dec 28 12:51:15 UTC 2026
+12:51:16 the texts are the texts of the processor
+12:51:26 SPAN177 blind.pt reads alone: 3108 answers given (epoch 5); the answer is in reach at 97.2 %, the run begins where a right one does at 51.5 %, the device's first choice does at 0.0 %: data/answers/blind.alone.jsonl (9 s)
+12:51:36 SPAN177 blind.pt reads sole: 3108 answers given (epoch 5); the answer is in reach at 72.1 %, the run begins where a right one does at 39.4 %, the device's first choice does at 0.0 %: data/answers/blind.sole.jsonl (8 s)
+Stage 189: the library at the reading of a page -- 90 MB of enwik9 in the place of 900 MB
+
+  the reader is blind of stage 177 as it is: taught with the library of 900 MB, not taught again
+
+  the dev half, the exact match / F1:
+    alone (under its own page), 1587 questions: 900 MB  57.0 /  65.5, 90 MB  57.7 /  65.4 (+0.7 points of the exact match); the same string at 1350 (85.1 %); both right 859, only with 900 MB 45, only with 90 MB 56 (such a split by chance: 0.320)
+    sole  (under the page the search found first), 1587 questions: 900 MB  42.7 /  49.2, 90 MB  43.3 /  49.1 (+0.6 points of the exact match); the same string at 1316 (82.9 %); both right 644, only with 900 MB 33, only with 90 MB 43 (such a split by chance: 0.302)
+
+  the test half, the exact match / F1:
+    alone (under its own page), 1521 questions: 900 MB  56.1 /  65.4, 90 MB  55.8 /  65.0 (-0.3 points of the exact match); the same string at 1283 (84.4 %); both right 803, only with 900 MB 50, only with 90 MB 46 (such a split by chance: 0.760)
+    sole  (under the page the search found first), 1521 questions: 900 MB  43.5 /  51.6, 90 MB  43.3 /  51.3 (-0.2 points of the exact match); the same string at 1283 (84.4 %); both right 628, only with 900 MB 33, only with 90 MB 30 (such a split by chance: 0.801)
+
+  L: the small library is enough for the reader (the small library costs 0.3 points of the exact match on the test half where it costs the most: alone 0.3, sole 0.2; 2.0 and less is enough, 5.0 and more is not)
+12:51:38 run189 done
+run189 exit 0 Mon Dec 28 12:51:38 UTC 2026
+the measure is over: 12329 MB free
+own exit 0 Mon Dec 28 12:59:52 UTC 2026, 493 s, 12117 MB free
+again exit 0 Mon Dec 28 12:59:58 UTC 2026, 6 s
+OWN189: 24 questions on 8 pages answered
+OWN189: of the 24 questions with an answer to compare with, the answer of the device is the same at 19 (the exact match 79.2 %, F1 84.0 %)
+12:59:52 own189 done: SCRATCH/try189/nbq/big/own189/05f9b3fa415f-90/answers.txt
+the work folder, MB: 208	SCRATCH/try189/nbq/big/own189
+stage 189 end Mon Dec 28 12:59:58 UTC 2026, 12324 MB free
