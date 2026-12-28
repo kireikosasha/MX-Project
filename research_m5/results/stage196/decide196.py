@@ -136,6 +136,16 @@ def main():
                   "(right at %.1f %% of these), from the second or the third page for %.1f %% (right at %.1f %%)" % (
                       same, len(keys), RULE, pct(~silent), pct(r3[~silent]), pct(took), pct(r3[took]), pct(later),
                       pct(r3[later])))
+            home = np.array([said[u]["home"] for u in keys])
+            for name in names[2:]:
+                there = (home >= 0) & (home < int(name))
+                own = there & (np.array([said[u][name]["page"] for u in keys]) == home)
+                r = right[part, law, name]
+                print("      %s pages: the page of the question is among them for %.1f %% of the questions; the "
+                      "reader takes the answer from it at %.1f %% of these (right at %.1f %% of them), from another "
+                      "page at %.1f %% (right at %.1f %%); where it is not among them the reader is right at "
+                      "%.1f %%" % (name, pct(there), pct(own[there]), pct(r[own]), pct(~own[there]),
+                                   pct(r[there & ~own]), pct(r[~there])))
         print("    the larger library, one page of the search over the words, the device of one page (stage 185): "
               "%.1f / %.1f" % ONE[part])
     print()

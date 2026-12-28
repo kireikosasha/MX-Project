@@ -62,7 +62,8 @@ elif os.path.exists(path):
 
 # 1. the two searches over the larger library and the texts of the pages they find
 if ! { grep -q "WIDE196 done" $BLOGS/wide.log 2>/dev/null && [ -s $BASE/wlib-pages.jsonl ] && [ -s $BASE/wide.json ] \
-       && [ -s $BASE/found.words.jsonl ] && [ -s $BASE/found.seek.jsonl ]; }; then
+       && [ -s $BASE/found.words.jsonl ] && [ -s $BASE/found.seek.jsonl ] && [ -s $BASE/each.words.jsonl ] \
+       && [ -s $BASE/each.seek.jsonl ]; }; then
   OMP_NUM_THREADS=1 python3 -I wide196.py --train "$SQUAD/train-v1.1.json" --dev "$SQUAD/dev-v1.1.json" \
     --taken $TAKEN --enwik8 "$E8" --enwik9 "$E9" --found $R/stage182/data/found.jsonl \
     --base-seek $R/stage194/data/found-seek.jsonl --wide $R/stage185/data/found.wide.jsonl --many "$MANY" \
@@ -179,6 +180,23 @@ python3 decide196.py --data $DATA --numbers $BASE/wide.json --pages $BASE/wlib-p
   --gold $GOLD --own $OWN $TRIAL > $LOGS/decision.txt 2> $LOGS/decision.err \
   || { echo "decide196.py failed: $LOGS/decision.err"; exit 1; }
 cat $LOGS/decision.txt
+# beside the rules: every page found is read by itself (a row for a question and a page), for the laws that weigh
+# the place of a page in the search against what the reader says of it; a failure here does not stop the run
+each() {  # each LAW
+  local out=$DATA/answers/each.$1.jsonl log=$LOGS/read-each-$1.log
+  grep -q "PAIR182 .* reads " $log 2>/dev/null && [ -s $out ] && return 0
+  OMP_NUM_THREADS=4 python3 $R/stage182/pair182.py read --pair $PAIR --lib $LIBS --pages $BASE/wlib-pages.jsonl \
+    --found $BASE/each.$1.jsonl --apart $APART --apart-probes $PROBES --counts $COUNTS --device cpu \
+    --many 1 $PART --out $out > $log 2>&1
+  grep -q "PAIR182 .* reads " $log && [ -s $out ]
+}
+for law in words seek; do
+  if each $law; then
+    say "$law, every page by itself: $(grep "PAIR182 .* reads " $LOGS/read-each-$law.log | cut -c1-200)"
+  else
+    say "$law, every page by itself: the reading failed ($LOGS/read-each-$law.log); the run goes on"
+  fi
+done
 if [ "${MX_SMALL:-0}" = 1 ]; then
   say "run196 small done: the reader has not read the questions of the test half"
   exit 0

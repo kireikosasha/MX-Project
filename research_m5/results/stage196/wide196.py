@@ -19,7 +19,9 @@ reader is asked from the page of the question alone too, as in stage 182).
 writes DIR/wlib8-1, DIR/wlib8-2, ... (enwik8 with its bytes 95..100 MB replaced by pages, as lib182.py writes them),
 DIR/wlib-pages.jsonl (page: its number here; lib: its number in the larger library; source: dev, train, enwik9;
 title; text; at; length), DIR/found.words.jsonl and DIR/found.seek.jsonl (uuid, part, home, obj, found: the pages
-found first, by their numbers here -- what pair182.py reads) and DIR/wide.json (the numbers of the searches).
+found first, by their numbers here -- what pair182.py reads; lib and score: the ten pages found first by their
+numbers in the library and their sums), DIR/each.words.jsonl and DIR/each.seek.jsonl (a row for a question and one
+of its pages found, to read every page by itself) and DIR/wide.json (the numbers of the searches).
 
 Two checks first, and the program stops when one fails: among the paragraphs of SQuAD alone the two searches have to
 find the pages stages 182 and 194 found (found.jsonl, found-seek.jsonl); among all the pages the search over the words
@@ -117,14 +119,18 @@ def search(terms, docs, asks, deep):
     index = {t.name: t.level(docs) for t in terms}
     weight = {t.name: t.weight for t in terms}
     by = {t.name: t for t in terms}
-    out = {law: [] for law in LAWS}
+    out, score = {law: [] for law in LAWS}, {law: [] for law in LAWS}
     for ask in asks:  # the sums are added in the order of seek193.py
         s = by["words"].scores(index["words"], ask)
-        out["words"].append([int(i) for i in top(s, deep)])
+        f = top(s, deep)
+        out["words"].append([int(i) for i in f])
+        score["words"].append([round(float(s[i]), 4) for i in f])
         for name in ("pieces", "pairs"):
             s = s + weight[name] * by[name].scores(index[name], ask)
-        out["seek"].append([int(i) for i in top(s, deep)])
-    return out, {name: i["counts"] for name, i in index.items()}
+        f = top(s, deep)
+        out["seek"].append([int(i) for i in f])
+        score["seek"].append([round(float(s[i]), 4) for i in f])
+    return out, score, {name: i["counts"] for name, i in index.items()}
 
 
 def main():
@@ -174,7 +180,7 @@ def main():
         text.append(page["text"])
     log("the library: %d paragraphs of SQuAD (%d of its dev set first); the %d questions use %s" % (
         len(squad), len(valid), len(rows), ", ".join("%d %s" % (len(t.vocab), t.name) for t in terms)))
-    base, _ = search(terms, len(squad), asks, DEEP)
+    base, _, _ = search(terms, len(squad), asks, DEEP)
     same = {"words": sum(f == r["found"][:DEEP] for f, r in zip(base["words"], rows)),
             "seek": sum(f == seen[r["uuid"]][:DEEP] for f, r in zip(base["seek"], rows))}
     first = {"words": sum(f[0] == r["found"][0] for f, r in zip(base["words"], rows)),
@@ -201,7 +207,7 @@ def main():
         "counts kept: %s" % (len(text), n, len(set(title[len(squad):])),
                              " (its first %d bytes)" % args.bytes if args.bytes else "",
                              ", ".join("%d of %s" % (len(t.pw), t.name) for t in terms)))
-    wide, counts = search(terms, len(text), asks, DEEP)
+    wide, scores, counts = search(terms, len(text), asks, DEEP)
     del terms
     log("the larger library is searched: %d questions, two searches" % len(rows))
 
@@ -287,10 +293,16 @@ def main():
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     for law in LAWS:
         with open(os.path.join(args.out, "found.%s.jsonl" % law), "w") as fh:
-            for f, r in zip(wide[law], rows):
+            for f, s, r in zip(wide[law], scores[law], rows):
                 fh.write(json.dumps(dict(uuid=r["uuid"], part=r["part"], home=r["home"], obj=r["obj"],
-                                         found=[number[i] for i in f[:args.many]], lib=f[:DEEP]),
+                                         found=[number[i] for i in f[:args.many]], lib=f[:DEEP], score=s),
                                     ensure_ascii=False) + "\n")
+        # every page found, alone: a row for a question and a page (pair182.py read --many 1 reads each by itself)
+        with open(os.path.join(args.out, "each.%s.jsonl" % law), "w") as fh:
+            for f, r in zip(wide[law], rows):
+                for rank, i in enumerate(f[:args.many]):
+                    fh.write(json.dumps(dict(uuid=r["uuid"], part=r["part"], home=r["home"], obj=r["obj"],
+                                             found=[number[i]], rank=rank), ensure_ascii=False) + "\n")
     numbers.update(read=len(order), texts=len(texts), sha256=digests, many=args.many,
                    read_enwik9=sum(i >= len(squad) for i in order),
                    read_train=sum(len(valid) <= i < len(squad) for i in order))
