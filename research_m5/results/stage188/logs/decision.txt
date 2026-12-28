@@ -1,0 +1,28 @@
+Stage 188: questions of other people -- the device taught on SQuAD reads five other sets
+
+  the device: the cell (1364441 weights) and the reader blind (340722), 1705163 weights; the reference: GPT-2 small, 124439808 weights, writes by itself
+  at home (the test half of SQuAD, the question alone under its page): the device 56.1 %, the reference 54.2 % of the exact match
+
+  the dev part, the exact match / F1; then the pairs of the device and the reference:
+    RelationExtraction:     150 questions: the device  34.7 /  45.9 (the answer under the question is a run in its reach at 100.0 %); the reference  53.3 /  66.3 on 150 of them; both right 43, only the device 9, only the reference 37, neither 61 (such a split by chance: 0.000)
+    NaturalQuestionsShort:  150 questions: the device  23.3 /  34.1 (the answer under the question is a run in its reach at  94.7 %); the reference  26.7 /  45.3 on 150 of them; both right 15, only the device 20, only the reference 25, neither 90 (such a split by chance: 0.551)
+    DROP:                   119 questions: the device   5.0 /   9.1 (the answer under the question is a run in its reach at 100.0 %); the reference  10.9 /  14.7 on 119 of them; both right 1, only the device 5, only the reference 12, neither 101 (such a split by chance: 0.143)
+    HotpotQA:               150 questions: the device  22.0 /  29.7 (the answer under the question is a run in its reach at  98.0 %); the reference  33.3 /  47.1 on 150 of them; both right 18, only the device 15, only the reference 32, neither 85 (such a split by chance: 0.019)
+    BioASQ:                  81 questions: the device  22.2 /  32.9 (the answer under the question is a run in its reach at  97.5 %); the reference  42.0 /  50.2 on 81 of them; both right 12, only the device 6, only the reference 22, neither 41 (such a split by chance: 0.004)
+
+  the test part, the exact match / F1; then the pairs of the device and the reference:
+    RelationExtraction:    1350 questions: the device  39.2 /  48.6 (the answer under the question is a run in its reach at 100.0 %); the reference  57.3 /  70.3 on 1350 of them; both right 410, only the device 119, only the reference 363, neither 458 (such a split by chance: 0.000)
+    NaturalQuestionsShort: 1350 questions: the device  28.9 /  38.1 (the answer under the question is a run in its reach at  95.8 %); the reference  27.5 /  43.9 on 1350 of them; both right 193, only the device 197, only the reference 178, neither 782 (such a split by chance: 0.353)
+    DROP:                  1062 questions: the device   6.1 /   9.6 (the answer under the question is a run in its reach at  99.9 %); the reference  12.2 /  17.9 on 1062 of them; both right 21, only the device 44, only the reference 109, neither 888 (such a split by chance: 0.000)
+    HotpotQA:              1350 questions: the device  18.6 /  27.9 (the answer under the question is a run in its reach at  98.1 %); the reference  33.6 /  47.9 on 1350 of them; both right 142, only the device 109, only the reference 311, neither 788 (such a split by chance: 0.000)
+    BioASQ:                 721 questions: the device  28.0 /  39.0 (the answer under the question is a run in its reach at  99.2 %); the reference  33.0 /  43.7 on 721 of them; both right 104, only the device 98, only the reference 134, neither 385 (such a split by chance: 0.021)
+      RelationExtraction:    sentences of Wikipedia, questions from templates of relations
+      NaturalQuestionsShort: paragraphs of Wikipedia, queries typed into a search engine
+      DROP:                  paragraphs of Wikipedia, questions that compare and count
+      HotpotQA:              two paragraphs of Wikipedia, questions that need both
+      BioASQ:                abstracts of biomedical papers, not Wikipedia
+
+  X: on the questions of other people the device answers less often than the reference (-8.5 points of the exact match in the middle of the five sets: 24.2 % against 32.7 %; the threshold is 3.0; at home +1.9)
+  Y: the device reads the questions of other people by half (24.2 % in the middle of the five sets is 0.43 of its 56.1 % at home; 0.50 and more is to read them, less than 0.25 is not to)
+  for reading: the reference keeps 0.60 of its 54.2 % at home; a set by a set, the device against the reference: RelationExtraction -18.1, NaturalQuestionsShort +1.4, DROP -6.1, HotpotQA -15.0, BioASQ -5.0
+  for reading: the text that is not Wikipedia (BioASQ) against the four sets of Wikipedia in the middle: the device 28.0 % against 23.2 %, the reference 33.0 % against 32.6 %
