@@ -1,0 +1,23 @@
+Stage 184: a reference of the weight class of the device -- small BERTs that give a run of the page, taught on the questions of the school of the device; the test half of the questions people asked
+
+  the exact match / F1 against every answer people gave, per cent (1521 questions on its own page, 1521 on the page found first):
+    blind (the device without the pointers, 1705163 weights): its own page  56.1 /  65.4, the page found first  43.5 /  51.6
+    tiny  (BERT of 2 layers of 128 numbers, 4369666 weights): its own page  37.1 /  51.2, the page found first  27.9 /  39.2
+    mini  (BERT of 4 layers of 256 numbers, 11105282 weights): its own page  63.0 /  74.1, the page found first  48.5 /  57.6
+    gpt   (GPT-2 small that writes by itself, 124439808 weights): its own page  54.2 /  66.0, the page found first  40.4 /  50.2
+
+  its own page, blind and tiny: both right 461, only blind 392, only tiny 104, neither 564 (such a split by chance: 0.000)
+  its own page, blind and mini: both right 712, only blind 141, only mini 246, neither 422 (such a split by chance: 0.000)
+  the page found first, blind and tiny: both right 348, only blind 313, only tiny 76, neither 784 (such a split by chance: 0.000)
+  the page found first, blind and mini: both right 550, only blind 111, only mini 187, neither 673 (such a split by chance: 0.000)
+
+  the edited pages of stage 159 (1424, 1424, 1424 questions): the exact match with the string that stands on the page, per cent; then the share of the page as it is that the edited pages keep:
+    blind plain  45.7, swap  43.0, made  48.5; swap to plain 0.94, made to plain 1.06
+    tiny  plain  30.0, swap  28.8, made  37.9; swap to plain 0.96, made to plain 1.26
+    mini  plain  52.7, swap  41.9, made  53.1; swap to plain 0.79, made to plain 1.01
+    gpt   plain  44.9, swap  31.5, made  37.1; swap to plain 0.70, made to plain 0.83
+
+  T: on its own page the device gives the answer more often than BERT-tiny (+18.9 points of the exact match; the threshold is 3.0)
+  M: on its own page the device gives the answer less often than BERT-mini (-6.9 points; the threshold is 3.0)
+  F: a small BERT follows the edited page by a half (BERT-mini keeps 0.79 of the exact match of the page as it is on the swapped page, the device 0.94; 0.85 and more is to follow, less than 0.60 is not to)
+  for reading: on the page found first the device against BERT-tiny +15.6 points, against BERT-mini -5.0; F1 on its own page: the device 65.4, BERT-tiny 51.2, BERT-mini 74.1; the made-up string keeps 1.06 at the device, 1.26 at BERT-tiny, 1.01 at BERT-mini

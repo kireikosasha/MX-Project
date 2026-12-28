@@ -1,0 +1,65 @@
+stage 200 start Mon Dec 28 20:12:36 UTC 2026, 11589 MB free
+20:12:41 BERT184 tiny reads o1: 60 answers given, 1.4 ms an answer: data-small/bert184.tiny.o1.jsonl (0 s)
+20:12:41 BERT184 tiny reads o2: 60 answers given, 4.0 ms an answer: data-small/bert184.tiny.o2.jsonl (0 s)
+20:12:46 BERT184 mini reads o1: 60 answers given, 4.9 ms an answer: data-small/bert184.mini.o1.jsonl (1 s)
+20:12:46 BERT184 mini reads o2: 60 answers given, 13.3 ms an answer: data-small/bert184.mini.o2.jsonl (1 s)
+Stage 200: the breadth of a small reader that has read much -- the small BERTs of stage 184 read the five other sets of stage 188; nothing is taught
+
+  device:   the device (the cell and the reader blind), 1705163 weights; at home (the test half of SQuAD, the question alone under its page, 1521 questions): 56.1 % of the exact match
+  tiny:     BERT-tiny of stage 184, 4369666 weights; at home (the test half of SQuAD, the question alone under its page, 1521 questions): 37.1 % of the exact match
+  mini:     BERT-mini of stage 184, 11105282 weights; at home (the test half of SQuAD, the question alone under its page, 1521 questions): 63.0 % of the exact match
+  reference: GPT-2 small of stage 165, writes by itself, 124439808 weights; at home (the test half of SQuAD, the question alone under its page, 1521 questions): 54.2 % of the exact match
+
+  the dev part, the exact match / F1 of the device, BERT-tiny, BERT-mini, the reference; then the pairs of BERT-tiny and the device:
+    RelationExtraction:      60 questions:  35.0 /  43.7    23.3 /  36.1    45.0 /  58.8    58.3 /  72.4; both right 8, only BERT-tiny 6, only the device 13 (such a split by chance: 0.167)
+    HotpotQA:                60 questions:  16.7 /  26.2    11.7 /  20.8    25.0 /  38.6    31.7 /  44.8; both right 5, only BERT-tiny 2, only the device 5 (such a split by chance: 0.453)
+
+  a trial: the small BERTs have read a few questions of the dev part; no rule is read
+20:12:48 run200 small done
+run200 small exit 0 Mon Dec 28 20:12:48 UTC 2026
+20:13:04 BERT184 tiny reads o1: 4181 answers given, 1.3 ms an answer: data/bert184.tiny.o1.jsonl (6 s)
+20:13:04 BERT184 tiny reads o2: 2302 answers given, 2.4 ms an answer: data/bert184.tiny.o2.jsonl (11 s)
+20:13:47 BERT184 mini reads o1: 4181 answers given, 4.5 ms an answer: data/bert184.mini.o1.jsonl (19 s)
+20:13:47 BERT184 mini reads o2: 2302 answers given, 8.7 ms an answer: data/bert184.mini.o2.jsonl (39 s)
+Stage 200: the breadth of a small reader that has read much -- the small BERTs of stage 184 read the five other sets of stage 188; nothing is taught
+
+  device:   the device (the cell and the reader blind), 1705163 weights; at home (the test half of SQuAD, the question alone under its page, 1521 questions): 56.1 % of the exact match
+  tiny:     BERT-tiny of stage 184, 4369666 weights; at home (the test half of SQuAD, the question alone under its page, 1521 questions): 37.1 % of the exact match
+  mini:     BERT-mini of stage 184, 11105282 weights; at home (the test half of SQuAD, the question alone under its page, 1521 questions): 63.0 % of the exact match
+  reference: GPT-2 small of stage 165, writes by itself, 124439808 weights; at home (the test half of SQuAD, the question alone under its page, 1521 questions): 54.2 % of the exact match
+
+  the dev part, the exact match / F1 of the device, BERT-tiny, BERT-mini, the reference; then the pairs of BERT-tiny and the device:
+    RelationExtraction:     150 questions:  34.7 /  45.9    18.7 /  34.0    38.0 /  52.9    53.3 /  66.3; both right 20, only BERT-tiny 8, only the device 32 (such a split by chance: 0.000)
+    NaturalQuestionsShort:  150 questions:  23.3 /  34.1    14.0 /  30.0    26.7 /  44.3    26.7 /  45.3; both right 12, only BERT-tiny 9, only the device 23 (such a split by chance: 0.020)
+    DROP:                   119 questions:   5.0 /   9.1     4.2 /  10.2     9.2 /  14.3    10.9 /  14.7; both right 1, only BERT-tiny 4, only the device 5 (such a split by chance: 1.000)
+    HotpotQA:               150 questions:  22.0 /  29.7    13.3 /  24.6    30.7 /  45.3    33.3 /  47.1; both right 12, only BERT-tiny 8, only the device 21 (such a split by chance: 0.024)
+    BioASQ:                  81 questions:  22.2 /  32.9    13.6 /  27.7    28.4 /  37.1    42.0 /  50.2; both right 2, only BERT-tiny 9, only the device 16 (such a split by chance: 0.230)
+
+  the test part, the exact match / F1 of the device, BERT-tiny, BERT-mini, the reference; then the pairs of BERT-tiny and the device:
+    RelationExtraction:    1350 questions:  39.2 /  48.6    23.0 /  40.8    46.6 /  60.2    57.3 /  70.3; both right 218, only BERT-tiny 93, only the device 311 (such a split by chance: 0.000)
+    NaturalQuestionsShort: 1350 questions:  28.9 /  38.1    22.4 /  35.8    36.2 /  48.5    27.5 /  43.9; both right 196, only BERT-tiny 106, only the device 194 (such a split by chance: 0.000)
+    DROP:                  1062 questions:   6.1 /   9.6     3.6 /   9.0     9.8 /  15.6    12.2 /  17.9; both right 16, only BERT-tiny 22, only the device 49 (such a split by chance: 0.002)
+    HotpotQA:              1350 questions:  18.6 /  27.9    15.0 /  25.2    30.1 /  43.5    33.6 /  47.9; both right 97, only BERT-tiny 105, only the device 154 (such a split by chance: 0.003)
+    BioASQ:                 721 questions:  28.0 /  39.0    14.4 /  27.2    31.6 /  44.7    33.0 /  43.7; both right 68, only BERT-tiny 36, only the device 134 (such a split by chance: 0.000)
+
+      RelationExtraction:    sentences of Wikipedia, questions from templates of relations
+      NaturalQuestionsShort: paragraphs of Wikipedia, queries typed into a search engine
+      DROP:                  paragraphs of Wikipedia, questions that compare and count
+      HotpotQA:              two paragraphs of Wikipedia, questions that need both
+      BioASQ:                abstracts of biomedical papers, not Wikipedia
+
+  the middle of the five sets, the exact match (F1), and its part of the number at home:
+    device:    24.2 % ( 32.6 %) is 0.43 of 56.1 %
+    tiny:      15.7 % ( 27.6 %) is 0.42 of 37.1 %
+    mini:      30.9 % ( 42.5 %) is 0.49 of 63.0 %
+    reference:  32.7 % ( 44.8 %) is 0.60 of 54.2 %
+
+  W: what a reader of the weight of the device has read before its school does not give the breadth (BERT-tiny keeps 0.42 of its number at home on the questions of other people; the device keeps 0.43, the reference 0.60; 0.55 and more gives, 0.47 and less does not)
+  M: at 6.5 times the weight of the device it gives a part of the breadth (BERT-mini keeps 0.49; the same thresholds)
+  A: on the questions of other people BERT-tiny answers less often than the device (-8.5 points of the exact match in the middle of the five sets: 15.7 % against 24.2 %; the threshold is 3.0; at home -18.9)
+  for reading: a set by a set, BERT-tiny against the device: RelationExtraction -16.1, NaturalQuestionsShort -6.5, DROP -2.5, HotpotQA -3.6, BioASQ -13.6; BERT-mini against the device: RelationExtraction +7.4, NaturalQuestionsShort +7.3, DROP +3.7, HotpotQA +11.5, BioASQ +3.6; BERT-mini against the reference: RelationExtraction -10.7, NaturalQuestionsShort +8.7, DROP -2.4, HotpotQA -3.5, BioASQ -1.4
+  for reading: the part of home a set keeps: RelationExtraction: the device 0.70, BERT-tiny 0.62, BERT-mini 0.74, the reference 1.06; NaturalQuestionsShort: the device 0.52, BERT-tiny 0.60, BERT-mini 0.58, the reference 0.51; DROP: the device 0.11, BERT-tiny 0.10, BERT-mini 0.16, the reference 0.23; HotpotQA: the device 0.33, BERT-tiny 0.40, BERT-mini 0.48, the reference 0.62; BioASQ: the device 0.50, BERT-tiny 0.39, BERT-mini 0.50, the reference 0.61
+  for reading: the text that is not Wikipedia (BioASQ) against the four sets of Wikipedia in the middle: device 28.0 % against 23.2 %; tiny 14.4 % against 16.0 %; mini 31.6 % against 30.7 %; reference 33.0 % against 32.6 %
+20:13:50 run200 done
+run200 exit 0 Mon Dec 28 20:13:50 UTC 2026
+stage 200 end Mon Dec 28 20:13:50 UTC 2026, 11587 MB free
