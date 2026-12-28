@@ -1,0 +1,26 @@
+stage 190 start Mon Dec 28 12:59:58 UTC 2026, 12324 MB free
+13:02:55 the short reading of the pages: 177 s (QUICK190 seconds: the text 1, the word counts 12, the tables of the library 93, the memory of enwik8 62, the cell 4, the reader 5; in all 177)
+13:12:16 the long reading of the pages: 561 s
+SAME190 states pages: 27776 bytes of the short reading, the first 27520 compared with the long one; 12066 states at the same places (0 places are kept by one reading only)
+SAME190 states pages: 3079765 of 3088896 numbers are the same as kept (99.7044 %), 5770 of 12066 states are the same whole; the greatest difference of a number 0.001953, the mean 8.02e-08
+SAME190 states pages: the log-probability of a byte differs by 1.05e-05 at most; the cell reads these bytes at 1.216869 bits (short) and 1.216869 bits (long)
+SAME190 answers pages: the same answer at 30 of 30 questions (100.0 %), at the same words of the page at 30; the logarithm of the share of the answer differs by 0.0000 at most
+13:14:45 the short reading of the pages in the other order: 149 s (QUICK190 seconds: the text 1, the word counts 0, the tables of the library 106, the memory of enwik8 34, the cell 3, the reader 5; in all 149)
+OWN189: 24 questions on 8 pages answered
+OWN189: of the 24 questions with an answer to compare with, the answer of the device is the same at 19 (the exact match 79.2 %, F1 84.0 %)
+13:33:40 the tables of the library of 900 MB for the head of alone8: 1135 s
+13:34:56 the cell has read the head: 76 s; alone8 test: 312500 bytes read by the cell at 1.1394 bits, 79592 points, 47214 words, 126806 states kept in data/states-
+the head of alone8: 259 questions, all of the half for choosing
+FREE186 collect states-head: 259 answers, the answer is a run of at most 16 words among the candidates at 249 of them (96.1 %), 292 runs; a page gives 172 candidates on average; 20 numbers of the search a word, the state
+SAME190 answers head: the same answer at 259 of 259 questions (100.0 %), at the same words of the page at 259; the logarithm of the share of the answer differs by 0.0001 at most
+STAGE 190: the short reading against the long one
+  the made-up pages, the library of 90 MB: the same answer at 30 of 30 copies of a page; 12066 states of the cell at the same places, 99.7044 % of their numbers the same as kept, the greatest difference 0.001953
+  the head of alone8, the library of 900 MB: the same answer at 259 of 259 questions (100.0 %); the exact match on them 61.8 % long, 61.8 % short
+  seconds on four cores: the long reading of the pages 561; the short one 177 the first time, 149 when what is counted once is there; the head with the library of 900 MB: the tables 1135, the memory and the cell 76, the reader 4
+  the pages in the other order (for reading): the same answer at 24 of 24 questions; the answer is the one written beforehand at 19 (the order of the file) and at 19 (the other order)
+  C: the short reading is the same reading (the same answer at 100.0 % of the questions of the head; 99 % and more: the same, under 95 %: another)
+  T: a batch of pages is several times cheaper (the long reading takes 3.8 times the short one: 561 s against 149 s; 5 and more: five times, under 2: hardly)
+13:35:01 run190 done
+run190 exit 0 Mon Dec 28 13:35:01 UTC 2026, 10901 MB free
+the kept followers of the memory, MB: 691	/home/user/MX-Project/research_m5/results/stage190/data/work/tops
+stage 190 end Mon Dec 28 13:35:02 UTC 2026, 12296 MB free
