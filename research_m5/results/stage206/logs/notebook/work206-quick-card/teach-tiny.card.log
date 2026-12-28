@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/user/MX-Project/research_m5/results/stage206/../stage177/span177.py", line 321, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/MX-Project/research_m5/results/stage206/../stage177/span177.py", line 317, in main
+    return dict(teach=teach, read=read)[args.what](args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage206/../stage177/span177.py", line 176, in teach
+    kept.append(kept_of(texts[-1], args.attend, device, tables))
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage206/../stage177/span177.py", line 158, in kept_of
+    kept = Kept(text, attend, device, tables)
+  File "/home/user/MX-Project/research_m5/results/stage206/../stage177/span177.py", line 100, in __init__
+    self.before = put(points.q_row[points.words].astype(np.int64), tables)
+                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage206/../stage177/span177.py", line 97, in <lambda>
+    put = lambda a, d=device: torch.from_numpy(np.ascontiguousarray(a)).to(d)
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled

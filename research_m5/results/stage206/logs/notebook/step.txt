@@ -1,0 +1,49 @@
+notebook 206 start Mon Dec 28 21:47:59 UTC 2026, 11539 MB free
+quick exit 0 Mon Dec 28 21:59:58 UTC 2026, 719 s, 10882 MB free
+again exit 0 Mon Dec 28 22:00:03 UTC 2026, 5 s, 10882 MB free
+card exit 0 Mon Dec 28 22:01:52 UTC 2026, 109 s, 10266 MB free
+quick: ядер: 4 | устройство: cpu | сети: tiny mini gpt2
+quick: 21:48:17 the texts of SQuAD: school-1 alone (alone8 is the text of the processor, byte for byte)
+quick: 21:48:32 the questions of other people: 4181 and 2302 questions in two texts (byte for byte the texts of the processor)
+quick: 21:49:20 tiny: the answers are given, 0 minutes
+quick: 21:51:00 mini: the answers are given, 1 minutes
+quick: 21:59:56 gpt2: the answers are given, 8 minutes
+quick:     tiny:      2.5 /  10.6      7.3     3.3       -     2.7       -      4.4*  1.78
+quick:     mini:      6.2 /  15.6     11.3     5.7       -     4.1       -      7.0*  1.13
+quick:     gpt2:      3.1 /  16.0      6.7     3.3       -     3.4       -      4.4*  1.42
+quick: 21:59:58 ladder206 done
+again: ядер: 4 | устройство: cpu | сети: tiny mini gpt2
+again: 22:00:00 the texts of SQuAD: school-1 alone (alone8 is the text of the processor, byte for byte)
+again: 22:00:00 the questions of other people: 4181 and 2302 questions in two texts (byte for byte the texts of the processor)
+again: 22:00:00 tiny: its answers are there
+again: 22:00:00 mini: its answers are there
+again: 22:00:00 gpt2: its answers are there
+again:     tiny:      2.5 /  10.6      7.3     3.3       -     2.7       -      4.4*  1.78
+again:     mini:      6.2 /  15.6     11.3     5.7       -     4.1       -      7.0*  1.13
+again:     gpt2:      3.1 /  16.0      6.7     3.3       -     3.4       -      4.4*  1.42
+again: 22:00:02 ladder206 done
+card: ядер: 4 | устройство: cuda | сети: tiny
+card: 22:00:19 the texts of SQuAD: school-1 alone (alone8 is the text of the processor, byte for byte)
+card: 22:00:35 the questions of other people: 4181 and 2302 questions in two texts (byte for byte the texts of the processor)
+card: 22:00:39 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+card: 22:00:46 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+card: 22:00:59 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+card: 22:01:08 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+card: 22:01:19 tiny on alone: the card failed the reading, it goes on the processor
+card: 22:01:25 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+card: 22:01:34 tiny on o1: the card failed the reading, it goes on the processor
+card: 22:01:39 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+card: 22:01:48 tiny on o2: the card failed the reading, it goes on the processor
+card: 22:01:50 tiny: the answers are given, 1 minutes
+card:     tiny:      2.5 /  10.6      7.3     3.3       -     2.7       -      4.4*  1.78
+card: 22:01:51 ladder206 done
+the school text of the notebook is the school text of the processor (8f3c5c0febd9f782b4aca7259d563c899f6a88584c64a48ae818e42b873d48e6)
+the answers of the school text stand where they stand on the processor
+ENC206 basis of gpt2 on school8: 57253 pieces of words, the two last layers are 1536 numbers, the first 256 main directions hold 79.4 % of the spread: SCRATCH/try206/nbq/big/work206-quick/nets/gpt2/basis.npz (86 s)
+ENC206 basis of mini on school8: 47338 pieces of words, the two last layers are 512 numbers, the first 256 main directions hold 97.3 % of the spread: SCRATCH/try206/nbq/big/work206-quick/nets/mini/basis.npz (18 s)
+ENC206 alone8: 200000 bytes read by gpt2 (124439808 weights, nothing taught; it reads one way), 57837 pieces of words (1.91 a word), 50692 points, 30349 words, 81041 states of 256 numbers (the basis of basis.npz) kept in SCRATCH/try206/nbq/big/work206-quick/nets/gpt2/states/alone (97 s)
+ENC206 alone8: 200000 bytes read by mini (11104768 weights, nothing taught; it reads both ways), 47752 pieces of words (1.57 a word), 50692 points, 30349 words, 81041 states of 256 numbers (the basis of basis.npz) kept in SCRATCH/try206/nbq/big/work206-quick/nets/mini/states/alone (6 s)
+ENC206 alone8: 200000 bytes read by tiny (4369408 weights, nothing taught; it reads both ways), 47752 pieces of words (1.57 a word), 50692 points, 30349 words, 81041 states of 256 numbers kept in SCRATCH/try206/nbq/big/work206-quick/nets/tiny/states/alone (1 s)
+a work folder, MB: 653	SCRATCH/try206/nbq/big/work206-quick
+a work folder, MB: 616	SCRATCH/try206/nbq/big/work206-quick-card
+notebook 206 end Mon Dec 28 22:01:53 UTC 2026, 11534 MB free

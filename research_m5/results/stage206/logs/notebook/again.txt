@@ -1,0 +1,90 @@
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu | сети: tiny mini gpt2
+быстрый режим: первые 200 000 байт каждого текста, игрушечное обучение — числа не в счёт
+
+===== cell 3 =====
+enwik8, SQuAD v1.1, пять наборов MRQA и сети проверены: tiny mini gpt2
+
+===== cell 5 =====
+22:00:00 the texts of SQuAD: school-1 alone (alone8 is the text of the processor, byte for byte)
+22:00:00 the questions of other people: 4181 and 2302 questions in two texts (byte for byte the texts of the processor)
+22:00:00 tiny: its answers are there
+22:00:00 mini: its answers are there
+22:00:00 gpt2: its answers are there
+Stage 206: a ladder of frozen nets under one reader -- over the frozen states of a pre-trained net that nobody taught to answer, the reader of the device (340 722 weights) is taught as blind was; the pair answers the questions of SQuAD and of five other sets
+
+  tiny:        4369408 weights, reads both ways; a state is 256 numbers (the two last layers as they are); the reader: taught on cpu kept epoch 1 of 1
+  mini:       11104768 weights, reads both ways; a state is 256 numbers (the two last layers in a basis of the first school text); the reader: taught on cpu kept epoch 1 of 1
+  gpt2:      124439808 weights, reads one way; a state is 256 numbers (the two last layers in a basis of the first school text); the reader: taught on cpu kept epoch 1 of 1
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what the pair keeps of its home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    tiny:      2.5 /  10.6      7.3     3.3       -     2.7       -      4.4*  1.78
+    mini:      6.2 /  15.6     11.3     5.7       -     4.1       -      7.0*  1.13
+    gpt2:      3.1 /  16.0      6.7     3.3       -     3.4       -      4.4*  1.42
+
+  a trial: the first bytes of the texts, a few blocks of the school, the dev parts only (* the middle of the sets that have questions there); no rule is read
+22:00:02 ladder206 done
+
+===== cell 7 =====
+[re] What was the launch date of USA-183?
+  tiny:   'Delta II' — нет
+  mini:   '26 September 2005' — верно
+  gpt2:   '03:37:00 UTC on 26 September 2005' — нет
+  люди: '26 September 2005'
+
+[hotpot] Who directed the film in which Catherine Ann &quot;Kate&quot; Bosworth made her debut?
+  tiny:   '1998 American drama' — нет
+  mini:   'Robert Redford, based on the 1995 novel "The Horse Whisperer" by Nicholas Evans' — нет
+  gpt2:   'Ann' — нет
+  люди: 'Robert Redford'
+
+[hotpot] Reima Karppinen won a silver medal in the double sculls at the Rowing Championships held in what German city?
+  tiny:   '1958' — нет
+  mini:   '30 August to 6 September 1981' — нет
+  gpt2:   'the 1981 World Rowing Championships' — нет
+  люди: 'Oberschleißheim'
+
+[re] Which country is Natascha Badmann a citizen of?
+  tiny:   'Switzerland' — верно
+  mini:   'Natascha Badmann is a professional triathlete from Switzerland' — нет
+  gpt2:   'a professional triathlete from Switzerland and was the first European woman to win the Ironman Triathlon' — нет
+  люди: 'Switzerland'
+
+[re] What is the name of Boris Diaw's team?
+  tiny:   '1982' — нет
+  mini:   '16, 1982' — нет
+  gpt2:   '16, 1982' — нет
+  люди: 'San Antonio Spurs'
+
+[hotpot] The Little River Railroad is operated between Maryville and what pioneer Appalachian and resort community?
+  tiny:   'historic class III railroad that operated between Maryville and Elkmont, Tennessee' — нет
+  mini:   'Maryville' — нет
+  gpt2:   'Maryville and Elkmont' — нет
+  люди: 'Elkmont, Tennessee'
+
+[re] On what date did Battle of Rawa end?
+  tiny:   'Great Battle of Galicia' — нет
+  mini:   'Rickard, J. (23 February' — нет
+  gpt2:   'Rava' — нет
+  люди: '11 September 1914'
+
+[nq] who owns the delano hotel in las vegas
+  tiny:   'Las Vegas Strip in Paradise , Nevada' — нет
+  mini:   'September 2 , 2014' — нет
+  gpt2:   'MGM Resorts International' — верно
+  люди: 'MGM Resorts International'
+
+[hotpot] Veljko Čubrilović was involved in the assassination of which heir to the Austro-Hungarian throne?
+  tiny:   'Bosnian Serb' — нет
+  mini:   '1896' — нет
+  gpt2:   'Ferdinand' — нет
+  люди: 'Franz Ferdinand Carl Ludwig Joseph Maria'
+
+[re] In what year was Margraviate of Brandenburg formed?
+  tiny:   'Holy Roman' — нет
+  mini:   'Brandenburg (German: Markgrafschaft Brandenburg' — нет
+  gpt2:   'Brandenburg' — нет
+  люди: '1157'
+

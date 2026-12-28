@@ -1,0 +1,75 @@
+
+===== cell 1 =====
+ядер: 4 | устройство: cuda | сети: tiny
+быстрый режим: первые 200 000 байт каждого текста, игрушечное обучение — числа не в счёт
+
+===== cell 3 =====
+enwik8, SQuAD v1.1, пять наборов MRQA и сети проверены: tiny
+
+===== cell 5 =====
+22:00:19 the texts of SQuAD: school-1 alone (alone8 is the text of the processor, byte for byte)
+22:00:35 the questions of other people: 4181 and 2302 questions in two texts (byte for byte the texts of the processor)
+22:00:39 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+22:00:46 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+22:00:59 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+22:01:06 tiny: tiny (4369408 weights, nothing taught; it reads both ways), 47752 pieces of words (1.57 a word), 50692 points, 30349 words, 81041 states of 256 number
+22:01:08 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+22:01:18 tiny: teach done: kept epoch 1 of 1 (the exact match 2.5 %, F1 10.6 % of the dev half): SCRATCH
+22:01:19 tiny on alone: the card failed the reading, it goes on the processor
+22:01:25 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+22:01:34 tiny on o1: the card failed the reading, it goes on the processor
+22:01:39 tiny: the card failed (AssertionError: Torch not compiled with CUDA enabled), the net reads on the processor
+22:01:48 tiny on o2: the card failed the reading, it goes on the processor
+22:01:50 tiny: the answers are given, 1 minutes
+Stage 206: a ladder of frozen nets under one reader -- over the frozen states of a pre-trained net that nobody taught to answer, the reader of the device (340 722 weights) is taught as blind was; the pair answers the questions of SQuAD and of five other sets
+
+  tiny:        4369408 weights, reads both ways; a state is 256 numbers (the two last layers as they are); the reader: taught on cpu kept epoch 1 of 1
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what the pair keeps of its home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    tiny:      2.5 /  10.6      7.3     3.3       -     2.7       -      4.4*  1.78
+
+  a trial: the first bytes of the texts, a few blocks of the school, the dev parts only (* the middle of the sets that have questions there); no rule is read
+22:01:51 ladder206 done
+
+===== cell 7 =====
+[re] What was the launch date of USA-183?
+  tiny:   'Delta II' — нет
+  люди: '26 September 2005'
+
+[hotpot] Who directed the film in which Catherine Ann &quot;Kate&quot; Bosworth made her debut?
+  tiny:   '1998 American drama' — нет
+  люди: 'Robert Redford'
+
+[hotpot] Reima Karppinen won a silver medal in the double sculls at the Rowing Championships held in what German city?
+  tiny:   '1958' — нет
+  люди: 'Oberschleißheim'
+
+[re] Which country is Natascha Badmann a citizen of?
+  tiny:   'Switzerland' — верно
+  люди: 'Switzerland'
+
+[re] What is the name of Boris Diaw's team?
+  tiny:   '1982' — нет
+  люди: 'San Antonio Spurs'
+
+[hotpot] The Little River Railroad is operated between Maryville and what pioneer Appalachian and resort community?
+  tiny:   'historic class III railroad that operated between Maryville and Elkmont, Tennessee' — нет
+  люди: 'Elkmont, Tennessee'
+
+[re] On what date did Battle of Rawa end?
+  tiny:   'Great Battle of Galicia' — нет
+  люди: '11 September 1914'
+
+[nq] who owns the delano hotel in las vegas
+  tiny:   'Las Vegas Strip in Paradise , Nevada' — нет
+  люди: 'MGM Resorts International'
+
+[hotpot] Veljko Čubrilović was involved in the assassination of which heir to the Austro-Hungarian throne?
+  tiny:   'Bosnian Serb' — нет
+  люди: 'Franz Ferdinand Carl Ludwig Joseph Maria'
+
+[re] In what year was Margraviate of Brandenburg formed?
+  tiny:   'Holy Roman' — нет
+  люди: '1157'
+
