@@ -1,0 +1,16 @@
+
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 3484.05it/s]
+GEN176: the kept weights gpt165.pt write the answers, 40 tokens at most (2 s)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+SCRATCH/venv139/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+  seek: 200 of 1521 answers (47 s)
+  seek: 400 of 1521 answers (94 s)
+  seek: 600 of 1521 answers (141 s)
+  seek: 800 of 1521 answers (197 s)
+  seek: 1000 of 1521 answers (242 s)
+  seek: 1200 of 1521 answers (292 s)
+  seek: 1400 of 1521 answers (339 s)
+seek: 1521 answers written; the line ended at 99.7 % of them, 5.5 tokens an answer, 0 pages cut: data/gpt176.seek.jsonl (368 s)
+GEN176 done (368 s)

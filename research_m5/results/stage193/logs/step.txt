@@ -1,0 +1,58 @@
+stage 193 start Mon Dec 28 16:21:46 UTC 2026, 11741 MB free
+16:22:02 the check: the search over the words alone finds the page of sole8 for 3108 of 3108 questions (15 s)
+16:22:02 seek, the dev half (1587 questions): the paragraph of the question is the first found for 76.1 %, among the first three for 86.8 %, ten for 93.6 %; the answer stands in the first page for 78.6 %, in o
+16:44:15 the tables of the library: 900000000 bytes of enwik9 counted, 645 MB
+16:50:21 seek: the states of the cell are kept: STATES144 seek8 test: 5000000 bytes read by the cell at 0.8166 bits, 2279101 points, 543103 words, 2822204 states kept i
+16:50:40 SPAN175 collect seek: 3108 answers, the answer is a run of at most 16 words among the candidates at 2402 of them (77.3 %), 2874 runs; a page gives 165 candidates on average; the device gives "none of 
+16:50:49 SPAN177 blind.pt reads seek: 1587 answers given (epoch 5); the answer is in reach at 77.1 %, the run begins where a right one does at 43.7 %, the device's first choice does at 38.6 %: data-small/answers/blind.seek.jsonl (7 s)
+16:51:00 seek: 9 answers written; the line ended at 100.0 % of them, 10.2 tokens an answer, 0 pages cut: data-small/gpt176.seek.jsonl (8 s)
+Stage 193: the search by pieces of words -- a question finds its page among the 20446 paragraphs of SQuAD by BM25 over the words, the pieces of 4 signs of the words (x 0.50) and the pairs of words (x 0.25), no weights; the device is the frozen cell and the third reader that gets nothing of the two readings (1705163 weights), the reference is GPT-2 small that writes by itself (124439808 weights)
+
+  the check -- the search over the words alone finds the page of sole8 for 3108 of 3108 questions
+
+  the dev half (1587 questions):
+    the search by the words alone (sole8): the paragraph of the question is the first found for  69.9 %, among the first three for  83.0 %, ten for  91.7 %; the answer stands in the first page for  72.7 %, in one of three for  84.9 %
+    the search by the words, the pieces and the pairs: the paragraph of the question is the first found for  76.1 %, among the first three for  86.8 %, ten for  93.6 %; the answer stands in the first page for  78.6 %, in one of three for  88.7 %
+    the device, the exact match / F1 against every answer people gave, per cent: the words alone 42.7 / 49.2, the new search 46.6 / 53.9 (+4.0 points of the exact match); under its own paragraph 57.0 / 65.5
+    the page is the page of sole8 for 1340 questions (the device is right at 49.6 % of them on sole8 and at 49.6 % here); the new page is the paragraph of the question for 124 (right at 0.8 % of them on sole8, at 58.9 % here, at 58.9 % alone under that paragraph in alone8); another new page for 123 (right at 9.8 % on sole8 and at 2.4 % here; the answer stands in the new page for 10)
+    where the answer stands in the page found: the device is right at 59.0 % of 1247 questions; where it does not: at 1.2 % of 340
+    the device, the words alone and the new search: both right 666, only the words 11, only the new search 74, neither 836 (such a split by chance: 0.000)
+
+  a trial: no rule is read, the search has not said the test half and the device has not read it
+16:51:02 run193 small done: the device has not read the test half
+run193 small exit 0 Mon Dec 28 16:51:02 UTC 2026
+16:51:13 the check: the search over the words alone finds the page of sole8 for 3108 of 3108 questions (11 s)
+16:51:13 seek, the dev half (1587 questions): the paragraph of the question is the first found for 76.1 %, among the first three for 86.8 %, ten for 93.6 %; the answer stands in the first page for 78.6 %, in o
+16:51:13 SPAN175 collect seek: 3108 answers, the answer is a run of at most 16 words among the candidates at 2402 of them (77.3 %), 2874 runs; a page gives 165 candidates on average; the device gives "none of 
+16:51:24 SPAN177 blind.pt reads seek: 3108 answers given (epoch 5); the answer is in reach at 77.3 %, the run begins where a right one does at 42.7 %, the device's first choice does at 37.8 %: data/answers/blind.seek.jsonl (9 s)
+16:57:35 seek: 1521 answers written; the line ended at 99.7 % of them, 5.5 tokens an answer, 0 pages cut: data/gpt176.seek.jsonl (368 s)
+Stage 193: the search by pieces of words -- a question finds its page among the 20446 paragraphs of SQuAD by BM25 over the words, the pieces of 4 signs of the words (x 0.50) and the pairs of words (x 0.25), no weights; the device is the frozen cell and the third reader that gets nothing of the two readings (1705163 weights), the reference is GPT-2 small that writes by itself (124439808 weights)
+
+  the check -- the search over the words alone finds the page of sole8 for 3108 of 3108 questions
+
+  the dev half (1587 questions):
+    the search by the words alone (sole8): the paragraph of the question is the first found for  69.9 %, among the first three for  83.0 %, ten for  91.7 %; the answer stands in the first page for  72.7 %, in one of three for  84.9 %
+    the search by the words, the pieces and the pairs: the paragraph of the question is the first found for  76.1 %, among the first three for  86.8 %, ten for  93.6 %; the answer stands in the first page for  78.6 %, in one of three for  88.7 %
+    the device, the exact match / F1 against every answer people gave, per cent: the words alone 42.7 / 49.2, the new search 46.6 / 53.9 (+4.0 points of the exact match); under its own paragraph 57.0 / 65.5
+    the page is the page of sole8 for 1340 questions (the device is right at 49.6 % of them on sole8 and at 49.6 % here); the new page is the paragraph of the question for 124 (right at 0.8 % of them on sole8, at 58.9 % here, at 58.9 % alone under that paragraph in alone8); another new page for 123 (right at 9.8 % on sole8 and at 2.4 % here; the answer stands in the new page for 10)
+    where the answer stands in the page found: the device is right at 59.0 % of 1247 questions; where it does not: at 1.2 % of 340
+    the device, the words alone and the new search: both right 666, only the words 11, only the new search 74, neither 836 (such a split by chance: 0.000)
+
+  the test half (1521 questions):
+    the search by the words alone (sole8): the paragraph of the question is the first found for  73.1 %, among the first three for  84.7 %, ten for  91.3 %; the answer stands in the first page for  75.5 %, in one of three for  86.5 %
+    the search by the words, the pieces and the pairs: the paragraph of the question is the first found for  78.2 %, among the first three for  88.9 %, ten for  94.0 %; the answer stands in the first page for  80.3 %, in one of three for  90.5 %
+    the device, the exact match / F1 against every answer people gave, per cent: the words alone 43.5 / 51.6, the new search 46.0 / 54.2 (+2.5 points of the exact match); under its own paragraph 56.1 / 65.4
+    the page is the page of sole8 for 1296 questions (the device is right at 49.5 % of them on sole8 and at 49.5 % here); the new page is the paragraph of the question for 109 (right at 1.8 % of them on sole8, at 50.5 % here, at 50.5 % alone under that paragraph in alone8); another new page for 116 (right at 15.5 % on sole8 and at 2.6 % here; the answer stands in the new page for 7)
+    where the answer stands in the page found: the device is right at 57.2 % of 1221 questions; where it does not: at 0.0 % of 300
+    the device, the words alone and the new search: both right 645, only the words 16, only the new search 54, neither 806 (such a split by chance: 0.000)
+
+  the reference on the test half, the exact match / F1: the words alone 40.4 / 50.2, the new search 43.3 / 53.5 (+2.8 points of the exact match)
+  the new search, the device and the reference: both right 467, only the device 232, only the reference 191, neither 631 (such a split by chance: 0.052)
+  the reference, the words alone and the new search: both right 600, only the words 15, only the new search 58, neither 848 (such a split by chance: 0.000)
+
+  P: the search by pieces of words lifts the answers of the device a little (46.0 % of the answers against 43.5 % with the words alone, +2.5 points of the exact match; 3.0 points and more lifts, up to 1.0 does not)
+  Q: on the pages of the new search the device gives the answer as often as the reference (46.0 % against 43.3 %, +2.7 points; the threshold is 3.0)
+  for reading: the paragraph of the question is the first found for 78.2 % against 73.1 % (+5.1 points), the answer stands in the first page for 80.3 % against 75.5 % (+4.7); of a point of pages with the answer the device makes 0.53 of a point of the exact match; the gap to its own paragraph is 10.1 points (12.6 with the words alone)
+16:57:37 run193 done
+run193 exit 0 Mon Dec 28 16:57:37 UTC 2026
+stage 193 end Mon Dec 28 16:57:37 UTC 2026, 11592 MB free
