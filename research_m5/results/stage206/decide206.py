@@ -19,7 +19,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.environ.get("MX_RESULTS") or os.path.join(HERE, ".."), "stage188"))
-from decide188 import SETS, chance, pct, rows, scores_of  # noqa: E402  (it puts stage 175 on the path)
+from decide188 import SETS, pct, rows, scores_of  # noqa: E402  (it puts stage 175 on the path)
 
 BROAD, NARROW, SAME, REPEAT, LIFTS, NOTHING = 0.55, 0.47, 3.0, 2.0, 1.5, 0.5
 FIVE = tuple(short for short, _, _ in SETS)
@@ -31,6 +31,15 @@ WHOLE = dict(what="the reference: GPT-2 small taught whole in the same school, i
                   "188)",
              weights=124439808, home=54.2, five=(57.3, 27.5, 12.2, 33.6, 33.0))
 TINY = None  # the pair of stage 205 on the processor: dict(home=..., five=(...)); written in when stage 205 is closed
+
+
+def chance(a, b):
+    """How often a split at least as uneven as a against b comes by chance when both sides are equally likely
+    (whole numbers all the way: the split of thousands of questions does not fit a float)."""
+    n, k = a + b, min(a, b)
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
 
 
 def middle(five):
