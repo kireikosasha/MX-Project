@@ -1,0 +1,135 @@
+Stage 202: the kind of the thing asked for as a filter of the answers of the reader
+
+  blind the reader of stage 177 as it is: the runs of 6483 questions; the first run is the answer kept before at 6483 of 6483
+  mixed taught further on three other sets (stage 199): the runs of 6483 questions; the first run is the answer kept before at 6483 of 6483
+  the judge school:       3 seeds, 6483 questions
+  the judge counted-00090: 3 seeds, 6483 questions
+  the judge counted-00900: 3 seeds, 6483 questions
+  the judge given:        3 seeds, 6483 questions
+
+  blind, the dev part: the exact match, per cent
+    RelationExtraction:     150 questions; as it is 34.7; people's answer among the first 2, 5, 20 runs: 55.3, 72.7, 92.0; true kind 43.3
+      the judge school:       always 36.0 (the answer changes at 42: 9 become right, 7 wrong; such a split by chance: 0.804); sure 36.7 (the answer changes at 32: 9 become right, 6 wrong; such a split by chance: 0.607)
+      the judge counted-00090: always 37.3 (the answer changes at 40: 8 become right, 4 wrong; such a split by chance: 0.388); sure 38.0 (the answer changes at 26: 7 become right, 2 wrong; such a split by chance: 0.180)
+      the judge counted-00900: always 37.3 (the answer changes at 42: 9 become right, 5 wrong; such a split by chance: 0.424); sure 38.0 (the answer changes at 27: 7 become right, 2 wrong; such a split by chance: 0.180)
+      the judge given:        always 35.3 (the answer changes at 38: 7 become right, 6 wrong; such a split by chance: 1.000); sure 37.3 (the answer changes at 26: 7 become right, 3 wrong; such a split by chance: 0.344)
+    NaturalQuestionsShort:  150 questions; as it is 23.3; people's answer among the first 2, 5, 20 runs: 29.3, 44.7, 75.3; true kind 28.0
+      the judge school:       always 23.3 (the answer changes at 37: 4 become right, 4 wrong; such a split by chance: 1.000); sure 23.3 (the answer changes at 27: 3 become right, 3 wrong; such a split by chance: 1.000)
+      the judge counted-00090: always 23.3 (the answer changes at 37: 4 become right, 4 wrong; such a split by chance: 1.000); sure 24.0 (the answer changes at 29: 4 become right, 3 wrong; such a split by chance: 1.000)
+      the judge counted-00900: always 23.3 (the answer changes at 36: 4 become right, 4 wrong; such a split by chance: 1.000); sure 25.3 (the answer changes at 28: 4 become right, 1 wrong; such a split by chance: 0.375)
+      the judge given:        always 24.0 (the answer changes at 37: 4 become right, 3 wrong; such a split by chance: 1.000); sure 24.7 (the answer changes at 32: 4 become right, 2 wrong; such a split by chance: 0.688)
+    DROP:                   119 questions; as it is 5.0; people's answer among the first 2, 5, 20 runs: 10.9, 18.5, 51.3; true kind 7.6
+      the judge school:       always 6.7 (the answer changes at 51: 2 become right, 0 wrong; such a split by chance: 0.500); sure 6.7 (the answer changes at 41: 2 become right, 0 wrong; such a split by chance: 0.500)
+      the judge counted-00090: always 6.7 (the answer changes at 49: 2 become right, 0 wrong; such a split by chance: 0.500); sure 6.7 (the answer changes at 35: 2 become right, 0 wrong; such a split by chance: 0.500)
+      the judge counted-00900: always 6.7 (the answer changes at 51: 2 become right, 0 wrong; such a split by chance: 0.500); sure 6.7 (the answer changes at 37: 2 become right, 0 wrong; such a split by chance: 0.500)
+      the judge given:        always 6.7 (the answer changes at 49: 2 become right, 0 wrong; such a split by chance: 0.500); sure 6.7 (the answer changes at 39: 2 become right, 0 wrong; such a split by chance: 0.500)
+    HotpotQA:               150 questions; as it is 22.0; people's answer among the first 2, 5, 20 runs: 30.0, 42.7, 63.3; true kind 26.0
+      the judge school:       always 18.0 (the answer changes at 31: 1 become right, 7 wrong; such a split by chance: 0.070); sure 18.0 (the answer changes at 21: 1 become right, 7 wrong; such a split by chance: 0.070)
+      the judge counted-00090: always 17.3 (the answer changes at 32: 2 become right, 9 wrong; such a split by chance: 0.065); sure 20.0 (the answer changes at 17: 1 become right, 4 wrong; such a split by chance: 0.375)
+      the judge counted-00900: always 17.3 (the answer changes at 31: 2 become right, 9 wrong; such a split by chance: 0.065); sure 19.3 (the answer changes at 19: 1 become right, 5 wrong; such a split by chance: 0.219)
+      the judge given:        always 17.3 (the answer changes at 31: 2 become right, 9 wrong; such a split by chance: 0.065); sure 18.7 (the answer changes at 19: 1 become right, 6 wrong; such a split by chance: 0.125)
+    BioASQ:                  81 questions; as it is 22.2; people's answer among the first 2, 5, 20 runs: 37.0, 50.6, 76.5; true kind 33.3
+      the judge school:       always 19.8 (the answer changes at 44: 6 become right, 8 wrong; such a split by chance: 0.791); sure 21.0 (the answer changes at 37: 6 become right, 7 wrong; such a split by chance: 1.000)
+      the judge counted-00090: always 12.3 (the answer changes at 52: 4 become right, 12 wrong; such a split by chance: 0.077); sure 18.5 (the answer changes at 38: 4 become right, 7 wrong; such a split by chance: 0.549)
+      the judge counted-00900: always 14.8 (the answer changes at 52: 6 become right, 12 wrong; such a split by chance: 0.238); sure 18.5 (the answer changes at 36: 4 become right, 7 wrong; such a split by chance: 0.549)
+      the judge given:        always 12.3 (the answer changes at 52: 4 become right, 12 wrong; such a split by chance: 0.077); sure 14.8 (the answer changes at 37: 2 become right, 8 wrong; such a split by chance: 0.109)
+    in the middle of the sets: as it is 21.5; true kind 27.6; school always 20.8, sure 21.1; counted-00090 always 19.4, sure 21.4; counted-00900 always 19.9, sure 21.6; given always 19.1, sure 20.4
+
+  blind, the test part: the exact match, per cent
+    RelationExtraction:    1350 questions; as it is 39.2; people's answer among the first 2, 5, 20 runs: 51.9, 68.8, 90.9; true kind 45.6
+      the judge school:       always 38.0 (the answer changes at 364: 62 become right, 78 wrong; such a split by chance: 0.205); sure 39.2 (the answer changes at 258: 45 become right, 45 wrong; such a split by chance: 1.000)
+      the judge counted-00090: always 39.6 (the answer changes at 350: 64 become right, 59 wrong; such a split by chance: 0.719); sure 40.7 (the answer changes at 260: 56 become right, 35 wrong; such a split by chance: 0.035)
+      the judge counted-00900: always 39.7 (the answer changes at 350: 64 become right, 57 wrong; such a split by chance: 0.586); sure 40.9 (the answer changes at 252: 56 become right, 33 wrong; such a split by chance: 0.019)
+      the judge given:        always 38.9 (the answer changes at 364: 60 become right, 64 wrong; such a split by chance: 0.788); sure 41.0 (the answer changes at 261: 57 become right, 33 wrong; such a split by chance: 0.015)
+    NaturalQuestionsShort: 1350 questions; as it is 28.9; people's answer among the first 2, 5, 20 runs: 39.7, 53.6, 73.3; true kind 32.4
+      the judge school:       always 27.9 (the answer changes at 288: 25 become right, 38 wrong; such a split by chance: 0.130); sure 28.9 (the answer changes at 205: 22 become right, 22 wrong; such a split by chance: 1.000)
+      the judge counted-00090: always 28.1 (the answer changes at 285: 24 become right, 34 wrong; such a split by chance: 0.237); sure 29.2 (the answer changes at 212: 23 become right, 19 wrong; such a split by chance: 0.644)
+      the judge counted-00900: always 28.4 (the answer changes at 277: 25 become right, 31 wrong; such a split by chance: 0.504); sure 29.3 (the answer changes at 204: 24 become right, 18 wrong; such a split by chance: 0.441)
+      the judge given:        always 28.8 (the answer changes at 267: 26 become right, 27 wrong; such a split by chance: 1.000); sure 29.6 (the answer changes at 202: 24 become right, 15 wrong; such a split by chance: 0.200)
+    DROP:                  1062 questions; as it is 6.1; people's answer among the first 2, 5, 20 runs: 12.2, 21.6, 44.7; true kind 8.9
+      the judge school:       always 6.8 (the answer changes at 431: 14 become right, 7 wrong; such a split by chance: 0.189); sure 6.6 (the answer changes at 367: 11 become right, 6 wrong; such a split by chance: 0.332)
+      the judge counted-00090: always 6.8 (the answer changes at 423: 13 become right, 6 wrong; such a split by chance: 0.167); sure 6.4 (the answer changes at 347: 9 become right, 6 wrong; such a split by chance: 0.607)
+      the judge counted-00900: always 6.9 (the answer changes at 430: 14 become right, 6 wrong; such a split by chance: 0.115); sure 6.6 (the answer changes at 343: 9 become right, 4 wrong; such a split by chance: 0.267)
+      the judge given:        always 6.5 (the answer changes at 423: 11 become right, 7 wrong; such a split by chance: 0.481); sure 6.5 (the answer changes at 329: 8 become right, 4 wrong; such a split by chance: 0.388)
+    HotpotQA:              1350 questions; as it is 18.6; people's answer among the first 2, 5, 20 runs: 27.0, 41.6, 64.5; true kind 22.4
+      the judge school:       always 17.0 (the answer changes at 339: 18 become right, 39 wrong; such a split by chance: 0.008); sure 18.4 (the answer changes at 212: 15 become right, 17 wrong; such a split by chance: 0.860)
+      the judge counted-00090: always 17.5 (the answer changes at 305: 19 become right, 34 wrong; such a split by chance: 0.053); sure 18.4 (the answer changes at 225: 17 become right, 20 wrong; such a split by chance: 0.743)
+      the judge counted-00900: always 17.9 (the answer changes at 293: 19 become right, 29 wrong; such a split by chance: 0.193); sure 18.4 (the answer changes at 210: 17 become right, 20 wrong; such a split by chance: 0.743)
+      the judge given:        always 17.5 (the answer changes at 294: 18 become right, 33 wrong; such a split by chance: 0.049); sure 18.4 (the answer changes at 218: 16 become right, 19 wrong; such a split by chance: 0.736)
+    BioASQ:                 721 questions; as it is 28.0; people's answer among the first 2, 5, 20 runs: 39.1, 56.4, 77.4; true kind 34.4
+      the judge school:       always 21.4 (the answer changes at 349: 36 become right, 84 wrong; such a split by chance: 0.000); sure 25.5 (the answer changes at 214: 25 become right, 43 wrong; such a split by chance: 0.038)
+      the judge counted-00090: always 15.8 (the answer changes at 404: 27 become right, 115 wrong; such a split by chance: 0.000); sure 18.3 (the answer changes at 333: 23 become right, 93 wrong; such a split by chance: 0.000)
+      the judge counted-00900: always 16.9 (the answer changes at 400: 29 become right, 109 wrong; such a split by chance: 0.000); sure 18.3 (the answer changes at 306: 15 become right, 85 wrong; such a split by chance: 0.000)
+      the judge given:        always 16.1 (the answer changes at 396: 27 become right, 113 wrong; such a split by chance: 0.000); sure 18.0 (the answer changes at 314: 18 become right, 90 wrong; such a split by chance: 0.000)
+    in the middle of the sets: as it is 24.2; true kind 28.8; school always 22.2, sure 23.7; counted-00090 always 21.6, sure 22.6; counted-00900 always 22.0, sure 22.7; given always 21.6, sure 22.7
+
+  mixed, the dev part: the exact match, per cent
+    RelationExtraction:     150 questions; as it is 38.0; people's answer among the first 2, 5, 20 runs: 55.3, 72.0, 91.3; true kind 45.3
+      the judge school:       always 38.0 (the answer changes at 40: 8 become right, 8 wrong; such a split by chance: 1.000); sure 39.3 (the answer changes at 30: 8 become right, 6 wrong; such a split by chance: 0.791)
+      the judge counted-00090: always 38.7 (the answer changes at 40: 7 become right, 6 wrong; such a split by chance: 1.000); sure 40.0 (the answer changes at 24: 6 become right, 3 wrong; such a split by chance: 0.508)
+      the judge counted-00900: always 38.7 (the answer changes at 40: 8 become right, 7 wrong; such a split by chance: 1.000); sure 40.0 (the answer changes at 25: 6 become right, 3 wrong; such a split by chance: 0.508)
+      the judge given:        always 36.7 (the answer changes at 38: 6 become right, 8 wrong; such a split by chance: 0.791); sure 39.3 (the answer changes at 24: 6 become right, 4 wrong; such a split by chance: 0.754)
+    NaturalQuestionsShort:  150 questions; as it is 35.3; people's answer among the first 2, 5, 20 runs: 50.7, 62.7, 79.3; true kind 41.3
+      the judge school:       always 33.3 (the answer changes at 30: 2 become right, 5 wrong; such a split by chance: 0.453); sure 34.7 (the answer changes at 22: 2 become right, 3 wrong; such a split by chance: 1.000)
+      the judge counted-00090: always 33.3 (the answer changes at 33: 2 become right, 5 wrong; such a split by chance: 0.453); sure 34.7 (the answer changes at 24: 2 become right, 3 wrong; such a split by chance: 1.000)
+      the judge counted-00900: always 34.0 (the answer changes at 32: 2 become right, 4 wrong; such a split by chance: 0.688); sure 35.3 (the answer changes at 25: 2 become right, 2 wrong; such a split by chance: 1.000)
+      the judge given:        always 34.7 (the answer changes at 33: 2 become right, 3 wrong; such a split by chance: 1.000); sure 35.3 (the answer changes at 28: 2 become right, 2 wrong; such a split by chance: 1.000)
+    DROP:                   119 questions; as it is 5.0; people's answer among the first 2, 5, 20 runs: 11.8, 19.3, 40.3; true kind 5.9
+      the judge school:       always 5.9 (the answer changes at 47: 1 become right, 0 wrong; such a split by chance: 1.000); sure 5.9 (the answer changes at 39: 1 become right, 0 wrong; such a split by chance: 1.000)
+      the judge counted-00090: always 5.9 (the answer changes at 46: 1 become right, 0 wrong; such a split by chance: 1.000); sure 5.9 (the answer changes at 35: 1 become right, 0 wrong; such a split by chance: 1.000)
+      the judge counted-00900: always 5.9 (the answer changes at 46: 1 become right, 0 wrong; such a split by chance: 1.000); sure 5.9 (the answer changes at 35: 1 become right, 0 wrong; such a split by chance: 1.000)
+      the judge given:        always 5.9 (the answer changes at 47: 1 become right, 0 wrong; such a split by chance: 1.000); sure 5.9 (the answer changes at 36: 1 become right, 0 wrong; such a split by chance: 1.000)
+    HotpotQA:               150 questions; as it is 29.3; people's answer among the first 2, 5, 20 runs: 44.7, 63.3, 80.0; true kind 33.3
+      the judge school:       always 25.3 (the answer changes at 31: 2 become right, 8 wrong; such a split by chance: 0.109); sure 26.7 (the answer changes at 21: 2 become right, 6 wrong; such a split by chance: 0.289)
+      the judge counted-00090: always 24.7 (the answer changes at 34: 3 become right, 10 wrong; such a split by chance: 0.092); sure 28.7 (the answer changes at 17: 2 become right, 3 wrong; such a split by chance: 1.000)
+      the judge counted-00900: always 24.7 (the answer changes at 33: 3 become right, 10 wrong; such a split by chance: 0.092); sure 27.3 (the answer changes at 20: 2 become right, 5 wrong; such a split by chance: 0.453)
+      the judge given:        always 24.7 (the answer changes at 34: 3 become right, 10 wrong; such a split by chance: 0.092); sure 26.7 (the answer changes at 20: 2 become right, 6 wrong; such a split by chance: 0.289)
+    BioASQ:                  81 questions; as it is 21.0; people's answer among the first 2, 5, 20 runs: 37.0, 55.6, 76.5; true kind 33.3
+      the judge school:       always 19.8 (the answer changes at 43: 5 become right, 6 wrong; such a split by chance: 1.000); sure 21.0 (the answer changes at 36: 5 become right, 5 wrong; such a split by chance: 1.000)
+      the judge counted-00090: always 14.8 (the answer changes at 52: 4 become right, 9 wrong; such a split by chance: 0.267); sure 16.0 (the answer changes at 38: 2 become right, 6 wrong; such a split by chance: 0.289)
+      the judge counted-00900: always 17.3 (the answer changes at 51: 6 become right, 9 wrong; such a split by chance: 0.607); sure 16.0 (the answer changes at 35: 2 become right, 6 wrong; such a split by chance: 0.289)
+      the judge given:        always 14.8 (the answer changes at 52: 4 become right, 9 wrong; such a split by chance: 0.267); sure 14.8 (the answer changes at 38: 1 become right, 6 wrong; such a split by chance: 0.125)
+    in the middle of the sets: as it is 25.7; true kind 31.8; school always 24.5, sure 25.5; counted-00090 always 23.5, sure 25.1; counted-00900 always 24.1, sure 24.9; given always 23.3, sure 24.4
+
+  mixed, the test part: the exact match, per cent
+    RelationExtraction:    1350 questions; as it is 38.8; people's answer among the first 2, 5, 20 runs: 54.7, 70.1, 90.4; true kind 45.3
+      the judge school:       always 38.4 (the answer changes at 356: 65 become right, 70 wrong; such a split by chance: 0.731); sure 39.0 (the answer changes at 247: 48 become right, 46 wrong; such a split by chance: 0.918)
+      the judge counted-00090: always 39.6 (the answer changes at 335: 66 become right, 55 wrong; such a split by chance: 0.363); sure 40.4 (the answer changes at 248: 55 become right, 33 wrong; such a split by chance: 0.025)
+      the judge counted-00900: always 39.8 (the answer changes at 331: 64 become right, 51 wrong; such a split by chance: 0.263); sure 40.5 (the answer changes at 240: 54 become right, 31 wrong; such a split by chance: 0.017)
+      the judge given:        always 39.3 (the answer changes at 346: 61 become right, 55 wrong; such a split by chance: 0.643); sure 40.7 (the answer changes at 246: 55 become right, 30 wrong; such a split by chance: 0.009)
+    NaturalQuestionsShort: 1350 questions; as it is 41.1; people's answer among the first 2, 5, 20 runs: 52.7, 67.9, 83.8; true kind 44.5
+      the judge school:       always 38.0 (the answer changes at 247: 11 become right, 53 wrong; such a split by chance: 0.000); sure 39.3 (the answer changes at 168: 9 become right, 33 wrong; such a split by chance: 0.000)
+      the judge counted-00090: always 38.1 (the answer changes at 245: 9 become right, 50 wrong; such a split by chance: 0.000); sure 39.5 (the answer changes at 171: 9 become right, 31 wrong; such a split by chance: 0.001)
+      the judge counted-00900: always 38.4 (the answer changes at 234: 10 become right, 46 wrong; such a split by chance: 0.000); sure 39.7 (the answer changes at 160: 9 become right, 28 wrong; such a split by chance: 0.003)
+      the judge given:        always 39.0 (the answer changes at 222: 10 become right, 38 wrong; such a split by chance: 0.000); sure 39.9 (the answer changes at 161: 10 become right, 27 wrong; such a split by chance: 0.008)
+    DROP:                  1062 questions; as it is 7.0; people's answer among the first 2, 5, 20 runs: 12.1, 20.7, 43.8; true kind 9.2
+      the judge school:       always 6.9 (the answer changes at 411: 11 become right, 12 wrong; such a split by chance: 1.000); sure 6.9 (the answer changes at 349: 8 become right, 9 wrong; such a split by chance: 1.000)
+      the judge counted-00090: always 6.7 (the answer changes at 411: 9 become right, 12 wrong; such a split by chance: 0.664); sure 6.7 (the answer changes at 332: 6 become right, 9 wrong; such a split by chance: 0.607)
+      the judge counted-00900: always 6.8 (the answer changes at 412: 10 become right, 12 wrong; such a split by chance: 0.832); sure 6.9 (the answer changes at 329: 6 become right, 7 wrong; such a split by chance: 1.000)
+      the judge given:        always 6.6 (the answer changes at 404: 7 become right, 11 wrong; such a split by chance: 0.481); sure 6.9 (the answer changes at 313: 6 become right, 7 wrong; such a split by chance: 1.000)
+    HotpotQA:              1350 questions; as it is 34.6; people's answer among the first 2, 5, 20 runs: 48.7, 66.1, 83.1; true kind 38.6
+      the judge school:       always 31.4 (the answer changes at 306: 29 become right, 72 wrong; such a split by chance: 0.000); sure 33.1 (the answer changes at 185: 19 become right, 39 wrong; such a split by chance: 0.012)
+      the judge counted-00090: always 31.7 (the answer changes at 266: 24 become right, 63 wrong; such a split by chance: 0.000); sure 32.7 (the answer changes at 197: 20 become right, 45 wrong; such a split by chance: 0.003)
+      the judge counted-00900: always 32.1 (the answer changes at 257: 24 become right, 57 wrong; such a split by chance: 0.000); sure 32.6 (the answer changes at 183: 19 become right, 46 wrong; such a split by chance: 0.001)
+      the judge given:        always 32.1 (the answer changes at 268: 26 become right, 59 wrong; such a split by chance: 0.000); sure 32.8 (the answer changes at 192: 20 become right, 44 wrong; such a split by chance: 0.004)
+    BioASQ:                 721 questions; as it is 29.4; people's answer among the first 2, 5, 20 runs: 40.2, 54.1, 77.9; true kind 35.4
+      the judge school:       always 22.2 (the answer changes at 363: 35 become right, 87 wrong; such a split by chance: 0.000); sure 26.5 (the answer changes at 229: 24 become right, 45 wrong; such a split by chance: 0.015)
+      the judge counted-00090: always 17.6 (the answer changes at 395: 25 become right, 110 wrong; such a split by chance: 0.000); sure 20.0 (the answer changes at 328: 20 become right, 88 wrong; such a split by chance: 0.000)
+      the judge counted-00900: always 19.0 (the answer changes at 395: 29 become right, 104 wrong; such a split by chance: 0.000); sure 20.4 (the answer changes at 301: 16 become right, 81 wrong; such a split by chance: 0.000)
+      the judge given:        always 17.8 (the answer changes at 395: 25 become right, 109 wrong; such a split by chance: 0.000); sure 19.3 (the answer changes at 312: 17 become right, 90 wrong; such a split by chance: 0.000)
+    in the middle of the sets: as it is 30.2; true kind 34.6; school always 27.4, sure 29.0; counted-00090 always 26.7, sure 27.9; counted-00900 always 27.2, sure 28.0; given always 27.0, sure 27.9
+
+  by the dev part, the judge school with the reader blind is taken sure
+  by the dev part, the judge counted-00090 with the reader blind is taken sure
+  by the dev part, the judge counted-00900 with the reader blind is taken sure
+  by the dev part, the judge given with the reader blind is taken sure
+  by the dev part, the judge school with the reader mixed is taken sure
+  by the dev part, the judge counted-00090 with the reader mixed is taken sure
+  by the dev part, the judge counted-00900 with the reader mixed is taken sure
+  by the dev part, the judge given with the reader mixed is taken sure
+
+  C: the kind of thing is worth much to the reader (RelationExtraction, the test part, the reader blind: the first run of the kind people answered with 45.6 %, as it is 39.2 %, +6.4; +5.0 and more: much, +2.0 and less: little)
+  F: the filter by the kind of thing lifts the answer a little (RelationExtraction, the test part, the reader blind, the judge counted-00900 taken sure: 40.9 % against 39.2 % as it is, +1.7; the answer changes at 252 of 1350 questions: 56 become right, 33 wrong, such a split by chance: 0.019; +3.0 and more: lifts, +1.0 and less: does not)
+  for reading: the middle of the five sets, the test part
+    blind: as it is 24.2; true kind 28.8; school (sure) 23.7; counted-00090 (sure) 22.6; counted-00900 (sure) 22.7; given (sure) 22.7
+    mixed: as it is 30.2; true kind 34.6; school (sure) 29.0; counted-00090 (sure) 27.9; counted-00900 (sure) 28.0; given (sure) 27.9
