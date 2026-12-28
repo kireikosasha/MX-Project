@@ -56,6 +56,18 @@ def pretrained(folder):
     return model
 
 
+def pieces(folder):
+    """The tokenizer of the folder.  It is asked for the folder, not for the file of the dictionary alone: given
+    only the file, this transformers builds a dictionary of the five service tokens and every word is [UNK]."""
+    tok = BertTokenizerFast.from_pretrained(folder, do_lower_case=True)
+    with open(os.path.join(folder, "vocab.txt"), encoding="utf-8") as fh:
+        lines = sum(1 for _ in fh)
+    assert tok.vocab_size == lines, "the dictionary is not read: %d pieces of %d" % (tok.vocab_size, lines)
+    seen = tok("The page is read.", add_special_tokens=False)["input_ids"]
+    assert len(seen) == 5 and tok.unk_token_id not in seen, "the words of a page are not known: %s" % seen
+    return tok
+
+
 def school(path, ids):
     """(question, paragraph, begin, end) for the questions of a file of SQuAD whose numbers are in ids: the paragraph
     with its spaces made single (as text145.py writes it), the first answer at its place nearest to the place SQuAD
@@ -192,7 +204,7 @@ def scored(items, best, gold):
 def teach(args):
     torch.manual_seed(args.seed)
     rng = random.Random(args.seed)
-    tok = BertTokenizerFast(vocab_file=os.path.join(args.model, "vocab.txt"), do_lower_case=True)
+    tok = pieces(args.model)
     model = pretrained(args.model)
     weights = sum(p.numel() for p in model.parameters())
     ids = set()
@@ -264,7 +276,7 @@ def teach(args):
 
 
 def read(args):
-    tok = BertTokenizerFast(vocab_file=os.path.join(args.model, "vocab.txt"), do_lower_case=True)
+    tok = pieces(args.model)
     model = pretrained(args.model)
     model.load_state_dict(torch.load(args.weights, map_location="cpu", weights_only=True))
     device = torch.device("cpu")
