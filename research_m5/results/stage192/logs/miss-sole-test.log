@@ -1,0 +1,32 @@
+MISS192 sole8, the test half: 1521 questions; a paragraph has 5.1 sentences
+blind:
+  exact 661 (43.5 %); too long 68 (4.5 %); too short 100 (6.6 %); a part 60 (3.9 %); nothing 632 (41.6 %)
+  the 632 answers with nothing in common: in a sentence with an answer of people 191 (30.2 %); in a sentence next to one 67 (10.6 %); further in the paragraph 44 (7.0 %); not in the paragraph as written 0 (0.0 %); no answer of people in the paragraph as written 330 (52.2 %)
+  an answer of people stands in the paragraph as written at 1159 of 1521 questions (76.2 %): exact at 661 of them (57.0 %), and at 0 of the other 362
+  under the own page the same 1159 questions: exact 58.2 %; the other 362: exact 49.4 %
+  what            716 questions: exact  39.1 %, too long or too short  11.0 %, nothing in common  45.5 %
+  another word    231 questions: exact  51.9 %, too long or too short  14.7 %, nothing in common  29.4 %
+  who             129 questions: exact  49.6 %, too long or too short   5.4 %, nothing in common  42.6 %
+  when             88 questions: exact  48.9 %, too long or too short   8.0 %, nothing in common  39.8 %
+  how many/much    85 questions: exact  60.0 %, too long or too short  10.6 %, nothing in common  25.9 %
+  where            73 questions: exact  34.2 %, too long or too short   9.6 %, nothing in common  54.8 %
+  in               64 questions: exact  50.0 %, too long or too short  10.9 %, nothing in common  37.5 %
+  how              63 questions: exact  31.7 %, too long or too short  15.9 %, nothing in common  50.8 %
+  which            47 questions: exact  48.9 %, too long or too short  14.9 %, nothing in common  25.5 %
+  why              25 questions: exact  12.0 %, too long or too short   4.0 %, nothing in common  72.0 %
+gpt2:
+  exact 615 (40.4 %); too long 83 (5.5 %); too short 84 (5.5 %); a part 123 (8.1 %); nothing 616 (40.5 %)
+  the 616 answers with nothing in common: in a sentence with an answer of people 151 (24.5 %); in a sentence next to one 65 (10.6 %); further in the paragraph 36 (5.8 %); not in the paragraph as written 49 (8.0 %); no answer of people in the paragraph as written 315 (51.1 %)
+  an answer of people stands in the paragraph as written at 1159 of 1521 questions (76.2 %): exact at 614 of them (53.0 %), and at 1 of the other 362
+  under the own page the same 1159 questions: exact 54.3 %; the other 362: exact 54.1 %
+  what            716 questions: exact  35.5 %, too long or too short  11.2 %, nothing in common  42.6 %
+  another word    231 questions: exact  50.6 %, too long or too short  11.3 %, nothing in common  34.2 %
+  who             129 questions: exact  38.8 %, too long or too short  10.1 %, nothing in common  42.6 %
+  when             88 questions: exact  53.4 %, too long or too short   4.5 %, nothing in common  38.6 %
+  how many/much    85 questions: exact  48.2 %, too long or too short   8.2 %, nothing in common  42.4 %
+  where            73 questions: exact  41.1 %, too long or too short  11.0 %, nothing in common  42.5 %
+  in               64 questions: exact  53.1 %, too long or too short   9.4 %, nothing in common  34.4 %
+  how              63 questions: exact  30.2 %, too long or too short  17.5 %, nothing in common  46.0 %
+  which            47 questions: exact  44.7 %, too long or too short  10.6 %, nothing in common  25.5 %
+  why              25 questions: exact   8.0 %, too long or too short  28.0 %, nothing in common  52.0 %
+blind and gpt2: both exact at 441 questions (29.0 %), only blind at 220 (14.5 %), only gpt2 at 174 (11.4 %), neither at 686 (45.1 %); one of the two at 54.9 %
