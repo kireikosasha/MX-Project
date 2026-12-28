@@ -1,0 +1,105 @@
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu | школьных текстов: 2
+видеокарты нет: учится один читатель free, на процессоре
+быстрый режим: библиотека из 90 МБ enwik9, игрушечное обучение — числа не в счёт
+
+===== cell 3 =====
+enwik8, enwik9 и SQuAD v1.1 проверены
+
+===== cell 5 =====
+enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep
+sha256 a3f8b1f32f314ba4… | весов: 1364441 | ширина состояния: 256 | слоёв: 2
+
+===== cell 7 =====
+pairs b'<' b'>' support 1.000 misfit 0.0000, b'{' b'}' support 0.987 misfit 0.0017, b'[' b']' support 0.983 misfit 0.0001
+ready: SCRATCH/try187/nbq/big/cache-standard
+
+===== cell 9 =====
+06:42:41 the school texts: school8 school8-2 (the questions of a page in a random order)
+06:42:42 the texts of the test: alone sole edit (byte for byte the texts of the processor)
+
+===== cell 11 =====
+06:42:42 the school texts: school8 school8-2 (the questions of a page in a random order)
+06:42:42 the texts of the test: alone sole edit (byte for byte the texts of the processor)
+06:42:42 the cell has read the texts: school-1 school-2 alone sole edit
+
+===== cell 13 =====
+06:42:43 the school texts: school8 school8-2 (the questions of a page in a random order)
+06:42:43 the texts of the test: alone sole edit (byte for byte the texts of the processor)
+06:42:43 the cell has read the texts: school-1 school-2 alone sole edit
+06:42:43 school-1: 15328 answers, the answer is a run of at most 16 words among the candidates at 14662 of them (95.7 %), 18666 runs; a page gives 184 candidates on average; 20 nu
+06:42:43 school-2: 15308 answers, the answer is a run of at most 16 words among the candidates at 14687 of them (95.9 %), 18488 runs; a page gives 184 candidates on average; 20 nu
+06:42:43 alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on average; 20 numbers 
+06:42:43 sole: 3108 answers, the answer is a run of at most 16 words among the candidates at 2240 of them (72.1 %), 2664 runs; a page gives 164 candidates on average; 20 numbers o
+06:42:43 edit: 4272 answers, the answer is a run of at most 16 words among the candidates at 4140 of them (96.9 %), 4782 runs; a page gives 160 candidates on average; 20 numbers o
+06:42:43 free: a reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two re
+06:42:43 free: teach done: kept epoch 1 of 1 (the exact match 8.1 %, F1 17.4 % of the dev half): SCRATCH
+06:42:43 the readers have given their answers: free on alone sole
+Stage 187: the device without pointers, made from public files -- a cell and a reader over its states
+
+  the cell: enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep, 1364441 weights, its state is 256 wide
+    free:     a reader of 340722 weights (kept epoch 1 of 1; taught on cpu), the device 1705163 weights
+
+  the dev half (the epoch of a reader is chosen on the questions alone here), the exact match / F1:
+    the question alone under its page, 1587 questions:
+      free:       8.1 /  17.4
+      on the processor (the cell dm-256): the device 57.0 / 65.5
+    the question alone under the page a search found, 1587 questions:
+      free:       5.4 /  12.6
+      on the processor (the cell dm-256): the device 42.7 / 49.2
+
+  a trial: the test half is not read, no rule is decided
+06:42:45 device187 done
+
+===== cell 15 =====
+free, половина для отбора: точное совпадение у 128 из 1587 вопросов
+
+[Scottish Parliament] How old most a person be to apply to be an MSP?
+  устройство: 'MSP. Such qualifications were introduced under the House of Commons Disqualification Act 1975' — нет
+  люди: 'over the age of 18'; '18'
+
+[Civil disobedience] In modern times, what is said about civil disobedience?
+  устройство: 'Marshall' — нет
+  люди: 'become utterly debased'; 'utterly debased'; 'in modern times, become utterly debased'
+
+[Doctor Who] In what year was the first Doctor Who audiobook released?
+  устройство: 'LP record; Doctor Who and the Pescatons featuring the Fourth Doctor' — нет
+  люди: '1981'; '1966'
+
+[Warsaw] What had the number of people living in Warsaw declined to by 1945?
+  устройство: '300,000' — нет
+  люди: '420,000'
+
+[French and Indian War] In what meeting did Shirley lay out plans for 1756?
+  устройство: 'December 1755' — нет
+  люди: 'Albany'; 'meeting in Albany in December 1755'; 'Albany in December 1755'; 'a meeting in Albany'
+
+[Newcastle upon Tyne] When did DFDS terminate its services to Norway?
+  устройство: 'Shields' — нет
+  люди: 'late 2008'
+
+[Teacher] Who ends up getting more of the teacher's resources in this scenario?
+  устройство: 'little opportunity' — нет
+  люди: 'motivated students'
+
+[Doctor Who] Who was the star of The Sarah Jane Adventures?
+  устройство: 'Elisabeth Sladen who reprised her role as investigative journalist Sarah Jane Smith' — нет
+  люди: 'Elisabeth Sladen'
+
+[Imperialism] When did the term imperialism first come to be used by its current definition?
+  устройство: 'Highest Stage of Capitalism' — нет
+  люди: 'in the late 1870s'; '1870s'; 'late 1870s'
+
+[Victoria and Albert Museum] Who designed the wrought iron gates that was used to embellish the east side of the building?
+  устройство: 'Moody' — нет
+  люди: 'Starkie Gardner'
+
+[Victoria and Albert Museum] Which time period does the sculpture collection cover?
+  устройство: '400 AD to 1914. This covers among other periods Byzantine and Anglo Saxon' — нет
+  люди: 'from about 400 AD to 1914'; '400 AD to 1914'
+
+[Victoria and Albert Museum] Approximately how many architectural drawings does the V&A hold in its collection?
+  устройство: 'Royal Institute' — нет
+  люди: 'over 600,000'; '600,000'
+

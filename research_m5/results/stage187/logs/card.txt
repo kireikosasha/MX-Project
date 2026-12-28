@@ -1,0 +1,42 @@
+06:42:46 the school texts: school8 school8-2 (the questions of a page in a random order)
+06:42:46 the texts of the test: alone sole edit (byte for byte the texts of the processor)
+06:42:46 the cell has read the texts: school-1 school-2 alone sole edit
+06:42:46 school-1: 15328 answers, the answer is a run of at most 16 words among the candidates at 14662 of them (95.7 %), 18666 runs; a page gives 184 candidates on average; 20 nu
+06:42:46 school-2: 15308 answers, the answer is a run of at most 16 words among the candidates at 14687 of them (95.9 %), 18488 runs; a page gives 184 candidates on average; 20 nu
+06:42:46 alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on average; 20 numbers 
+06:42:46 sole: 3108 answers, the answer is a run of at most 16 words among the candidates at 2240 of them (72.1 %), 2664 runs; a page gives 164 candidates on average; 20 numbers o
+06:42:46 edit: 4272 answers, the answer is a run of at most 16 words among the candidates at 4140 of them (96.9 %), 4782 runs; a page gives 160 candidates on average; 20 numbers o
+06:42:46 free: a reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two re
+06:42:46 free: teach done: kept epoch 1 of 1 (the exact match 8.1 %, F1 17.4 % of the dev half): SCRATCH
+06:42:50 deepfree: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+06:45:59 deepfree: a reader of 2007026 weights (both ways, 256 units, 2 layers, looks at 24 words of the question, gets nothing of the two 
+06:45:59 deepfree: teach done: kept epoch 1 of 1 (the exact match 8.1 %, F1 15.9 % of the dev half): SCRATCH
+06:46:03 longfree: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+06:55:14 longfree: a reader of 3039602 weights (both ways, 256 units, 2 layers, looks at 24 words of the question, gets nothing of the two 
+06:55:14 longfree: teach done: kept epoch 3 of 3 (the exact match 23.1 %, F1 29.3 % of the dev half): SCRATCH
+06:55:15 deepfree on alone: the card failed the reading, it goes on the processor
+06:55:29 deepfree on sole: the card failed the reading, it goes on the processor
+06:55:42 longfree on alone: the card failed the reading, it goes on the processor
+06:55:58 longfree on sole: the card failed the reading, it goes on the processor
+06:56:13 the readers have given their answers: free deepfree longfree on alone sole
+Stage 187: the device without pointers, made from public files -- a cell and a reader over its states
+
+  the cell: enwik8__rotate124-foreign-s256-depth2-dm-256-e33.keep, 1364441 weights, its state is 256 wide
+    free:     a reader of 340722 weights (kept epoch 1 of 1; taught on cpu), the device 1705163 weights
+    deepfree: a reader of 2007026 weights (kept epoch 1 of 1; taught on cpu), the device 3371467 weights
+    longfree: a reader of 3039602 weights (kept epoch 3 of 3; taught on cpu), the device 4404043 weights
+
+  the dev half (the epoch of a reader is chosen on the questions alone here), the exact match / F1:
+    the question alone under its page, 1587 questions:
+      free:       8.1 /  17.4
+      deepfree:   8.1 /  15.9
+      longfree:  23.1 /  29.3
+      on the processor (the cell dm-256): the device 57.0 / 65.5
+    the question alone under the page a search found, 1587 questions:
+      free:       5.4 /  12.6
+      deepfree:   5.4 /  11.1
+      longfree:  16.9 /  21.6
+      on the processor (the cell dm-256): the device 42.7 / 49.2
+
+  a trial: the test half is not read, no rule is decided
+06:56:15 device187 done
