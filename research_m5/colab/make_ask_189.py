@@ -1,7 +1,9 @@
 """Writes colab/ask_189.ipynb, the notebook of stage 189: the device of the processor (the kept cell of stage 124 and
 the kept reader blind of stage 177) answers questions on pages that the one who runs it writes.  Nothing is taught
-and no graphics card is needed.  Everything is done by results/stage189/own189.sh; the notebook downloads enwik8 and
-enwik9, counts the memory of the corpus and runs it.
+and no graphics card is needed.  The pages are read by results/stage190/quick190.sh (the short reading: the cell
+reads the pages and a kilobyte after them) or, when the pages are too many for it or the long reading is asked for,
+by results/stage189/own189.sh; the notebook downloads enwik8 and enwik9, counts the memory of the corpus and runs
+one of the two.  The library is the first 90 MB of enwik9 unless 900 is asked for.
 
     python colab/make_ask_189.py        (from research_m5/)
 """
@@ -15,6 +17,8 @@ assert os.path.exists('colab/cells/' + CELL)
 assert os.path.exists('colab/pages_189.json')
 for name in ('own189.sh', 'text189.py', 'show189.py'):
     assert os.path.exists('results/stage189/' + name), name
+for name in ('quick190.sh', 'short190.py'):
+    assert os.path.exists('results/stage190/' + name), name
 with open(READER, 'rb') as fh:
     SHA = hashlib.sha256(fh.read()).hexdigest()
 
@@ -46,18 +50,24 @@ md(f'''
 честное число. Что устройство умеет хуже всего: вопросы, где ответа на странице нет дословно (оно всё равно выберет
 отрезок), счёт и сравнение, длинные ответы, не английский текст, текст, не похожий на энциклопедию.
 
-**Чего блокнот не делает.** Он не интерактивен: каждая новая пачка страниц — это проход по библиотеке (enwik9) и
-чтение ячейкой 5 МБ текста, десятки минут на процессоре. Задайте сразу все страницы и вопросы.
+**Чего блокнот не делает.** Он не интерактивен: каждая новая пачка страниц — это проход по библиотеке (enwik9),
+минуты на процессоре. Сама ячейка читает страницы за секунды. Задайте сразу все страницы и вопросы.
 
-**Сколько это стоит** (оценки; блокнот на Colab не шёл): файлы — 5 минут; память корпуса — один раз, около получаса
-и 12 ГБ диска; пачка страниц — 40–60 минут с библиотекой 900 МБ или 15–20 минут с библиотекой 90 МБ
-(`MX_LIBRARY=90`; что малая библиотека стоит ответам, мерит этап 189). Памяти — около 12 ГБ.
+**Сколько это стоит** (числа процессора с четырьмя ядрами; блокнот на Colab не шёл, на двух ядрах будет дольше):
+файлы — 5 минут; память корпуса — один раз, около получаса и 12 ГБ диска; пачка страниц — 2,5–3 минуты с
+библиотекой 90 МБ (этап 190: 149–177 секунд, из них проход по библиотеке — 93–106, ячейка — 3–4, читатель — 5) и
+около 20 минут с библиотекой 900 МБ. Малая библиотека ответам почти ничего не стоит (этап 189: 55,8 % против 56,1 %
+на своей странице). Памяти — около 12 ГБ.
 ''')
 
 md('''
 ## Настройки
 
-- `MX_LIBRARY` — сколько мегабайт enwik9 читается как библиотека: `900` (как на процессоре) или `90`.
+- `MX_LIBRARY` — сколько мегабайт enwik9 читается как библиотека: `90` (по умолчанию) или `900` (как в этапах
+  175–183; пачка страниц тогда — около 20 минут).
+- `MX_READING` — `short` (по умолчанию): ячейка читает только страницы, одним потоком; ответы те же, что у длинного
+  чтения (этап 190: у 259 вопросов из 259). `long` — как до этапа 190: ячейка читает 5 МБ текста, 8–10 минут с
+  библиотекой 90 МБ. Страницы, которые вместе занимают больше 311 000 байт, читаются длинным чтением сами.
 - `MX_BIG` — папка для больших файлов (общая с блокнотом `device_187.ipynb`: если он уже шёл, enwik8, enwik9 и
   память корпуса там уже есть).
 ''')
@@ -71,13 +81,15 @@ if os.path.exists(ROOT + '/MX-Project'):
 else:
     subprocess.run(['git', 'clone', '-q', 'https://github.com/kireikosasha/MX-Project', ROOT + '/MX-Project'], check=True)
 M5 = ROOT + '/MX-Project/research_m5'
-S133, S189 = M5 + '/results/stage133', M5 + '/results/stage189'
+S133, S189, S190 = M5 + '/results/stage133', M5 + '/results/stage189', M5 + '/results/stage190'
 BIG = os.environ.get('MX_BIG', ROOT + '/big153')  # the folder of the public files, shared with the other notebooks
 WORK = BIG + '/own189'
 os.makedirs(WORK, exist_ok=True)
 assert ' ' not in BIG, 'в пути MX_BIG не должно быть пробелов'
-LIBRARY = int(os.environ.get('MX_LIBRARY') or 900)
-assert LIBRARY in (900, 90), 'MX_LIBRARY — 900 или 90'
+LIBRARY = int(os.environ.get('MX_LIBRARY') or 90)
+assert LIBRARY in (900, 90), 'MX_LIBRARY — 90 или 900'
+READING = os.environ.get('MX_READING') or 'short'
+assert READING in ('short', 'long'), 'MX_READING — short или long'
 CORES = int(os.environ.get('MX_CORES') or os.cpu_count() or 2)
 KEEP = M5 + '/colab/cells/{CELL}'
 READER = M5 + '/{READER}'
@@ -85,7 +97,7 @@ ENV = dict(os.environ, MX_ENWIK8=BIG + '/enwik8', MX_ENWIK9=BIG + '/enwik9', MX_
            MX_WORK=WORK, MX_LIBRARY=str(LIBRARY), MX_CORES=str(CORES), MX_KEEP=KEEP, MX_READER=READER)
 LOG = BIG + '/own189.log'
 
-def stream(command, cwd=None, log=None):
+def stream(command, cwd=None, log=None, good=(0,)):
     """One step: its lines are shown as they come (and kept in a log when one is named); it must end well."""
     out = open(log, 'a') if log else None
     job = subprocess.Popen(command, cwd=cwd, env=ENV, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace')
@@ -94,7 +106,9 @@ def stream(command, cwd=None, log=None):
         if out:
             out.write(line)
             out.flush()
-    assert job.wait() == 0, (command, log)
+    code = job.wait()
+    assert code in good, (command, log, code)
+    return code
 
 def digest(path, kind='sha256'):
     h = hashlib.new(kind)
@@ -104,7 +118,8 @@ def digest(path, kind='sha256'):
     return h.hexdigest()
 
 assert digest(READER) == '{SHA}', 'the reader is not the reader of stage 177'
-print('ядер:', CORES, '| библиотека:', LIBRARY, 'МБ enwik9 | читатель: blind этапа 177, 340 722 веса')
+print('ядер:', CORES, '| библиотека:', LIBRARY, 'МБ enwik9 | чтение:', READING,
+      '| читатель: blind этапа 177, 340 722 веса')
 ''')
 
 md('''
@@ -175,23 +190,27 @@ print('страниц: %d, вопросов: %d (%s)' % (len(pages), sum(len(p['
 md('''
 ## Устройство читает и отвечает
 
-`own189.sh`: страницы становятся текстом (каждый вопрос в одиночку под своей страницей, на месте ответа — дефис: после
-вопроса на странице нет ничего от ответа); для текста считаются таблицы библиотеки (проход по enwik9), ячейка читает
-его один раз, читатель выдаёт отрезок страницы. Рядом с ответом — доля, которую читатель даёт этому отрезку среди
-всех отрезков страницы. Повторный запуск на тех же страницах только печатает ответы.
+`quick190.sh` (короткое чтение) или `own189.sh` (длинное): страницы становятся текстом (каждый вопрос в одиночку под
+своей страницей, на месте ответа — дефис: после вопроса на странице нет ничего от ответа); для текста считаются
+таблицы библиотеки (проход по enwik9), ячейка читает его один раз, читатель выдаёт отрезок страницы. Рядом с ответом —
+доля, которую читатель даёт этому отрезку среди всех отрезков страницы. Повторный запуск на тех же страницах только
+печатает ответы. Короткое чтение в первый раз считает и оставляет в `MX_BIG/own189/tops` продолжения памяти корпуса
+(0,7 ГБ, полминуты); дальше они берутся с диска.
 ''')
 
 code('''
 ENV['MX_PAGES'] = PAGES_FILE
-stream(['bash', S189 + '/own189.sh'], log=LOG)
+code = stream(['bash', S190 + '/quick190.sh'], log=LOG, good=(0, 2)) if READING == 'short' else 2
+if code == 2:  # the long reading is asked for, or the pages are too many for the short one (quick190.sh said so)
+    stream(['bash', S189 + '/own189.sh'], log=LOG)
 ''')
 
 md('''
 ## Что прислать обратно
 
-- Последние строки вывода (`OWN189: ...`) и, если не жалко, сами страницы с ответами (`answers.txt` в папке, которую
-  назвала последняя строка): на каких вопросах устройство ошиблось.
-- Сколько минут шла последняя ячейка и с какой библиотекой (`MX_LIBRARY`).
+- Последние строки вывода (`OWN189: ...`, `QUICK190 seconds: ...`) и, если не жалко, сами страницы с ответами
+  (`answers.txt` в папке, которую назвала последняя строка): на каких вопросах устройство ошиблось.
+- Сколько минут шла последняя ячейка, с какой библиотекой (`MX_LIBRARY`) и каким чтением (`MX_READING`).
 ''')
 
 nb = {"cells": cells, "metadata": {"colab": {"provenance": []},
