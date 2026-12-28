@@ -1,0 +1,99 @@
+stage 196 start Mon Dec 28 06:56:16 UTC 2026, 11453 MB free
+07:03:38 the check, the paragraphs of SQuAD alone: the search over the words finds the 10 pages of stage 182 in their order for 3108 of 3108 questions (the first page for 3108), the new search the 10 pages of stage 194 for 3108 (the first page for 3108) (13 s)
+07:03:38 the check, all the pages: the search over the words finds the 3 pages of stage 185 in their order for 3108 of 3108 questions (the first page for 3108) (440 s)
+07:03:38 wide (748479 pages), words, the dev half (1587 questions): the paragraph of the question is the first found for 48.0 %, among the first 3 for 62.8 %, 10 for 75.4 %; the answer stands in the first page for 53.5 %, in one of 3 for 67.3 %; a paragraph of enwik9 is the first page for 43.4 %, of the first 3 pages 65.6 % are (440 s)
+07:03:38 wide (748479 pages), words, the test half (1521 questions): the paragraph of the question is the first found for 50.1 %, among the first 3 for 66.4 %, 10 for 77.5 %; the answer stands in the first page for 55.6 %, in one of 3 for 70.5 %; a paragraph of enwik9 is the first page for 41.1 %, of the first 3 pages 63.5 % are (440 s)
+07:03:38 wide (748479 pages), seek, the dev half (1587 questions): the paragraph of the question is the first found for 54.0 %, among the first 3 for 69.3 %, 10 for 80.5 %; the answer stands in the first page for 59.2 %, in one of 3 for 73.8 %; a paragraph of enwik9 is the first page for 37.4 %, of the first 3 pages 62.4 % are (440 s)
+07:03:38 wide (748479 pages), seek, the test half (1521 questions): the paragraph of the question is the first found for 56.1 %, among the first 3 for 72.5 %, 10 for 82.1 %; the answer stands in the first page for 61.7 %, in one of 3 for 76.5 %; a paragraph of enwik9 is the first page for 35.4 %, of the first 3 pages 59.7 % are (440 s)
+07:03:38 WIDE196 done: the cell is to read 14718 pages in 3 texts (the 2013 pages of the questions, 447 more paragraphs of SQuAD, 12258 paragraphs of enwik9) of the 748479 pages of the library (441 s)
+07:26:15 the tables of the cell: 900000000 bytes of enwik9 counted, 1678 MB
+07:32:22 apart: the cell has read it: STATES144 apart8 test: 5000000 bytes read by the cell at 1.3892 bits, 1072838 points, 820946 words, 1893784 states kept 
+07:38:06 wlib-1: the cell has read it: STATES144 wlib8-1 test: 5000000 bytes read by the cell at 0.7819 bits, 1367301 points, 731436 words, 2098737 states kept
+07:43:51 wlib-2: the cell has read it: STATES144 wlib8-2 test: 5000000 bytes read by the cell at 0.5358 bits, 1431044 points, 722184 words, 2153228 states kept
+07:49:40 wlib-3: the cell has read it: STATES144 wlib8-3 test: 5000000 bytes read by the cell at 0.2685 bits, 751140 points, 381367 words, 1132507 states kept 
+07:49:40 the pages are read: 3 texts and the questions; the tables of the cell took 22 minutes, the reading 23 minutes
+07:49:40 the states of the cell on the pages found and on the questions: 3955 MB
+07:50:07 words: PAIR182 pair.pt reads 1587 questions (epoch 4): from its own page and from the first 1, 3, 5 pages found; 9.4 ms a question for 6 pages in all (the search and the two texts are not counted): data-small/answers/pair.words.jsonl (25 s)
+07:50:32 seek: PAIR182 pair.pt reads 1587 questions (epoch 4): from its own page and from the first 1, 3, 5 pages found; 8.4 ms a question for 6 pages in all (the search and the two texts are not counted): data-small/answers/pair.seek.jsonl (24 s)
+Stage 196: the larger library, read when it is asked -- the 20446 paragraphs of SQuAD and 728033 paragraphs of enwik9, 748479 pages; two searches with no weights find 5 pages for a question each, the cell reads only the pages found (14718 pages in 3 texts, with the pages of the questions), the reader of stage 182 answers from them as it is
+
+  the checks of the search: among the paragraphs of SQuAD alone the pages of stage 182 are found again for 3108 questions and those of stage 194 for 3108; among all the pages the three pages of stage 185 for 3108
+
+  the dev half:
+    the paragraphs of SQuAD alone, the search over the words alone: the paragraph of the question is the first found for 69.9 % of the questions, among the first 3 for 83.0 %, 10 for 91.7 %; the answer stands in the first page for 72.7 %, in one of 3 for 84.9 %; the first page is a paragraph of enwik9 for 0.0 %
+    the paragraphs of SQuAD alone, the search by the words, the pieces of the words and the pairs of words: the paragraph of the question is the first found for 76.1 % of the questions, among the first 3 for 86.8 %, 10 for 93.6 %; the answer stands in the first page for 78.6 %, in one of 3 for 88.7 %; the first page is a paragraph of enwik9 for 0.0 %
+    the larger library, the search over the words alone: the paragraph of the question is the first found for 48.0 % of the questions, among the first 3 for 62.8 %, 10 for 75.4 %; the answer stands in the first page for 53.5 %, in one of 3 for 67.3 %; the first page is a paragraph of enwik9 for 43.4 %
+    the larger library, the search by the words, the pieces of the words and the pairs of words: the paragraph of the question is the first found for 54.0 % of the questions, among the first 3 for 69.3 %, 10 for 80.5 %; the answer stands in the first page for 59.2 %, in one of 3 for 73.8 %; the first page is a paragraph of enwik9 for 37.4 %
+    the larger library, the search over the words alone, 1587 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5 pages found:
+      the reader of stage 182:  55.9 /  63.4    30.9 /  35.6    37.6 /  42.6    38.8 /  43.7
+      among the paragraphs of SQuAD alone it gave:  55.9 /  63.4    42.5 /  48.1    46.9 /  52.9    47.3 /  53.5
+      the answers from the page of the question alone are those of stage 182 for 1587 of 1587 questions; with 3 pages it answers 89.0 % of the questions when it may say "no answer", right at 42.1 % of them; it takes the answer from a paragraph of enwik9 for 38.5 % of the questions (right at 5.7 % of these), from the second or the third page for 39.1 % (right at 23.7 %)
+      3 pages: the page of the question is among them for 62.8 % of the questions; the reader takes the answer from it at 86.3 % of these (right at 64.0 % of them), from another page at 13.7 % (right at 13.1 %); where it is not among them the reader is right at 4.7 %
+      5 pages: the page of the question is among them for 68.4 % of the questions; the reader takes the answer from it at 80.5 % of these (right at 65.2 % of them), from another page at 19.5 % (right at 11.3 %); where it is not among them the reader is right at 4.2 %
+    the larger library, the search by the words, the pieces of the words and the pairs of words, 1587 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5 pages found:
+      the reader of stage 182:  55.9 /  63.4    35.4 /  40.5    39.8 /  44.8    40.5 /  45.8
+      among the paragraphs of SQuAD alone it gave:  55.9 /  63.4    45.9 /  52.2    48.0 /  54.1    48.3 /  54.4
+      the answers from the page of the question alone are those of stage 182 for 1587 of 1587 questions; with 3 pages it answers 91.2 % of the questions when it may say "no answer", right at 43.4 % of them; it takes the answer from a paragraph of enwik9 for 34.8 % of the questions (right at 5.6 % of these), from the second or the third page for 36.1 % (right at 22.5 %)
+      3 pages: the page of the question is among them for 69.3 % of the questions; the reader takes the answer from it at 83.7 % of these (right at 64.0 % of them), from another page at 16.3 % (right at 11.2 %); where it is not among them the reader is right at 4.5 %
+      5 pages: the page of the question is among them for 74.7 % of the questions; the reader takes the answer from it at 78.6 % of these (right at 64.8 % of them), from another page at 21.4 % (right at 9.9 %); where it is not among them the reader is right at 3.5 %
+    the larger library, one page of the search over the words, the device of one page (stage 185): 31.4 / 37.1
+
+  a trial: the test half is not read, no rule is decided
+07:51:09 words, every page by itself: PAIR182 pair.pt reads 7935 questions (epoch 4): from its own page and from the first 1 pages found; 2.7 ms a question for 2 pages in all (the search and the two texts are not counted): data-small/answ
+07:51:43 seek, every page by itself: PAIR182 pair.pt reads 7935 questions (epoch 4): from its own page and from the first 1 pages found; 2.7 ms a question for 2 pages in all (the search and the two texts are not counted): data-small/answ
+07:51:43 run196 small done: the reader has not read the questions of the test half
+run196 small exit 0 Mon Dec 28 07:51:43 UTC 2026
+07:51:43 the states of the cell on the pages found and on the questions: 3955 MB
+07:52:20 words: PAIR182 pair.pt reads 3108 questions (epoch 4): from its own page and from the first 1, 3, 5 pages found; 8.2 ms a question for 6 pages in all (the search and the two texts are not counted): data/answers/pair.words.jsonl (36 s)
+07:52:58 seek: PAIR182 pair.pt reads 3108 questions (epoch 4): from its own page and from the first 1, 3, 5 pages found; 8.1 ms a question for 6 pages in all (the search and the two texts are not counted): data/answers/pair.seek.jsonl (36 s)
+Stage 196: the larger library, read when it is asked -- the 20446 paragraphs of SQuAD and 728033 paragraphs of enwik9, 748479 pages; two searches with no weights find 5 pages for a question each, the cell reads only the pages found (14718 pages in 3 texts, with the pages of the questions), the reader of stage 182 answers from them as it is
+
+  the checks of the search: among the paragraphs of SQuAD alone the pages of stage 182 are found again for 3108 questions and those of stage 194 for 3108; among all the pages the three pages of stage 185 for 3108
+
+  the dev half:
+    the paragraphs of SQuAD alone, the search over the words alone: the paragraph of the question is the first found for 69.9 % of the questions, among the first 3 for 83.0 %, 10 for 91.7 %; the answer stands in the first page for 72.7 %, in one of 3 for 84.9 %; the first page is a paragraph of enwik9 for 0.0 %
+    the paragraphs of SQuAD alone, the search by the words, the pieces of the words and the pairs of words: the paragraph of the question is the first found for 76.1 % of the questions, among the first 3 for 86.8 %, 10 for 93.6 %; the answer stands in the first page for 78.6 %, in one of 3 for 88.7 %; the first page is a paragraph of enwik9 for 0.0 %
+    the larger library, the search over the words alone: the paragraph of the question is the first found for 48.0 % of the questions, among the first 3 for 62.8 %, 10 for 75.4 %; the answer stands in the first page for 53.5 %, in one of 3 for 67.3 %; the first page is a paragraph of enwik9 for 43.4 %
+    the larger library, the search by the words, the pieces of the words and the pairs of words: the paragraph of the question is the first found for 54.0 % of the questions, among the first 3 for 69.3 %, 10 for 80.5 %; the answer stands in the first page for 59.2 %, in one of 3 for 73.8 %; the first page is a paragraph of enwik9 for 37.4 %
+    the larger library, the search over the words alone, 1587 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5 pages found:
+      the reader of stage 182:  55.9 /  63.4    30.9 /  35.6    37.6 /  42.6    38.8 /  43.7
+      among the paragraphs of SQuAD alone it gave:  55.9 /  63.4    42.5 /  48.1    46.9 /  52.9    47.3 /  53.5
+      the answers from the page of the question alone are those of stage 182 for 1587 of 1587 questions; with 3 pages it answers 89.0 % of the questions when it may say "no answer", right at 42.1 % of them; it takes the answer from a paragraph of enwik9 for 38.5 % of the questions (right at 5.7 % of these), from the second or the third page for 39.1 % (right at 23.7 %)
+      3 pages: the page of the question is among them for 62.8 % of the questions; the reader takes the answer from it at 86.3 % of these (right at 64.0 % of them), from another page at 13.7 % (right at 13.1 %); where it is not among them the reader is right at 4.7 %
+      5 pages: the page of the question is among them for 68.4 % of the questions; the reader takes the answer from it at 80.5 % of these (right at 65.2 % of them), from another page at 19.5 % (right at 11.3 %); where it is not among them the reader is right at 4.2 %
+    the larger library, the search by the words, the pieces of the words and the pairs of words, 1587 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5 pages found:
+      the reader of stage 182:  55.9 /  63.4    35.4 /  40.5    39.8 /  44.8    40.5 /  45.8
+      among the paragraphs of SQuAD alone it gave:  55.9 /  63.4    45.9 /  52.2    48.0 /  54.1    48.3 /  54.4
+      the answers from the page of the question alone are those of stage 182 for 1587 of 1587 questions; with 3 pages it answers 91.2 % of the questions when it may say "no answer", right at 43.4 % of them; it takes the answer from a paragraph of enwik9 for 34.8 % of the questions (right at 5.6 % of these), from the second or the third page for 36.1 % (right at 22.5 %)
+      3 pages: the page of the question is among them for 69.3 % of the questions; the reader takes the answer from it at 83.7 % of these (right at 64.0 % of them), from another page at 16.3 % (right at 11.2 %); where it is not among them the reader is right at 4.5 %
+      5 pages: the page of the question is among them for 74.7 % of the questions; the reader takes the answer from it at 78.6 % of these (right at 64.8 % of them), from another page at 21.4 % (right at 9.9 %); where it is not among them the reader is right at 3.5 %
+    the larger library, one page of the search over the words, the device of one page (stage 185): 31.4 / 37.1
+
+  the test half:
+    the paragraphs of SQuAD alone, the search over the words alone: the paragraph of the question is the first found for 73.1 % of the questions, among the first 3 for 84.7 %, 10 for 91.3 %; the answer stands in the first page for 75.5 %, in one of 3 for 86.5 %; the first page is a paragraph of enwik9 for 0.0 %
+    the paragraphs of SQuAD alone, the search by the words, the pieces of the words and the pairs of words: the paragraph of the question is the first found for 78.2 % of the questions, among the first 3 for 88.9 %, 10 for 94.0 %; the answer stands in the first page for 80.3 %, in one of 3 for 90.5 %; the first page is a paragraph of enwik9 for 0.0 %
+    the larger library, the search over the words alone: the paragraph of the question is the first found for 50.1 % of the questions, among the first 3 for 66.4 %, 10 for 77.5 %; the answer stands in the first page for 55.6 %, in one of 3 for 70.5 %; the first page is a paragraph of enwik9 for 41.1 %
+    the larger library, the search by the words, the pieces of the words and the pairs of words: the paragraph of the question is the first found for 56.1 % of the questions, among the first 3 for 72.5 %, 10 for 82.1 %; the answer stands in the first page for 61.7 %, in one of 3 for 76.5 %; the first page is a paragraph of enwik9 for 35.4 %
+    the larger library, the search over the words alone, 1521 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5 pages found:
+      the reader of stage 182:  54.8 /  63.5    31.8 /  37.9    36.7 /  43.3    37.7 /  44.2
+      among the paragraphs of SQuAD alone it gave:  54.8 /  63.5    42.7 /  49.9    45.9 /  53.4    45.5 /  53.2
+      the answers from the page of the question alone are those of stage 182 for 1521 of 1521 questions; with 3 pages it answers 90.9 % of the questions when it may say "no answer", right at 40.1 % of them; it takes the answer from a paragraph of enwik9 for 37.3 % of the questions (right at 6.0 % of these), from the second or the third page for 37.6 % (right at 22.0 %)
+      3 pages: the page of the question is among them for 66.4 % of the questions; the reader takes the answer from it at 83.7 % of these (right at 61.1 % of them), from another page at 16.3 % (right at 17.0 %); where it is not among them the reader is right at 2.7 %
+      5 pages: the page of the question is among them for 71.3 % of the questions; the reader takes the answer from it at 79.5 % of these (right at 62.1 % of them), from another page at 20.5 % (right at 13.5 %); where it is not among them the reader is right at 1.8 %
+    the larger library, the search by the words, the pieces of the words and the pairs of words, 1521 questions; the exact match / F1 from the page of the question alone and from the first 1, 3, 5 pages found:
+      the reader of stage 182:  54.8 /  63.5    34.8 /  41.2    39.0 /  45.9    38.9 /  45.8
+      among the paragraphs of SQuAD alone it gave:  54.8 /  63.5    45.4 /  52.6    46.5 /  54.3    46.2 /  53.9
+      the answers from the page of the question alone are those of stage 182 for 1521 of 1521 questions; with 3 pages it answers 92.0 % of the questions when it may say "no answer", right at 42.0 % of them; it takes the answer from a paragraph of enwik9 for 33.3 % of the questions (right at 7.5 % of these), from the second or the third page for 32.9 % (right at 24.6 %)
+      3 pages: the page of the question is among them for 72.5 % of the questions; the reader takes the answer from it at 82.3 % of these (right at 60.3 % of them), from another page at 17.7 % (right at 15.4 %); where it is not among them the reader is right at 3.8 %
+      5 pages: the page of the question is among them for 77.3 % of the questions; the reader takes the answer from it at 76.1 % of these (right at 61.6 % of them), from another page at 23.9 % (right at 11.0 %); where it is not among them the reader is right at 2.6 %
+    the larger library, one page of the search over the words, the device of one page (stage 185): 32.3 / 39.1
+
+  G: with 3 pages of the search over the words a library 37 times larger costs a part of the answers (36.7 % of the questions of the test half against 45.9 % among the paragraphs of SQuAD alone, -9.2 points; at most 3.0 is "costs next to nothing", 10.0 and more is "takes the answer down")
+  K: on the larger library reading 3 pages lifts the answer (36.7 % against 31.8 % from the first page, +4.9 points; 3.0 and more lifts, 1.0 and less does not); both right 457, only 3 pages 101, only one 27 (such a split by chance: 0.000)
+  N: on the larger library the new search lifts the answer a little (3 pages: 39.0 % against 36.7 % with the search over the words, +2.3 points; 3.0 and more lifts, 1.0 and less does not; one page: 34.8 % against 31.8 %, +3.0); both right 539, only the new search 54, only the words 19 (such a split by chance: 0.000)
+  for reading: the device of one page gave 32.3 % on the larger library and GPT-2 small 29.6 % (stage 185, one page of the search over the words); the reader of stage 182 with 3 pages of the new search gives 39.0 % (+6.7 to the device of one page, +9.4 to GPT-2 small); the most it gives here is 39.0 % (seek, 3 pages); among the paragraphs of SQuAD alone it gave 46.5 % with 3 pages of the new search
+07:53:55 words, every page by itself: PAIR182 pair.pt reads 15540 questions (epoch 4): from its own page and from the first 1 pages found; 2.8 ms a question for 2 pages in all (the search and the two texts are not counted): data/answers/e
+07:54:50 seek, every page by itself: PAIR182 pair.pt reads 15540 questions (epoch 4): from its own page and from the first 1 pages found; 2.7 ms a question for 2 pages in all (the search and the two texts are not counted): data/answers/e
+07:54:51 run196 done
+run196 exit 0 Mon Dec 28 07:54:51 UTC 2026
+stage 196 end Mon Dec 28 07:54:51 UTC 2026, 11421 MB free
