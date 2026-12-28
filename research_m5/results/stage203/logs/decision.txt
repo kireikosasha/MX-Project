@@ -1,0 +1,56 @@
+Stage 203: the reader sees words -- a vector for every word of the page and of the question, added to what the reader makes of the states of the cell
+
+  blind:   the reader of stage 177 as it is
+  home:    taught further on a school text of SQuAD (stage 199): the control
+  counted: with the vectors of words counted from the library, taught further as home was
+  given:   with the vectors of GloVe, taught further as home was
+  the school of home: the answers of the schools that are runs among the candidates: shuf 14662 of 15328; 4 epochs, the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half of alone are for reading
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers (10 s)
+    epoch 1 taught (308 s): a right run costs 3.072 bits in the schools (shuf 3.072); the dev half: the exact match 56.5 %, F1 64.7 % of 1587 answers (319 s)
+    epoch 2 taught (297 s): a right run costs 2.832 bits in the schools (shuf 2.832); the dev half: the exact match 56.0 %, F1 64.4 % of 1587 answers (616 s)
+    epoch 3 taught (295 s): a right run costs 2.621 bits in the schools (shuf 2.621); the dev half: the exact match 56.0 %, F1 64.4 % of 1587 answers (911 s)
+    epoch 4 taught (287 s): a right run costs 2.473 bits in the schools (shuf 2.473); the dev half: the exact match 55.7 %, F1 64.7 % of 1587 answers (1199 s)
+  the school of counted: counted-00900.npz (100 numbers a word, 12800 new weights at zero; a word has a vector at 98.1 % of the places of the schools, at 99.1 % in alone) and is taught further on the answers of the schools that are runs among the candidates: shuf 14662 of 15328; 4 epochs, the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half are for reading
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers (11 s)
+    epoch 1 taught (298 s): a right run costs 3.040 bits in the schools; the new weights: 0.023 at the words of the page, 0.018 at the words of the question (the root of the mean square); the dev half: the exact match 57.5 %, F1 65.7 % of 1587 answers (310 s)
+    epoch 2 taught (315 s): a right run costs 2.748 bits in the schools; the new weights: 0.034 at the words of the page, 0.029 at the words of the question (the root of the mean square); the dev half: the exact match 57.0 %, F1 65.4 % of 1587 answers (625 s)
+    epoch 3 taught (331 s): a right run costs 2.512 bits in the schools; the new weights: 0.038 at the words of the page, 0.034 at the words of the question (the root of the mean square); the dev half: the exact match 56.7 %, F1 65.4 % of 1587 answers (956 s)
+    epoch 4 taught (339 s): a right run costs 2.355 bits in the schools; the new weights: 0.039 at the words of the page, 0.035 at the words of the question (the root of the mean square); the dev half: the exact match 57.0 %, F1 66.0 % of 1587 answers (1295 s)
+  the school of given: glove100.npz (100 numbers a word, 12800 new weights at zero; a word has a vector at 97.3 % of the places of the schools, at 97.8 % in alone) and is taught further on the answers of the schools that are runs among the candidates: shuf 14662 of 15328; 4 epochs, the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half are for reading
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers (11 s)
+    epoch 1 taught (300 s): a right run costs 3.049 bits in the schools; the new weights: 0.022 at the words of the page, 0.017 at the words of the question (the root of the mean square); the dev half: the exact match 56.8 %, F1 65.2 % of 1587 answers (311 s)
+    epoch 2 taught (328 s): a right run costs 2.764 bits in the schools; the new weights: 0.033 at the words of the page, 0.028 at the words of the question (the root of the mean square); the dev half: the exact match 57.6 %, F1 65.9 % of 1587 answers (639 s)
+    epoch 3 taught (329 s): a right run costs 2.528 bits in the schools; the new weights: 0.038 at the words of the page, 0.032 at the words of the question (the root of the mean square); the dev half: the exact match 57.2 %, F1 65.6 % of 1587 answers (968 s)
+    epoch 4 taught (328 s): a right run costs 2.371 bits in the schools; the new weights: 0.039 at the words of the page, 0.034 at the words of the question (the root of the mean square); the dev half: the exact match 57.3 %, F1 66.4 % of 1587 answers (1296 s)
+
+  the check: over the states of this stage a reader gives the answer it gave in stage 199: blind at 9591 of 9591 questions; home at 9591 of 9591 questions
+
+  at home (the questions of SQuAD alone under their pages), the exact match / F1:
+    the dev half, 1587 questions: blind 57.0 / 65.5; home 55.7 / 64.7; counted 57.0 / 66.0; given 57.3 / 66.4; counted against home: both right 854, only counted 51, only home 30 (such a split by chance: 0.026)
+    the test half, 1521 questions: blind 56.1 / 65.4; home 55.3 / 65.2; counted 56.0 / 65.5; given 55.7 / 65.7; counted against home: both right 810, only counted 41, only home 31 (such a split by chance: 0.289)
+
+  the questions of other people, the dev part, the exact match / F1:
+    RelationExtraction:     150 questions: blind  34.7 /  45.9; home  40.0 /  50.4; counted  41.3 /  51.5; given  37.3 /  47.3; counted against home: both right 58, only counted 4, only home 2 (such a split by chance: 0.688); given against home: both right 55, only given 1, only home 5 (such a split by chance: 0.219)
+    NaturalQuestionsShort:  150 questions: blind  23.3 /  34.1; home  21.3 /  32.1; counted  21.3 /  32.8; given  23.3 /  33.6; counted against home: both right 30, only counted 2, only home 2 (such a split by chance: 1.000); given against home: both right 32, only given 3, only home 0 (such a split by chance: 0.250)
+    DROP:                   119 questions: blind   5.0 /   9.1; home   5.0 /  10.0; counted   5.0 /  10.0; given   5.9 /  10.6; counted against home: both right 6, only counted 0, only home 0 (such a split by chance: 1.000); given against home: both right 5, only given 2, only home 1 (such a split by chance: 1.000)
+    HotpotQA:               150 questions: blind  22.0 /  29.7; home  21.3 /  30.2; counted  22.7 /  31.3; given  22.0 /  30.9; counted against home: both right 30, only counted 4, only home 2 (such a split by chance: 0.688); given against home: both right 31, only given 2, only home 1 (such a split by chance: 1.000)
+    BioASQ:                  81 questions: blind  22.2 /  32.9; home  29.6 /  38.2; counted  25.9 /  34.1; given  25.9 /  34.6; counted against home: both right 21, only counted 0, only home 3 (such a split by chance: 0.250); given against home: both right 21, only given 0, only home 3 (such a split by chance: 0.250)
+    in the middle of the five sets: blind 21.5; home 23.5; counted 23.3; given 22.9
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: blind 77.3, home 80.7, counted 81.3, given 78.7; NaturalQuestionsShort: blind 74.0, home 72.0, counted 73.3, given 74.0; DROP: blind 63.9, home 64.7, counted 65.5, given 65.5; HotpotQA: blind 76.0, home 74.0, counted 76.0, given 74.7; BioASQ: blind 54.3, home 54.3, counted 55.6, given 53.1
+
+  the questions of other people, the test part, the exact match / F1:
+    RelationExtraction:    1350 questions: blind  39.2 /  48.6; home  38.3 /  47.9; counted  39.2 /  49.3; given  38.8 /  48.8; counted against home: both right 494, only counted 35, only home 23 (such a split by chance: 0.148); given against home: both right 499, only given 25, only home 18 (such a split by chance: 0.360)
+    NaturalQuestionsShort: 1350 questions: blind  28.9 /  38.1; home  28.3 /  38.1; counted  29.0 /  38.9; given  29.4 /  39.2; counted against home: both right 366, only counted 26, only home 16 (such a split by chance: 0.164); given against home: both right 373, only given 24, only home 9 (such a split by chance: 0.014)
+    DROP:                  1062 questions: blind   6.1 /   9.6; home   6.0 /   9.6; counted   6.8 /  10.2; given   6.5 /  10.1; counted against home: both right 60, only counted 12, only home 4 (such a split by chance: 0.077); given against home: both right 61, only given 8, only home 3 (such a split by chance: 0.227)
+    HotpotQA:              1350 questions: blind  18.6 /  27.9; home  17.7 /  26.8; counted  18.2 /  26.9; given  18.1 /  27.0; counted against home: both right 225, only counted 21, only home 14 (such a split by chance: 0.311); given against home: both right 230, only given 15, only home 9 (such a split by chance: 0.307)
+    BioASQ:                 721 questions: blind  28.0 /  39.0; home  27.7 /  39.8; counted  27.3 /  38.6; given  26.8 /  38.7; counted against home: both right 187, only counted 10, only home 13 (such a split by chance: 0.678); given against home: both right 182, only given 11, only home 18 (such a split by chance: 0.265)
+    in the middle of the five sets: blind 24.2; home 23.6; counted 24.1; given 23.9
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: blind 77.3, home 77.1, counted 79.1, given 78.5; NaturalQuestionsShort: blind 77.1, home 76.7, counted 76.7, given 77.6; DROP: blind 63.6, home 63.7, counted 63.6, given 63.4; HotpotQA: blind 75.6, home 75.2, counted 76.3, given 76.3; BioASQ: blind 59.8, home 60.9, counted 60.2, given 60.2
+
+  W: words at the input of the reader do not lift the reading of the questions of other people (the middle of the five sets, the test part: counted 24.1 % against 23.6 % of home, +0.5 points; blind 24.2 %; 3.0 and more is to lift, 1.0 and less is not to)
+  R: where the kind of the thing asked for decides most, words at the input do not lift the answer (RelationExtraction, the test part: counted 39.2 % against 38.3 % of home, +0.9 points; blind 39.2 %; 3.0 and more is to lift, 1.0 and less is not to)
+  H: the reader with words keeps the questions of SQuAD (the test half of the questions of SQuAD alone under their pages: 56.0 % against 55.3 % of home, +0.7; blind 56.1 %; a loss of 2.0 and more is to pay)
+  G: vectors taught on a large text give the reader as much as the counted ones (the middle of the five sets, the test part: given 23.9 % against 24.1 % of counted, -0.2 points; the threshold is 2.0)
+  for reading: a set by a set, counted against home: RelationExtraction +0.9, NaturalQuestionsShort +0.7, DROP +0.8, HotpotQA +0.5, BioASQ -0.4; given against home: RelationExtraction +0.5, NaturalQuestionsShort +1.1, DROP +0.5, HotpotQA +0.4, BioASQ -1.0; home against blind: RelationExtraction -0.9, NaturalQuestionsShort -0.6, DROP -0.1, HotpotQA -0.9, BioASQ -0.3
+  for reading: at home, the test half: given 55.7 % (+0.4 to home)
+  for reading: of what it answers at home a reader keeps on the five sets: blind 0.43, home 0.43, counted 0.43, given 0.43; the reference of stage 188 (GPT-2 small taught on SQuAD only) kept 0.60 of its 54.2 %: RelationExtraction 57.3, NaturalQuestionsShort 27.5, DROP 12.2, HotpotQA 33.6, BioASQ 33.0, 32.7 in the middle
