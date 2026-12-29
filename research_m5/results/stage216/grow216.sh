@@ -74,7 +74,7 @@ if [ "$QUICK" = 1 ]; then
 else
   BYTES=0; MORE=4; TRIAL=""; PART=""; SOME=""; MB=${MX_LIBRARY_MB:-900}
 fi
-LIBSIZE=$(stat -c %s "$LIB") || exit 1
+LIBSIZE=$(stat -L -c %s "$LIB") || exit 1
 NAMES=""
 for rung in $RUNGS; do
   case "$rung" in

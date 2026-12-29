@@ -156,7 +156,7 @@ with open(sys.argv[1]) as fh, open(sys.argv[2], "w") as out:
 
 # 4. the dictionary: the vectors of words counted from the library, nothing is taught
 if ! grep -q "KIND201 vectors: .* get a vector" "$L/vectors-$MB.log" 2>/dev/null || ! [ -s "$VECTORS" ]; then
-  [ "$(stat -c %s "$LIB")" -ge $((MB * 1000000)) ] || { echo "$LIB is shorter than $MB MB"; exit 1; }
+  [ "$(stat -L -c %s "$LIB")" -ge $((MB * 1000000)) ] || { echo "$LIB is shorter than $MB MB"; exit 1; }
   OMP_NUM_THREADS=$CORES python3 $R/stage201/kind201.py vectors --text "$LIB" --sizes "$MB" --chunk 90 \
     --out "$W/vectors" > "$L/vectors-$MB.log" 2>&1 \
     || { echo "the dictionary failed: $L/vectors-$MB.log"; tail -n 3 "$L/vectors-$MB.log"; exit 1; }

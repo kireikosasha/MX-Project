@@ -1,0 +1,36 @@
+Stage 215: the device with a cell of words at its work -- the reader of stage 209 over the counted dictionary and a small net of our own, asked under a found page and on an edited page, next to the device with no net, the device with the cell of bytes and the reference
+
+  mix:   the device with a cell of words: a counted dictionary, a net of 889 080 weights that reads words, the reader of 340 722 weights
+  words: the device with no net: a counted dictionary and the reader, 340 722 weights
+  cell:  the device with the cell of bytes: the frozen cell dm-256 and blind, 1 705 163 weights
+  gpt:   the reference: GPT-2 small taught whole, it writes by itself, 124.4 million weights
+
+  the questions alone under their own pages once more: the same answer as in stage 209 at 3108 of 3108 questions
+
+  the dev half, the exact match / F1 against every answer people gave:
+    alone  (its own page)                                      1587 questions: mix  62.4 /  71.2; words  59.9 /  67.9; cell  57.0 /  65.5; gpt -
+    sole   (the page a search over the words found)            1587 questions: mix  46.0 /  53.0; words  44.4 /  51.0; cell  42.7 /  49.2; gpt -
+    seek   (the page a search over the pieces of words found)  1587 questions: mix  49.9 /  57.5; words  48.0 /  55.1; cell  46.6 /  53.9; gpt -
+
+  the test half, the exact match / F1 against every answer people gave:
+    alone  (its own page)                                      1521 questions: mix  59.6 /  69.6; words  55.8 /  65.6; cell  56.1 /  65.4; gpt  54.2 /  66.0
+    sole   (the page a search over the words found)            1521 questions: mix  46.0 /  54.2; words  43.7 /  51.6; cell  43.5 /  51.6; gpt  40.4 /  50.2
+    seek   (the page a search over the pieces of words found)  1521 questions: mix  48.4 /  57.2; words  45.8 /  54.2; cell  46.0 /  54.2; gpt  43.3 /  53.5
+
+  the edited page (plain -- the paragraph as it is, 1424 questions; swap -- the answer of another question stands where the answer stood, 1424 questions; made -- a made-up string stands there, 1424 questions): the exact match / F1 with the string on the page, then what the edited pages keep of the page as it is, then how often the answer that stood there before is given:
+    mix:   plain  49.5 /  63.4, swap  38.2 /  48.1, made  47.5 /  55.6; swap to plain 0.77, made to plain 0.96; the old answer on swap 0.0 %, on made 0.0 %
+    words: plain  45.7 /  59.2, swap  37.7 /  47.6, made  49.2 /  57.2; swap to plain 0.82, made to plain 1.08; the old answer on swap 0.0 %, on made 0.0 %
+    cell:  plain  45.7 /  59.3, swap  43.0 /  52.0, made  48.5 /  55.9; swap to plain 0.94, made to plain 1.06; the old answer on swap 0.0 %, on made 0.1 %
+    gpt:   plain  44.9 /  59.3, swap  31.5 /  40.0, made  37.1 /  45.3; swap to plain 0.70, made to plain 0.83; the old answer on swap 0.1 %, on made 0.1 %
+
+  Q: what the cell of words adds at home reaches the found page in part (+2.3 points under a found page: 46.0 % against 43.7 % of the device with no net on the test half under the page a search over the words found; at home +3.8: 59.6 % against 55.8 %; 2.5 and more is to reach it, 1.0 and less is not to); both right 581, only mix 118, only words 83 (such a split by chance: 0.016)
+  E: with the cell of words the device follows the page by half (on the page with the answer of another question it gives the string of the page at 0.77 of what it gives on the page as it is; 0.85 and more is to follow, less than 0.60 is not to; the device with no net 0.82, with the cell of bytes 0.94, the reference 0.70)
+  M: a string no dictionary holds is taken as well (on the page with a made-up string: 0.96 of the page as it is; the same thresholds; the device with no net 1.08, with the cell of bytes 1.06, the reference 0.83)
+  for reading: under the page a search over the pieces of words found: 48.4 % against 45.8 % of the device with no net (+2.6); both right 610, only mix 126, only words 86 (such a split by chance: 0.007)
+  for reading: the page a search over the words found, against the device with the cell of bytes +2.5 (46.0 % against 43.5 %; both right 555, only mix 144, only cell 106 (such a split by chance: 0.019)); against the reference +5.5 (46.0 % against 40.4 %; both right 458, only mix 241, only gpt 157 (such a split by chance: 0.000))
+  for reading: the page a search over the pieces of words found, against the device with the cell of bytes +2.4 (48.4 % against 46.0 %; both right 587, only mix 149, only cell 112 (such a split by chance: 0.026)); against the reference +5.1 (48.4 % against 43.3 %; both right 483, only mix 253, only gpt 175 (such a split by chance: 0.000))
+  for reading: what the search costs, from the own page to the found one: with the cell of words -13.6 and -11.2 (the words, the pieces of words), with no net -12.1 and -10.0, with the cell of bytes -12.6 and -10.1
+  for reading: the edited page, plain: mix and words: both right 571, only mix 134, only words 80 (such a split by chance: 0.000); mix and cell: both right 551, only mix 154, only cell 100 (such a split by chance: 0.001); mix and the reference: both right 454, only mix 251, only gpt 185 (such a split by chance: 0.002)
+  for reading: the edited page, swap: mix and words: both right 434, only mix 110, only words 103 (such a split by chance: 0.681); mix and cell: both right 428, only mix 116, only cell 185 (such a split by chance: 0.000); mix and the reference: both right 270, only mix 274, only gpt 178 (such a split by chance: 0.000)
+  for reading: the edited page, made: mix and words: both right 568, only mix 108, only words 133 (such a split by chance: 0.122); mix and cell: both right 541, only mix 135, only cell 149 (such a split by chance: 0.441); mix and the reference: both right 375, only mix 301, only gpt 154 (such a split by chance: 0.000)
+  for reading: of the 705 questions the device with the cell of words answers right on the page as it is, it answers right on swap 63.7 %, on made 80.4 %

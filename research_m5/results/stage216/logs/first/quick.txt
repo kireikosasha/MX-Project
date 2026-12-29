@@ -1,0 +1,20 @@
+
+===== cell 1 =====
+ядер: 4 | устройство: cpu | ячейки: 256:89:2 256:356:1 512:356:1 | словарь из 90 МБ (считается здесь) | библиотека: enwik8
+быстрый режим: первые 200 000 байт каждого текста, игрушечное обучение — числа не в счёт
+
+===== cell 3 =====
+enwik8, SQuAD v1.1 и пять наборов MRQA проверены
+
+===== cell 5 =====
+07:42:55 the texts of SQuAD: school-1 alone (alone8 is the text of the processor, byte for byte)
+07:43:11 the questions of other people: 4181 and 2302 questions in two texts (byte for byte the texts of the processor)
+SCRATCH/try216/nbq/big/enwik8 is shorter than 90 MB
+Traceback (most recent call last):
+  File "SCRATCH/try216/nbq/nb.py", line 87, in <module>
+    stream(['bash', S216 + '/grow216.sh'], log=LOG)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "SCRATCH/try216/nbq/nb.py", line 50, in stream
+    assert job.wait() == 0, (command, log)
+           ^^^^^^^^^^^^^^^
+AssertionError: (['bash', 'SCRATCH/try216/nbq/MX-Project/research_m5/results/stage216/grow216.sh'], 'SCRATCH/try216/nbq/big/grow216-quick.log')
