@@ -1,0 +1,76 @@
+Stage 217: a route without weights -- every file of a reader carries the middle of the descriptions of the first 3000 questions of its school, and a question goes to the file whose signature is the nearest
+  the schools: SQuAD (home) 15328 questions, NaturalQuestionsShort 5249 questions, HotpotQA 3788 questions; the design questions (the dev parts and the questions of the schools after the first 3000): SQuAD (home) 1587 and 2000, NaturalQuestionsShort 150 and 2000, HotpotQA 150 and 788
+
+  the laws on the design questions: the share of the questions of a kind that go to the file of the kind (the dev part / the tail of the school) with signatures of 3000 questions, the middle of the three kinds over both; the same middle with signatures of 256 questions; the middle of the two
+    looks at nearest                      SQuAD (home)   NaturalQuestionsShort                HotpotQA   three kinds   with 256    middle
+    words    cos                      61.9 /      70.8        44.7 /      47.6        62.7 /      70.8        61.26      60.38     60.82
+    words    centred                  62.6 /      72.2        42.7 /      46.7        66.0 /      75.0        62.64      61.81     62.23
+    words    scaled                   59.5 /      69.7        52.7 /      52.6        62.7 /      72.1        62.81      61.94     62.37
+    words    gauss                    54.6 /      65.3        46.7 /      46.4        86.0 /      88.3        64.99      64.06     64.53
+    words    near9                    47.4 /      57.0        43.3 /      46.2        96.0 /      96.4        65.03      55.07     60.05
+    look     cos                      55.8 /      60.4       100.0 /     100.0        66.0 /      76.9        77.84      78.26     78.05
+    look     centred                  41.8 /      48.0       100.0 /     100.0        68.0 /      76.4        73.44      73.71     73.58
+    look     scaled                   66.3 /      74.8        86.0 /      89.1        68.7 /      79.3        79.19      79.85     79.52
+    look     gauss                    57.9 /      64.6        88.7 /      88.9        95.3 /      93.8        81.53      81.92     81.72
+    look     near9                    33.6 /      39.0        46.7 /      53.2       100.0 /      99.4        62.94      48.20     55.57
+    all      cos                       0.5 /       0.7       100.0 /     100.0        94.7 /      94.8        65.13      86.60     75.86
+    all      centred                   0.0 /       0.0       100.0 /     100.0        92.0 /      93.3        64.34      81.94     73.14
+    all      scaled                   79.2 /      84.0        96.0 /      97.4        76.0 /      85.5        87.74      88.54     88.14
+    all      gauss                    63.1 /      68.3        95.3 /      97.6        96.0 /      94.4        86.04      86.54     86.29
+    all      near9                    49.6 /      60.7        66.0 /      74.8        98.7 /      98.6        76.18      62.21     69.19
+    tokens   bayes:100:2:1.0          79.7 /      77.8        99.3 /      99.8        90.7 /      91.8        89.98      71.37     80.67
+    tokens   bayes:100:2:0.1          90.2 /      89.8       100.0 /     100.0        76.7 /      81.5        90.21      87.69     88.95
+    tokens   bayes:100:3:1.0          86.5 /      85.8       100.0 /     100.0        82.0 /      87.4        90.87      78.37     84.62
+    tokens   bayes:100:3:0.1          89.7 /      89.8       100.0 /     100.0        77.3 /      81.3        90.17      88.43     89.30
+    tokens   bayes:300:2:1.0          84.4 /      83.9       100.0 /      99.6        87.3 /      92.5        91.80      76.28     84.04
+    tokens   bayes:300:2:0.1          90.6 /      91.0       100.0 /      99.7        79.3 /      84.0        91.25      88.43     89.84
+    tokens   bayes:300:3:1.0          89.3 /      89.0       100.0 /      99.7        81.3 /      88.6        92.09      82.68     87.38
+    tokens   bayes:300:3:0.1          89.8 /      89.8       100.0 /      99.5        78.0 /      84.9        91.04      89.31     90.17
+    tokens   bayes:1000:2:1.0         87.3 /      89.1       100.0 /      99.6        86.0 /      91.8        92.92      82.64     87.78
+    tokens   bayes:1000:2:0.1         88.6 /      91.0       100.0 /      99.2        83.3 /      89.0        92.44      89.62     91.03
+    tokens   bayes:1000:3:1.0         90.8 /      91.0       100.0 /      99.6        85.3 /      87.2        92.47      86.51     89.49
+    tokens   bayes:1000:3:0.1         86.5 /      88.4       100.0 /      98.7        86.7 /      88.8        91.60      89.52     90.56
+    tokens   bayes:3000:2:1.0         86.7 /      91.4       100.0 /      99.1        87.3 /      91.6        93.13      84.59     88.86
+    tokens   bayes:3000:2:0.1         84.5 /      89.8        96.7 /      98.5        86.0 /      90.2        91.79      89.72     90.75
+    tokens   bayes:3000:3:1.0         89.9 /      92.0        99.3 /      98.8        85.3 /      89.1        92.77      87.11     89.94
+    tokens   bayes:3000:3:0.1         81.0 /      85.4        97.3 /      96.5        86.7 /      92.0        90.40      88.75     89.57
+  chosen (the highest middle of the two sizes of a signature; the first of equal ones): looks at tokens, the nearest by bayes:1000:2:0.1 -- 92.44 % with 3000 questions, 89.62 % with 256; written to law.json
+
+  the dev parts, the exact match: every reader the device holds; route -- the answer of the reader whose signature is the nearest to the question; known -- the reader of the set when the set is known (blind where there is none); mixed -- the one reader of stage 199; then what part of the questions the route gives to every reader
+                                       blind      nq-all  hotpot-all       route       known       mixed         blind      nq-all  hotpot-all
+    SQuAD (home):           1587        57.0        43.2        45.4        55.0        57.0        55.1           89%          0%         11%
+    RelationExtraction:      150        34.7        28.7        38.7        35.3        34.7        38.0           79%          0%         21%
+    NaturalQuestionsShort:   150        23.3        40.0        20.0        40.0        40.0        35.3            0%        100%          0%
+    DROP:                    119         5.0         4.2         2.5         5.0         5.0         5.0           74%          0%         26%
+    HotpotQA:                150        22.0        18.0        34.0        34.0        34.0        29.3           17%          0%         83%
+    BioASQ:                   81        22.2        22.2        17.3        21.0        22.2        21.0           73%          0%         27%
+    the two sets with a sk:              22.7        29.0        27.0        37.0        37.0        32.3
+    the three sets with no:              20.6        18.4        19.5        20.5        20.6        21.3
+    the five sets:                      21.5        22.6        22.5        27.1        27.2        25.7
+
+  the dev parts: no rule is read (the law was chosen on them)
+  for reading: ten kinds, a signature of 256 questions each (questions that are in no test part): SQuAD (home) 41.6 % of 1000, RelationExtraction 55.5 % of 1000, NaturalQuestionsShort 91.5 % of 1000, DROP 81.1 % of 185, HotpotQA 84.0 % of 788, BioASQ 64.5 % of 527, NewsQA 35.4 % of 1000, DuoRC.ParaphraseRC 65.4 % of 945, RACE 71.2 % of 118, TextbookQA 81.4 % of 947; in the middle 67.2 %
+  for reading: ten kinds, where the questions of a kind (a row) go, %:
+                               home       re       nq     drop   hotpot      bio     news    duorc     race textbook
+    SQuAD (home):              41.6      6.0      0.2      5.2      8.8      4.3      8.6     11.0     11.2      3.1
+    RelationExtraction:         5.1     55.5      0.0      5.8     10.1      6.4      4.1     10.9      2.1      0.0
+    NaturalQuestionsShort:      0.2      0.1     91.5      0.0      0.7      0.0      0.2      0.3      0.3      6.7
+    DROP:                       3.8      1.1      0.0     81.1      4.9      0.5      2.7      5.4      0.5      0.0
+    HotpotQA:                   5.3      3.0      0.0      2.0     84.0      1.4      0.8      2.2      0.6      0.6
+    BioASQ:                     3.2      8.3      0.0      3.6     10.2     64.5      1.5      2.7      5.1      0.8
+    NewsQA:                    15.2      6.0      3.8      3.8      1.9      1.4     35.4     22.8      8.6      1.1
+    DuoRC.ParaphraseRC:         7.9      5.0      0.0      2.8      4.0      1.4      8.9     65.4      4.2      0.4
+    RACE:                       5.9      0.0      0.0      1.7      2.5      2.5      7.6      5.9     71.2      2.5
+    TextbookQA:                 3.6      0.4      4.2      1.0      1.5      2.4      0.8      1.5      3.2     81.4
+
+  for reading: the size of the signature (the design questions, the share that goes to the own file -- SQuAD (home), NaturalQuestionsShort, HotpotQA; the middle): 16: 61.4, 86.8, 91.4; 79.8; 64: 68.0, 94.8, 90.8; 84.5; 256: 81.3, 97.9, 89.7; 89.6; 1024: 88.7, 98.9, 88.2; 91.9; 3000: 90.0, 99.3, 88.1; 92.4
+  for reading: the device with signatures of 256 questions: at home 54.1 %, the two sets with a skill 36.7 %, the five sets 26.7 % (signatures of 3000: 55.0, 37.0, 27.1)
+  for reading: the device with the route: at home 55.0 %, the five sets 27.1 % in the middle, it keeps 0.49 of its home number (when the kind is known: 57.0, 27.2, 0.48; mixed: 55.1, 25.7, 0.47; blind alone: 57.0, 21.5, 0.38)
+  for reading: the three sets no reader has seen, the route against blind: RelationExtraction +0.7, DROP +0.0, BioASQ -1.2; in the middle 20.5 % against 20.6 %
+  for reading: F1 with the route: SQuAD (home) 63.6 (blind 65.5, mixed 63.9), RelationExtraction 44.8 (blind 45.9, mixed 48.5), NaturalQuestionsShort 51.6 (blind 34.1, mixed 47.8), DROP 9.2 (blind 9.1, mixed 8.7), HotpotQA 44.9 (blind 29.7, mixed 41.8), BioASQ 29.2 (blind 32.9, mixed 31.9)
+  for reading: the pairs of answers, the route against blind at home: both right 867, only the first 6, only the second 37 (such a split by chance: 0.000)
+  for reading: the pairs of answers, NaturalQuestionsShort, the route against the reader of the set: both right 60, only the first 0, only the second 0 (such a split by chance: 1.000)
+  for reading: the pairs of answers, HotpotQA, the route against the reader of the set: both right 49, only the first 2, only the second 2 (such a split by chance: 1.000)
+  for reading: the pairs of answers, all the 2237 questions, the route against mixed: both right 935, only the first 125, only the second 117 (such a split by chance: 0.653)
+  for reading: the pairs of answers, all the questions, the route against the known kind: both right 1046, only the first 14, only the second 45 (such a split by chance: 0.000)
+  the file of a signature: 32768 counters, 7889, 5773, 10819 of them are not empty (SQuAD (home), NaturalQuestionsShort, HotpotQA) -- 128 KB as they are next to the 1.37 MB of a reader; the school of a signature is one pass over the questions of the school, no step of a descent
