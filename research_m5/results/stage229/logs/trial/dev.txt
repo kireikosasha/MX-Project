@@ -1,0 +1,31 @@
+Stage 229: a skill kept as a memory of examples -- words (the reader of the device with no net) reads the first 256 examples of a set as it is; the memory keeps what the reader holds of the right run and of its first 8 wrong runs at every example, and what the words of the question and of the answer say; a new question is answered by the reader's share, the nearest runs of the memory and the answers of the nearest questions; nothing is taught.  Next to it words alone, words taught further on the same 256 answers (stage 224), words and the whole school (stage 218)
+  a trial: home 334, re 150, nq 150, drop 119, hotpot 150, bio 81, news 38 questions are answered by every memory
+  the reader under the memory, as it is, gives the answer words gave in stage 224 at 1022 of 1022 questions
+
+  the dev parts, the exact match on the set X.  words alone; words taught further on 256 answers of X (stage 224); words and the whole school of X (stage 218); words with the memory of the same 256 examples of X; the line of that memory; words with one memory of the 256 examples of each of the five kinds, no kind told; its line
+                                       words    file 256       whole      memory    its line  one memory    its line
+    RelationExtraction:      150        45.3        52.7        61.3        52.7        48.0        44.7        45.3
+    NaturalQuestionsShort:   150        23.3        31.3        35.3        29.3        27.3        26.0        28.0
+    HotpotQA:                150        20.7        27.3        35.3        20.0        20.7        20.7        22.0
+    NewsQA:                   38        28.9        26.3        28.9        31.6        23.7        28.9        26.3
+    the middle of the four:              29.6        34.4        40.2        33.4        29.9        30.1        30.4
+    SQuAD (home):            334        64.1                                                        62.0        56.9
+    DROP:                    119        10.9                                                        12.6        10.9
+    BioASQ:                   81        28.4                                                        32.1        28.4
+
+  the device under the route of stage 224 (the signatures of 256 questions and their pages): with the four memories in the place of the four files
+                                    words       files    memories
+    the home:                        64.1        63.8        63.8
+    the four sets, the middle:       29.6        34.4        33.1
+    DROP and BioASQ:                 19.7        18.4        19.7
+    the six sets, the middle:        26.3        29.1        28.6
+
+  the memory by its size, the kind told (the set X after the first N examples of X; every size with its own NEAR, LAM and MU):
+                                words          64         256        1024
+    RelationExtraction:          45.3        44.7        52.7        56.7
+    NaturalQuestionsShort:       23.3        25.3        29.3        28.7
+    HotpotQA:                    20.7        20.0        20.0        22.7
+    NewsQA:                      28.9        28.9        31.6        31.6
+    the middle of the four:       29.6        29.7        33.4        34.9
+
+  a trial: no rule is read

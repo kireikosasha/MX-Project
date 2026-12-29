@@ -1,0 +1,19 @@
+KEEP229 choose: the memory of re: 256 examples on 241 pages, 2313 runs kept (265 right); every example is answered with the memory of the other pages, the reader's first 64 runs weighed again
+  the right answer first, % of the examples, with NEAR 32 (the reader as it is: 41.0):
+               MU 0      MU 4      MU 8      MU 16     MU 32     MU 64   
+    LAM 0          41.0      42.2      43.0      44.1      40.2      31.2
+    LAM 1          41.8      43.8      43.4      44.5      41.8      31.6
+    LAM 2          43.0      44.1      43.8      46.5      42.2      33.6
+    LAM 4          43.4      44.9      46.5      47.3      44.1      36.3
+    LAM 8          43.8      46.5      48.0      48.4      47.3      39.8
+    LAM 16         44.9      47.7      49.2      51.6      48.4      43.0
+    LAM 32         46.1      48.0      50.8      50.8      52.3      45.3
+    LAM 64         42.2      44.1      44.5      47.3      48.4      46.1
+  the greatest cell of all: 52.3; with the runs alone (MU 0): 46.9 (NEAR 4, LAM 8); with the answers alone (LAM 0): 44.1 (MU 16)
+  chosen by the neighbourhood: NEAR 32, LAM 16, MU 16: 51.6 % (its neighbourhood 49.0) against 41.0 % of the reader as it is
+  the line (for reading), the right answer first, % of the examples:
+               LAM 0     LAM 1     LAM 2     LAM 4     LAM 8     LAM 16    LAM 32    LAM 64  
+    ALPHA 1        41.0      41.4      42.6      44.5      44.9      46.9      46.5      39.1
+    ALPHA 10       41.0      41.8      42.6      42.6      43.4      44.1      45.7      39.8
+    ALPHA 100      41.0      41.0      41.0      42.6      43.0      43.0      43.0      45.7
+  chosen: ALPHA 1, LAM 16: 46.9 %
