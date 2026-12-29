@@ -1,0 +1,17 @@
+Stage 227: the reference and the same 256 examples -- GPT-2 small of stage 165 (124439808 weights) taught further on the first 256 questions of each of the four schools (one model, no files, no route), next to the device with no net and its files of 256 examples under the route of stage 224 (five readers, 1703610 weights)
+  a trial: home 0, re 150, nq 150, drop 119, hotpot 150, bio 81, news 38 questions are answered by the reference before and after
+
+  the dev parts, the exact match.  The device with no net: words alone; the device with the files of 256 examples (stage 224); with the files of the whole schools (stage 222).  The reference: before the school of the four kinds; after its 1024 pages
+                                       words  device-256  device-all  GPT before     GPT+256
+    SQuAD (home):              0         nan         nan         nan         nan         nan
+    RelationExtraction:      150        45.3        52.0        61.3        53.3        53.3
+    NaturalQuestionsShort:   150        23.3        32.0        35.3        26.7        26.7
+    DROP:                    119        10.9         8.4         7.6        10.9        10.9
+    HotpotQA:                150        20.7        27.3        35.3        33.3        33.3
+    BioASQ:                   81        28.4        28.4        28.4        42.0        42.0
+    NewsQA:                   38        28.9        26.3        28.9        28.9        28.9
+    four sets with a school:              29.6        34.4        40.2        35.6        35.6
+    two sets with none:                 19.7        18.4        18.0        26.4        26.4
+    the six sets:                       26.3        29.1        32.8        32.5        32.5
+
+  a trial: no rule is read

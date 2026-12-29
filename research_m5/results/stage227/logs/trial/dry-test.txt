@@ -1,0 +1,23 @@
+Stage 227: the reference and the same 256 examples -- GPT-2 small of stage 165 (124439808 weights) taught further on the first 256 questions of each of the four schools (one model, no files, no route), next to the device with no net and its files of 256 examples under the route of stage 224 (five readers, 1703610 weights)
+
+  the test parts, the exact match.  The device with no net: words alone; the device with the files of 256 examples (stage 224); with the files of the whole schools (stage 222).  The reference: before the school of the four kinds; after its 1024 pages
+                                       words  device-256  device-all  GPT before     GPT+256
+    SQuAD (home):           1521        55.8        55.6        55.9        54.2        54.2
+    RelationExtraction:     1350        42.7        56.4        63.2        57.3        57.3
+    NaturalQuestionsShort:  1350        31.4        35.3        42.1        27.5        27.5
+    DROP:                   1062         6.8         7.1         7.7        12.2        12.2
+    HotpotQA:               1350        18.1        26.6        37.8        33.6        33.6
+    BioASQ:                  721        29.0        28.8        28.4        33.0        33.0
+    NewsQA:                  333        27.6        27.0        33.3        27.6        27.6
+    four sets with a school:              30.0        36.3        44.1        36.5        36.5
+    two sets with none:                 17.9        18.0        18.1        22.6        22.6
+    the six sets:                       25.9        30.2        35.4        31.9        31.9
+
+  Q: with the same 256 examples of a kind the device answers as often as the reference (the six sets in the middle: the device 30.2 % against 31.9 % of GPT-2 small, -1.7; 1703610 weights against 124439808; the pairs of answers on the six sets: both right 1139, only the first 831, only the second 918 (such a split by chance: 0.040); 3.0 and more -- more often, -3.0 and less -- less often)
+
+  for reading, no rule:
+    what the 256 examples of a kind give on its set, the middle of the four: +7.0 to the reader of the device (its file, the kind known), +0.0 to the reference (RelationExtraction +15.4 and +0.0, NaturalQuestionsShort +3.9 and +0.0, HotpotQA +8.6 and +0.0, NewsQA +0.0 and +0.0)
+    the six sets before any school of them: words 25.9 %, the reference 31.9 % (-5.9); after the 256 examples a kind: 30.2 % and 31.9 % (-1.7); the device with the whole schools: 35.4 %
+    the home: the device 55.6 % (words alone 55.8 %), the reference 54.2 % before and 54.2 % after the school of the four kinds (+0.0: one model holds them all); the pairs at home, the device and the reference after: both right 562, only the first 284, only the second 263 (such a split by chance: 0.392)
+    the two sets with no school (DROP and BioASQ): the device 18.0 % (words alone 17.9 %), the reference 22.6 % before and 22.6 % after
+    F1, the six sets in the middle: the device 40.2 %, the reference after 44.1 %

@@ -1,0 +1,7 @@
+
+GEN176: the kept weights gpt227.pt write the answers, 40 tokens at most (4 s)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+SCRATCH/venv139/lib/python3.13/site-packages/transformers/utils/generic.py:1081: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `GPT2LMHeadModel.forward`. Use `cache` instead.
+  output = func(self, *args, **kwargs)
+alone: 3 answers written; the line ended at 100.0 % of them, 3.3 tokens an answer, 0 pages cut: /dev/shm/t227/after/gpt176.alone.jsonl (6 s)
+GEN176 done (6 s)
