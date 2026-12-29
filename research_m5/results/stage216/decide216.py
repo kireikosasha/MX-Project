@@ -34,6 +34,9 @@ FIRST, MORE, WIDER = "256-89-2", "256-356-1", "512-356-1"
 # the numbers of the processor, the test parts, the exact match: at home; the five sets in the order of FIVE
 BASE = dict(what="on the processor: the cell of 256 units taught on 89 MB, 2 epochs (stage 209, mix)",
             weights=889080 + 340722, home=59.6, five=(43.9, 33.4, 7.5, 20.4, 25.7))
+# the second rung as the processor has gone it (stage 216); it is printed for reading, no rule looks at it
+SECOND = dict(what="on the processor: the cell of 256 units taught on 356 MB, 1 epoch (stage 216)",
+              weights=889080 + 340722, home=60.7, five=(45.1, 33.6, 7.7, 21.9, 24.0))
 KNOWN = (
     dict(what="no net: the dictionary and the reader (stage 208)", weights=340722, home=55.8,
          five=(42.7, 31.4, 6.8, 18.1, 29.0)),
@@ -182,7 +185,7 @@ def main():
                 rung + ":", home[part][rung], f1[part][rung], "  ".join(line), mid, " " if whole else "*",
                 "%.2f" % (mid / home[part][rung]) if home[part][rung] > 0 else "-"))
         if part == "test":
-            for ref in (BASE,) + KNOWN:
+            for ref in (BASE, SECOND) + KNOWN:
                 print("    %-11s %5.1f           %s   %6.1f  %5.2f   %s, %d weights" % (
                     "", ref["home"], "  ".join("%6.1f" % v for v in ref["five"]), middle(ref["five"]),
                     middle(ref["five"]) / ref["home"], ref["what"], ref["weights"]))

@@ -1,0 +1,78 @@
+
+===== cell 1 =====
+ядер: 4 | устройство: cuda | ячейки: 256:89:2 | словарь из 90 МБ (считается здесь) | библиотека: enwik8
+быстрый режим: первые 200 000 байт каждого текста, игрушечное обучение — числа не в счёт
+
+===== cell 3 =====
+enwik8, SQuAD v1.1 и пять наборов MRQA проверены
+
+===== cell 5 =====
+11:27:44 the texts of SQuAD: school-1 alone (alone8 is the text of the processor, byte for byte)
+11:27:59 the questions of other people: 4181 and 2302 questions in two texts (byte for byte the texts of the processor)
+11:28:37 the dictionary: 13594477 words, 370364 different; 73809 get a vector of 100 numbers (seen 5 times and more), 30000 contexts; 12678616 pairs counted, 3290736 of them more often than chance: SCRATCH
+11:28:43 256-89-2: the card failed (AssertionError: Torch not compiled with CUDA enabled), the cell is taught on the processor
+11:28:52 256-89-2: the cell: 889080 weights, 8.659 bits to tell the word before on the kept words; 0 minutes with the reading of the text
+11:28:54 256-89-2 on school-1: the card failed the reading of the text, it goes on the processor
+11:29:00 256-89-2 on alone: the card failed the reading of the text, it goes on the processor
+11:29:04 256-89-2: the cell has read 2 texts: 87 MB of states, 12 seconds
+11:29:05 256-89-2: the card failed (AssertionError: Torch not compiled with CUDA enabled), the reader is taught on the processor
+11:29:15 256-89-2: the reader: teach done: kept epoch 1 of 1 (the exact match 6.9 %, F1 18.4 % of the dev half): SCRATCH 0 minutes
+11:29:17 256-89-2 on alone: the card failed the reading, it goes on the processor
+11:29:20 256-89-2 on o1: the card failed the reading of the text, it goes on the processor
+11:29:26 256-89-2 on o1: the card failed the reading, it goes on the processor
+11:29:29 256-89-2 on o2: the card failed the reading of the text, it goes on the processor
+11:29:35 256-89-2 on o2: the card failed the reading, it goes on the processor
+11:29:36 256-89-2: the answers are given
+11:29:37 256-89-2: its states are removed (MX_LEAN=1): 1 MB of states are left
+Stage 216: a ladder of cells of words -- a library, a dictionary counted from its first 90 MB, a small net of our own that reads words (taught on plain text, on so much of it and so wide), and the reader of the device (340 722 weights) over the dictionary and the net, taught in the school of SQuAD
+
+  256-89-2:   a cell of 889080 weights: 256 units a half, 89 MB of text, 2 epochs, 0 minutes of its school on cpu, 8.700 and 8.659 bits to tell the next word; the reader is taught on cpu kept epoch 1 of 1, 0 minutes of its school
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what the reader keeps of its home number:
+                       at home       re      nq    drop  hotpot     bio   middle  keeps
+    256-89-2:     6.9 /  18.4      4.7     4.1       -     2.0       -      3.6*  0.52
+
+  a trial: the first bytes of the texts, a small cell on a little text, a few blocks of the school, the dev parts only (* the middle of the sets that have questions there); no rule is read
+11:29:38 grow216 done
+
+===== cell 7 =====
+Who were the creators of the Flintstones?
+  256-89-2:   'counterprogramming; although the animated series from William Hanna and Joseph Barbera' — нет
+  люди: 'William Hanna and Joseph Barbera'
+
+At which level of education is this sport becoming more popular?
+  256-89-2:   'the high school' — верно
+  люди: 'high school'
+
+What was considered responsible for the black death as well as the epidemic in southern China?
+  256-89-2:   'southern China in 1865' — нет
+  люди: 'Yersinia pestis'
+
+In 1951, rumors claimed that ABC might be sold to what network?
+  256-89-2:   'network would be sold to CBS. In 1951' — нет
+  люди: 'CBS'
+
+What does increased oxygen concentrations in the patient's lungs displace?
+  256-89-2:   'the heme group of hemoglobin. Oxygen gas' — нет
+  люди: 'carbon monoxide'
+
+Who is Newcastle's primary bus operator in the city proper?
+  256-89-2:   'the city proper, with cross-city services mainly between both the West and East ends' — нет
+  люди: 'Stagecoach'
+
+How old was Peyton Manning when he played in Super Bowl 50?
+  256-89-2:   'Super Bowl' — нет
+  люди: '39'
+
+How many picks did Aqib Talib have?
+  256-89-2:   'Chris Harris' — нет
+  люди: 'three'
+
+Which gallery was redesigned in the 1990s and later improved in 2002?
+  256-89-2:   'Second World War' — нет
+  люди: 'main silverware gallery'; 'the main glass galleries and the main silverware gallery'; 'silverware'
+
+Prior to the arrival of the French, the area now known as Jacksonville was previously inhabited by what people?
+  256-89-2:   'the Timucua people, and in 1564 was the site of the French colony of Fort Caroline' — нет
+  люди: 'the Timucua'; 'Timucua'; 'the Timucua people'
+
