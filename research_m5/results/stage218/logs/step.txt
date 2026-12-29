@@ -1,0 +1,185 @@
+stage 218 start Tue Dec 29 10:36:21 UTC 2026, 9477 MB free
+10:36:53 re8: RelationExtraction (re): 2948 questions can go in (left out: none), 1500 of them are in the texts of stage 188, 430 more stand on a paragraph of those and 10 more on a paragraph a part of which stands there, and are not taken; 1008 questions are taken, each alone on its page, on 802 different paragraphs; the pages take 526392 of 5000000 bytes; sha256 of the file 845668398356208246605fa1f363de63b45848c946d56514ed
+10:36:53 other8-3: NewsQA (news): 421 questions can go in (left out: the paragraph with the question is longer than the window 3791), 50 of them stand on 7 paragraphs that the school text of NewsQA holds too and are not taken; 371 questions are taken (dev 38, test 333), on 52 different paragraphs of 201 words in the middle; the pages take 560087 of 5000000 bytes; 1.00 answers a question; sha256 of the file 66bfb10cab2029bbc7d
+10:36:53 the five texts are the texts named in README: the schools hold 5249, 3788, 3292 and 1008 questions, the test of NewsQA 371
+10:36:55 alone: alone8: 400000 bytes, no net reads them (words): 102348 points, 60599 words, 3814 different as they are written; a word has a counted vector at 99.4 % of the places (98.2 % of the different words); 16
+10:36:57 alone: alone: 334 answers, the answer is a run of at most 16 words among the candidates at 322 of them (96.4 %), 388 runs; a page gives 172 candidates on ave
+10:37:00 more-1: more8-1: 400000 bytes, no net reads them (words): 121639 points, 59859 words, 9697 different as they are written; a word has a counted vector at 98.6 % of the places (96.8 % of the different words); 1
+10:37:01 more-1: more-1: 423 answers, the answer is a run of at most 16 words among the candidates at 410 of them (96.9 %), 471 runs; a page gives 134 candidates on av
+10:37:04 more-2: more8-2: 400000 bytes, no net reads them (words): 106434 points, 61423 words, 9509 different as they are written; a word has a counted vector at 97.9 % of the places (93.2 % of the different words); 1
+10:37:05 more-2: more-2: 305 answers, the answer is a run of at most 16 words among the candidates at 302 of them (99.0 %), 560 runs; a page gives 194 candidates on av
+10:37:15 nq: taught further on the first answers of the schools that are runs among the candidates: more-1 410 of 410 (of 423 questions); 1 epochs of 6 blocks of 64 questions (6 steps), the step 0.001, the weights after the last epoch are kept
+10:37:15 nq: epoch 1 taught (5.5 s): a right run costs 4.288 bits in the school; the dev half of the home: the exact match 47.0 %, F1 56.1 % of 334 answers (8 s)
+10:37:15 nq: TUNE210 done: 410 questions, 6 steps in 6 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 47.0 %, F1 56.1 % of the dev half), a file of 1368563 bytes: data-small/heads/nq.pt (8 s)
+10:37:15 hotpot: taught further on the first answers of the schools that are runs among the candidates: more-2 302 of 302 (of 305 questions); 1 epochs of 4 blocks of 64 questions (4 steps), the step 0.001, the weights after the last epoch are kept
+10:37:15 hotpot: epoch 1 taught (5.1 s): a right run costs 5.241 bits in the school; the dev half of the home: the exact match 58.1 %, F1 63.0 % of 334 answers (8 s)
+10:37:15 hotpot: TUNE210 done: 302 questions, 4 steps in 6 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 58.1 %, F1 63.0 % of the dev half), a file of 1369819 bytes: data-small/heads/hotpot.pt (8 s)
+10:37:17 more-3: more8-3: 400000 bytes, no net reads them (words): 99831 points, 62871 words, 8333 different as they are written; a word has a counted vector at 98.6 % of the places (96.2 % of the different words); 16
+10:37:19 more-3: more-3: 264 answers, the answer is a run of at most 16 words among the candidates at 253 of them (95.8 %), 321 runs; a page gives 224 candidates on av
+10:37:21 re: re8: 400000 bytes, no net reads them (words): 137371 points, 52096 words, 6590 different as they are written; a word has a counted vector at 96.4 % of the places (91.1 % of the different words); 18946
+10:37:23 re: re: 764 answers, the answer is a run of at most 16 words among the candidates at 764 of them (100.0 %), 792 runs; a page gives 63 candidates on averag
+10:37:31 news: taught further on the first answers of the schools that are runs among the candidates: more-3 253 of 253 (of 264 questions); 1 epochs of 3 blocks of 64 questions (3 steps), the step 0.001, the weights after the last epoch are kept
+10:37:31 news: epoch 1 taught (4.0 s): a right run costs 4.845 bits in the school; the dev half of the home: the exact match 63.2 %, F1 68.8 % of 334 answers (6 s)
+10:37:31 news: TUNE210 done: 253 questions, 3 steps in 5 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 63.2 %, F1 68.8 % of the dev half), a file of 1369191 bytes: data-small/heads/news.pt (6 s)
+10:37:31 re: taught further on the first answers of the schools that are runs among the candidates: re 764 of 764 (of 764 questions); 1 epochs of 11 blocks of 64 questions (11 steps), the step 0.001, the weights after the last epoch are kept
+10:37:31 re: epoch 1 taught (2.9 s): a right run costs 2.496 bits in the school; the dev half of the home: the exact match 55.1 %, F1 61.2 % of 334 answers (5 s)
+10:37:31 re: TUNE210 done: 764 questions, 11 steps in 4 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 55.1 %, F1 61.2 % of the dev half), a file of 1368563 bytes: data-small/heads/re.pt (5 s)
+10:37:34 o1: other8-1: 400000 bytes, no net reads them (words): 119151 points, 60062 words, 8380 different as they are written; a word has a counted vector at 98.3 % of the places (95.2 % of the different words); 
+10:37:35 o1: o1: 462 answers, the answer is a run of at most 16 words among the candidates at 454 of them (98.3 %), 580 runs; a page gives 123 candidates on averag
+10:37:38 o2: other8-2: 400000 bytes, no net reads them (words): 100777 points, 60377 words, 9607 different as they are written; a word has a counted vector at 97.2 % of the places (92.6 % of the different words); 
+10:37:39 o2: o2: 282 answers, the answer is a run of at most 16 words among the candidates at 275 of them (97.5 %), 537 runs; a page gives 205 candidates on averag
+10:37:42 o3: other8-3: 400000 bytes, no net reads them (words): 100055 points, 63448 words, 3379 different as they are written; a word has a counted vector at 98.6 % of the places (97.7 % of the different words); 
+10:37:43 o3: o3: 262 answers, the answer is a run of at most 16 words among the candidates at 233 of them (88.9 %), 312 runs; a page gives 228 candidates on averag
+10:37:45 words: reads alone: 334 answers given (epoch 4); the answer is in reach at 96.4 %, the run begins where a right one does at 59.6 %, the device's first choice does at 0.0 %: data
+10:37:47 nq: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 44.0 %, the device's first choice does at 0.0 %: data
+10:37:49 hotpot: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 52.7 %, the device's first choice does at 0.0 %: data
+10:37:51 news: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 56.3 %, the device's first choice does at 0.0 %: data
+10:37:53 re: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 49.7 %, the device's first choice does at 0.0 %: data
+10:37:55 words: reads o1: 419 answers given (epoch 4); the answer is in reach at 98.1 %, the run begins where a right one does at 33.4 %, the device's first choice does at 2.9 %: data-sm
+10:37:57 nq: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 31.5 %, the device's first choice does at 2.9 %: data-sm
+10:38:00 hotpot: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 32.7 %, the device's first choice does at 2.9 %: data-sm
+10:38:02 news: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 31.7 %, the device's first choice does at 2.9 %: data-sm
+10:38:03 re: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 34.8 %, the device's first choice does at 2.9 %: data-sm
+10:38:05 words: reads o2: 231 answers given (epoch 4); the answer is in reach at 97.8 %, the run begins where a right one does at 27.3 %, the device's first choice does at 0.9 %: data-sm
+10:38:07 nq: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 24.2 %, the device's first choice does at 0.9 %: data-sm
+10:38:09 hotpot: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 31.2 %, the device's first choice does at 0.9 %: data-sm
+10:38:11 news: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 22.5 %, the device's first choice does at 0.9 %: data-sm
+10:38:13 re: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 27.7 %, the device's first choice does at 0.9 %: data-sm
+10:38:15 words: reads o3: 38 answers given (epoch 4); the answer is in reach at 89.5 %, the run begins where a right one does at 36.8 %, the device's first choice does at 0.0 %: data-sma
+10:38:16 nq: reads o3: 38 answers given (epoch 1); the answer is in reach at 89.5 %, the run begins where a right one does at 21.1 %, the device's first choice does at 0.0 %: data-sma
+10:38:18 hotpot: reads o3: 38 answers given (epoch 1); the answer is in reach at 89.5 %, the run begins where a right one does at 31.6 %, the device's first choice does at 0.0 %: data-sma
+10:38:20 news: reads o3: 38 answers given (epoch 1); the answer is in reach at 89.5 %, the run begins where a right one does at 39.5 %, the device's first choice does at 0.0 %: data-sma
+10:38:21 re: reads o3: 38 answers given (epoch 1); the answer is in reach at 89.5 %, the run begins where a right one does at 26.3 %, the device's first choice does at 0.0 %: data-sma
+10:38:21 words gives the answer it gave in stage 208 at 984 of 984 questions
+Stage 218: five files of skill on the device with no net (words of stage 208 and words taught further on one set each), the route of stage 217 as it is (bayes:1000:2:0.1; a signature is counted from the first 3000 questions of a school)
+  the schools: SQuAD (home) 15328 questions, NaturalQuestionsShort 5249 questions, HotpotQA 3788 questions, NewsQA 3292 questions, RelationExtraction 1008 questions
+  the tokens are the tokens of stage 217: with its three files the route gives the same file to 2237 of 2237 questions of the dev parts
+  the margin of the home on the dev parts (the margin: at home, the questions of the four sets with a file taken together, the middle of the two): 0.0: 61.7, 36.3, 48.97; 0.5: 62.3, 36.3, 49.27; 1.0: 62.6, 36.3, 49.42; 2.0: 62.6, 36.3, 49.42; 3.0: 62.9, 36.3, 49.57; 4.0: 62.9, 36.1, 49.47; 6.0: 63.5, 35.9, 49.67; 8.0: 63.8, 35.7, 49.71; 12.0: 64.1, 34.2, 49.15; 16.0: 64.1, 34.2, 49.15; chosen 8.0 -- written to margin.json
+
+  the dev parts, the exact match: every file of the device; route -- the answer of the file whose signature is the nearest to the question; margin -- the same with 8.0 added to the score of the home file; known -- the file of the set when the set is known (words where there is none); then what part of the questions the route gives to every file
+                                     words        nq    hotpot      news        re     route    margin     known      words       nq   hotpot     news       re
+    SQuAD (home):            334      64.1      47.0      58.1      63.2      55.1      61.7      63.8      64.1        60%       0%      12%      21%       7%
+    RelationExtraction:      150      45.3      33.3      40.7      38.0      54.0      54.0      51.3      54.0         4%       0%       3%       1%      93%
+    NaturalQuestionsShort:   150      23.3      33.3      28.0      26.0      21.3      33.3      32.7      33.3         0%     100%       0%       0%       0%
+    DROP:                    119      10.9       8.4      10.1      10.1      13.4       9.2      10.9      10.9        39%       0%      21%      35%       4%
+    HotpotQA:                150      20.7      18.7      26.0      19.3      23.3      25.3      25.3      26.0        14%       0%      81%       2%       3%
+    BioASQ:                   81      28.4      16.0      33.3      22.2      25.9      32.1      29.6      28.4        48%       0%      16%      11%      25%
+    NewsQA:                   38      28.9      15.8      23.7      26.3      18.4      21.1      26.3      26.3        11%       3%       3%      76%       8%
+    four sets with a file:            29.6      25.3      29.6      27.4      29.3      33.4      33.9      34.9
+    two sets with no file:            19.7      12.2      21.7      16.2      19.7      20.7      20.3      19.7
+    the six sets:                     26.3      20.9      27.0      23.7      26.1      29.2      29.4      29.8
+
+  a trial: no rule is read
+
+  for reading: what a file gives on its own set over words: RelationExtraction +8.7 (54.0 % against 45.3 %), NaturalQuestionsShort +10.0 (33.3 % against 23.3 %), HotpotQA +5.3 (26.0 % against 20.7 %), NewsQA -2.6 (26.3 % against 28.9 %); what it keeps of the home (words 64.1 %): nq 47.0 %, hotpot 58.1 %, news 63.2 %, re 55.1 %
+  for reading: the share of the questions of a kind that goes to its own file: SQuAD (home) 59.9 %, NaturalQuestionsShort 100.0 %, HotpotQA 81.3 %, NewsQA 76.3 %, RelationExtraction 92.7 %; with signatures of 256 questions: SQuAD (home) 56.6 %, NaturalQuestionsShort 96.7 %, HotpotQA 82.7 %, NewsQA 55.3 %, RelationExtraction 89.3 %
+  for reading: the device with signatures of 256 questions: at home 59.9 %, the four sets with a file 33.3 %, the six sets 29.5 % (signatures of 3000: 61.7, 33.4, 29.2)
+  for reading: the device: at home 61.7 %, the six sets 29.2 % in the middle, it keeps 0.47 of its home number (with the margin: 63.8, 29.4, 0.46; when the kind is known: 64.1, 29.8, 0.47; words alone: 64.1, 26.3, 0.41; with the three files of stage 217 only -- words, nq, hotpot: 62.9, 28.7, 0.46; were the best of the five files taken for every question: 72.8, 38.8)
+  for reading: with the margin, the share of the questions of a kind that goes to its own file: SQuAD (home) 93.4 %, NaturalQuestionsShort 95.3 %, HotpotQA 67.3 %, NewsQA 39.5 %, RelationExtraction 69.3 %; the two sets with no file: 20.3 % in the middle (no margin 20.7 %, words alone 19.7 %)
+  for reading: the five sets of stage 188 in the middle: the device 30.8 %, when the kind is known 30.5 %, words alone 25.7 % (over the cell in stage 217, three files: 29.5, 30.3, 24.2; the one school of several sets 30.2)
+  for reading: F1 with the route: SQuAD (home) 68.3 (words 70.7, known 70.7), RelationExtraction 61.1 (words 56.2, known 61.3), NaturalQuestionsShort 48.1 (words 38.8, known 48.1), DROP 13.3 (words 15.2, known 15.2), HotpotQA 36.6 (words 31.9, known 37.0), BioASQ 39.0 (words 33.5, known 33.5), NewsQA 37.8 (words 38.6, known 44.0)
+  for reading: the pairs of answers, the route against words at home: both right 203, only the first 3, only the second 11 (such a split by chance: 0.057)
+  for reading: the pairs of answers, all the 1022 questions, the route against the known kind: both right 413, only the first 7, only the second 17 (such a split by chance: 0.064)
+  for reading: the pairs of answers, all the questions, the route against words alone: both right 369, only the first 51, only the second 26 (such a split by chance: 0.006)
+  for reading: where the questions of a set go, %:
+                               home       nq   hotpot     news       re
+    SQuAD (home):              59.9      0.0     12.0     21.3      6.9
+    RelationExtraction:         4.0      0.0      2.7      0.7     92.7
+    NaturalQuestionsShort:      0.0    100.0      0.0      0.0      0.0
+    DROP:                      39.5      0.0     21.0     35.3      4.2
+    HotpotQA:                  14.0      0.0     81.3      2.0      2.7
+    BioASQ:                    48.1      0.0     16.0     11.1     24.7
+    NewsQA:                    10.5      2.6      2.6     76.3      7.9
+  the files: five readers of 340 722 weights (1.37 MB each) and five signatures of 32768 counters (7889, 5773, 10819, 4580, 1874 of them are not empty: home, nq, hotpot, news, re); no net under them
+10:38:39 run218 small done: the first 400000 bytes of the texts, one short epoch a file, the dev parts only
+run218 small exit 0 Tue Dec 29 10:38:39 UTC 2026
+10:38:55 alone: alone8: 5000000 bytes, no net reads them (words): 2270574 points, 544884 words, 17435 different as they are written; a word has a counted vector at 99.1 % of the places (94.9 % of the different words)
+10:39:02 alone: alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on 
+10:39:14 more-1: more8-1: 5000000 bytes, no net reads them (words): 1507138 points, 747126 words, 47477 different as they are written; a word has a counted vector at 98.3 % of the places (89.4 % of the different words
+10:39:20 more-1: more-1: 5249 answers, the answer is a run of at most 16 words among the candidates at 5057 of them (96.3 %), 5926 runs; a page gives 135 candidates on
+10:39:31 more-2: more8-2: 5000000 bytes, no net reads them (words): 1324488 points, 767600 words, 47018 different as they are written; a word has a counted vector at 98.0 % of the places (85.0 % of the different words
+10:39:36 more-2: more-2: 3788 answers, the answer is a run of at most 16 words among the candidates at 3730 of them (98.5 %), 6640 runs; a page gives 196 candidates on
+10:45:01 nq: taught further on the first answers of the schools that are runs among the candidates: more-1 5057 of 5057 (of 5249 questions); 4 epochs of 79 blocks of 64 questions (316 steps), the step 0.001, the weights after the last epoch are kept
+10:45:01 nq: epoch 4 taught (75.0 s): a right run costs 2.516 bits in the school; the dev half of the home: the exact match 44.8 %, F1 54.6 % of 1587 answers (323 s)
+10:45:01 nq: TUNE210 done: 5057 questions, 316 steps in 311 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 44.8 %, F1 54.6 % of the dev half), a file of 1368563 bytes: data/heads/nq.pt (323 s)
+10:45:01 hotpot: taught further on the first answers of the schools that are runs among the candidates: more-2 3730 of 3730 (of 3788 questions); 4 epochs of 58 blocks of 64 questions (232 steps), the step 0.001, the weights after the last epoch are kept
+10:45:01 hotpot: epoch 4 taught (73.0 s): a right run costs 1.869 bits in the school; the dev half of the home: the exact match 47.6 %, F1 55.3 % of 1587 answers (314 s)
+10:45:01 hotpot: TUNE210 done: 3730 questions, 232 steps in 303 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 47.6 %, F1 55.3 % of the dev half), a file of 1369819 bytes: data/heads/hotpot.pt (314 s)
+10:45:13 more-3: more8-3: 5000000 bytes, no net reads them (words): 1246123 points, 786595 words, 21066 different as they are written; a word has a counted vector at 98.6 % of the places (93.8 % of the different words
+10:45:19 more-3: more-3: 3292 answers, the answer is a run of at most 16 words among the candidates at 3095 of them (94.0 %), 4161 runs; a page gives 226 candidates on
+10:45:47 re: re8: 5000000 bytes, no net reads them (words): 4654094 points, 68663 words, 7821 different as they are written; a word has a counted vector at 96.5 % of the places (90.9 % of the different words); 472
+10:45:56 re: re: 1008 answers, the answer is a run of at most 16 words among the candidates at 1008 of them (100.0 %), 1045 runs; a page gives 63 candidates on ave
+10:51:08 news: taught further on the first answers of the schools that are runs among the candidates: more-3 3095 of 3095 (of 3292 questions); 4 epochs of 48 blocks of 64 questions (192 steps), the step 0.001, the weights after the last epoch are kept
+10:51:08 news: epoch 4 taught (76.5 s): a right run costs 3.017 bits in the school; the dev half of the home: the exact match 50.9 %, F1 61.2 % of 1587 answers (309 s)
+10:51:08 news: TUNE210 done: 3095 questions, 192 steps in 298 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 50.9 %, F1 61.2 % of the dev half), a file of 1369191 bytes: data/heads/news.pt (309 s)
+10:51:08 re: taught further on the first answers of the schools that are runs among the candidates: re 1008 of 1008 (of 1008 questions); 5 epochs of 15 blocks of 64 questions (75 steps), the step 0.001, the weights after the last epoch are kept
+10:51:08 re: epoch 5 taught (3.9 s): a right run costs 0.594 bits in the school; the dev half of the home: the exact match 45.3 %, F1 54.7 % of 1587 answers (46 s)
+10:51:08 re: TUNE210 done: 1008 questions, 75 steps in 32 seconds with the looks at the home; the weights after epoch 5 are kept (at home the exact match 45.3 %, F1 54.7 % of the dev half), a file of 1368563 bytes: data/heads/re.pt (46 s)
+10:51:26 o1: other8-1: 5000000 bytes, no net reads them (words): 2416628 points, 553636 words, 29809 different as they are written; a word has a counted vector at 98.2 % of the places (90.0 % of the different word
+10:51:34 o1: o1: 4181 answers, the answer is a run of at most 16 words among the candidates at 4115 of them (98.4 %), 5332 runs; a page gives 126 candidates on ave
+10:51:54 o2: other8-2: 5000000 bytes, no net reads them (words): 2552037 points, 487523 words, 35932 different as they are written; a word has a counted vector at 97.0 % of the places (85.1 % of the different word
+10:52:01 o2: o2: 2302 answers, the answer is a run of at most 16 words among the candidates at 2266 of them (98.4 %), 4848 runs; a page gives 204 candidates on ave
+10:52:32 o3: other8-3: 5000000 bytes, no net reads them (words): 4580403 points, 88950 words, 3527 different as they are written; a word has a counted vector at 98.6 % of the places (97.7 % of the different words)
+10:52:43 o3: o3: 371 answers, the answer is a run of at most 16 words among the candidates at 335 of them (90.3 %), 427 runs; a page gives 227 candidates on averag
+10:52:53 words: reads alone: 3108 answers given (epoch 4); the answer is in reach at 97.2 %, the run begins where a right one does at 53.0 %, the device's first choice does at 0.0 %: dat
+10:53:03 nq: reads alone: 3108 answers given (epoch 4); the answer is in reach at 97.2 %, the run begins where a right one does at 40.9 %, the device's first choice does at 0.0 %: dat
+10:53:13 hotpot: reads alone: 3108 answers given (epoch 4); the answer is in reach at 97.2 %, the run begins where a right one does at 42.4 %, the device's first choice does at 0.0 %: dat
+10:53:23 news: reads alone: 3108 answers given (epoch 4); the answer is in reach at 97.2 %, the run begins where a right one does at 47.0 %, the device's first choice does at 0.0 %: dat
+10:53:33 re: reads alone: 3108 answers given (epoch 5); the answer is in reach at 97.2 %, the run begins where a right one does at 40.5 %, the device's first choice does at 0.0 %: dat
+10:53:45 words: reads o1: 4181 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 32.5 %, the device's first choice does at 2.1 %: data/a
+10:53:55 nq: reads o1: 4181 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 31.8 %, the device's first choice does at 2.1 %: data/a
+10:54:06 hotpot: reads o1: 4181 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 31.9 %, the device's first choice does at 2.1 %: data/a
+10:54:15 news: reads o1: 4181 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 30.4 %, the device's first choice does at 2.1 %: data/a
+10:54:26 re: reads o1: 4181 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 38.6 %, the device's first choice does at 2.1 %: data/a
+10:54:35 words: reads o2: 2302 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 24.9 %, the device's first choice does at 1.0 %: data/a
+10:54:44 nq: reads o2: 2302 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 22.5 %, the device's first choice does at 1.0 %: data/a
+10:54:55 hotpot: reads o2: 2302 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 36.4 %, the device's first choice does at 1.0 %: data/a
+10:55:04 news: reads o2: 2302 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 23.7 %, the device's first choice does at 1.0 %: data/a
+10:55:13 re: reads o2: 2302 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 23.4 %, the device's first choice does at 1.0 %: data/a
+10:55:22 words: reads o3: 371 answers given (epoch 4); the answer is in reach at 90.3 %, the run begins where a right one does at 30.7 %, the device's first choice does at 0.0 %: data/an
+10:55:31 nq: reads o3: 371 answers given (epoch 4); the answer is in reach at 90.3 %, the run begins where a right one does at 27.5 %, the device's first choice does at 0.0 %: data/an
+10:55:40 hotpot: reads o3: 371 answers given (epoch 4); the answer is in reach at 90.3 %, the run begins where a right one does at 29.1 %, the device's first choice does at 0.0 %: data/an
+10:55:49 news: reads o3: 371 answers given (epoch 4); the answer is in reach at 90.3 %, the run begins where a right one does at 36.7 %, the device's first choice does at 0.0 %: data/an
+10:55:58 re: reads o3: 371 answers given (epoch 5); the answer is in reach at 90.3 %, the run begins where a right one does at 23.7 %, the device's first choice does at 0.0 %: data/an
+10:55:58 words gives the answer it gave in stage 208 at 9591 of 9591 questions
+  the margin of the home on the dev parts (the margin: at home, the questions of the four sets with a file taken together, the middle of the two): 0.0: 56.8, 42.6, 49.70; 0.5: 57.2, 42.4, 49.78; 1.0: 57.2, 42.4, 49.78; 2.0: 57.7, 42.4, 50.04; 3.0: 58.2, 42.0, 50.12; 4.0: 58.7, 41.6, 50.16; 6.0: 59.3, 41.0, 50.14; 8.0: 59.7, 40.2, 49.92; 12.0: 59.8, 37.7, 48.75; 16.0: 59.9, 37.5, 48.68; chosen 4.0 
+route218.py decide failed: logs/decision.err
+Stage 218: five files of skill on the device with no net (words of stage 208 and words taught further on one set each), the route of stage 217 as it is (bayes:1000:2:0.1; a signature is counted from the first 3000 questions of a school)
+  the schools: SQuAD (home) 15328 questions, NaturalQuestionsShort 5249 questions, HotpotQA 3788 questions, NewsQA 3292 questions, RelationExtraction 1008 questions
+  the tokens are the tokens of stage 217: with its three files the route gives the same file to 2237 of 2237 questions of the dev parts
+
+  the test parts, the exact match: every file of the device; route -- the answer of the file whose signature is the nearest to the question; margin -- the same with 4.0 added to the score of the home file; known -- the file of the set when the set is known (words where there is none); then what part of the questions the route gives to every file
+                                     words        nq    hotpot      news        re     route    margin     known      words       nq   hotpot     news       re
+    SQuAD (home):           1521      55.8      43.7      45.3      49.0      40.8      53.4      54.4      55.8        67%       0%       6%      22%       5%
+    RelationExtraction:     1350      42.7      32.6      46.1      34.6      64.2      63.3      61.6      64.2         5%       0%       3%       2%      89%
+    NaturalQuestionsShort:  1350      31.4      42.1      27.2      31.3      29.6      41.8      41.6      42.1         0%      99%       0%       1%       0%
+    DROP:                   1062       6.8       5.8       6.5       6.9       7.5       7.2       7.2       6.8        33%       0%      25%      36%       5%
+    HotpotQA:               1350      18.1      17.8      38.0      16.7      17.0      35.1      34.2      38.0        14%       0%      81%       1%       4%
+    BioASQ:                  721      29.0      19.8      20.5      22.2      20.7      22.5      25.9      29.0        44%       0%      20%      12%      25%
+    NewsQA:                  333      27.6      23.7      27.3      33.3      21.0      31.2      30.6      33.3        11%       1%       4%      78%       6%
+    four sets with a file:            30.0      29.0      34.6      29.0      33.0      42.8      42.0      44.4
+    two sets with no file:            17.9      12.8      13.5      14.5      14.1      14.8      16.5      17.9
+    the six sets:                     25.9      23.6      27.6      24.2      26.7      33.5      33.5      35.6
+
+  F: a skill lies down as a file on the device with no net as well as over the cell (a file of a kind gives +10.7 over words on NaturalQuestions and +19.9 on HotpotQA, +15.3 in the middle; over the cell it gave +15.3 in stage 210; 11.5 and more -- as well, 6.1 and less -- worse)
+  R: five skills do not add up as files: the route pays with the home (at home the device with the route answers 53.4 % against 55.8 % of words alone, -2.4: the home pays; on the four sets with a file 42.8 % in the middle against 44.4 % of the files of the sets, -1.6: the route finds the skill; the threshold is -2.0 in both)
+  M: with the margin of the home five skills do not add up as files: the skill is not found (the margin chosen on the dev parts is 4.0; at home 54.4 % against 55.8 % of words alone, -1.4: the home is kept; on the four sets with a file 42.0 % in the middle against 44.4 %, -2.4: the skill is not found; the threshold is -2.0 in both; the share of the home questions that stay with the home file: 85.1 %, was 66.9 %)
+  C: a wrong turn of the route costs a part (the questions of the five kinds with a file that the route gave to another file: 995; their own file answers 47.8 % of them, the file they went to 37.9 %: a wrong turn costs 9.9 points; 5.0 and less -- cheap, 15.0 and more -- dear; at least 200 questions; SQuAD (home) 503 of 1521 (its own file 56.9 %, the file it went to 49.7 %); NaturalQuestionsShort 16 of 1350 (its own file 50.0 %, the file it went to 25.0 %); HotpotQA 260 of 1350 (its own file 26.9 %, the file it went to 11.9 %); NewsQA 74 of 333 (its own file 35.1 %, the file it went to 25.7 %); RelationExtraction 142 of 1350 (its own file 60.6 %, the file it went to 51.4 %))
+  U: the files harm the kinds with no file (DROP and BioASQ: the device with the route answers 14.8 % in the middle against 17.9 % of words alone, -3.1; the threshold is -1.5)
+
+  for reading: what a file gives on its own set over words: RelationExtraction +21.5 (64.2 % against 42.7 %), NaturalQuestionsShort +10.7 (42.1 % against 31.4 %), HotpotQA +19.9 (38.0 % against 18.1 %), NewsQA +5.7 (33.3 % against 27.6 %); what it keeps of the home (words 55.8 %): nq 43.7 %, hotpot 45.3 %, news 49.0 %, re 40.8 %
+  for reading: the share of the questions of a kind that goes to its own file: SQuAD (home) 66.9 %, NaturalQuestionsShort 98.8 %, HotpotQA 80.7 %, NewsQA 77.8 %, RelationExtraction 89.5 %; with signatures of 256 questions: SQuAD (home) 60.2 %, NaturalQuestionsShort 97.5 %, HotpotQA 82.0 %, NewsQA 63.4 %, RelationExtraction 89.6 %
+  for reading: the device with signatures of 256 questions: at home 51.7 %, the four sets with a file 42.0 %, the six sets 33.0 % (signatures of 3000: 53.4, 42.8, 33.5)
+  for reading: the device: at home 53.4 %, the six sets 33.5 % in the middle, it keeps 0.63 of its home number (with the margin: 54.4, 33.5, 0.62; when the kind is known: 55.8, 35.6, 0.64; words alone: 55.8, 25.9, 0.47; with the three files of stage 217 only -- words, nq, hotpot: 54.4, 30.1, 0.55; were the best of the five files taken for every question: 69.2, 46.6)
+  for reading: with the margin, the share of the questions of a kind that goes to its own file: SQuAD (home) 85.1 %, NaturalQuestionsShort 97.9 %, HotpotQA 73.8 %, NewsQA 59.5 %, RelationExtraction 82.2 %; the two sets with no file: 16.5 % in the middle (no margin 14.8 %, words alone 17.9 %)
+  for reading: the five sets of stage 188 in the middle: the device 34.0 %, when the kind is known 36.0 %, words alone 25.6 % (over the cell in stage 217, three files: 29.5, 30.3, 24.2; the one school of several sets 30.2)
+  for reading: F1 with the route: SQuAD (home) 63.4 (words 65.6, known 65.6), RelationExtraction 70.0 (words 53.9, known 70.7), NaturalQuestionsShort 53.9 (words 42.2, known 54.2), DROP 11.6 (words 11.4, known 11.4), HotpotQA 47.2 (words 27.4, known 49.9), BioASQ 33.7 (words 39.7, known 39.7), NewsQA 46.0 (words 40.8, known 49.2)
+  for reading: the pairs of answers, the route against words at home: both right 779, only the first 33, only the second 69 (such a split by chance: 0.000)
+  for reading: the pairs of answers, all the 7687 questions, the route against the known kind: both right 2959, only the first 87, only the second 229 (such a split by chance: 0.000)
+                                    ~~~~~~^^^^^^^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage217/../stage188/decide188.py", line 44, in chance
+    return min(1.0, 2.0 * sum(math.comb(n, i) for i in range(k + 1)) / 2.0 ** n)
+                    ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+OverflowError: int too large to convert to float
+run218 exit 1 Tue Dec 29 10:56:20 UTC 2026
+stage 218 end Tue Dec 29 10:56:22 UTC 2026, 9399 MB free

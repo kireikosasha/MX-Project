@@ -1,0 +1,6 @@
+TUNE210 on cpu (the states of the cell on cpu): the reader words.pt of 340722 weights (epoch 4) is taught further on the first answers of the schools that are runs among the candidates: more-1 5057 of 5057 (of 5249 questions); 4 epochs of 79 blocks of 64 questions (316 steps), the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half of alone are for reading (7 s)
+epoch 0, the reader as it came (3 s): the dev half: the exact match 59.9 %, F1 67.9 % of 1587 answers (11 s)
+epoch 1 taught (76.6 s): a right run costs 3.666 bits in the school; the dev half of the home: the exact match 42.5 %, F1 50.6 % of 1587 answers (90 s)
+epoch 2 taught (75.3 s): a right run costs 3.037 bits in the school; the dev half of the home: the exact match 46.2 %, F1 55.3 % of 1587 answers (168 s)
+epoch 4 taught (75.0 s): a right run costs 2.516 bits in the school; the dev half of the home: the exact match 44.8 %, F1 54.6 % of 1587 answers (323 s)
+TUNE210 done: 5057 questions, 316 steps in 311 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 44.8 %, F1 54.6 % of the dev half), a file of 1368563 bytes: data/heads/nq.pt (323 s)

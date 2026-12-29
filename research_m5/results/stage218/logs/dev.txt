@@ -1,0 +1,40 @@
+Stage 218: five files of skill on the device with no net (words of stage 208 and words taught further on one set each), the route of stage 217 as it is (bayes:1000:2:0.1; a signature is counted from the first 3000 questions of a school)
+  the schools: SQuAD (home) 15328 questions, NaturalQuestionsShort 5249 questions, HotpotQA 3788 questions, NewsQA 3292 questions, RelationExtraction 1008 questions
+  the tokens are the tokens of stage 217: with its three files the route gives the same file to 2237 of 2237 questions of the dev parts
+  the margin of the home on the dev parts (the margin: at home, the questions of the four sets with a file taken together, the middle of the two): 0.0: 56.8, 42.6, 49.70; 0.5: 57.2, 42.4, 49.78; 1.0: 57.2, 42.4, 49.78; 2.0: 57.7, 42.4, 50.04; 3.0: 58.2, 42.0, 50.12; 4.0: 58.7, 41.6, 50.16; 6.0: 59.3, 41.0, 50.14; 8.0: 59.7, 40.2, 49.92; 12.0: 59.8, 37.7, 48.75; 16.0: 59.9, 37.5, 48.68; chosen 4.0 -- written to margin.json
+
+  the dev parts, the exact match: every file of the device; route -- the answer of the file whose signature is the nearest to the question; margin -- the same with 4.0 added to the score of the home file; known -- the file of the set when the set is known (words where there is none); then what part of the questions the route gives to every file
+                                     words        nq    hotpot      news        re     route    margin     known      words       nq   hotpot     news       re
+    SQuAD (home):           1587      59.9      44.8      47.6      50.9      45.3      56.8      58.7      59.9        65%       0%       9%      20%       6%
+    RelationExtraction:      150      45.3      29.3      46.7      34.0      61.3      61.3      60.0      61.3         4%       0%       3%       1%      93%
+    NaturalQuestionsShort:   150      23.3      35.3      22.7      25.3      24.7      35.3      34.7      35.3         0%     100%       0%       0%       0%
+    DROP:                    119      10.9       8.4       8.4       7.6      14.3       7.6      10.1      10.9        39%       0%      21%      35%       4%
+    HotpotQA:                150      20.7      21.3      35.3      21.3      20.0      34.0      32.7      35.3        14%       0%      81%       2%       3%
+    BioASQ:                   81      28.4      25.9      19.8      18.5      18.5      25.9      27.2      28.4        48%       0%      16%      11%      25%
+    NewsQA:                   38      28.9      26.3      18.4      28.9      26.3      31.6      31.6      28.9        11%       3%       3%      76%       8%
+    four sets with a file:            29.6      28.1      30.8      27.4      33.1      40.6      39.7      40.2
+    two sets with no file:            19.7      17.2      14.1      13.0      16.4      16.7      18.6      19.7
+    the six sets:                     26.3      24.4      25.2      22.6      27.5      32.6      32.7      33.4
+
+  the dev parts: no rule is read
+
+  for reading: what a file gives on its own set over words: RelationExtraction +16.0 (61.3 % against 45.3 %), NaturalQuestionsShort +12.0 (35.3 % against 23.3 %), HotpotQA +14.7 (35.3 % against 20.7 %), NewsQA +0.0 (28.9 % against 28.9 %); what it keeps of the home (words 59.9 %): nq 44.8 %, hotpot 47.6 %, news 50.9 %, re 45.3 %
+  for reading: the share of the questions of a kind that goes to its own file: SQuAD (home) 65.3 %, NaturalQuestionsShort 100.0 %, HotpotQA 81.3 %, NewsQA 76.3 %, RelationExtraction 92.7 %; with signatures of 256 questions: SQuAD (home) 60.2 %, NaturalQuestionsShort 96.7 %, HotpotQA 82.7 %, NewsQA 55.3 %, RelationExtraction 89.3 %
+  for reading: the device with signatures of 256 questions: at home 55.3 %, the four sets with a file 38.7 %, the six sets 31.3 % (signatures of 3000: 56.8, 40.6, 32.6)
+  for reading: the device: at home 56.8 %, the six sets 32.6 % in the middle, it keeps 0.57 of its home number (with the margin: 58.7, 32.7, 0.56; when the kind is known: 59.9, 33.4, 0.56; words alone: 59.9, 26.3, 0.44; with the three files of stage 217 only -- words, nq, hotpot: 59.0, 29.8, 0.51; were the best of the five files taken for every question: 71.4, 48.0)
+  for reading: with the margin, the share of the questions of a kind that goes to its own file: SQuAD (home) 85.4 %, NaturalQuestionsShort 99.3 %, HotpotQA 76.7 %, NewsQA 68.4 %, RelationExtraction 82.7 %; the two sets with no file: 18.6 % in the middle (no margin 16.7 %, words alone 19.7 %)
+  for reading: the five sets of stage 188 in the middle: the device 32.8 %, when the kind is known 34.3 %, words alone 25.7 % (over the cell in stage 217, three files: 29.5, 30.3, 24.2; the one school of several sets 30.2)
+  for reading: F1 with the route: SQuAD (home) 65.1 (words 67.9, known 67.9), RelationExtraction 68.2 (words 56.2, known 68.5), NaturalQuestionsShort 52.9 (words 38.8, known 52.9), DROP 13.2 (words 15.2, known 15.2), HotpotQA 46.5 (words 31.9, known 48.4), BioASQ 32.0 (words 33.5, known 33.5), NewsQA 44.3 (words 38.6, known 44.8)
+  for reading: the pairs of answers, the route against words at home: both right 877, only the first 24, only the second 73 (such a split by chance: 0.000)
+  for reading: the pairs of answers, all the 2275 questions, the route against the known kind: both right 1107, only the first 32, only the second 88 (such a split by chance: 0.000)
+  for reading: the pairs of answers, all the questions, the route against words alone: both right 1024, only the first 115, only the second 107 (such a split by chance: 0.639)
+  for reading: where the questions of a set go, %:
+                               home       nq   hotpot     news       re
+    SQuAD (home):              65.3      0.0      9.0     19.7      6.0
+    RelationExtraction:         4.0      0.0      2.7      0.7     92.7
+    NaturalQuestionsShort:      0.0    100.0      0.0      0.0      0.0
+    DROP:                      39.5      0.0     21.0     35.3      4.2
+    HotpotQA:                  14.0      0.0     81.3      2.0      2.7
+    BioASQ:                    48.1      0.0     16.0     11.1     24.7
+    NewsQA:                    10.5      2.6      2.6     76.3      7.9
+  the files: five readers of 340 722 weights (1.37 MB each) and five signatures of 32768 counters (7889, 5773, 10819, 4580, 1874 of them are not empty: home, nq, hotpot, news, re); no net under them

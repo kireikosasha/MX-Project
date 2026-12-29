@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/user/MX-Project/research_m5/results/stage218/route218.py", line 470, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/MX-Project/research_m5/results/stage218/route218.py", line 466, in main
+    decide(args)
+    ~~~~~~^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage218/route218.py", line 427, in decide
+    print("  for reading: the pairs of answers, all the questions, the route against words alone: %s" % split(
+                                                                                                        ~~~~~^
+        every["route"], every["words"]))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage218/route218.py", line 420, in split
+    int((a * b).sum()), only, lost, chance(only, lost))
+                                    ~~~~~~^^^^^^^^^^^^
+  File "/home/user/MX-Project/research_m5/results/stage217/../stage188/decide188.py", line 44, in chance
+    return min(1.0, 2.0 * sum(math.comb(n, i) for i in range(k + 1)) / 2.0 ** n)
+                    ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+OverflowError: int too large to convert to float
