@@ -1,0 +1,181 @@
+stage 212 start Tue Dec 29 07:43:12 UTC 2026, 9718 MB free
+07:43:14 w090, t1: shuf8: 400000 bytes, no net reads them (words): 98101 points, 60539 words, 9469 different as they are written; a word has a counted vector at 96.6 % of the places (87.5 % of the different words); 158640 states of 256 numbers kept in data-small/states/w090/t1 (
+07:43:17 w090, alone: alone8: 400000 bytes, no net reads them (words): 102348 points, 60599 words, 3814 different as they are written; a word has a counted vector at 97.9 % of the places (94.2 % of the different words); 162947 states of 256 numbers kept in data-small/states/w090/al
+07:43:17 w090: the school and the questions alone are kept: 5 seconds, 174 MB of states
+07:43:19 t1: t1: 1222 answers, the answer is a run of at most 16 words among the candidates at 1175 of them (96.2 %), 1514 runs; a page gives 183 candidates on ave
+07:43:21 alone: alone: 334 answers, the answer is a run of at most 16 words among the candidates at 322 of them (96.4 %), 388 runs; a page gives 172 candidates on ave
+07:43:39 w090: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+07:43:39 w090: epoch 1 taught (15 s): a right run costs 10.521 bits in the schools; the dev half: the exact match 9.6 %, F1 21.4 % of 334 answers (16 s)
+07:43:39 w090: teach done: kept epoch 1 of 1 (the exact match 9.6 %, F1 21.4 % of the dev half): data-small/heads/w090.pt (16 s)
+07:43:41 w090, o1: other8-1: 400000 bytes, no net reads them (words): 119151 points, 60062 words, 8380 different as they are written; a word has a counted vector at 96.7 % of the places (88.6 % of the different words); 179213 states of 256 numbers kept in data-small/states/w090/
+07:43:43 o1: o1: 462 answers, the answer is a run of at most 16 words among the candidates at 454 of them (98.3 %), 580 runs; a page gives 123 candidates on averag
+07:43:46 w090, o2: other8-2: 400000 bytes, no net reads them (words): 100777 points, 60377 words, 9607 different as they are written; a word has a counted vector at 93.6 % of the places (84.2 % of the different words); 161154 states of 256 numbers kept in data-small/states/w090/
+07:43:48 o2: o2: 282 answers, the answer is a run of at most 16 words among the candidates at 275 of them (97.5 %), 537 runs; a page gives 205 candidates on averag
+07:43:52 w090: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 14.1 %, the device's first choice does at 0.0 %: data-small/answers/w090.alone.json
+07:43:52 w090: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 7.2 %, the device's first choice does at 2.9 %: data-small/answers/w090.o1.jsonl (2 s)
+07:43:52 w090: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 4.8 %, the device's first choice does at 0.9 %: data-small/answers/w090.o2.jsonl (1 s)
+07:43:55 glove, t1: shuf8: 400000 bytes, no net reads them (words): 98101 points, 60539 words, 9469 different as they are written; a word has a counted vector at 97.3 % of the places (93.5 % of the different words); 158640 states of 256 numbers kept in data-small/states/glove/t1 
+07:43:57 glove, alone: alone8: 400000 bytes, no net reads them (words): 102348 points, 60599 words, 3814 different as they are written; a word has a counted vector at 98.3 % of the places (98.2 % of the different words); 162947 states of 256 numbers kept in data-small/states/glove/a
+07:43:57 glove: the school and the questions alone are kept: 5 seconds, 174 MB of states
+07:44:18 glove: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+07:44:18 glove: epoch 1 taught (17 s): a right run costs 10.451 bits in the schools; the dev half: the exact match 10.2 %, F1 19.7 % of 334 answers (18 s)
+07:44:18 glove: teach done: kept epoch 1 of 1 (the exact match 10.2 %, F1 19.7 % of the dev half): data-small/heads/glove.pt (18 s)
+07:44:20 glove, o1: other8-1: 400000 bytes, no net reads them (words): 119151 points, 60062 words, 8380 different as they are written; a word has a counted vector at 97.1 % of the places (96.4 % of the different words); 179213 states of 256 numbers kept in data-small/states/glove
+07:44:23 glove, o2: other8-2: 400000 bytes, no net reads them (words): 100777 points, 60377 words, 9607 different as they are written; a word has a counted vector at 96.6 % of the places (93.7 % of the different words); 161154 states of 256 numbers kept in data-small/states/glove
+07:44:25 glove: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 15.3 %, the device's first choice does at 0.0 %: data-small/answers/glove.alone.jso
+07:44:25 glove: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 7.4 %, the device's first choice does at 2.9 %: data-small/answers/glove.o1.jsonl (1 s
+07:44:25 glove: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 5.6 %, the device's first choice does at 0.9 %: data-small/answers/glove.o2.jsonl (1 s
+Stage 212: the ladder of the dictionary -- the reader of the device (340 722 weights) taught as blind was, over states that no net made, with the vector of a word taken from dictionaries of different libraries
+
+  the school of w090: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of w090: epoch 1 taught (15 s): a right run costs 10.521 bits in the schools; the dev half: the exact match 9.6 %, F1 21.4 % of 334 answers (16 s)
+  the school of w090: SPAN177 teach done: kept epoch 1 of 1 (the exact match 9.6 %, F1 21.4 % of the dev half): data-small/heads/w090.pt (16 s)
+
+  the school of glove: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of glove: epoch 1 taught (17 s): a right run costs 10.451 bits in the schools; the dev half: the exact match 10.2 %, F1 19.7 % of 334 answers (18 s)
+  the school of glove: SPAN177 teach done: kept epoch 1 of 1 (the exact match 10.2 %, F1 19.7 % of the dev half): data-small/heads/glove.pt (18 s)
+
+  letters: no dictionary: the look of a word, its letters, the signs before it (stage 208)
+  w090:    the vector of a word counted from the first 90 MB of the library (this stage)
+  words:   the vector of a word counted from the first 900 MB of the library (stage 208)
+  glove:   the vector of a word from outside: GloVe, made by other people of 6 billion words (this stage)
+  cell:    the device: the cell dm-256 (1 364 441 weights, frozen) and blind
+  tiny:    BERT-tiny (4 369 408 weights, frozen) under the same reader (stage 205)
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    letters:  57.8 /  63.8     32.7    18.7     7.6    16.0    27.2     20.4   0.35
+    w090:      9.6 /  21.4      8.0     2.7     0.8     2.0     1.2      2.9   0.31
+    words:    64.1 /  70.7     45.3    23.3    10.9    20.7    28.4     25.7   0.40
+    glove:    10.2 /  19.7      5.3     3.3     0.0     3.3     8.6      4.1   0.41
+    cell:     61.7 /  69.9     34.7    23.3     5.0    22.0    22.2     21.5   0.35
+    tiny:     66.5 /  74.0     44.0    19.3     7.6    17.3    16.0     20.9   0.31
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: letters 81.3, w090 48.7, words 82.7, glove 50.0, cell 77.3, tiny 89.3; NaturalQuestionsShort: letters 81.3, w090 52.7, words 79.3, glove 51.3, cell 74.0, tiny 75.3; DROP: letters 63.0, w090 26.1, words 68.1, glove 37.0, cell 63.9, tiny 69.7; HotpotQA: letters 70.0, w090 42.7, words 74.7, glove 43.3, cell 76.0, tiny 74.0; BioASQ: letters 58.0, w090 46.9, words 53.1, glove 39.5, cell 54.3, tiny 45.7
+
+  a trial: the dev parts only, and of them the questions w090 has answered (* the middle of the sets that have questions there); no rule is read
+07:44:27 run212 small done: the first 400000 bytes of the texts, 30 blocks of one epoch, the dev parts only
+run212 small exit 0 Tue Dec 29 07:44:27 UTC 2026
+07:44:37 the school texts 2..5 are made again, the same as in stage 168
+07:44:48 w090, t1: shuf8: 5000000 bytes, no net reads them (words): 1218694 points, 754250 words, 44045 different as they are written; a word has a counted vector at 96.7 % of the places (69.5 % of the different words); 1972944 states of 256 numbers kept in data/states/w090/t1 (
+07:44:59 w090, t2: shuf8: 5000000 bytes, no net reads them (words): 1218956 points, 755385 words, 43861 different as they are written; a word has a counted vector at 96.8 % of the places (70.1 % of the different words); 1974341 states of 256 numbers kept in data/states/w090/t2 (
+07:45:10 w090, t3: shuf8: 5000000 bytes, no net reads them (words): 1219514 points, 755161 words, 43906 different as they are written; a word has a counted vector at 96.8 % of the places (69.8 % of the different words); 1974675 states of 256 numbers kept in data/states/w090/t3 (
+07:45:21 w090, t4: shuf8: 5000000 bytes, no net reads them (words): 1219291 points, 755030 words, 44108 different as they are written; a word has a counted vector at 96.8 % of the places (69.5 % of the different words); 1974321 states of 256 numbers kept in data/states/w090/t4 (
+07:45:32 w090, t5: shuf8: 5000000 bytes, no net reads them (words): 1217320 points, 753198 words, 44077 different as they are written; a word has a counted vector at 96.7 % of the places (69.2 % of the different words); 1970518 states of 256 numbers kept in data/states/w090/t5 (
+07:45:49 w090, alone: alone8: 5000000 bytes, no net reads them (words): 2270574 points, 544884 words, 17435 different as they are written; a word has a counted vector at 97.5 % of the places (83.9 % of the different words); 2815458 states of 256 numbers kept in data/states/w090/alo
+07:45:49 w090: the school and the questions alone are kept: 72 seconds, 6794 MB of states
+07:45:57 t1: t1: 15328 answers, the answer is a run of at most 16 words among the candidates at 14662 of them (95.7 %), 18666 runs; a page gives 184 candidates on 
+07:46:04 t2: t2: 15308 answers, the answer is a run of at most 16 words among the candidates at 14687 of them (95.9 %), 18488 runs; a page gives 184 candidates on 
+07:46:12 t3: t3: 15364 answers, the answer is a run of at most 16 words among the candidates at 14736 of them (95.9 %), 18676 runs; a page gives 184 candidates on 
+07:46:20 t4: t4: 15286 answers, the answer is a run of at most 16 words among the candidates at 14612 of them (95.6 %), 18515 runs; a page gives 184 candidates on 
+07:46:27 t5: t5: 15367 answers, the answer is a run of at most 16 words among the candidates at 14721 of them (95.8 %), 18566 runs; a page gives 183 candidates on 
+07:46:34 alone: alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on 
+09:15:59 w090: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+09:15:59 w090: epoch 1 taught (1036 s): a right run costs 4.570 bits in the schools; the dev half: the exact match 52.6 %, F1 61.2 % of 1587 answers (1055 s)
+09:15:59 w090: epoch 2 taught (1059 s): a right run costs 3.349 bits in the schools; the dev half: the exact match 57.5 %, F1 65.5 % of 1587 answers (2114 s)
+09:15:59 w090: epoch 3 taught (925 s): a right run costs 3.015 bits in the schools; the dev half: the exact match 58.3 %, F1 66.3 % of 1587 answers (3039 s)
+09:15:59 w090: epoch 4 taught (1141 s): a right run costs 2.797 bits in the schools; the dev half: the exact match 58.1 %, F1 66.2 % of 1587 answers (4180 s)
+09:15:59 w090: epoch 5 taught (1183 s): a right run costs 2.667 bits in the schools; the dev half: the exact match 58.4 %, F1 66.5 % of 1587 answers (5363 s)
+09:15:59 w090: teach done: kept epoch 5 of 5 (the exact match 58.4 %, F1 66.5 % of the dev half): data/heads/w090.pt (5363 s)
+09:16:20 w090, o1: other8-1: 5000000 bytes, no net reads them (words): 2416628 points, 553636 words, 29809 different as they are written; a word has a counted vector at 96.0 % of the places (73.6 % of the different words); 2970264 states of 256 numbers kept in data/states/w090/o
+09:16:27 o1: o1: 4181 answers, the answer is a run of at most 16 words among the candidates at 4115 of them (98.4 %), 5332 runs; a page gives 126 candidates on ave
+09:16:45 w090, o2: other8-2: 5000000 bytes, no net reads them (words): 2552037 points, 487523 words, 35932 different as they are written; a word has a counted vector at 93.3 % of the places (70.0 % of the different words); 3039560 states of 256 numbers kept in data/states/w090/o
+09:16:52 o2: o2: 2302 answers, the answer is a run of at most 16 words among the candidates at 2266 of them (98.4 %), 4848 runs; a page gives 204 candidates on ave
+09:17:09 w090: reads alone: 3108 answers given (epoch 5); the answer is in reach at 97.2 %, the run begins where a right one does at 52.3 %, the device's first choice does at 0.0 %: data/answers/w090.alone.jsonl (15
+09:17:09 w090: reads o1: 4181 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 32.6 %, the device's first choice does at 2.1 %: data/answers/w090.o1.jsonl (15 s)
+09:17:09 w090: reads o2: 2302 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 23.4 %, the device's first choice does at 1.0 %: data/answers/w090.o2.jsonl (13 s)
+09:17:22 glove, t1: shuf8: 5000000 bytes, no net reads them (words): 1218694 points, 754250 words, 44045 different as they are written; a word has a counted vector at 97.3 % of the places (82.9 % of the different words); 1972944 states of 256 numbers kept in data/states/glove/t1 
+09:17:34 glove, t2: shuf8: 5000000 bytes, no net reads them (words): 1218956 points, 755385 words, 43861 different as they are written; a word has a counted vector at 97.3 % of the places (82.8 % of the different words); 1974341 states of 256 numbers kept in data/states/glove/t2 
+09:17:46 glove, t3: shuf8: 5000000 bytes, no net reads them (words): 1219514 points, 755161 words, 43906 different as they are written; a word has a counted vector at 97.3 % of the places (82.9 % of the different words); 1974675 states of 256 numbers kept in data/states/glove/t3 
+09:17:57 glove, t4: shuf8: 5000000 bytes, no net reads them (words): 1219291 points, 755030 words, 44108 different as they are written; a word has a counted vector at 97.3 % of the places (82.5 % of the different words); 1974321 states of 256 numbers kept in data/states/glove/t4 
+09:18:08 glove, t5: shuf8: 5000000 bytes, no net reads them (words): 1217320 points, 753198 words, 44077 different as they are written; a word has a counted vector at 97.2 % of the places (82.3 % of the different words); 1970518 states of 256 numbers kept in data/states/glove/t5 
+09:18:25 glove, alone: alone8: 5000000 bytes, no net reads them (words): 2270574 points, 544884 words, 17435 different as they are written; a word has a counted vector at 97.8 % of the places (92.1 % of the different words); 2815458 states of 256 numbers kept in data/states/glove/al
+09:18:25 glove: the school and the questions alone are kept: 75 seconds, 6794 MB of states
+10:35:20 glove: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+10:35:20 glove: epoch 1 taught (941 s): a right run costs 4.668 bits in the schools; the dev half: the exact match 52.7 %, F1 61.8 % of 1587 answers (962 s)
+10:35:20 glove: epoch 2 taught (921 s): a right run costs 3.373 bits in the schools; the dev half: the exact match 56.6 %, F1 65.6 % of 1587 answers (1883 s)
+10:35:20 glove: epoch 3 taught (930 s): a right run costs 3.040 bits in the schools; the dev half: the exact match 58.2 %, F1 66.8 % of 1587 answers (2813 s)
+10:35:20 glove: epoch 4 taught (899 s): a right run costs 2.826 bits in the schools; the dev half: the exact match 58.0 %, F1 66.7 % of 1587 answers (3712 s)
+10:35:20 glove: epoch 5 taught (901 s): a right run costs 2.700 bits in the schools; the dev half: the exact match 58.3 %, F1 67.0 % of 1587 answers (4613 s)
+10:35:20 glove: teach done: kept epoch 5 of 5 (the exact match 58.3 %, F1 67.0 % of the dev half): data/heads/glove.pt (4613 s)
+10:35:40 glove, o1: other8-1: 5000000 bytes, no net reads them (words): 2416628 points, 553636 words, 29809 different as they are written; a word has a counted vector at 96.5 % of the places (87.5 % of the different words); 2970264 states of 256 numbers kept in data/states/glove/
+10:35:58 glove, o2: other8-2: 5000000 bytes, no net reads them (words): 2552037 points, 487523 words, 35932 different as they are written; a word has a counted vector at 96.4 % of the places (87.2 % of the different words); 3039560 states of 256 numbers kept in data/states/glove/
+10:36:14 glove: reads alone: 3108 answers given (epoch 5); the answer is in reach at 97.2 %, the run begins where a right one does at 51.9 %, the device's first choice does at 0.0 %: data/answers/glove.alone.jsonl (1
+10:36:14 glove: reads o1: 4181 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 31.8 %, the device's first choice does at 2.1 %: data/answers/glove.o1.jsonl (14 s)
+10:36:14 glove: reads o2: 2302 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 23.7 %, the device's first choice does at 1.0 %: data/answers/glove.o2.jsonl (12 s)
+Stage 212: the ladder of the dictionary -- the reader of the device (340 722 weights) taught as blind was, over states that no net made, with the vector of a word taken from dictionaries of different libraries
+
+  the school of w090: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of w090: epoch 1 taught (1036 s): a right run costs 4.570 bits in the schools; the dev half: the exact match 52.6 %, F1 61.2 % of 1587 answers (1055 s)
+  the school of w090: epoch 2 taught (1059 s): a right run costs 3.349 bits in the schools; the dev half: the exact match 57.5 %, F1 65.5 % of 1587 answers (2114 s)
+  the school of w090: epoch 3 taught (925 s): a right run costs 3.015 bits in the schools; the dev half: the exact match 58.3 %, F1 66.3 % of 1587 answers (3039 s)
+  the school of w090: epoch 4 taught (1141 s): a right run costs 2.797 bits in the schools; the dev half: the exact match 58.1 %, F1 66.2 % of 1587 answers (4180 s)
+  the school of w090: epoch 5 taught (1183 s): a right run costs 2.667 bits in the schools; the dev half: the exact match 58.4 %, F1 66.5 % of 1587 answers (5363 s)
+  the school of w090: SPAN177 teach done: kept epoch 5 of 5 (the exact match 58.4 %, F1 66.5 % of the dev half): data/heads/w090.pt (5363 s)
+
+  the school of glove: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of glove: epoch 1 taught (941 s): a right run costs 4.668 bits in the schools; the dev half: the exact match 52.7 %, F1 61.8 % of 1587 answers (962 s)
+  the school of glove: epoch 2 taught (921 s): a right run costs 3.373 bits in the schools; the dev half: the exact match 56.6 %, F1 65.6 % of 1587 answers (1883 s)
+  the school of glove: epoch 3 taught (930 s): a right run costs 3.040 bits in the schools; the dev half: the exact match 58.2 %, F1 66.8 % of 1587 answers (2813 s)
+  the school of glove: epoch 4 taught (899 s): a right run costs 2.826 bits in the schools; the dev half: the exact match 58.0 %, F1 66.7 % of 1587 answers (3712 s)
+  the school of glove: epoch 5 taught (901 s): a right run costs 2.700 bits in the schools; the dev half: the exact match 58.3 %, F1 67.0 % of 1587 answers (4613 s)
+  the school of glove: SPAN177 teach done: kept epoch 5 of 5 (the exact match 58.3 %, F1 67.0 % of the dev half): data/heads/glove.pt (4613 s)
+
+  letters: no dictionary: the look of a word, its letters, the signs before it (stage 208)
+  w090:    the vector of a word counted from the first 90 MB of the library (this stage)
+  words:   the vector of a word counted from the first 900 MB of the library (stage 208)
+  glove:   the vector of a word from outside: GloVe, made by other people of 6 billion words (this stage)
+  cell:    the device: the cell dm-256 (1 364 441 weights, frozen) and blind
+  tiny:    BERT-tiny (4 369 408 weights, frozen) under the same reader (stage 205)
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    letters:  55.3 /  62.8     32.7    18.7     7.6    16.0    27.2     20.4   0.37
+    w090:     58.4 /  66.5     43.3    20.0    10.9    17.3    22.2     22.8   0.39
+    words:    59.9 /  67.9     45.3    23.3    10.9    20.7    28.4     25.7   0.43
+    glove:    58.3 /  67.0     46.0    18.7     8.4    21.3    21.0     23.1   0.40
+    cell:     57.0 /  65.5     34.7    23.3     5.0    22.0    22.2     21.5   0.38
+    tiny:     60.2 /  68.9     44.0    19.3     7.6    17.3    16.0     20.9   0.35
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: letters 81.3, w090 87.3, words 82.7, glove 86.0, cell 77.3, tiny 89.3; NaturalQuestionsShort: letters 81.3, w090 82.7, words 79.3, glove 82.0, cell 74.0, tiny 75.3; DROP: letters 63.0, w090 65.5, words 68.1, glove 68.1, cell 63.9, tiny 69.7; HotpotQA: letters 70.0, w090 72.7, words 74.7, glove 74.7, cell 76.0, tiny 74.0; BioASQ: letters 58.0, w090 42.0, words 53.1, glove 58.0, cell 54.3, tiny 45.7
+
+  the test part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    letters:  50.2 /  60.3     36.4    27.3     6.6    16.4    22.5     21.8   0.44
+    w090:     56.7 /  66.7     44.4    31.7     6.5    17.9    24.0     24.9   0.44
+    words:    55.8 /  65.6     42.7    31.4     6.8    18.1    29.0     25.6   0.46
+    glove:    55.7 /  65.0     44.3    30.2     7.2    17.9    25.5     25.0   0.45
+    cell:     56.1 /  65.4     39.2    28.9     6.1    18.6    28.0     24.2   0.43
+    tiny:     58.1 /  68.3     41.0    30.1     6.2    19.2    25.1     24.3   0.42
+              54.2             57.3    27.5    12.2    33.6    33.0     32.7   0.60   GPT-2 small taught whole in the same school, it writes its answer (stages 165, 188)
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: letters 79.6, w090 85.3, words 84.7, glove 85.0, cell 77.3, tiny 78.9; NaturalQuestionsShort: letters 78.1, w090 80.7, words 79.8, glove 81.5, cell 77.1, tiny 79.7; DROP: letters 60.3, w090 65.8, words 68.0, glove 65.9, cell 63.6, tiny 68.4; HotpotQA: letters 74.7, w090 76.4, words 77.7, glove 78.1, cell 75.6, tiny 77.3; BioASQ: letters 55.3, w090 57.8, words 60.3, glove 60.2, cell 59.8, tiny 58.8
+
+  the ladder, the test parts (the library the dictionary is made of; the places of the questions alone where the word has a vector; at home the exact match and F1; the middle of the five other sets):
+    letters: no library                     no vector               50.2 /  60.3    21.8
+    w090:    90 MB                          97.5 % of the places    56.7 /  66.7    24.9
+    words:   900 MB                         99.1 % of the places    55.8 /  65.6    25.6
+    glove:   6 billion words, other people  97.8 % of the places    55.7 /  65.0    25.0
+
+  the pairs of answers, the test parts:
+    at home, 1521 questions, w090 and letters: both right 659, only w090 203, only letters 104 (such a split by chance: 0.000)
+    the five sets, 5833 questions, w090 and letters: both right 1048, only w090 462, only letters 266 (such a split by chance: 0.000)
+    at home, 1521 questions, words and w090: both right 747, only words 101, only w090 115 (such a split by chance: 0.376)
+    the five sets, 5833 questions, words and w090: both right 1241, only words 286, only w090 269 (such a split by chance: 0.497)
+    at home, 1521 questions, glove and words: both right 737, only glove 110, only words 111 (such a split by chance: 1.000)
+    the five sets, 5833 questions, glove and words: both right 1200, only glove 307, only words 327 (such a split by chance: 0.451)
+    at home, 1521 questions, w090 and cell: both right 691, only w090 171, only cell 162 (such a split by chance: 0.661)
+    the five sets, 5833 questions, w090 and cell: both right 1011, only w090 499, only cell 426 (such a split by chance: 0.018)
+    at home, 1521 questions, glove and letters: both right 672, only glove 175, only letters 91 (such a split by chance: 0.000)
+    the five sets, 5833 questions, glove and letters: both right 1058, only glove 449, only letters 256 (such a split by chance: 0.000)
+    at home, 1521 questions, glove and cell: both right 698, only glove 149, only cell 155 (such a split by chance: 0.774)
+    the five sets, 5833 questions, glove and cell: both right 995, only glove 512, only cell 442 (such a split by chance: 0.025)
+
+  L: a tenth of the library is enough for the dictionary (-0.9 points at home from the dictionary of 90 MB to the dictionary of 900 MB: 56.7 % and 55.8 % on the test half of the questions of SQuAD alone under their pages; with no dictionary 50.2 %; 2.0 and more is to grow, 0.7 and less is not to)
+  G: a dictionary of a far larger library does not read better: the dictionary is full (-0.1 points at home from the dictionary counted of 900 MB to GloVe of 6 billion words: 55.8 % and 55.7 %; 2.0 and more is to read better, 0.7 and less is not to)
+  for reading: the questions of other people, the middle of the five sets: letters 21.8 %; w090 24.9 % (+3.0 to the step below); words 25.6 % (+0.7 to the step below); glove 25.0 % (-0.6 to the step below)
+  for reading: what is kept of the home number on the questions of other people: letters 0.44, w090 0.44, words 0.46, glove 0.45, cell 0.43, tiny 0.42; the reference 0.60
+  for reading: a set by a set, w090 against words: RelationExtraction +1.6, NaturalQuestionsShort +0.3, DROP -0.3, HotpotQA -0.3, BioASQ -5.0
+  for reading: a set by a set, glove against words: RelationExtraction +1.6, NaturalQuestionsShort -1.2, DROP +0.4, HotpotQA -0.3, BioASQ -3.5
+  for reading: the whole dictionary, from letters to the best step: +6.5 points at home (w090), +3.8 in the middle of the five sets (words)
+  for reading: against BERT-tiny frozen under the same reader: at home letters -7.9, w090 -1.4, words -2.3, glove -2.4; in the middle of the five sets letters -2.5, w090 +0.6, words +1.3, glove +0.7
+10:36:20 run212 done
+run212 exit 0 Tue Dec 29 10:36:20 UTC 2026
+stage 212 end Tue Dec 29 10:36:21 UTC 2026, 9477 MB free
