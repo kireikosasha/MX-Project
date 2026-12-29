@@ -1,0 +1,42 @@
+13:00:12 nq: taught further on the first answers of the schools that are runs among the candidates: more-1 204 of 204 (of 209 questions); 1 epochs of 3 blocks of 64 questions (3 steps), the step 0.001, the weights after the last epoch are kept
+13:00:12 nq: epoch 1 taught (12.0 s): a right run costs 4.681 bits in the school; the dev half of the home: the exact match 56.2 %, F1 65.8 % of 160 answers (16 s)
+13:00:12 nq: TUNE210 done: 204 questions, 3 steps in 13 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 56.2 %, F1 65.8 % of the dev half), a file of 1368563 bytes: data-small/heads/nq.pt (16 s)
+13:00:12 hotpot: taught further on the first answers of the schools that are runs among the candidates: more-2 149 of 149 (of 151 questions); 1 epochs of 2 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+13:00:12 hotpot: epoch 1 taught (13.3 s): a right run costs 5.773 bits in the school; the dev half of the home: the exact match 58.1 %, F1 66.4 % of 160 answers (18 s)
+13:00:12 hotpot: TUNE210 done: 149 questions, 2 steps in 14 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 58.1 %, F1 66.4 % of the dev half), a file of 1369819 bytes: data-small/heads/hotpot.pt (18 s)
+13:00:13 news: taught further on the first answers of the schools that are runs among the candidates: more-3 119 of 119 (of 128 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+13:00:13 news: epoch 2 taught (2.8 s): a right run costs 4.950 bits in the school; the dev half of the home: the exact match 61.3 %, F1 69.0 % of 160 answers (14 s)
+13:00:13 news: TUNE210 done: 119 questions, 2 steps in 10 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 61.3 %, F1 69.0 % of the dev half), a file of 1369191 bytes: data-small/heads/news.pt (14 s)
+13:00:13 re: taught further on the first answers of the schools that are runs among the candidates: re 256 of 382 (of 382 questions); 1 epochs of 4 blocks of 64 questions (4 steps), the step 0.001, the weights after the last epoch are kept
+13:00:13 re: epoch 1 taught (3.6 s): a right run costs 2.982 bits in the school; the dev half of the home: the exact match 58.1 %, F1 64.7 % of 160 answers (8 s)
+13:00:13 re: TUNE210 done: 256 questions, 4 steps in 5 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 58.1 %, F1 64.7 % of the dev half), a file of 1368563 bytes: data-small/heads/re.pt (8 s)
+Stage 224: a skill in minutes -- words and four files of words taught further on the first 256 answers of one set each, under the route that sees the page (stage 222, the weight of the page 80) with the signatures of the four skills counted from the first 256 questions of their schools and the pages over them; next to them the files and the signatures of the whole schools (stages 218 and 222)
+  the law of the counts is the law of stage 217 (bayes:1000:2:0.1); the home signature: 3000 questions and 692 pages; the signatures of the skills: nq 256 questions and 256 pages, hotpot 256 questions and 256 pages, news 256 questions and 214 pages, re 256 questions and 241 pages (pages left out because they stand under a question of the dev or test parts: home 0, nq 0, hotpot 0, news 0, re 0)
+  a trial: home 160, re 150, nq 122, drop 0, hotpot 148, bio 0, news 38 questions are answered by every file
+  words answers here as in stage 218 at 618 of 618 questions
+
+  the dev parts, the exact match: words alone; the file of the set when the set is known -- of the whole school (stage 218) and of 256 examples; the device of stage 222 (the files and the signatures of the whole schools); the device of this stage (the files and the signatures of 256 examples); the files of 256 examples under the signatures of the whole schools; then the share of the questions that goes to the file of the set (to the home file where the set has none): the signatures of the whole schools -> of 256 questions
+                                       words   known-all   known-256  device-all  device-256  256/sign-all    own file
+    SQuAD (home):            160        65.0        65.0        65.0        63.1        65.0        65.0     89.4% ->  99.4%
+    RelationExtraction:      150        45.3        61.3        49.3        61.3        49.3        49.3     96.7% ->  90.7%
+    NaturalQuestionsShort:   122        24.6        36.9        30.3        36.9        30.3        30.3    100.0% ->  99.2%
+    DROP:                      0         nan         nan         nan         nan         nan         nan      nan% ->   nan%
+    HotpotQA:                148        20.3        35.8        23.6        35.8        23.6        23.6    100.0% ->  98.6%
+    BioASQ:                    0         nan         nan         nan         nan         nan         nan      nan% ->   nan%
+    NewsQA:                   38        28.9        28.9        34.2        28.9        34.2        34.2    100.0% ->  97.4%
+    four sets with a file:              29.8        40.7        34.4        40.7        34.4        34.4
+    two sets with no file:               nan         nan         nan         nan         nan         nan
+    the six sets:                        nan         nan         nan         nan         nan         nan
+
+  where the questions of a set go with the signatures of 256 questions, %:
+                              home       nq   hotpot     news       re
+    SQuAD (home):             99.4      0.0      0.6      0.0      0.0
+    RelationExtraction:        7.3      0.0      0.0      2.0     90.7
+    NaturalQuestionsShort:     0.8     99.2      0.0      0.0      0.0
+    DROP:                      nan      nan      nan      nan      nan
+    HotpotQA:                  1.4      0.0     98.6      0.0      0.0
+    BioASQ:                    nan      nan      nan      nan      nan
+    NewsQA:                    2.6      0.0      0.0     97.4      0.0
+
+  a trial: no rule is read
+13:00:16 run224 small done: the first 200000 bytes of the texts, one short epoch a file, the dev parts only
