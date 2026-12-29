@@ -1,0 +1,162 @@
+stage 208 start Tue Dec 29 00:16:52 UTC 2026, 9991 MB free
+00:16:55 words, t1: shuf8: 400000 bytes, no net reads them (words): 98101 points, 60539 words, 9469 different as they are written; a word has a counted vector at 98.1 % of the places (93.0 % of the different words); 158640 states of 256 numbers kept in data-small/states/words/t1 
+00:16:57 words, alone: alone8: 400000 bytes, no net reads them (words): 102348 points, 60599 words, 3814 different as they are written; a word has a counted vector at 99.4 % of the places (98.2 % of the different words); 162947 states of 256 numbers kept in data-small/states/words/a
+00:16:57 words: the school and the questions alone are kept: 5 seconds, 174 MB of states
+00:16:59 t1: t1: 1222 answers, the answer is a run of at most 16 words among the candidates at 1175 of them (96.2 %), 1514 runs; a page gives 183 candidates on ave
+00:17:01 alone: alone: 334 answers, the answer is a run of at most 16 words among the candidates at 322 of them (96.4 %), 388 runs; a page gives 172 candidates on ave
+00:17:18 words: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+00:17:19 words: epoch 1 taught (15 s): a right run costs 10.505 bits in the schools; the dev half: the exact match 9.0 %, F1 18.4 % of 334 answers (16 s)
+00:17:19 words: teach done: kept epoch 1 of 1 (the exact match 9.0 %, F1 18.4 % of the dev half): data-small/heads/words.pt (16 s)
+00:17:21 words, o1: other8-1: 400000 bytes, no net reads them (words): 119151 points, 60062 words, 8380 different as they are written; a word has a counted vector at 98.3 % of the places (95.2 % of the different words); 179213 states of 256 numbers kept in data-small/states/words
+00:17:23 o1: o1: 462 answers, the answer is a run of at most 16 words among the candidates at 454 of them (98.3 %), 580 runs; a page gives 123 candidates on averag
+00:17:25 words, o2: other8-2: 400000 bytes, no net reads them (words): 100777 points, 60377 words, 9607 different as they are written; a word has a counted vector at 97.2 % of the places (92.6 % of the different words); 161154 states of 256 numbers kept in data-small/states/words
+00:17:27 o2: o2: 282 answers, the answer is a run of at most 16 words among the candidates at 275 of them (97.5 %), 537 runs; a page gives 205 candidates on averag
+00:17:29 words: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 11.7 %, the device's first choice does at 0.0 %: data-small/answers/words.alone.jso
+00:17:29 words: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 4.8 %, the device's first choice does at 2.9 %: data-small/answers/words.o1.jsonl (1 s
+00:17:29 words: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 6.5 %, the device's first choice does at 0.9 %: data-small/answers/words.o2.jsonl (1 s
+00:17:32 letters, t1: shuf8: 400000 bytes, no net reads them (letters): 98101 points, 60539 words, 9469 different as they are written; no counted vector is given; 158640 states of 256 numbers kept in data-small/states/letters/t1 (1 s)
+00:17:34 letters, alone: alone8: 400000 bytes, no net reads them (letters): 102348 points, 60599 words, 3814 different as they are written; no counted vector is given; 162947 states of 256 numbers kept in data-small/states/letters/alone (1 s)
+00:17:34 letters: the school and the questions alone are kept: 5 seconds, 174 MB of states
+00:17:53 letters: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+00:17:53 letters: epoch 1 taught (16 s): a right run costs 10.713 bits in the schools; the dev half: the exact match 9.9 %, F1 21.4 % of 334 answers (17 s)
+00:17:53 letters: teach done: kept epoch 1 of 1 (the exact match 9.9 %, F1 21.4 % of the dev half): data-small/heads/letters.pt (17 s)
+00:17:55 letters, o1: other8-1: 400000 bytes, no net reads them (letters): 119151 points, 60062 words, 8380 different as they are written; no counted vector is given; 179213 states of 256 numbers kept in data-small/states/letters/o1 (1 s)
+00:17:57 letters, o2: other8-2: 400000 bytes, no net reads them (letters): 100777 points, 60377 words, 9607 different as they are written; no counted vector is given; 161154 states of 256 numbers kept in data-small/states/letters/o2 (1 s)
+00:18:00 letters: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 13.2 %, the device's first choice does at 0.0 %: data-small/answers/letters.alone.j
+00:18:00 letters: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 6.7 %, the device's first choice does at 2.9 %: data-small/answers/letters.o1.jsonl (1
+00:18:00 letters: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 3.0 %, the device's first choice does at 0.9 %: data-small/answers/letters.o2.jsonl (1
+Stage 208: the floor of the ladder -- the reader of the device (340 722 weights) taught as blind was, over states that no net made, next to the same reader over the states of the cell and of a small BERT
+
+  the school of words: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of words: epoch 1 taught (15 s): a right run costs 10.505 bits in the schools; the dev half: the exact match 9.0 %, F1 18.4 % of 334 answers (16 s)
+  the school of words: SPAN177 teach done: kept epoch 1 of 1 (the exact match 9.0 %, F1 18.4 % of the dev half): data-small/heads/words.pt (16 s)
+
+  the school of letters: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of letters: epoch 1 taught (16 s): a right run costs 10.713 bits in the schools; the dev half: the exact match 9.9 %, F1 21.4 % of 334 answers (17 s)
+  the school of letters: SPAN177 teach done: kept epoch 1 of 1 (the exact match 9.9 %, F1 21.4 % of the dev half): data-small/heads/letters.pt (17 s)
+
+  words:   no net: the counted vector of a word, its look, its letters, the signs before it (this stage)
+  letters: no net and no counted vector: the look of a word, its letters, the signs before it (this stage)
+  cell:    the device: the cell dm-256 (1 364 441 weights, frozen) and blind
+  tiny:    BERT-tiny (4 369 408 weights, frozen) under the same reader (stage 205)
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    words:     9.0 /  18.4      4.7     2.0     1.7     2.0     6.2      3.3   0.37
+    letters:   9.9 /  21.4      4.7     1.3     0.8     2.0     2.5      2.3   0.23
+    cell:     61.7 /  69.9     34.7    23.3     5.0    22.0    22.2     21.5   0.35
+    tiny:     66.5 /  74.0     44.0    19.3     7.6    17.3    16.0     20.9   0.31
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: words 46.0, letters 44.0, cell 77.3, tiny 89.3; NaturalQuestionsShort: words 54.0, letters 52.0, cell 74.0, tiny 75.3; DROP: words 30.3, letters 38.7, cell 63.9, tiny 69.7; HotpotQA: words 35.3, letters 42.7, cell 76.0, tiny 74.0; BioASQ: words 48.1, letters 37.0, cell 54.3, tiny 45.7
+
+  a trial: the dev parts only, and of them the questions words has answered (* the middle of the sets that have questions there); no rule is read
+00:18:02 run208 small done: the first 400000 bytes of the texts, 30 blocks of one epoch, the dev parts only
+run208 small exit 0 Tue Dec 29 00:18:02 UTC 2026
+00:18:10 the school texts 2..5 are made again, the same as in stage 168
+00:18:21 words, t1: shuf8: 5000000 bytes, no net reads them (words): 1218694 points, 754250 words, 44045 different as they are written; a word has a counted vector at 98.1 % of the places (81.9 % of the different words); 1972944 states of 256 numbers kept in data/states/words/t1 
+00:18:31 words, t2: shuf8: 5000000 bytes, no net reads them (words): 1218956 points, 755385 words, 43861 different as they are written; a word has a counted vector at 98.2 % of the places (82.2 % of the different words); 1974341 states of 256 numbers kept in data/states/words/t2 
+00:18:42 words, t3: shuf8: 5000000 bytes, no net reads them (words): 1219514 points, 755161 words, 43906 different as they are written; a word has a counted vector at 98.2 % of the places (82.1 % of the different words); 1974675 states of 256 numbers kept in data/states/words/t3 
+00:18:52 words, t4: shuf8: 5000000 bytes, no net reads them (words): 1219291 points, 755030 words, 44108 different as they are written; a word has a counted vector at 98.1 % of the places (81.7 % of the different words); 1974321 states of 256 numbers kept in data/states/words/t4 
+00:19:03 words, t5: shuf8: 5000000 bytes, no net reads them (words): 1217320 points, 753198 words, 44077 different as they are written; a word has a counted vector at 98.1 % of the places (81.5 % of the different words); 1970518 states of 256 numbers kept in data/states/words/t5 
+00:19:19 words, alone: alone8: 5000000 bytes, no net reads them (words): 2270574 points, 544884 words, 17435 different as they are written; a word has a counted vector at 99.1 % of the places (94.9 % of the different words); 2815458 states of 256 numbers kept in data/states/words/al
+00:19:19 words: the school and the questions alone are kept: 69 seconds, 6794 MB of states
+00:19:26 t1: t1: 15328 answers, the answer is a run of at most 16 words among the candidates at 14662 of them (95.7 %), 18666 runs; a page gives 184 candidates on 
+00:19:34 t2: t2: 15308 answers, the answer is a run of at most 16 words among the candidates at 14687 of them (95.9 %), 18488 runs; a page gives 184 candidates on 
+00:19:41 t3: t3: 15364 answers, the answer is a run of at most 16 words among the candidates at 14736 of them (95.9 %), 18676 runs; a page gives 184 candidates on 
+00:19:48 t4: t4: 15286 answers, the answer is a run of at most 16 words among the candidates at 14612 of them (95.6 %), 18515 runs; a page gives 184 candidates on 
+00:19:55 t5: t5: 15367 answers, the answer is a run of at most 16 words among the candidates at 14721 of them (95.8 %), 18566 runs; a page gives 183 candidates on 
+00:20:02 alone: alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on 
+01:39:23 words: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+01:39:23 words: epoch 1 taught (905 s): a right run costs 4.534 bits in the schools; the dev half: the exact match 52.6 %, F1 61.4 % of 1587 answers (923 s)
+01:39:23 words: epoch 2 taught (1215 s): a right run costs 3.310 bits in the schools; the dev half: the exact match 58.3 %, F1 66.5 % of 1587 answers (2139 s)
+01:39:23 words: epoch 3 taught (880 s): a right run costs 2.991 bits in the schools; the dev half: the exact match 59.2 %, F1 68.1 % of 1587 answers (3019 s)
+01:39:23 words: epoch 4 taught (872 s): a right run costs 2.780 bits in the schools; the dev half: the exact match 59.9 %, F1 67.9 % of 1587 answers (3891 s)
+01:39:23 words: epoch 5 taught (868 s): a right run costs 2.654 bits in the schools; the dev half: the exact match 59.3 %, F1 67.5 % of 1587 answers (4759 s)
+01:39:23 words: teach done: kept epoch 4 of 5 (the exact match 59.9 %, F1 67.9 % of the dev half): data/heads/words.pt (4759 s)
+01:39:41 words, o1: other8-1: 5000000 bytes, no net reads them (words): 2416628 points, 553636 words, 29809 different as they are written; a word has a counted vector at 98.2 % of the places (90.0 % of the different words); 2970264 states of 256 numbers kept in data/states/words/
+01:39:49 o1: o1: 4181 answers, the answer is a run of at most 16 words among the candidates at 4115 of them (98.4 %), 5332 runs; a page gives 126 candidates on ave
+01:40:06 words, o2: other8-2: 5000000 bytes, no net reads them (words): 2552037 points, 487523 words, 35932 different as they are written; a word has a counted vector at 97.0 % of the places (85.1 % of the different words); 3039560 states of 256 numbers kept in data/states/words/
+01:40:13 o2: o2: 2302 answers, the answer is a run of at most 16 words among the candidates at 2266 of them (98.4 %), 4848 runs; a page gives 204 candidates on ave
+01:40:28 words: reads alone: 3108 answers given (epoch 4); the answer is in reach at 97.2 %, the run begins where a right one does at 53.0 %, the device's first choice does at 0.0 %: data/answers/words.alone.jsonl (1
+01:40:28 words: reads o1: 4181 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 32.5 %, the device's first choice does at 2.1 %: data/answers/words.o1.jsonl (14 s)
+01:40:28 words: reads o2: 2302 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 24.9 %, the device's first choice does at 1.0 %: data/answers/words.o2.jsonl (12 s)
+01:40:39 letters, t1: shuf8: 5000000 bytes, no net reads them (letters): 1218694 points, 754250 words, 44045 different as they are written; no counted vector is given; 1972944 states of 256 numbers kept in data/states/letters/t1 (9 s)
+01:40:49 letters, t2: shuf8: 5000000 bytes, no net reads them (letters): 1218956 points, 755385 words, 43861 different as they are written; no counted vector is given; 1974341 states of 256 numbers kept in data/states/letters/t2 (9 s)
+01:41:00 letters, t3: shuf8: 5000000 bytes, no net reads them (letters): 1219514 points, 755161 words, 43906 different as they are written; no counted vector is given; 1974675 states of 256 numbers kept in data/states/letters/t3 (9 s)
+01:41:10 letters, t4: shuf8: 5000000 bytes, no net reads them (letters): 1219291 points, 755030 words, 44108 different as they are written; no counted vector is given; 1974321 states of 256 numbers kept in data/states/letters/t4 (9 s)
+01:41:20 letters, t5: shuf8: 5000000 bytes, no net reads them (letters): 1217320 points, 753198 words, 44077 different as they are written; no counted vector is given; 1970518 states of 256 numbers kept in data/states/letters/t5 (9 s)
+01:41:36 letters, alone: alone8: 5000000 bytes, no net reads them (letters): 2270574 points, 544884 words, 17435 different as they are written; no counted vector is given; 2815458 states of 256 numbers kept in data/states/letters/alone (14 s)
+01:41:36 letters: the school and the questions alone are kept: 67 seconds, 6794 MB of states
+02:57:37 letters: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+02:57:37 letters: epoch 1 taught (887 s): a right run costs 5.167 bits in the schools; the dev half: the exact match 47.1 %, F1 56.3 % of 1587 answers (908 s)
+02:57:37 letters: epoch 2 taught (948 s): a right run costs 3.899 bits in the schools; the dev half: the exact match 51.7 %, F1 59.6 % of 1587 answers (1856 s)
+02:57:37 letters: epoch 3 taught (945 s): a right run costs 3.586 bits in the schools; the dev half: the exact match 53.5 %, F1 61.5 % of 1587 answers (2801 s)
+02:57:37 letters: epoch 4 taught (875 s): a right run costs 3.388 bits in the schools; the dev half: the exact match 54.0 %, F1 62.1 % of 1587 answers (3676 s)
+02:57:37 letters: epoch 5 taught (883 s): a right run costs 3.274 bits in the schools; the dev half: the exact match 55.3 %, F1 62.8 % of 1587 answers (4559 s)
+02:57:37 letters: teach done: kept epoch 5 of 5 (the exact match 55.3 %, F1 62.8 % of the dev half): data/heads/letters.pt (4559 s)
+02:57:55 letters, o1: other8-1: 5000000 bytes, no net reads them (letters): 2416628 points, 553636 words, 29809 different as they are written; no counted vector is given; 2970264 states of 256 numbers kept in data/states/letters/o1 (16 s)
+02:58:13 letters, o2: other8-2: 5000000 bytes, no net reads them (letters): 2552037 points, 487523 words, 35932 different as they are written; no counted vector is given; 3039560 states of 256 numbers kept in data/states/letters/o2 (16 s)
+02:58:30 letters: reads alone: 3108 answers given (epoch 5); the answer is in reach at 97.2 %, the run begins where a right one does at 48.3 %, the device's first choice does at 0.0 %: data/answers/letters.alone.jsonl 
+02:58:30 letters: reads o1: 4181 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 27.9 %, the device's first choice does at 2.1 %: data/answers/letters.o1.jsonl (16 s)
+02:58:30 letters: reads o2: 2302 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 22.0 %, the device's first choice does at 1.0 %: data/answers/letters.o2.jsonl (12 s)
+Stage 208: the floor of the ladder -- the reader of the device (340 722 weights) taught as blind was, over states that no net made, next to the same reader over the states of the cell and of a small BERT
+
+  the school of words: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of words: epoch 1 taught (905 s): a right run costs 4.534 bits in the schools; the dev half: the exact match 52.6 %, F1 61.4 % of 1587 answers (923 s)
+  the school of words: epoch 2 taught (1215 s): a right run costs 3.310 bits in the schools; the dev half: the exact match 58.3 %, F1 66.5 % of 1587 answers (2139 s)
+  the school of words: epoch 3 taught (880 s): a right run costs 2.991 bits in the schools; the dev half: the exact match 59.2 %, F1 68.1 % of 1587 answers (3019 s)
+  the school of words: epoch 4 taught (872 s): a right run costs 2.780 bits in the schools; the dev half: the exact match 59.9 %, F1 67.9 % of 1587 answers (3891 s)
+  the school of words: epoch 5 taught (868 s): a right run costs 2.654 bits in the schools; the dev half: the exact match 59.3 %, F1 67.5 % of 1587 answers (4759 s)
+  the school of words: SPAN177 teach done: kept epoch 4 of 5 (the exact match 59.9 %, F1 67.9 % of the dev half): data/heads/words.pt (4759 s)
+
+  the school of letters: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of letters: epoch 1 taught (887 s): a right run costs 5.167 bits in the schools; the dev half: the exact match 47.1 %, F1 56.3 % of 1587 answers (908 s)
+  the school of letters: epoch 2 taught (948 s): a right run costs 3.899 bits in the schools; the dev half: the exact match 51.7 %, F1 59.6 % of 1587 answers (1856 s)
+  the school of letters: epoch 3 taught (945 s): a right run costs 3.586 bits in the schools; the dev half: the exact match 53.5 %, F1 61.5 % of 1587 answers (2801 s)
+  the school of letters: epoch 4 taught (875 s): a right run costs 3.388 bits in the schools; the dev half: the exact match 54.0 %, F1 62.1 % of 1587 answers (3676 s)
+  the school of letters: epoch 5 taught (883 s): a right run costs 3.274 bits in the schools; the dev half: the exact match 55.3 %, F1 62.8 % of 1587 answers (4559 s)
+  the school of letters: SPAN177 teach done: kept epoch 5 of 5 (the exact match 55.3 %, F1 62.8 % of the dev half): data/heads/letters.pt (4559 s)
+
+  words:   no net: the counted vector of a word, its look, its letters, the signs before it (this stage)
+  letters: no net and no counted vector: the look of a word, its letters, the signs before it (this stage)
+  cell:    the device: the cell dm-256 (1 364 441 weights, frozen) and blind
+  tiny:    BERT-tiny (4 369 408 weights, frozen) under the same reader (stage 205)
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    words:    59.9 /  67.9     45.3    23.3    10.9    20.7    28.4     25.7   0.43
+    letters:  55.3 /  62.8     32.7    18.7     7.6    16.0    27.2     20.4   0.37
+    cell:     57.0 /  65.5     34.7    23.3     5.0    22.0    22.2     21.5   0.38
+    tiny:     60.2 /  68.9     44.0    19.3     7.6    17.3    16.0     20.9   0.35
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: words 82.7, letters 81.3, cell 77.3, tiny 89.3; NaturalQuestionsShort: words 79.3, letters 81.3, cell 74.0, tiny 75.3; DROP: words 68.1, letters 63.0, cell 63.9, tiny 69.7; HotpotQA: words 74.7, letters 70.0, cell 76.0, tiny 74.0; BioASQ: words 53.1, letters 58.0, cell 54.3, tiny 45.7
+
+  the test part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    words:    55.8 /  65.6     42.7    31.4     6.8    18.1    29.0     25.6   0.46
+    letters:  50.2 /  60.3     36.4    27.3     6.6    16.4    22.5     21.8   0.44
+    cell:     56.1 /  65.4     39.2    28.9     6.1    18.6    28.0     24.2   0.43
+    tiny:     58.1 /  68.3     41.0    30.1     6.2    19.2    25.1     24.3   0.42
+              54.2             57.3    27.5    12.2    33.6    33.0     32.7   0.60   GPT-2 small taught whole in the same school, it writes its answer (stages 165, 188)
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: words 84.7, letters 79.6, cell 77.3, tiny 78.9; NaturalQuestionsShort: words 79.8, letters 78.1, cell 77.1, tiny 79.7; DROP: words 68.0, letters 60.3, cell 63.6, tiny 68.4; HotpotQA: words 77.7, letters 74.7, cell 75.6, tiny 77.3; BioASQ: words 60.3, letters 55.3, cell 59.8, tiny 58.8
+
+  the pairs of answers, the test parts:
+    at home, 1521 questions, words and cell: both right 688, only words 160, only cell 165 (such a split by chance: 0.824)
+    the five sets, 5833 questions, words and cell: both right 1030, only words 497, only cell 407 (such a split by chance: 0.003)
+    at home, 1521 questions, words and tiny: both right 718, only words 130, only tiny 165 (such a split by chance: 0.048)
+    the five sets, 5833 questions, words and tiny: both right 1073, only words 454, only tiny 393 (such a split by chance: 0.039)
+    at home, 1521 questions, letters and cell: both right 655, only letters 108, only cell 198 (such a split by chance: 0.000)
+    the five sets, 5833 questions, letters and cell: both right 956, only letters 358, only cell 481 (such a split by chance: 0.000)
+    at home, 1521 questions, letters and tiny: both right 651, only letters 112, only tiny 232 (such a split by chance: 0.000)
+    the five sets, 5833 questions, letters and tiny: both right 897, only letters 417, only tiny 569 (such a split by chance: 0.000)
+    at home, 1521 questions, words and letters: both right 661, only words 187, only letters 102 (such a split by chance: 0.000)
+    the five sets, 5833 questions, words and letters: both right 1060, only words 467, only letters 254 (such a split by chance: 0.000)
+
+  N: at home the reader needs no net that reads: the counted words are enough (-0.3 points against the device: 55.8 % over the counted words with no net, 56.1 % over the states of the cell, on the test half of the questions of SQuAD alone under their pages; 10.0 points below and more is to need the net, within 3.0 points is not to need it)
+  C: the counted vectors are needed (+5.6 points at home: 55.8 % with them, 50.2 % with the look and the letters of a word only; 3.0 and more is to be needed, 1.0 and less is not to be)
+  F: with no net the reader answers the questions of other people as often as the device (+1.5 points of the exact match in the middle of the five sets: 25.6 % against 24.2 %; the threshold is 3.0)
+  D: the counted words do not carry the breadth (of its 55.8 % at home the reader over them keeps 0.46 on the questions of other people; the device keeps 0.43, BERT-tiny frozen 0.42, the reference 0.60; 0.55 and more is to carry the breadth, 0.47 and less is not to)
+  for reading: a set by a set, words against the device: RelationExtraction +3.6, NaturalQuestionsShort +2.5, DROP +0.7, HotpotQA -0.4, BioASQ +1.0
+  for reading: a set by a set, letters against the device: RelationExtraction -2.7, NaturalQuestionsShort -1.6, DROP +0.5, HotpotQA -2.2, BioASQ -5.5
+  for reading: against BERT-tiny frozen under the same reader: at home words -2.3, letters -7.9; in the middle of the five sets words +1.3, letters -2.5
+02:58:36 run208 done
+run208 exit 0 Tue Dec 29 02:58:36 UTC 2026
+stage 208 end Tue Dec 29 02:58:36 UTC 2026, 9900 MB free
