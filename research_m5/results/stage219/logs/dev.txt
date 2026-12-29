@@ -1,0 +1,26 @@
+Stage 219: a file of skill that does not forget the home -- every file of a kind is taught on the questions of its kind mixed with the first 3000 questions of the home school; the route, the signatures and the questions are those of stage 218 (bayes:1000:2:0.1)
+
+  the dev parts, the exact match: words (the home file); then for every file of a kind the plain file of stage 218 / the file with the rehearsal; route -- the device with the route, known -- the file of the set when the set is known (words where there is none), plain / with the rehearsal; then what part of the questions the route gives to every file
+                                    words             nq         hotpot           news             re          route          known      words       nq   hotpot     news       re
+    SQuAD (home):           1587     59.9    44.8/  54.7    47.6/  54.4    50.9/  55.6    45.3/  56.5    56.8/  57.9    59.9/  59.9        65%       0%       9%      20%       6%
+    RelationExtraction:      150     45.3    29.3/  33.3    46.7/  39.3    34.0/  37.3    61.3/  62.0    61.3/  61.3    61.3/  62.0         4%       0%       3%       1%      93%
+    NaturalQuestionsShort:   150     23.3    35.3/  34.7    22.7/  22.7    25.3/  26.0    24.7/  20.7    35.3/  34.7    35.3/  34.7         0%     100%       0%       0%       0%
+    DROP:                    119     10.9     8.4/   6.7     8.4/   9.2     7.6/  10.1    14.3/  10.1     7.6/   9.2    10.9/  10.9        39%       0%      21%      35%       4%
+    HotpotQA:                150     20.7    21.3/  24.0    35.3/  34.7    21.3/  23.3    20.0/  22.7    34.0/  32.7    35.3/  34.7        14%       0%      81%       2%       3%
+    BioASQ:                   81     28.4    25.9/  24.7    19.8/  24.7    18.5/  24.7    18.5/  21.0    25.9/  30.9    28.4/  28.4        48%       0%      16%      11%      25%
+    NewsQA:                   38     28.9    26.3/  31.6    18.4/  26.3    28.9/  28.9    26.3/  18.4    31.6/  28.9    28.9/  28.9        11%       3%       3%      76%       8%
+    four sets with a file:           29.6    28.1/  30.9    30.8/  30.7    27.4/  28.9    33.1/  30.9    40.6/  39.4    40.2/  40.1
+    two sets with no file:           19.7    17.2/  15.7    14.1/  17.0    13.0/  17.4    16.4/  15.5    16.7/  20.1    19.7/  19.7
+    the six sets:                    26.3    24.4/  25.8    25.2/  26.2    22.6/  25.1    27.5/  25.8    32.6/  33.0    33.4/  33.3
+
+  the dev parts: no rule is read
+
+  for reading: the device with the rehearsal: at home 57.9 %, the six sets 33.0 % in the middle, it keeps 0.57 of its home number (when the kind is known: 59.9, 33.3, 0.56; were the best of the five files taken for every question: 68.8, 42.2)
+  for reading: the device with the plain files: at home 56.8 %, the six sets 32.6 % in the middle, it keeps 0.57 of its home number (when the kind is known: 59.9, 33.4, 0.56; were the best of the five files taken for every question: 71.4, 48.0)
+  for reading: words alone: at home 59.9 %, the six sets 26.3 % in the middle, it keeps 0.44
+  for reading: the five sets of stage 188 in the middle: the device with the rehearsal 33.8 %, with the plain files 32.8 %, words alone 25.7 % (over the cell in stage 217, three files: 29.5; the one school of several sets 30.2)
+  for reading: a file on the sets that are not its own, the middle of the other five sets, plain / with the rehearsal: nq 22.3 / 24.1, hotpot 23.2 / 24.5, news 21.3 / 24.3, re 20.8 / 18.6
+  for reading: F1 of the device with the rehearsal: SQuAD (home) 66.2 (plain 65.1, words 67.9), RelationExtraction 67.7 (plain 68.2, words 56.2), NaturalQuestionsShort 51.9 (plain 52.9, words 38.8), DROP 13.0 (plain 13.2, words 15.2), HotpotQA 47.0 (plain 46.5, words 31.9), BioASQ 37.1 (plain 32.0, words 33.5), NewsQA 44.2 (plain 44.3, words 38.6)
+  for reading: the pairs of answers, all the 2275 questions, the device with the rehearsal against the device with the plain files: both right 1094, only the first 65, only the second 45 (such a split by chance: 0.070)
+  for reading: the pairs of answers, all the questions, the device with the rehearsal against the plain files when the kind is known: both right 1114, only the first 45, only the second 81 (such a split by chance: 0.002)
+  for reading: the pairs of answers, at home, the device with the rehearsal against words alone: both right 904, only the first 15, only the second 46 (such a split by chance: 0.000)

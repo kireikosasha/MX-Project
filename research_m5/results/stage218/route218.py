@@ -37,6 +37,7 @@ questions go, no answer is read.
 """
 import argparse
 import json
+import math
 import os
 import sys
 import zlib
@@ -48,7 +49,15 @@ R = os.environ.get("MX_RESULTS") or os.path.join(HERE, "..")
 for _d in ("stage146", "stage217"):
     sys.path.insert(0, os.path.join(R, _d))
 import route217 as W  # noqa: E402  (it puts stages 188 and 208 on the path; decide188 puts stage 175)
-from decide188 import chance, pct, rows, scores_of  # noqa: E402
+from decide188 import pct, rows, scores_of  # noqa: E402
+
+
+def chance(a, b):
+    """decide188.chance in whole numbers: the sum of the combinations and 2 ** n do not fit a float once more than
+    1023 pairs differ (the run of 29 December fell there, after its rules were printed)."""
+    n, k = a + b, min(a, b)
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
+
 
 KINDS = ("home", "nq", "hotpot", "news", "re")  # the kinds the device has a file for, and the files
 READER = {"home": "words", "nq": "nq", "hotpot": "hotpot", "news": "news", "re": "re"}
