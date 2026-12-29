@@ -1,0 +1,44 @@
+Stage 217: a route without weights -- every file of a reader carries the middle of the descriptions of the first 3000 questions of its school, and a question goes to the file whose signature is the nearest
+  the schools: SQuAD (home) 15328 questions, NaturalQuestionsShort 5249 questions, HotpotQA 3788 questions; the design questions (the dev parts and the questions of the schools after the first 3000): SQuAD (home) 1587 and 2000, NaturalQuestionsShort 150 and 2000, HotpotQA 150 and 788
+  the law (chosen on the design questions): looks at tokens, the nearest by bayes:1000:2:0.1 (92.44 % of the design questions go to the file of their kind with signatures of 3000 questions, 89.62 % with 256)
+
+  the test parts, the exact match: every reader the device holds; route -- the answer of the reader whose signature is the nearest to the question; known -- the reader of the set when the set is known (blind where there is none); mixed -- the one reader of stage 199; then what part of the questions the route gives to every reader
+                                       blind      nq-all  hotpot-all       route       known       mixed         blind      nq-all  hotpot-all
+    SQuAD (home):           1521        56.1        45.6        46.4        55.2        56.1        55.0           93%          0%          7%
+    RelationExtraction:     1350        39.2        31.2        40.7        39.7        39.2        38.8           75%          0%         25%
+    NaturalQuestionsShort:  1350        28.9        42.4        29.3        42.4        42.4        41.1            0%         99%          0%
+    DROP:                   1062         6.1         5.5         6.4         5.9         6.1         7.0           69%          0%         31%
+    HotpotQA:               1350        18.6        19.9        35.7        33.9        35.7        34.6           17%          0%         83%
+    BioASQ:                  721        28.0        22.5        23.7        25.8        28.0        29.4           73%          0%         27%
+    the two sets with a sk:              23.7        31.1        32.5        38.1        39.0        37.9
+    the three sets with no:              24.4        19.7        23.6        23.8        24.4        25.1
+    the five sets:                      24.2        24.3        27.1        29.5        30.3        30.2
+
+  R: the skills add up as files (at home the device with the route answers 55.2 % against 56.1 % of blind alone, -0.9: the home is kept; on the two sets with a skill 38.1 % in the middle against 39.0 % of the readers of the sets, -0.9: the route finds the skill; the threshold is -2.0 in both)
+  W: the device of files is not worse than the one school of several sets (the five sets: 29.5 % in the middle against 30.2 % of mixed, -0.6; at home 55.2 % against 55.0 %, +0.1; the threshold is -1.0 in both)
+  S: hundreds of questions are enough for a signature (with signatures of 256 questions the device answers 55.2 % at home and 38.4 % on the two sets with a skill against 55.2 % and 38.1 % with signatures of 3000: +0.0 and +0.3; the threshold is -1.0 in both)
+  N: the route does not hold ten kinds (ten kinds, a signature of 256 questions each (the test parts and the last 300 questions of the four sets no reader has read): SQuAD (home) 37.1 % of 1521, RelationExtraction 62.4 % of 1350, NaturalQuestionsShort 92.5 % of 1350, DROP 80.7 % of 1062, HotpotQA 80.4 % of 1350, BioASQ 77.4 % of 721, NewsQA 33.3 % of 300, DuoRC.ParaphraseRC 60.0 % of 300, RACE 66.3 % of 300, TextbookQA 80.0 % of 300; in the middle 67.0 %; 90 % and more -- holds, 75 % and less -- does not hold)
+  for reading: ten kinds, where the questions of a kind (a row) go, %:
+                               home       re       nq     drop   hotpot      bio     news    duorc     race textbook
+    SQuAD (home):              37.1      4.4      0.1      4.1      8.3      5.5     12.5     11.9     11.7      4.4
+    RelationExtraction:         5.2     62.4      0.0      5.1      8.1      5.3      2.4      9.3      2.2      0.0
+    NaturalQuestionsShort:      0.4      0.1     92.5      0.1      0.3      0.0      0.1      0.2      0.2      6.1
+    DROP:                       5.6      0.8      0.1     80.7      2.5      1.1      2.4      5.0      1.6      0.2
+    HotpotQA:                   7.6      2.8      0.0      3.4     80.4      0.9      1.0      1.9      1.2      0.8
+    BioASQ:                     2.5      5.3      0.0      1.4      5.8     77.4      1.9      1.7      4.0      0.0
+    NewsQA:                    14.7      5.7      5.3      4.3      3.3      1.7     33.3     22.0      6.7      3.0
+    DuoRC.ParaphraseRC:         7.7      5.7      0.3      2.0      6.3      1.7     12.0     60.0      4.0      0.3
+    RACE:                       8.7      2.0      0.0      1.7      2.3      3.3      4.3      8.7     66.3      2.7
+    TextbookQA:                 4.7      0.0      5.0      0.7      1.3      1.7      1.7      1.0      4.0     80.0
+
+  for reading: the size of the signature (the test parts, the share that goes to the own file -- SQuAD (home), NaturalQuestionsShort, HotpotQA; the middle): 16: 65.7, 86.6, 90.5; 81.0; 64: 70.9, 95.8, 90.7; 85.8; 256: 85.9, 98.2, 87.6; 90.6; 1024: 91.9, 99.1, 85.0; 92.0; 3000: 93.2, 99.4, 83.4; 92.0
+  for reading: the device with signatures of 256 questions: at home 55.2 %, the two sets with a skill 38.4 %, the five sets 29.4 % (signatures of 3000: 55.2, 38.1, 29.5)
+  for reading: the device with the route: at home 55.2 %, the five sets 29.5 % in the middle, it keeps 0.54 of its home number (when the kind is known: 56.1, 30.3, 0.54; mixed: 55.0, 30.2, 0.55; blind alone: 56.1, 24.2, 0.43)
+  for reading: the three sets no reader has seen, the route against blind: RelationExtraction +0.5, DROP -0.2, BioASQ -2.2; in the middle 23.8 % against 24.4 %
+  for reading: F1 with the route: SQuAD (home) 64.6 (blind 65.4, mixed 64.8), RelationExtraction 49.0 (blind 48.6, mixed 49.0), NaturalQuestionsShort 53.7 (blind 38.1, mixed 52.1), DROP 9.1 (blind 9.6, mixed 10.5), HotpotQA 45.6 (blind 27.9, mixed 46.3), BioASQ 35.7 (blind 39.0, mixed 40.9)
+  for reading: the pairs of answers, the route against blind at home: both right 835, only the first 4, only the second 18 (such a split by chance: 0.004)
+  for reading: the pairs of answers, NaturalQuestionsShort, the route against the reader of the set: both right 572, only the first 0, only the second 0 (such a split by chance: 1.000)
+  for reading: the pairs of answers, HotpotQA, the route against the reader of the set: both right 449, only the first 9, only the second 33 (such a split by chance: 0.000)
+  for reading: the pairs of answers, all the 7354 questions, the route against mixed: both right 2302, only the first 352, only the second 367 (such a split by chance: 0.602)
+  for reading: the pairs of answers, all the questions, the route against the known kind: both right 2593, only the first 61, only the second 110 (such a split by chance: 0.000)
+  the file of a signature: 32768 counters, 7889, 5773, 10819 of them are not empty (SQuAD (home), NaturalQuestionsShort, HotpotQA) -- 128 KB as they are next to the 1.37 MB of a reader; the school of a signature is one pass over the questions of the school, no step of a descent
