@@ -1,0 +1,28 @@
+Stage 224: a skill in minutes -- words and four files of words taught further on the first 256 answers of one set each, under the route that sees the page (stage 222, the weight of the page 80) with the signatures of the four skills counted from the first 256 questions of their schools and the pages over them; next to them the files and the signatures of the whole schools (stages 218 and 222)
+  the law of the counts is the law of stage 217 (bayes:1000:2:0.1); the home signature: 3000 questions and 692 pages; the signatures of the skills: nq 256 questions and 256 pages, hotpot 256 questions and 256 pages, news 256 questions and 214 pages, re 256 questions and 241 pages (pages left out because they stand under a question of the dev or test parts: home 0, nq 0, hotpot 0, news 0, re 0)
+  words answers here as in stage 218 at 9962 of 9962 questions
+
+  the dev parts, the exact match: words alone; the file of the set when the set is known -- of the whole school (stage 218) and of 256 examples; the device of stage 222 (the files and the signatures of the whole schools); the device of this stage (the files and the signatures of 256 examples); the files of 256 examples under the signatures of the whole schools; then the share of the questions that goes to the file of the set (to the home file where the set has none): the signatures of the whole schools -> of 256 questions
+                                       words   known-all   known-256  device-all  device-256  256/sign-all    own file
+    SQuAD (home):           1587        59.9        59.9        59.9        59.0        59.3        58.5     89.4% ->  96.3%
+    RelationExtraction:      150        45.3        61.3        52.7        61.3        52.0        52.7     96.7% ->  90.7%
+    NaturalQuestionsShort:   150        23.3        35.3        31.3        35.3        32.0        31.3    100.0% ->  99.3%
+    DROP:                    119        10.9        10.9        10.9         7.6         8.4         8.4     58.8% ->  78.2%
+    HotpotQA:                150        20.7        35.3        27.3        35.3        27.3        27.3    100.0% ->  98.7%
+    BioASQ:                   81        28.4        28.4        28.4        28.4        28.4        28.4     98.8% -> 100.0%
+    NewsQA:                   38        28.9        28.9        26.3        28.9        26.3        26.3    100.0% ->  97.4%
+    four sets with a file:              29.6        40.2        34.4        40.2        34.4        34.4
+    two sets with no file:              19.7        19.7        19.7        18.0        18.4        18.4
+    the six sets:                       26.3        33.4        29.5        32.8        29.1        29.1
+
+  where the questions of a set go with the signatures of 256 questions, %:
+                              home       nq   hotpot     news       re
+    SQuAD (home):             96.3      0.0      2.4      0.9      0.3
+    RelationExtraction:        7.3      0.0      0.0      2.0     90.7
+    NaturalQuestionsShort:     0.7     99.3      0.0      0.0      0.0
+    DROP:                     78.2      0.0      1.7     20.2      0.0
+    HotpotQA:                  1.3      0.0     98.7      0.0      0.0
+    BioASQ:                  100.0      0.0      0.0      0.0      0.0
+    NewsQA:                    2.6      0.0      0.0     97.4      0.0
+
+  the dev parts: no rule is read
