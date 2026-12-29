@@ -1,0 +1,8 @@
+TUNE210 on cpu (the states of the cell on cpu): the reader blind.pt of 340722 weights (epoch 5) is taught further on the first answers of the schools that are runs among the candidates: more-2 256 of 3730 (of 3788 questions); 16 epochs of 4 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half of alone are for reading (7 s)
+epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers (10 s)
+epoch 1 taught (5.2 s): a right run costs 5.113 bits in the school; the dev half of the home: the exact match 51.2 %, F1 60.0 % of 1587 answers (19 s)
+epoch 2 taught (5.0 s): a right run costs 3.532 bits in the school; the dev half of the home: the exact match 48.5 %, F1 56.5 % of 1587 answers (26 s)
+epoch 4 taught (8.7 s): a right run costs 2.508 bits in the school; the dev half of the home: the exact match 47.8 %, F1 55.4 % of 1587 answers (49 s)
+epoch 8 taught (5.1 s): a right run costs 1.415 bits in the school; the dev half of the home: the exact match 47.2 %, F1 55.0 % of 1587 answers (86 s)
+epoch 16 taught (5.2 s): a right run costs 0.800 bits in the school; the dev half of the home: the exact match 45.9 %, F1 53.7 % of 1587 answers (139 s)
+TUNE210 done: 256 questions, 64 steps in 129 seconds with the looks at the home; the weights after epoch 16 are kept (at home the exact match 45.9 %, F1 53.7 % of the dev half), a file of 1369923 bytes: data/heads/hotpot-256.pt (139 s)

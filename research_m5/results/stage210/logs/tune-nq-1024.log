@@ -1,0 +1,6 @@
+TUNE210 on cpu (the states of the cell on cpu): the reader blind.pt of 340722 weights (epoch 5) is taught further on the first answers of the schools that are runs among the candidates: more-1 1024 of 5057 (of 5249 questions); 4 epochs of 16 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept; the 1587 answers of the dev half of alone are for reading (7 s)
+epoch 0, the reader as it came (10 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers (17 s)
+epoch 1 taught (23.7 s): a right run costs 4.301 bits in the school; the dev half of the home: the exact match 47.3 %, F1 56.1 % of 1587 answers (45 s)
+epoch 2 taught (14.9 s): a right run costs 3.547 bits in the school; the dev half of the home: the exact match 45.9 %, F1 55.0 % of 1587 answers (62 s)
+epoch 4 taught (16.3 s): a right run costs 3.081 bits in the school; the dev half of the home: the exact match 45.6 %, F1 54.7 % of 1587 answers (98 s)
+TUNE210 done: 1024 questions, 64 steps in 80 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 45.6 %, F1 54.7 % of the dev half), a file of 1369845 bytes: data/heads/nq-1024.pt (98 s)

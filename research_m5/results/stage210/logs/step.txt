@@ -1,0 +1,241 @@
+stage 210 start Tue Dec 29 06:11:03 UTC 2026, 9710 MB free
+06:11:30 the test of stage 188 stays a test: 11688 paragraphs and 19926 questions of its five development files are not taken into the school (2 s)
+06:11:30 more8-1: NaturalQuestionsShort (nq): 88286 questions can go in (left out: the paragraph with the question is longer than the window 15785), 3799 of them stand on a paragraph or under an id of the test of stage 188 and are not taken; 5249 questions are taken, each alone on its page, on 5102 different paragraphs; the pages take 49
+06:11:30 more8-2: HotpotQA (hotpot): 64910 questions can go in (left out: no answer of the list stands in the paragraph 4; the paragraph with the question is longer than the window 8014), 593 of them stand on a paragraph or under an id of the test of stage 188 and are not taken; 3788 questions are taken, each alone on its page, on 3755 d
+06:11:30 the school texts are the texts named in README: 5249 and 3788 questions
+06:33:14 the tables of the cell (school): 900000000 bytes of enwik9 counted, 911 MB
+06:39:21 more-1: the cell has read it: STATES144 more8-1 test: 5000000 bytes read by the cell at 1.3166 bits, 1507138 points, 747126 words, 2254264 states kept
+06:45:38 more-2: the cell has read it: STATES144 more8-2 test: 5000000 bytes read by the cell at 1.2245 bits, 1324488 points, 767600 words, 2092088 states kept
+06:50:34 alone: the cell has read it: STATES144 alone8 test: 5000000 bytes read by the cell at 0.8213 bits, 2270574 points, 544884 words, 2815458 states kept 
+06:50:34 the cell has read more-1 more-2 alone: the tables took 21 minutes, the reading 17 minutes
+06:50:40 FREE186 collect more-1: 5249 answers, the answer is a run of at most 16 words among the candidates at 5057 of them (96.3 %), 5926 runs; a page gives 135 candidates on average; 20 numbers of the search
+06:50:45 FREE186 collect more-2: 3788 answers, the answer is a run of at most 16 words among the candidates at 3730 of them (98.5 %), 6640 runs; a page gives 196 candidates on average; 20 numbers of the search
+06:50:52 FREE186 collect alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on average; 20 numbers of the search 
+06:51:34 nq-16: taught further on the first answers of the schools that are runs among the candidates: more-1 16 of 5057 (of 5249 questions); 2 epochs of 1 blocks of 16 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+06:51:34 nq-16: epoch 2 taught (0.3 s): a right run costs 2.786 bits in the school; the dev half of the home: the exact match 53.1 %, F1 61.8 % of 1587 answers (19 s)
+06:51:34 nq-16: TUNE210 done: 16 questions, 2 steps in 7 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 53.1 %, F1 61.8 % of the dev half), a file of 1369793 bytes: data-small/heads/nq-16.pt (19 s)
+06:51:34 nq-64: taught further on the first answers of the schools that are runs among the candidates: more-1 64 of 5057 (of 5249 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+06:51:34 nq-64: epoch 2 taught (0.9 s): a right run costs 4.064 bits in the school; the dev half of the home: the exact match 51.2 %, F1 60.5 % of 1587 answers (19 s)
+06:51:34 nq-64: TUNE210 done: 64 questions, 2 steps in 8 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 51.2 %, F1 60.5 % of the dev half), a file of 1369793 bytes: data-small/heads/nq-64.pt (19 s)
+06:51:34 hotpot-16: taught further on the first answers of the schools that are runs among the candidates: more-2 16 of 3730 (of 3788 questions); 2 epochs of 1 blocks of 16 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+06:51:34 hotpot-16: epoch 2 taught (0.4 s): a right run costs 2.395 bits in the school; the dev half of the home: the exact match 56.9 %, F1 65.4 % of 1587 answers (19 s)
+06:51:34 hotpot-16: TUNE210 done: 16 questions, 2 steps in 7 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 56.9 %, F1 65.4 % of the dev half), a file of 1369897 bytes: data-small/heads/hotpot-16.pt (19 s)
+06:51:34 hotpot-64: taught further on the first answers of the schools that are runs among the candidates: more-2 64 of 3730 (of 3788 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+06:51:34 hotpot-64: epoch 2 taught (1.6 s): a right run costs 4.733 bits in the school; the dev half of the home: the exact match 54.1 %, F1 62.1 % of 1587 answers (20 s)
+06:51:34 hotpot-64: TUNE210 done: 64 questions, 2 steps in 9 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 54.1 %, F1 62.1 % of the dev half), a file of 1369897 bytes: data-small/heads/hotpot-64.pt (20 s)
+06:51:41 blind: reads alone: 1587 answers given (epoch 5); the answer is in reach at 97.7 %, the run begins where a right one does at 52.7 %, the device's first choice does at 0.0 %: data-small/answers/blind.alone.js
+06:51:49 nq-16: reads alone: 1587 answers given (epoch 2); the answer is in reach at 97.7 %, the run begins where a right one does at 49.7 %, the device's first choice does at 0.0 %: data-small/answers/nq-16.alone.js
+06:51:56 nq-64: reads alone: 1587 answers given (epoch 2); the answer is in reach at 97.7 %, the run begins where a right one does at 47.2 %, the device's first choice does at 0.0 %: data-small/answers/nq-64.alone.js
+06:52:04 hotpot-16: reads alone: 1587 answers given (epoch 2); the answer is in reach at 97.7 %, the run begins where a right one does at 52.6 %, the device's first choice does at 0.0 %: data-small/answers/hotpot-16.alon
+06:52:11 hotpot-64: reads alone: 1587 answers given (epoch 2); the answer is in reach at 97.7 %, the run begins where a right one does at 49.7 %, the device's first choice does at 0.0 %: data-small/answers/hotpot-64.alon
+Stage 210: a skill is a file -- the reader of the device (340 722 weights, taught on SQuAD only) is taught further on the first K questions of one other set, and the device holds such readers side by side
+
+  the school of nq-16: the first answers of the schools that are runs among the candidates: more-1 16 of 5057 (of 5249 questions); 2 epochs of 1 blocks of 16 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (4 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (0.3 s): a right run costs 4.362 bits in the school; the dev half of the home: the exact match 54.1 %, F1 62.7 % of 1587 answers
+    epoch 2 taught (0.3 s): a right run costs 2.786 bits in the school; the dev half of the home: the exact match 53.1 %, F1 61.8 % of 1587 answers
+    16 questions, 2 steps in 7 seconds with the looks at the home, a file of 1369793 bytes
+  the school of nq-64: the first answers of the schools that are runs among the candidates: more-1 64 of 5057 (of 5249 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (4 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (1.0 s): a right run costs 5.210 bits in the school; the dev half of the home: the exact match 52.9 %, F1 61.7 % of 1587 answers
+    epoch 2 taught (0.9 s): a right run costs 4.064 bits in the school; the dev half of the home: the exact match 51.2 %, F1 60.5 % of 1587 answers
+    64 questions, 2 steps in 8 seconds with the looks at the home, a file of 1369793 bytes
+  the school of hotpot-16: the first answers of the schools that are runs among the candidates: more-2 16 of 3730 (of 3788 questions); 2 epochs of 1 blocks of 16 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (4 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (0.4 s): a right run costs 3.968 bits in the school; the dev half of the home: the exact match 57.3 %, F1 66.0 % of 1587 answers
+    epoch 2 taught (0.4 s): a right run costs 2.395 bits in the school; the dev half of the home: the exact match 56.9 %, F1 65.4 % of 1587 answers
+    16 questions, 2 steps in 7 seconds with the looks at the home, a file of 1369897 bytes
+  the school of hotpot-64: the first answers of the schools that are runs among the candidates: more-2 64 of 3730 (of 3788 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (1.3 s): a right run costs 6.328 bits in the school; the dev half of the home: the exact match 54.9 %, F1 63.0 % of 1587 answers
+    epoch 2 taught (1.6 s): a right run costs 4.733 bits in the school; the dev half of the home: the exact match 54.1 %, F1 62.1 % of 1587 answers
+    64 questions, 2 steps in 9 seconds with the looks at the home, a file of 1369897 bytes
+
+  at home (the questions of SQuAD alone under their pages), the dev half, 1587 questions, the exact match / F1: blind 57.0 / 65.5; hotpot-16 56.9 / 65.4; hotpot-64 54.1 / 62.1; nq-16 53.1 / 61.8; nq-64 51.2 / 60.5; mixed 55.1 / 63.9
+    the check: over the states of this stage blind gives the answer it gave in stage 177 at 1587 of 1587 questions
+
+  a trial: the readers were taught a few steps, only the dev half of alone8 is read; no rule is read
+06:52:14 run210 small done: the readers of one kind have read no question of the five other sets
+run210 small exit 0 Tue Dec 29 06:52:14 UTC 2026
+06:52:14 the school texts are the texts named in README: 5249 and 3788 questions
+07:04:26 nq-16: taught further on the first answers of the schools that are runs among the candidates: more-1 16 of 5057 (of 5249 questions); 64 epochs of 1 blocks of 16 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 nq-16: epoch 64 taught (0.3 s): a right run costs 0.001 bits in the school; the dev half of the home: the exact match 35.4 %, F1 43.2 % of 1587 answers (52 s)
+07:04:26 nq-16: TUNE210 done: 16 questions, 64 steps in 41 seconds with the looks at the home; the weights after epoch 64 are kept (at home the exact match 35.4 %, F1 43.2 % of the dev half), a file of 1369793 bytes: data/heads/nq-16.pt (52 s)
+07:04:26 nq-64: taught further on the first answers of the schools that are runs among the candidates: more-1 64 of 5057 (of 5249 questions); 64 epochs of 1 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 nq-64: epoch 64 taught (0.9 s): a right run costs 0.013 bits in the school; the dev half of the home: the exact match 36.7 %, F1 48.9 % of 1587 answers (87 s)
+07:04:26 nq-64: TUNE210 done: 64 questions, 64 steps in 77 seconds with the looks at the home; the weights after epoch 64 are kept (at home the exact match 36.7 %, F1 48.9 % of the dev half), a file of 1369793 bytes: data/heads/nq-64.pt (87 s)
+07:04:26 nq-256: taught further on the first answers of the schools that are runs among the candidates: more-1 256 of 5057 (of 5249 questions); 16 epochs of 4 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 nq-256: epoch 16 taught (7.3 s): a right run costs 1.112 bits in the school; the dev half of the home: the exact match 40.6 %, F1 52.4 % of 1587 answers (110 s)
+07:04:26 nq-256: TUNE210 done: 256 questions, 64 steps in 98 seconds with the looks at the home; the weights after epoch 16 are kept (at home the exact match 40.6 %, F1 52.4 % of the dev half), a file of 1369819 bytes: data/heads/nq-256.pt (110 s)
+07:04:26 nq-1024: taught further on the first answers of the schools that are runs among the candidates: more-1 1024 of 5057 (of 5249 questions); 4 epochs of 16 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 nq-1024: epoch 4 taught (16.3 s): a right run costs 3.081 bits in the school; the dev half of the home: the exact match 45.6 %, F1 54.7 % of 1587 answers (98 s)
+07:04:26 nq-1024: TUNE210 done: 1024 questions, 64 steps in 80 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 45.6 %, F1 54.7 % of the dev half), a file of 1369845 bytes: data/heads/nq-1024.pt (98 s)
+07:04:26 nq-all: taught further on the first answers of the schools that are runs among the candidates: more-1 5057 of 5057 (of 5249 questions); 4 epochs of 79 blocks of 64 questions (316 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 nq-all: epoch 4 taught (71.7 s): a right run costs 3.011 bits in the school; the dev half of the home: the exact match 43.2 %, F1 51.8 % of 1587 answers (317 s)
+07:04:26 nq-all: TUNE210 done: 5057 questions, 316 steps in 306 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 43.2 %, F1 51.8 % of the dev half), a file of 1369819 bytes: data/heads/nq-all.pt (317 s)
+07:04:26 hotpot-16: taught further on the first answers of the schools that are runs among the candidates: more-2 16 of 3730 (of 3788 questions); 64 epochs of 1 blocks of 16 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 hotpot-16: epoch 64 taught (0.4 s): a right run costs 0.001 bits in the school; the dev half of the home: the exact match 44.2 %, F1 53.9 % of 1587 answers (60 s)
+07:04:26 hotpot-16: TUNE210 done: 16 questions, 64 steps in 50 seconds with the looks at the home; the weights after epoch 64 are kept (at home the exact match 44.2 %, F1 53.9 % of the dev half), a file of 1369897 bytes: data/heads/hotpot-16.pt (60 s)
+07:04:26 hotpot-64: taught further on the first answers of the schools that are runs among the candidates: more-2 64 of 3730 (of 3788 questions); 64 epochs of 1 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 hotpot-64: epoch 64 taught (1.2 s): a right run costs 0.013 bits in the school; the dev half of the home: the exact match 41.3 %, F1 48.5 % of 1587 answers (111 s)
+07:04:26 hotpot-64: TUNE210 done: 64 questions, 64 steps in 101 seconds with the looks at the home; the weights after epoch 64 are kept (at home the exact match 41.3 %, F1 48.5 % of the dev half), a file of 1369897 bytes: data/heads/hotpot-64.pt (111 s)
+07:04:26 hotpot-256: taught further on the first answers of the schools that are runs among the candidates: more-2 256 of 3730 (of 3788 questions); 16 epochs of 4 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 hotpot-256: epoch 16 taught (5.2 s): a right run costs 0.800 bits in the school; the dev half of the home: the exact match 45.9 %, F1 53.7 % of 1587 answers (139 s)
+07:04:26 hotpot-256: TUNE210 done: 256 questions, 64 steps in 129 seconds with the looks at the home; the weights after epoch 16 are kept (at home the exact match 45.9 %, F1 53.7 % of the dev half), a file of 1369923 bytes: data/heads/hotpot-256.pt (139 s)
+07:04:26 hotpot-1024: taught further on the first answers of the schools that are runs among the candidates: more-2 1024 of 3730 (of 3788 questions); 4 epochs of 16 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 hotpot-1024: epoch 4 taught (19.8 s): a right run costs 2.379 bits in the school; the dev half of the home: the exact match 47.4 %, F1 53.8 % of 1587 answers (102 s)
+07:04:26 hotpot-1024: TUNE210 done: 1024 questions, 64 steps in 91 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 47.4 %, F1 53.8 % of the dev half), a file of 1369949 bytes: data/heads/hotpot-1024.pt (102 s)
+07:04:26 hotpot-all: taught further on the first answers of the schools that are runs among the candidates: more-2 3730 of 3730 (of 3788 questions); 4 epochs of 58 blocks of 64 questions (232 steps), the step 0.001, the weights after the last epoch are kept
+07:04:26 hotpot-all: epoch 4 taught (72.2 s): a right run costs 2.127 bits in the school; the dev half of the home: the exact match 45.4 %, F1 52.0 % of 1587 answers (310 s)
+07:04:26 hotpot-all: TUNE210 done: 3730 questions, 232 steps in 299 seconds with the looks at the home; the weights after epoch 4 are kept (at home the exact match 45.4 %, F1 52.0 % of the dev half), a file of 1369923 bytes: data/heads/hotpot-all.pt (310 s)
+07:23:59 the tables of the cell (other): 900000000 bytes of enwik9 counted, 752 MB
+07:29:50 o1: the cell has read it: STATES144 other8-1 test: 5000000 bytes read by the cell at 0.8883 bits, 2416628 points, 553636 words, 2970264 states kep
+07:35:19 o2: the cell has read it: STATES144 other8-2 test: 5000000 bytes read by the cell at 0.7988 bits, 2552037 points, 487523 words, 3039560 states kep
+07:35:19 the cell has read o1 o2: the tables took 19 minutes, the reading 11 minutes
+07:35:26 FREE186 collect o1: 4181 answers, the answer is a run of at most 16 words among the candidates at 4115 of them (98.4 %), 5332 runs; a page gives 126 candidates on average; 20 numbers of the search a w
+07:35:33 FREE186 collect o2: 2302 answers, the answer is a run of at most 16 words among the candidates at 2266 of them (98.4 %), 4848 runs; a page gives 204 candidates on average; 20 numbers of the search a w
+07:35:43 blind: reads alone: 3108 answers given (epoch 5); the answer is in reach at 97.2 %, the run begins where a right one does at 51.6 %, the device's first choice does at 0.0 %: data/answers/blind.alone.jsonl (9
+07:35:55 blind: reads o1: 4181 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 29.5 %, the device's first choice does at 2.1 %: data/answers/blind.o1.jsonl (10 s)
+07:36:04 blind: reads o2: 2302 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 25.0 %, the device's first choice does at 1.0 %: data/answers/blind.o2.jsonl (8 s)
+07:36:15 nq-16: reads o1: 4181 answers given (epoch 64); the answer is in reach at 98.4 %, the run begins where a right one does at 26.3 %, the device's first choice does at 2.1 %: data/answers/nq-16.o1.jsonl (9 s)
+07:36:26 nq-64: reads o1: 4181 answers given (epoch 64); the answer is in reach at 98.4 %, the run begins where a right one does at 23.4 %, the device's first choice does at 2.1 %: data/answers/nq-64.o1.jsonl (9 s)
+07:36:36 nq-256: reads o1: 4181 answers given (epoch 16); the answer is in reach at 98.4 %, the run begins where a right one does at 27.2 %, the device's first choice does at 2.1 %: data/answers/nq-256.o1.jsonl (9 s)
+07:36:47 nq-1024: reads o1: 4181 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 29.9 %, the device's first choice does at 2.1 %: data/answers/nq-1024.o1.jsonl (9 s)
+07:36:57 nq-all: reads alone: 3108 answers given (epoch 4); the answer is in reach at 97.2 %, the run begins where a right one does at 41.3 %, the device's first choice does at 0.0 %: data/answers/nq-all.alone.jsonl (
+07:37:07 nq-all: reads o1: 4181 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 31.0 %, the device's first choice does at 2.1 %: data/answers/nq-all.o1.jsonl (9 s)
+07:37:16 nq-all: reads o2: 2302 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 24.1 %, the device's first choice does at 1.0 %: data/answers/nq-all.o2.jsonl (8 s)
+07:37:26 hotpot-16: reads o2: 2302 answers given (epoch 64); the answer is in reach at 98.4 %, the run begins where a right one does at 18.3 %, the device's first choice does at 1.0 %: data/answers/hotpot-16.o2.jsonl (8 
+07:37:35 hotpot-64: reads o2: 2302 answers given (epoch 64); the answer is in reach at 98.4 %, the run begins where a right one does at 20.5 %, the device's first choice does at 1.0 %: data/answers/hotpot-64.o2.jsonl (8 
+07:37:45 hotpot-256: reads o2: 2302 answers given (epoch 16); the answer is in reach at 98.4 %, the run begins where a right one does at 29.0 %, the device's first choice does at 1.0 %: data/answers/hotpot-256.o2.jsonl (8
+07:37:54 hotpot-1024: reads o2: 2302 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 31.8 %, the device's first choice does at 1.0 %: data/answers/hotpot-1024.o2.jsonl (8
+07:38:04 hotpot-all: reads alone: 3108 answers given (epoch 4); the answer is in reach at 97.2 %, the run begins where a right one does at 42.4 %, the device's first choice does at 0.0 %: data/answers/hotpot-all.alone.jso
+07:38:15 hotpot-all: reads o1: 4181 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 29.1 %, the device's first choice does at 2.1 %: data/answers/hotpot-all.o1.jsonl (9 
+07:38:26 hotpot-all: reads o2: 2302 answers given (epoch 4); the answer is in reach at 98.4 %, the run begins where a right one does at 35.3 %, the device's first choice does at 1.0 %: data/answers/hotpot-all.o2.jsonl (10
+Stage 210: a skill is a file -- the reader of the device (340 722 weights, taught on SQuAD only) is taught further on the first K questions of one other set, and the device holds such readers side by side
+
+  the school of nq-16: the first answers of the schools that are runs among the candidates: more-1 16 of 5057 (of 5249 questions); 64 epochs of 1 blocks of 16 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (0.3 s): a right run costs 4.362 bits in the school; the dev half of the home: the exact match 54.1 %, F1 62.7 % of 1587 answers
+    epoch 2 taught (0.3 s): a right run costs 2.786 bits in the school; the dev half of the home: the exact match 52.6 %, F1 60.8 % of 1587 answers
+    epoch 4 taught (0.3 s): a right run costs 1.061 bits in the school; the dev half of the home: the exact match 46.7 %, F1 55.3 % of 1587 answers
+    epoch 8 taught (0.3 s): a right run costs 0.150 bits in the school; the dev half of the home: the exact match 42.9 %, F1 51.7 % of 1587 answers
+    epoch 16 taught (0.3 s): a right run costs 0.009 bits in the school; the dev half of the home: the exact match 37.4 %, F1 45.4 % of 1587 answers
+    epoch 32 taught (0.3 s): a right run costs 0.002 bits in the school; the dev half of the home: the exact match 35.5 %, F1 43.4 % of 1587 answers
+    epoch 64 taught (0.3 s): a right run costs 0.001 bits in the school; the dev half of the home: the exact match 35.4 %, F1 43.2 % of 1587 answers
+    16 questions, 64 steps in 41 seconds with the looks at the home, a file of 1369793 bytes
+  the school of nq-64: the first answers of the schools that are runs among the candidates: more-1 64 of 5057 (of 5249 questions); 64 epochs of 1 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (0.9 s): a right run costs 5.210 bits in the school; the dev half of the home: the exact match 52.9 %, F1 61.7 % of 1587 answers
+    epoch 2 taught (0.8 s): a right run costs 4.064 bits in the school; the dev half of the home: the exact match 48.7 %, F1 58.5 % of 1587 answers
+    epoch 4 taught (0.9 s): a right run costs 2.974 bits in the school; the dev half of the home: the exact match 46.9 %, F1 57.8 % of 1587 answers
+    epoch 8 taught (0.8 s): a right run costs 1.550 bits in the school; the dev half of the home: the exact match 45.1 %, F1 55.6 % of 1587 answers
+    epoch 16 taught (0.9 s): a right run costs 0.278 bits in the school; the dev half of the home: the exact match 38.8 %, F1 49.4 % of 1587 answers
+    epoch 32 taught (0.9 s): a right run costs 0.027 bits in the school; the dev half of the home: the exact match 37.1 %, F1 48.9 % of 1587 answers
+    epoch 64 taught (0.9 s): a right run costs 0.013 bits in the school; the dev half of the home: the exact match 36.7 %, F1 48.9 % of 1587 answers
+    64 questions, 64 steps in 77 seconds with the looks at the home, a file of 1369793 bytes
+  the school of nq-256: the first answers of the schools that are runs among the candidates: more-1 256 of 5057 (of 5249 questions); 16 epochs of 4 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (4 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (3.8 s): a right run costs 4.942 bits in the school; the dev half of the home: the exact match 43.7 %, F1 53.8 % of 1587 answers
+    epoch 2 taught (3.6 s): a right run costs 3.855 bits in the school; the dev half of the home: the exact match 42.5 %, F1 51.6 % of 1587 answers
+    epoch 4 taught (3.7 s): a right run costs 2.993 bits in the school; the dev half of the home: the exact match 46.2 %, F1 57.0 % of 1587 answers
+    epoch 8 taught (3.7 s): a right run costs 1.832 bits in the school; the dev half of the home: the exact match 42.5 %, F1 53.7 % of 1587 answers
+    epoch 16 taught (7.3 s): a right run costs 1.112 bits in the school; the dev half of the home: the exact match 40.6 %, F1 52.4 % of 1587 answers
+    256 questions, 64 steps in 98 seconds with the looks at the home, a file of 1369819 bytes
+  the school of nq-1024: the first answers of the schools that are runs among the candidates: more-1 1024 of 5057 (of 5249 questions); 4 epochs of 16 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (10 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (23.7 s): a right run costs 4.301 bits in the school; the dev half of the home: the exact match 47.3 %, F1 56.1 % of 1587 answers
+    epoch 2 taught (14.9 s): a right run costs 3.547 bits in the school; the dev half of the home: the exact match 45.9 %, F1 55.0 % of 1587 answers
+    epoch 4 taught (16.3 s): a right run costs 3.081 bits in the school; the dev half of the home: the exact match 45.6 %, F1 54.7 % of 1587 answers
+    1024 questions, 64 steps in 80 seconds with the looks at the home, a file of 1369845 bytes
+  the school of nq-all: the first answers of the schools that are runs among the candidates: more-1 5057 of 5057 (of 5249 questions); 4 epochs of 79 blocks of 64 questions (316 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (4 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (77.3 s): a right run costs 3.898 bits in the school; the dev half of the home: the exact match 42.2 %, F1 50.4 % of 1587 answers
+    epoch 2 taught (74.8 s): a right run costs 3.405 bits in the school; the dev half of the home: the exact match 43.5 %, F1 52.4 % of 1587 answers
+    epoch 4 taught (71.7 s): a right run costs 3.011 bits in the school; the dev half of the home: the exact match 43.2 %, F1 51.8 % of 1587 answers
+    5057 questions, 316 steps in 306 seconds with the looks at the home, a file of 1369819 bytes
+  the school of hotpot-16: the first answers of the schools that are runs among the candidates: more-2 16 of 3730 (of 3788 questions); 64 epochs of 1 blocks of 16 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (0.4 s): a right run costs 3.968 bits in the school; the dev half of the home: the exact match 57.3 %, F1 66.0 % of 1587 answers
+    epoch 2 taught (0.4 s): a right run costs 2.395 bits in the school; the dev half of the home: the exact match 55.8 %, F1 64.4 % of 1587 answers
+    epoch 4 taught (0.4 s): a right run costs 0.940 bits in the school; the dev half of the home: the exact match 52.8 %, F1 62.2 % of 1587 answers
+    epoch 8 taught (0.4 s): a right run costs 0.153 bits in the school; the dev half of the home: the exact match 49.7 %, F1 59.4 % of 1587 answers
+    epoch 16 taught (0.5 s): a right run costs 0.012 bits in the school; the dev half of the home: the exact match 46.3 %, F1 56.0 % of 1587 answers
+    epoch 32 taught (0.4 s): a right run costs 0.002 bits in the school; the dev half of the home: the exact match 44.1 %, F1 53.8 % of 1587 answers
+    epoch 64 taught (0.4 s): a right run costs 0.001 bits in the school; the dev half of the home: the exact match 44.2 %, F1 53.9 % of 1587 answers
+    16 questions, 64 steps in 50 seconds with the looks at the home, a file of 1369897 bytes
+  the school of hotpot-64: the first answers of the schools that are runs among the candidates: more-2 64 of 3730 (of 3788 questions); 64 epochs of 1 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (1.2 s): a right run costs 6.328 bits in the school; the dev half of the home: the exact match 54.9 %, F1 63.0 % of 1587 answers
+    epoch 2 taught (1.3 s): a right run costs 4.733 bits in the school; the dev half of the home: the exact match 53.1 %, F1 60.9 % of 1587 answers
+    epoch 4 taught (1.2 s): a right run costs 3.375 bits in the school; the dev half of the home: the exact match 51.6 %, F1 59.9 % of 1587 answers
+    epoch 8 taught (1.3 s): a right run costs 1.834 bits in the school; the dev half of the home: the exact match 48.9 %, F1 56.9 % of 1587 answers
+    epoch 16 taught (1.4 s): a right run costs 0.380 bits in the school; the dev half of the home: the exact match 44.2 %, F1 51.8 % of 1587 answers
+    epoch 32 taught (1.4 s): a right run costs 0.031 bits in the school; the dev half of the home: the exact match 42.2 %, F1 49.5 % of 1587 answers
+    epoch 64 taught (1.2 s): a right run costs 0.013 bits in the school; the dev half of the home: the exact match 41.3 %, F1 48.5 % of 1587 answers
+    64 questions, 64 steps in 101 seconds with the looks at the home, a file of 1369897 bytes
+  the school of hotpot-256: the first answers of the schools that are runs among the candidates: more-2 256 of 3730 (of 3788 questions); 16 epochs of 4 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (5.2 s): a right run costs 5.113 bits in the school; the dev half of the home: the exact match 51.2 %, F1 60.0 % of 1587 answers
+    epoch 2 taught (5.0 s): a right run costs 3.532 bits in the school; the dev half of the home: the exact match 48.5 %, F1 56.5 % of 1587 answers
+    epoch 4 taught (8.7 s): a right run costs 2.508 bits in the school; the dev half of the home: the exact match 47.8 %, F1 55.4 % of 1587 answers
+    epoch 8 taught (5.1 s): a right run costs 1.415 bits in the school; the dev half of the home: the exact match 47.2 %, F1 55.0 % of 1587 answers
+    epoch 16 taught (5.2 s): a right run costs 0.800 bits in the school; the dev half of the home: the exact match 45.9 %, F1 53.7 % of 1587 answers
+    256 questions, 64 steps in 129 seconds with the looks at the home, a file of 1369923 bytes
+  the school of hotpot-1024: the first answers of the schools that are runs among the candidates: more-2 1024 of 3730 (of 3788 questions); 4 epochs of 16 blocks of 64 questions (64 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (4 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (21.8 s): a right run costs 3.907 bits in the school; the dev half of the home: the exact match 47.0 %, F1 53.7 % of 1587 answers
+    epoch 2 taught (21.0 s): a right run costs 2.899 bits in the school; the dev half of the home: the exact match 47.7 %, F1 53.9 % of 1587 answers
+    epoch 4 taught (19.8 s): a right run costs 2.379 bits in the school; the dev half of the home: the exact match 47.4 %, F1 53.8 % of 1587 answers
+    1024 questions, 64 steps in 91 seconds with the looks at the home, a file of 1369949 bytes
+  the school of hotpot-all: the first answers of the schools that are runs among the candidates: more-2 3730 of 3730 (of 3788 questions); 4 epochs of 58 blocks of 64 questions (232 steps), the step 0.001, the weights after the last epoch are kept
+    epoch 0, the reader as it came (3 s): the dev half: the exact match 57.0 %, F1 65.5 % of 1587 answers
+    epoch 1 taught (74.5 s): a right run costs 3.346 bits in the school; the dev half of the home: the exact match 45.2 %, F1 52.1 % of 1587 answers
+    epoch 2 taught (72.5 s): a right run costs 2.597 bits in the school; the dev half of the home: the exact match 44.0 %, F1 51.1 % of 1587 answers
+    epoch 4 taught (72.2 s): a right run costs 2.127 bits in the school; the dev half of the home: the exact match 45.4 %, F1 52.0 % of 1587 answers
+    3730 questions, 232 steps in 299 seconds with the looks at the home, a file of 1369923 bytes
+
+  at home (the questions of SQuAD alone under their pages), the dev half, 1587 questions, the exact match / F1: blind 57.0 / 65.5; hotpot-all 45.4 / 52.0; nq-all 43.2 / 51.8; mixed 55.1 / 63.9
+  at home (the questions of SQuAD alone under their pages), the test half, 1521 questions, the exact match / F1: blind 56.1 / 65.4; hotpot-all 46.4 / 54.1; nq-all 45.6 / 55.4; mixed 55.0 / 64.8
+    the check: over the states of this stage blind gives the answer it gave in stage 177 at 3108 of 3108 questions
+
+  the check: over the states of this stage blind gives the answer it gave in stage 188 at 6483 of 6483 questions
+
+  the law of a skill, the dev part: the exact match / F1 on the questions of the own set, and what the reader gains on blind
+    NaturalQuestionsShort:  150 questions: blind 23.3 / 34.1; nq-16 27.3 / 37.7 (+4.0); nq-64 27.3 / 38.1 (+4.0); nq-256 36.7 / 46.2 (+13.3); nq-1024 34.0 / 45.3 (+10.7); nq-all 40.0 / 51.6 (+16.7); mixed of stage 199 35.3 / 47.8 (+12.0)
+                           nq-all against blind: both right 29, only the first 31, only the second 6 (such a split by chance: 0.000)
+    HotpotQA:               150 questions: blind 22.0 / 29.7; hotpot-16 17.3 / 23.5 (-4.7); hotpot-64 18.0 / 25.7 (-4.0); hotpot-256 23.3 / 36.9 (+1.3); hotpot-1024 24.7 / 36.5 (+2.7); hotpot-all 34.0 / 45.6 (+12.0); mixed of stage 199 29.3 / 41.8 (+7.3)
+                           hotpot-all against blind: both right 26, only the first 25, only the second 7 (such a split by chance: 0.002)
+    in the middle of the two sets a reader of one kind gains: K = 16: -0.3, K = 64: +0.0, K = 256: +7.3, K = 1024: +6.7, K = all: +14.3; of the gain of all the questions: K = 16: -0.02, K = 64: 0.00, K = 256: 0.51, K = 1024: 0.47
+
+  the law of a skill, the test part: the exact match / F1 on the questions of the own set, and what the reader gains on blind
+    NaturalQuestionsShort: 1350 questions: blind 28.9 / 38.1; nq-16 30.7 / 40.4 (+1.8); nq-64 30.9 / 42.3 (+2.0); nq-256 34.5 / 46.0 (+5.6); nq-1024 39.1 / 49.7 (+10.2); nq-all 42.4 / 53.6 (+13.5); mixed of stage 199 41.1 / 52.1 (+12.2)
+                           nq-all against blind: both right 327, only the first 245, only the second 63 (such a split by chance: 0.000)
+    HotpotQA:              1350 questions: blind 18.6 / 27.9; hotpot-16 15.3 / 22.5 (-3.3); hotpot-64 20.1 / 28.0 (+1.5); hotpot-256 28.7 / 39.0 (+10.1); hotpot-1024 30.1 / 41.5 (+11.6); hotpot-all 35.7 / 47.5 (+17.1); mixed of stage 199 34.6 / 46.3 (+16.0)
+                           hotpot-all against blind: both right 191, only the first 291, only the second 60 (such a split by chance: 0.000)
+    in the middle of the two sets a reader of one kind gains: K = 16: -0.7, K = 64: +1.7, K = 256: +7.9, K = 1024: +10.9, K = all: +15.3; of the gain of all the questions: K = 16: -0.05, K = 64: 0.11, K = 256: 0.51, K = 1024: 0.71
+
+  K: a kind of questions is learnt from hundreds of examples (the middle of the two sets, the test parts: 256 questions give +7.9 points on blind, 0.51 of the +15.3 points that all the questions of a school text give; 1024 questions give +10.9, 0.71; a half at 256 is hundreds, less than a half at 1024 is thousands)
+
+  the test parts, the exact match: every reader the device holds; route -- the answer of the reader that is the most sure; known -- the reader of the set when the set is known (blind where there is none); mixed -- the one reader of stage 199; then what part of the questions the route gives to every reader
+                                  blind      nq-all  hotpot-all       route       known       mixed         blind      nq-all  hotpot-all
+    SQuAD alone (home):            56.1        45.6        46.4        52.8        56.1        55.0           56%         13%         31%
+    RelationExtraction:            39.2        31.2        40.7        39.0        39.2        38.8           42%         15%         42%
+    NaturalQuestionsShort:         28.9        42.4        29.3        38.4        42.4        41.1           34%         38%         28%
+    DROP:                           6.1         5.5         6.4         6.2         6.1         7.0           55%         15%         30%
+    HotpotQA:                      18.6        19.9        35.7        31.3        35.7        34.6           39%         13%         48%
+    BioASQ:                        28.0        22.5        23.7        28.3        28.0        29.4           55%         15%         30%
+    in the middle of the two sets with a skill:         23.7        31.1        32.5        34.9        39.0        37.9
+    in the middle of the three sets with no skill:       24.4        19.7        23.6        24.5        24.4        25.1
+    in the middle of the five sets:                     24.2        24.3        27.1        28.6        30.3        30.2
+
+  E: a reader of one kind is not worse than the one reader of a school of several sets (the two sets, the test parts: the readers of one kind 39.0 % in the middle, mixed of stage 199 37.9 %, +1.2; a loss of 2.0 and more is to be worse)
+  R: the skills do not add up as files: the route does not find the skill and pays with the home (at home the device with the route answers 52.8 % against 56.1 % of blind alone, -3.3: the home pays; on the two sets with a skill it answers 34.9 % in the middle against 39.0 % of the reader of the set, -4.2: the route does not find the skill; a loss of 2.0 and more is to pay)
+  for reading: the three sets no reader has seen, the route against blind: RelationExtraction -0.1, DROP +0.1, BioASQ +0.3; in the middle 24.5 % against 24.4 %
+  for reading: what a reader of one kind forgets of the home (the test half): nq-all 45.6 % (-10.5), hotpot-all 46.4 % (-9.7); blind 56.1 %
+  for reading: a reader of one kind on the set of the other kind: nq-all on HotpotQA 19.9 % (blind 18.6 %), hotpot-all on NaturalQuestionsShort 29.3 % (blind 28.9 %)
+  for reading: the device with the route: at home 52.8 %, the five sets 28.6 % in the middle, it keeps 0.54; blind alone: 56.1 %, 24.2 %, 0.43; mixed of stage 199: 55.0 %, 30.2 %, 0.55
+  for reading: the route with a number added to the logp of a reader of one kind (nq-all +0.50, hotpot-all +0.25: the pair that answers the dev parts of the home and of the two sets best, 39.7 % in their middle): at home 50.8 %, the two sets with a skill 35.6 % in the middle (NaturalQuestionsShort 40.7, HotpotQA 30.6), the three sets with no skill 24.2 %, the five sets 28.8 %
+  for reading: F1 with the route: SQuAD alone (home) 61.8 (blind 65.4), RelationExtraction 47.9 (blind 48.6), NaturalQuestionsShort 47.7 (blind 38.1), DROP 9.8 (blind 9.6), HotpotQA 41.8 (blind 27.9), BioASQ 39.2 (blind 39.0)
+07:38:32 run210 done
+run210 exit 0 Tue Dec 29 07:38:32 UTC 2026
+stage 210 end Tue Dec 29 07:38:32 UTC 2026, 9160 MB free
