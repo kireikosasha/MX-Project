@@ -1,0 +1,33 @@
+Stage 223: ten kinds, and the route sees the page -- the pools and the questions of stage 217 (a signature of 256 questions of a kind, the law bayes:1000:2:0.1), a second signature from the pages over those questions, the weight of the page as stage 222 chose it (80; 40 for the pages without the marks of the sets)
+  the pages of a signature (a page that stands under a question asked in either part is left out): SQuAD (home) 60 (left out 0), RelationExtraction 147 (left out 96), NaturalQuestionsShort 252 (left out 4), DROP 39 (left out 43), HotpotQA 255 (left out 1), BioASQ 251 (left out 4), NewsQA 38 (left out 0), DuoRC.ParaphraseRC 30 (left out 1), RACE 223 (left out 0), TextbookQA 61 (left out 1)
+  without the marks: SQuAD (home) 60, RelationExtraction 147, NaturalQuestionsShort 252, DROP 39, HotpotQA 255, BioASQ 251, NewsQA 38, DuoRC.ParaphraseRC 30, RACE 223, TextbookQA 61
+
+  the questions of the design of stage 217 (in no test part), the share of the questions of a kind that goes to its own kind, %: the question only (the route of stage 217), with the page, with the page without the marks of the sets
+                                    question      page      text
+    SQuAD (home):            1000       41.6      51.7      49.9
+    RelationExtraction:      1000       55.5      77.0      68.4
+    NaturalQuestionsShort:   1000       91.5      99.4      93.4
+    DROP:                     185       81.1      83.2      85.9
+    HotpotQA:                 788       84.0      99.7      96.1
+    BioASQ:                   527       64.5      99.6      99.6
+    NewsQA:                  1000       35.4      77.8      76.6
+    DuoRC.ParaphraseRC:       945       65.4      97.4      94.8
+    RACE:                     118       71.2      94.9      90.7
+    TextbookQA:               947       81.4      98.9      97.7
+    the middle of the ten:              67.2      88.0      85.3
+
+  where the questions of a kind (a row) go with the page, %:
+                               home       re       nq     drop   hotpot      bio     news    duorc     race textbook
+    SQuAD (home):              51.7      1.0      0.2      2.8      7.8      5.4      4.3      2.9     19.5      4.4
+    RelationExtraction:         4.9     77.0      0.0      0.7     12.6      3.1      0.1      0.8      0.8      0.0
+    NaturalQuestionsShort:      0.0      0.0     99.4      0.0      0.0      0.1      0.0      0.2      0.0      0.3
+    DROP:                       4.3      0.0      0.0     83.2      4.3      3.2      0.5      0.0      4.3      0.0
+    HotpotQA:                   0.3      0.0      0.0      0.0     99.7      0.0      0.0      0.0      0.0      0.0
+    BioASQ:                     0.2      0.0      0.0      0.0      0.0     99.6      0.0      0.2      0.0      0.0
+    NewsQA:                     0.3      0.0      0.0      0.7      0.2      0.0     77.8      1.1     19.9      0.0
+    DuoRC.ParaphraseRC:         0.2      0.0      0.0      0.0      0.0      0.0      0.3     97.4      2.1      0.0
+    RACE:                       0.8      0.0      0.0      0.0      1.7      0.0      2.5      0.0     94.9      0.0
+    TextbookQA:                 0.0      0.0      0.0      0.0      0.0      0.0      0.0      0.0      1.1     98.9
+
+  for reading: the middle of the ten kinds by the weight of the page: 0: 67.2; 5: 75.2; 10: 79.2; 20: 84.8; 40: 87.5; 80: 88.0; all: 85.2; without the marks: 0: 67.2; 5: 74.4; 10: 78.1; 20: 82.9; 40: 85.3; 80: 84.6; all: 80.8
+  the design questions: no rule is read
