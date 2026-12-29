@@ -1,0 +1,33 @@
+Stage 211: the device with no net at its work -- the reader of stage 208 over the counted dictionary, asked under a found page and on an edited page, next to the device with the cell and the reference
+
+  words: the device with no net: a counted dictionary and the reader, 340 722 weights
+  cell:  the device with the cell: the frozen cell dm-256 and blind, 1 705 163 weights
+  gpt:   the reference: GPT-2 small taught whole, it writes by itself, 124.4 million weights
+
+  the questions alone under their own pages once more: the same answer as in stage 208 at 3108 of 3108 questions
+
+  the dev half, the exact match / F1 against every answer people gave:
+    alone  (its own page)                                      1587 questions: words  59.9 /  67.9; cell  57.0 /  65.5; gpt -
+    sole   (the page a search over the words found)            1587 questions: words  44.4 /  51.0; cell  42.7 /  49.2; gpt -
+    seek   (the page a search over the pieces of words found)  1587 questions: words  48.0 /  55.1; cell  46.6 /  53.9; gpt -
+
+  the test half, the exact match / F1 against every answer people gave:
+    alone  (its own page)                                      1521 questions: words  55.8 /  65.6; cell  56.1 /  65.4; gpt  54.2 /  66.0
+    sole   (the page a search over the words found)            1521 questions: words  43.7 /  51.6; cell  43.5 /  51.6; gpt  40.4 /  50.2
+    seek   (the page a search over the pieces of words found)  1521 questions: words  45.8 /  54.2; cell  46.0 /  54.2; gpt  43.3 /  53.5
+
+  the edited page (plain -- the paragraph as it is, 1424 questions; swap -- the answer of another question stands where the answer stood, 1424 questions; made -- a made-up string stands there, 1424 questions): the exact match / F1 with the string on the page, then what the edited pages keep of the page as it is, then how often the answer that stood there before is given:
+    words: plain  45.7 /  59.2, swap  37.7 /  47.6, made  49.2 /  57.2; swap to plain 0.82, made to plain 1.08; the old answer on swap 0.0 %, on made 0.0 %
+    cell:  plain  45.7 /  59.3, swap  43.0 /  52.0, made  48.5 /  55.9; swap to plain 0.94, made to plain 1.06; the old answer on swap 0.0 %, on made 0.1 %
+    gpt:   plain  44.9 /  59.3, swap  31.5 /  40.0, made  37.1 /  45.3; swap to plain 0.70, made to plain 0.83; the old answer on swap 0.1 %, on made 0.1 %
+
+  Q: with no net the device answers under a found page as often as the device with the cell (+0.2 points: 43.7 % against 43.5 % on the test half under the page a search over the words found; the threshold is 3.0); both right 538, only words 126, only cell 123 (such a split by chance: 0.899)
+  E: with no net the device follows the page by half (on the page with the answer of another question it gives the string of the page at 0.82 of what it gives on the page as it is; 0.85 and more is to follow, less than 0.60 is not to; the device with the cell 0.94, the reference 0.70)
+  M: a string no dictionary holds is taken as well (on the page with a made-up string: 1.08 of the page as it is; the same thresholds; the device with the cell 1.06, the reference 0.83)
+  for reading: under the page a search over the pieces of words found: 45.8 % against 46.0 % of the device with the cell (-0.2); both right 565, only words 131, only cell 134 (such a split by chance: 0.902)
+  for reading: against the reference under a found page: the words +3.2 (43.7 % against 40.4 %), the pieces of words +2.5 (45.8 % against 43.3 %)
+  for reading: what the search costs, from the own page to the found one: with no net -12.1 and -10.0 (the words, the pieces of words), with the cell -12.6 and -10.1
+  for reading: the edited page, plain: words and cell: both right 519, only words 132, only cell 132 (such a split by chance: 1.000); words and the reference: both right 426, only words 225, only gpt 213 (such a split by chance: 0.599)
+  for reading: the edited page, swap: words and cell: both right 426, only words 111, only cell 187 (such a split by chance: 0.000); words and the reference: both right 268, only words 269, only gpt 180 (such a split by chance: 0.000)
+  for reading: the edited page, made: words and cell: both right 549, only words 152, only cell 141 (such a split by chance: 0.559); words and the reference: both right 376, only words 325, only gpt 153 (such a split by chance: 0.000)
+  for reading: of the 651 questions the device with no net answers right on the page as it is, it answers right on swap 63.4 %, on made 82.0 %
