@@ -1,0 +1,39 @@
+Stage 222: the route sees the page -- the five files of stage 218 (words and words taught further on one set each) with the route of stage 218 (the question only) and with the route that scores the page too (the weight of the page 80, chosen with no answer read)
+  the law of the counts is the law of stage 217 (bayes:1000:2:0.1), for the question and for the page; a signature is counted from the first 3000 questions of a school and from the pages over them (home 692 pages, nq 2960 pages, hotpot 2979 pages, news 853 pages, re 802 pages; a page that stands under a question of the dev or test parts is left out: home 0, nq 0, hotpot 0, news 0, re 0)
+
+  the test parts, the exact match: words alone; known -- the file of the set when the set is known; the device with the route of stage 218; the device with the route that sees the page; the device with the route that sees the page without the marks of its set (text); the same three with the files of stage 219 (taught with the rehearsal of the home); then the share of the questions that goes to the file of the set (to the home file where the set has none): was -> with the page -> with the page without marks
+                                      words      known      route       page       text  reh-route   reh-page   reh-text    own file
+    SQuAD (home):           1521       55.8       55.8       53.4       55.9       55.4       54.6       55.7       55.6     66.9% ->  93.7% ->  89.5%
+    RelationExtraction:     1350       42.7       64.2       63.3       63.2       63.6       58.6       58.7       59.0     89.5% ->  94.3% ->  94.8%
+    NaturalQuestionsShort:  1350       31.4       42.1       41.8       42.1       42.1       40.8       41.0       41.0     98.8% ->  99.9% ->  99.2%
+    DROP:                   1062        6.8        6.8        7.2        7.7        7.3        7.1        7.3        6.8     33.3% ->  61.1% ->  53.4%
+    HotpotQA:               1350       18.1       38.0       35.1       37.8       36.9       34.7       37.1       36.3     80.7% ->  99.4% ->  91.6%
+    BioASQ:                  721       29.0       29.0       22.5       28.4       27.7       26.1       28.7       27.9     43.6% ->  96.7% ->  92.1%
+    NewsQA:                  333       27.6       33.3       31.2       33.3       33.6       33.6       34.8       35.1     77.8% -> 100.0% ->  98.5%
+    four sets with a file:             30.0       44.4       42.8       44.1       44.1       41.9       42.9       42.8
+    two sets with no file:             17.9       17.9       14.8       18.1       17.5       16.6       18.0       17.3
+    the six sets:                      25.9       35.6       33.5       35.4       35.2       33.5       34.6       34.3
+
+  where the questions of a set go with the page, %:
+                              home       nq   hotpot     news       re
+    SQuAD (home):             93.7      0.1      1.8      4.2      0.2
+    RelationExtraction:        4.8      0.0      0.3      0.6     94.3
+    NaturalQuestionsShort:     0.1     99.9      0.0      0.0      0.0
+    DROP:                     61.1      0.0      4.5     34.0      0.4
+    HotpotQA:                  0.6      0.0     99.4      0.0      0.0
+    BioASQ:                   96.7      0.0      2.2      0.8      0.3
+    NewsQA:                    0.0      0.0      0.0    100.0      0.0
+
+  P: the page helps the route (the share of the questions that goes to the file of its kind, the middle of the five kinds: 97.4 % with the page against 82.7 % with the question only, +14.7; SQuAD (home) 66.9 -> 93.7, NaturalQuestionsShort 98.8 -> 99.9, HotpotQA 80.7 -> 99.4, NewsQA 77.8 -> 100.0, RelationExtraction 89.5 -> 94.3; 5.0 and more -- helps, 1.0 and less -- does not)
+  M: the text of the page carries its kind (with the marks of the sets taken away from the pages the share that goes to the own file is 94.7 % in the middle of the five kinds, +12.0 to the question only -- 0.81 of the gain of the page as it is; SQuAD (home) 89.5, NaturalQuestionsShort 99.2, HotpotQA 91.6, NewsQA 98.5, RelationExtraction 94.8; 0.67 and more -- the text, 0.33 and less -- the marks; the weight of the page there is 40)
+  R: with the route that sees the page five skills add up as files (at home the device answers 55.9 % against 55.8 % of words alone, +0.1: the home is kept; on the four sets with a file 44.1 % in the middle against 44.4 % of the files of the sets, -0.3: the skill is found; the threshold is -2.0 in both; with the route of stage 218: -2.4 and -1.6)
+  U: with the route that sees the page the files do not harm the kinds with no file (DROP and BioASQ: the device answers 18.1 % in the middle against 17.9 % of words alone, +0.2; with the route of stage 218 14.8 %, -3.1; the threshold is -1.5)
+  C: too few wrong turns to say (the questions of the five kinds with a file that the route with the page gave to another file: 183; their own file answers 44.3 % of them, the file they went to 36.1 %: 8.2 points; with the route of stage 218: 995 questions, 47.8 % and 37.9 %, 9.9 points; 5.0 and less -- cheap, 15.0 and more -- dear; at least 200 questions)
+
+  for reading: the device with the page: at home 55.9 %, the six sets 35.4 % in the middle, it keeps 0.63 of its home number (the route of stage 218: 53.4, 33.5, 0.63; when the kind is known: 55.8, 35.6, 0.64; words alone: 55.8, 25.9, 0.47; were the best of the five files taken for every question: 69.2, 46.6)
+  for reading: the files with the rehearsal of stage 219 under the route with the page: at home 55.7 % (-0.1 to words alone), the four sets with a file 42.9 % (-1.5 to the plain files of the sets), the two sets with no file 18.0 % (+0.1), the six sets 34.6 %; under the route of stage 218 they gave 54.6, 41.9, 16.6, 33.5
+  for reading: the device with the page without the marks of the sets: at home 55.4 % (-0.3 to words alone), the four sets with a file 44.1 % (-0.4 to the files of the sets), the two sets with no file 17.5 % (-0.3), the six sets 35.2 %; with the files of stage 219: 55.6, 42.8, 17.3, 34.3
+  for reading: the five sets of stage 188 in the middle: the device with the page 35.8 %, with the route of stage 218 34.0 %, with the page without marks 35.5 %, when the kind is known 36.0 %, words alone 25.6 %
+  for reading: the pairs of answers, all the 7687 questions, the route with the page against the route of stage 218: both right 2971, only the first 208, only the second 75 (such a split by chance: 0.000)
+  for reading: the pairs of answers, at home, the route with the page against words alone: both right 838, only the first 12, only the second 10 (such a split by chance: 0.832)
+  for reading: the pairs of answers, all the questions, the route with the page against the known kind: both right 3136, only the first 43, only the second 52 (such a split by chance: 0.412)

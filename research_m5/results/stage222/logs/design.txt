@@ -1,0 +1,14 @@
+Stage 222, the design: where the questions go when the route sees the page (no answer is read)
+  the law of the counts is the law of stage 217 (bayes:1000:2:0.1), for the question and for the page; a signature is counted from the first 3000 questions of a school and from the pages over them (home 692 pages, nq 2960 pages, hotpot 2979 pages, news 853 pages, re 802 pages; a page that stands under a question of the dev or test parts is left out: home 0, nq 0, hotpot 0, news 0, re 0)
+  the questions held out of the signatures -- the dev parts and the schools after the first 3000: home 13915, nq 2399, hotpot 938, news 330, re 150
+  the share that goes to the file of its kind; the weight of the page 0 is the route of stage 218
+    weight       home        nq    hotpot      news        re   middle
+    0            67.2      99.0      85.1      79.7      92.7    84.74
+    5            73.4      99.7      90.5      89.4      94.0    89.40
+    10           78.4      99.7      95.1      93.9      96.0    92.64
+    20           85.3     100.0      97.8      98.2      97.3    95.70
+    40           90.3     100.0      98.5      99.4      97.3    97.11
+    80           92.5     100.0      99.6      99.7      96.7    97.68
+    all          92.4     100.0      99.7      99.7      96.0    97.55
+  chosen: the weight 80 (the middle 97.68; the route of stage 218 84.74) -- written to law.json
+  the dev parts of the two sets with no file (the share that stays with the home file), by the weight: 0: DROP 39 %, BioASQ 48 %; 5: DROP 45 %, BioASQ 57 %; 10: DROP 50 %, BioASQ 65 %; 20: DROP 55 %, BioASQ 88 %; 40: DROP 57 %, BioASQ 93 %; 80: DROP 59 %, BioASQ 99 %; all: DROP 55 %, BioASQ 98 %
