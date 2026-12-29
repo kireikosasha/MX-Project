@@ -1,0 +1,42 @@
+Stage 224: a skill in minutes -- words and four files of words taught further on the first 256 answers of one set each, under the route that sees the page (stage 222, the weight of the page 80) with the signatures of the four skills counted from the first 256 questions of their schools and the pages over them; next to them the files and the signatures of the whole schools (stages 218 and 222)
+  the law of the counts is the law of stage 217 (bayes:1000:2:0.1); the home signature: 3000 questions and 692 pages; the signatures of the skills: nq 256 questions and 256 pages, hotpot 256 questions and 256 pages, news 256 questions and 214 pages, re 256 questions and 241 pages (pages left out because they stand under a question of the dev or test parts: home 0, nq 0, hotpot 0, news 0, re 0)
+  words answers here as in stage 218 at 9962 of 9962 questions
+
+  the test parts, the exact match: words alone; the file of the set when the set is known -- of the whole school (stage 218) and of 256 examples; the device of stage 222 (the files and the signatures of the whole schools); the device of this stage (the files and the signatures of 256 examples); the files of 256 examples under the signatures of the whole schools; then the share of the questions that goes to the file of the set (to the home file where the set has none): the signatures of the whole schools -> of 256 questions
+                                       words   known-all   known-256  device-all  device-256  256/sign-all    own file
+    SQuAD (home):           1587        59.9        59.9        59.9        59.0        59.4        59.0     89.4% ->  96.3%
+    RelationExtraction:      150        45.3        61.3        61.3        61.3        58.7        61.3     96.7% ->  90.7%
+    NaturalQuestionsShort:   150        23.3        35.3        35.3        35.3        36.0        35.3    100.0% ->  99.3%
+    DROP:                    119        10.9        10.9        10.9         7.6         9.2         7.6     58.8% ->  78.2%
+    HotpotQA:                150        20.7        35.3        35.3        35.3        35.3        35.3    100.0% ->  98.7%
+    BioASQ:                   81        28.4        28.4        28.4        28.4        28.4        28.4     98.8% -> 100.0%
+    NewsQA:                   38        28.9        28.9        28.9        28.9        28.9        28.9    100.0% ->  97.4%
+    four sets with a file:              29.6        40.2        40.2        40.2        39.7        40.2
+    two sets with no file:              19.7        19.7        19.7        18.0        18.8        18.0
+    the six sets:                       26.3        33.4        33.4        32.8        32.8        32.8
+
+  where the questions of a set go with the signatures of 256 questions, %:
+                              home       nq   hotpot     news       re
+    SQuAD (home):             96.3      0.0      2.4      0.9      0.3
+    RelationExtraction:        7.3      0.0      0.0      2.0     90.7
+    NaturalQuestionsShort:     0.7     99.3      0.0      0.0      0.0
+    DROP:                     78.2      0.0      1.7     20.2      0.0
+    HotpotQA:                  1.3      0.0     98.7      0.0      0.0
+    BioASQ:                  100.0      0.0      0.0      0.0      0.0
+    NewsQA:                    2.6      0.0      0.0     97.4      0.0
+
+  K: a kind of questions is learnt from hundreds of examples with no net (what the file of a set gives over words on its set, the middle of the four sets: +10.7 with 256 examples against +10.7 with the whole school -- 1.00 of it; RelationExtraction +16.0 of +16.0 (1.00), NaturalQuestionsShort +12.0 of +12.0 (1.00), HotpotQA +14.7 of +14.7 (1.00), NewsQA +0.0 of +0.0 (nan); 0.50 and more -- learnt from hundreds, 0.25 and less -- not learnt)
+  S: 256 questions and their pages are enough for a signature (the share of the questions that goes to the file of its kind, the middle of the five kinds: 96.5 % against 97.2 % with the signatures of the whole schools, -0.7; SQuAD (home) 89.4 -> 96.3, NaturalQuestionsShort 100.0 -> 99.3, HotpotQA 100.0 -> 98.7, NewsQA 100.0 -> 97.4, RelationExtraction 96.7 -> 90.7; -2.0 and above -- enough, -5.0 and below -- not enough)
+  R: the skills of 256 examples add up as files (at home the device answers 59.4 % against 59.9 % of words alone, -0.4: the home is kept; on the four sets with a file 39.7 % in the middle against 40.2 % of the files of the sets, -0.5: the skill is found; the threshold is -2.0 in both)
+  U: the files of 256 examples do not harm the kinds with no file (DROP and BioASQ: the device answers 18.8 % in the middle against 19.7 % of words alone, -0.8; the threshold is -1.5)
+  H: skills made in minutes make the device wider (the six sets in the middle: the device 32.8 % against 26.3 % of words alone, +6.5; with the whole schools 32.8 %, +6.6: 256 examples a skill give 0.99 of it; 3.0 and more -- wider, 1.0 and less -- not)
+
+  for reading: a wrong turn of the route: too few to say (the questions of the five kinds with a file that went to another file: 76; their own file answers 55.3 % of them, the file they went to 42.1 %: 13.2 points; with the files and the signatures of the whole schools: 173 questions, 59.5 % and 51.4 %, 8.1 points; 5.0 and less -- cheap, 15.0 and more -- dear; at least 200 questions)
+  for reading: what a file forgets at home (the exact match at home, to the 59.9 % of words): nq 44.8 (-15.1), hotpot 47.6 (-12.3), news 50.9 (-9.0), re 45.3 (-14.6); the files of the whole schools: nq 44.8 (-15.1), hotpot 47.6 (-12.3), news 50.9 (-9.0), re 45.3 (-14.6)
+  for reading: the device of this stage: at home 59.4 %, the six sets 32.8 % in the middle, it keeps 0.55 of its home number (the device of the whole schools: 59.0, 32.8, 0.56; words alone: 59.9, 26.3, 0.44; when the kind is known, the files of 256 examples: 59.9, 33.4; were the best of the five files taken for every question: 71.4, 48.0)
+  for reading: the files of 256 examples under the signatures of the whole schools: at home 59.0 %, the four sets with a file 40.2 %, the two sets with no file 18.0 %, the six sets 32.8 %
+  for reading: the five sets of stage 188 in the middle: the device of this stage 33.5 %, the device of the whole schools 33.6 %, the files of 256 examples when the kind is known 34.3 %, words alone 25.7 %
+  for reading: F1: the device of this stage: at home 67.4 %, the six sets 43.2 %; the device of the whole schools: 67.0 %, 43.5 %; words alone: 67.9 %, 35.7 %
+  for reading: the pairs of answers, all the 2275 questions, the device of this stage against words alone: both right 1090, only the first 93, only the second 41 (such a split by chance: 0.000)
+  for reading: the pairs of answers, all the questions, the device of this stage against the device of the whole schools: both right 1169, only the first 14, only the second 8 (such a split by chance: 0.286)
+  for reading: the pairs of answers, at home, the device of this stage against words alone: both right 940, only the first 3, only the second 10 (such a split by chance: 0.092)
