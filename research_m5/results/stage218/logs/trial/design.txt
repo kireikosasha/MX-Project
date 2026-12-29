@@ -1,0 +1,18 @@
+Stage 218: five files of skill on the device with no net (words of stage 208 and words taught further on one set each), the route of stage 217 as it is (bayes:1000:2:0.1; a signature is counted from the first 3000 questions of a school)
+  the schools: SQuAD (home) 15328 questions, NaturalQuestionsShort 5249 questions, HotpotQA 3788 questions, NewsQA 3292 questions, RelationExtraction 1008 questions
+  the tokens are the tokens of stage 217: with its three files the route gives the same file to 2237 of 2237 questions of the dev parts
+  where the questions go (no answer is read): the dev parts and the tails of the schools
+                                      home        nq    hotpot      news        re
+    SQuAD (home) (dev):     1587     65.3%      0.0%      9.0%     19.7%      6.0%
+    RelationExtraction (dev):   150      4.0%      0.0%      2.7%      0.7%     92.7%
+    NaturalQuestionsShort (dev):   150      0.0%    100.0%      0.0%      0.0%      0.0%
+    DROP (dev):              119     39.5%      0.0%     21.0%     35.3%      4.2%
+    HotpotQA (dev):          150     14.0%      0.0%     81.3%      2.0%      2.7%
+    BioASQ (dev):             81     48.1%      0.0%     16.0%     11.1%     24.7%
+    NewsQA (dev):             38     10.5%      2.6%      2.6%     76.3%      7.9%
+    SQuAD (home) (tail):   12328     67.4%      0.0%      8.4%     17.5%      6.6%
+    NaturalQuestionsShort (tail):  2249      0.3%     99.0%      0.5%      0.2%      0.0%
+    HotpotQA (tail):         788      8.4%      0.0%     85.8%      1.1%      4.7%
+    NewsQA (tail):           292      9.9%      1.4%      2.1%     80.1%      6.5%
+    signatures of 256 questions, the share that goes to the own file (home, nq, hotpot, news, re): 57.0, 97.5, 85.7, 54.8, 89.3; in the middle 76.9 %
+    signatures of 3000 questions, the share that goes to the own file (home, nq, hotpot, news, re): 67.2, 99.0, 85.1, 79.7, 92.7; in the middle 84.7 %

@@ -1,0 +1,49 @@
+08:46:32 alone: alone8: 150000 bytes, no net reads them (words): 38037 points, 23014 words, 1754 different as they are written; a word has a counted vector at 99.2 % of the places (98.2 % of the different words); 610
+08:46:33 alone: alone: 117 answers, the answer is a run of at most 16 words among the candidates at 113 of them (96.6 %), 132 runs; a page gives 182 candidates on ave
+08:46:36 more-1: more8-1: 150000 bytes, no net reads them (words): 45689 points, 22546 words, 4853 different as they are written; a word has a counted vector at 98.6 % of the places (97.7 % of the different words); 68
+08:46:37 more-1: more-1: 158 answers, the answer is a run of at most 16 words among the candidates at 155 of them (98.1 %), 167 runs; a page gives 134 candidates on av
+08:46:39 more-2: more8-2: 150000 bytes, no net reads them (words): 40082 points, 23225 words, 4745 different as they are written; a word has a counted vector at 97.9 % of the places (94.8 % of the different words); 63
+08:46:40 more-2: more-2: 111 answers, the answer is a run of at most 16 words among the candidates at 109 of them (98.2 %), 191 runs; a page gives 198 candidates on av
+08:46:58 nq: taught further on the first answers of the schools that are runs among the candidates: more-1 155 of 155 (of 158 questions); 1 epochs of 2 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+08:46:58 nq: epoch 1 taught (8.0 s): a right run costs 4.746 bits in the school; the dev half of the home: the exact match 56.4 %, F1 65.6 % of 117 answers (11 s)
+08:46:58 nq: TUNE210 done: 155 questions, 2 steps in 9 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 56.4 %, F1 65.6 % of the dev half), a file of 1368563 bytes: data-small/heads/nq.pt (11 s)
+08:46:58 hotpot: taught further on the first answers of the schools that are runs among the candidates: more-2 109 of 109 (of 111 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+08:46:58 hotpot: epoch 2 taught (4.0 s): a right run costs 6.006 bits in the school; the dev half of the home: the exact match 56.4 %, F1 63.7 % of 117 answers (15 s)
+08:46:58 hotpot: TUNE210 done: 109 questions, 2 steps in 12 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 56.4 %, F1 63.7 % of the dev half), a file of 1369819 bytes: data-small/heads/hotpot.pt (15 s)
+08:47:00 more-3: more8-3: 150000 bytes, no net reads them (words): 37223 points, 23628 words, 4716 different as they are written; a word has a counted vector at 98.7 % of the places (97.2 % of the different words); 60
+08:47:01 more-3: more-3: 95 answers, the answer is a run of at most 16 words among the candidates at 89 of them (93.7 %), 110 runs; a page gives 229 candidates on aver
+08:47:03 re: re8: 150000 bytes, no net reads them (words): 51779 points, 19469 words, 3245 different as they are written; a word has a counted vector at 96.5 % of the places (92.7 % of the different words); 71248 
+08:47:05 re: re: 287 answers, the answer is a run of at most 16 words among the candidates at 287 of them (100.0 %), 296 runs; a page gives 62 candidates on averag
+08:47:22 news: taught further on the first answers of the schools that are runs among the candidates: more-3 89 of 89 (of 95 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+08:47:22 news: epoch 2 taught (2.9 s): a right run costs 4.840 bits in the school; the dev half of the home: the exact match 58.1 %, F1 68.3 % of 117 answers (14 s)
+08:47:22 news: TUNE210 done: 89 questions, 2 steps in 10 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 58.1 %, F1 68.3 % of the dev half), a file of 1369191 bytes: data-small/heads/news.pt (14 s)
+08:47:22 re: taught further on the first answers of the schools that are runs among the candidates: re 287 of 287 (of 287 questions); 1 epochs of 4 blocks of 64 questions (4 steps), the step 0.001, the weights after the last epoch are kept
+08:47:22 re: epoch 1 taught (3.7 s): a right run costs 2.923 bits in the school; the dev half of the home: the exact match 56.4 %, F1 65.1 % of 117 answers (8 s)
+08:47:22 re: TUNE210 done: 287 questions, 4 steps in 4 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 56.4 %, F1 65.1 % of the dev half), a file of 1368563 bytes: data-small/heads/re.pt (8 s)
+08:47:25 o1: other8-1: 150000 bytes, no net reads them (words): 48707 points, 21071 words, 4270 different as they are written; a word has a counted vector at 97.6 % of the places (95.5 % of the different words); 6
+08:47:27 o1: o1: 222 answers, the answer is a run of at most 16 words among the candidates at 219 of them (98.6 %), 237 runs; a page gives 87 candidates on average
+08:47:30 o2: other8-2: 150000 bytes, no net reads them (words): 39721 points, 23110 words, 4598 different as they are written; a word has a counted vector at 97.8 % of the places (95.1 % of the different words); 6
+08:47:32 o2: o2: 111 answers, the answer is a run of at most 16 words among the candidates at 109 of them (98.2 %), 176 runs; a page gives 197 candidates on averag
+08:47:35 o3: other8-3: 150000 bytes, no net reads them (words): 37689 points, 23818 words, 2784 different as they are written; a word has a counted vector at 98.7 % of the places (97.5 % of the different words); 6
+08:47:36 o3: o3: 99 answers, the answer is a run of at most 16 words among the candidates at 87 of them (87.9 %), 133 runs; a page gives 223 candidates on average;
+08:47:39 words: reads alone: 117 answers given (epoch 4); the answer is in reach at 96.6 %, the run begins where a right one does at 57.3 %, the device's first choice does at 0.0 %: data
+08:47:41 nq: reads alone: 117 answers given (epoch 1); the answer is in reach at 96.6 %, the run begins where a right one does at 52.1 %, the device's first choice does at 0.0 %: data
+08:47:42 hotpot: reads alone: 117 answers given (epoch 2); the answer is in reach at 96.6 %, the run begins where a right one does at 49.6 %, the device's first choice does at 0.0 %: data
+08:47:44 news: reads alone: 117 answers given (epoch 2); the answer is in reach at 96.6 %, the run begins where a right one does at 53.8 %, the device's first choice does at 0.0 %: data
+08:47:46 re: reads alone: 117 answers given (epoch 1); the answer is in reach at 96.6 %, the run begins where a right one does at 53.0 %, the device's first choice does at 0.0 %: data
+08:47:48 words: reads o1: 222 answers given (epoch 4); the answer is in reach at 98.6 %, the run begins where a right one does at 45.0 %, the device's first choice does at 0.5 %: data-sm
+08:47:50 nq: reads o1: 222 answers given (epoch 1); the answer is in reach at 98.6 %, the run begins where a right one does at 42.3 %, the device's first choice does at 0.5 %: data-sm
+08:47:52 hotpot: reads o1: 222 answers given (epoch 2); the answer is in reach at 98.6 %, the run begins where a right one does at 41.4 %, the device's first choice does at 0.5 %: data-sm
+08:47:54 news: reads o1: 222 answers given (epoch 2); the answer is in reach at 98.6 %, the run begins where a right one does at 38.3 %, the device's first choice does at 0.5 %: data-sm
+08:47:55 re: reads o1: 222 answers given (epoch 1); the answer is in reach at 98.6 %, the run begins where a right one does at 44.6 %, the device's first choice does at 0.5 %: data-sm
+08:47:57 words: reads o2: 111 answers given (epoch 4); the answer is in reach at 98.2 %, the run begins where a right one does at 26.1 %, the device's first choice does at 0.0 %: data-sm
+08:47:59 nq: reads o2: 111 answers given (epoch 1); the answer is in reach at 98.2 %, the run begins where a right one does at 31.5 %, the device's first choice does at 0.0 %: data-sm
+08:48:01 hotpot: reads o2: 111 answers given (epoch 2); the answer is in reach at 98.2 %, the run begins where a right one does at 23.4 %, the device's first choice does at 0.0 %: data-sm
+08:48:03 news: reads o2: 111 answers given (epoch 2); the answer is in reach at 98.2 %, the run begins where a right one does at 26.1 %, the device's first choice does at 0.0 %: data-sm
+08:48:04 re: reads o2: 111 answers given (epoch 1); the answer is in reach at 98.2 %, the run begins where a right one does at 25.2 %, the device's first choice does at 0.0 %: data-sm
+08:48:06 words: reads o3: 38 answers given (epoch 4); the answer is in reach at 89.5 %, the run begins where a right one does at 36.8 %, the device's first choice does at 0.0 %: data-sma
+08:48:08 nq: reads o3: 38 answers given (epoch 1); the answer is in reach at 89.5 %, the run begins where a right one does at 34.2 %, the device's first choice does at 0.0 %: data-sma
+08:48:10 hotpot: reads o3: 38 answers given (epoch 2); the answer is in reach at 89.5 %, the run begins where a right one does at 34.2 %, the device's first choice does at 0.0 %: data-sma
+08:48:11 news: reads o3: 38 answers given (epoch 2); the answer is in reach at 89.5 %, the run begins where a right one does at 42.1 %, the device's first choice does at 0.0 %: data-sma
+08:48:13 re: reads o3: 38 answers given (epoch 1); the answer is in reach at 89.5 %, the run begins where a right one does at 28.9 %, the device's first choice does at 0.0 %: data-sma
+08:48:13 words gives the answer it gave in stage 208 at 450 of 450 questions

@@ -1,0 +1,23 @@
+08:48:32 nq: taught further on the first answers of the schools that are runs among the candidates: more-1 155 of 155 (of 158 questions); 1 epochs of 2 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+08:48:32 nq: epoch 1 taught (8.0 s): a right run costs 4.746 bits in the school; the dev half of the home: the exact match 56.4 %, F1 65.6 % of 117 answers (11 s)
+08:48:32 nq: TUNE210 done: 155 questions, 2 steps in 9 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 56.4 %, F1 65.6 % of the dev half), a file of 1368563 bytes: data-small/heads/nq.pt (11 s)
+08:48:32 hotpot: taught further on the first answers of the schools that are runs among the candidates: more-2 109 of 109 (of 111 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+08:48:32 hotpot: epoch 2 taught (4.0 s): a right run costs 6.006 bits in the school; the dev half of the home: the exact match 56.4 %, F1 63.7 % of 117 answers (15 s)
+08:48:32 hotpot: TUNE210 done: 109 questions, 2 steps in 12 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 56.4 %, F1 63.7 % of the dev half), a file of 1369819 bytes: data-small/heads/hotpot.pt (15 s)
+08:48:32 news: taught further on the first answers of the schools that are runs among the candidates: more-3 89 of 89 (of 95 questions); 2 epochs of 1 blocks of 64 questions (2 steps), the step 0.001, the weights after the last epoch are kept
+08:48:33 news: epoch 2 taught (2.9 s): a right run costs 4.840 bits in the school; the dev half of the home: the exact match 58.1 %, F1 68.3 % of 117 answers (14 s)
+08:48:33 news: TUNE210 done: 89 questions, 2 steps in 10 seconds with the looks at the home; the weights after epoch 2 are kept (at home the exact match 58.1 %, F1 68.3 % of the dev half), a file of 1369191 bytes: data-small/heads/news.pt (14 s)
+08:48:33 re: taught further on the first answers of the schools that are runs among the candidates: re 287 of 287 (of 287 questions); 1 epochs of 4 blocks of 64 questions (4 steps), the step 0.001, the weights after the last epoch are kept
+08:48:33 re: epoch 1 taught (3.7 s): a right run costs 2.923 bits in the school; the dev half of the home: the exact match 56.4 %, F1 65.1 % of 117 answers (8 s)
+08:48:33 re: TUNE210 done: 287 questions, 4 steps in 4 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 56.4 %, F1 65.1 % of the dev half), a file of 1368563 bytes: data-small/heads/re.pt (8 s)
+08:48:33 words gives the answer it gave in stage 208 at 450 of 450 questions
+route218.py decide failed: logs-small/dev.err
+Stage 218: five files of skill on the device with no net (words of stage 208 and words taught further on one set each), the route of stage 217 as it is (bayes:1000:2:0.1; a signature is counted from the first 3000 questions of a school)
+  the schools: SQuAD (home) 15328 questions, NaturalQuestionsShort 5249 questions, HotpotQA 3788 questions, NewsQA 3292 questions, RelationExtraction 1008 questions
+  the tokens are the tokens of stage 217: with its three files the route gives the same file to 2237 of 2237 questions of the dev parts
+  the margin of the home on the dev parts (the margin: at home, the four sets with a file, the middle of the two): 0.0: 59.0, 29.8, 44.39; 0.5: 59.0, 29.8, 44.39; 1.0: 59.0, 29.8, 44.39; 2.0: 59.0, 29.8, 44.39; 3.0: 59.0, 29.8, 44.39; 4.0: 59.0, 30.3, 44.64; 6.0: 59.0, 29.5, 44.23; 8.0: 59.8, 30.3, 45.07; 12.0: 60.7, 29.2, 44.96; 16.0: 60.7, 29.6, 45.13; chosen 16.0 -- written to margin.json
+               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "SCRATCH/try218/stage218/route218.py", line 195, in route
+    s[:, 0] += margin  # the home file is the first
+    ^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'add' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
