@@ -1,0 +1,33 @@
+11:43:51 threads 4, 7 seconds: 746109 words, 54820 different; 12606 get a vector of 100 numbers (seen 5 times and more), 30000 contexts; 1207978 pairs 
+11:43:55 threads 1, 4 seconds: 746109 words, 54820 different; 12606 get a vector of 100 numbers (seen 5 times and more), 30000 contexts; 1207978 pairs 
+11:44:00 threads 2, 5 seconds: 746109 words, 54820 different; 12606 get a vector of 100 numbers (seen 5 times and more), 30000 contexts; 1207978 pairs 
+11:44:05 threads 4, alone: 4-alone: 117 answers given (epoch 5); the answer is in reach at 96.6 %, the run begins where a right one does 
+11:44:10 threads 4, o1: 4-o1: 222 answers given (epoch 5); the answer is in reach at 98.6 %, the run begins where a right one does at 
+11:44:15 threads 4, o2: 4-o2: 111 answers given (epoch 5); the answer is in reach at 98.2 %, the run begins where a right one does at 
+11:44:19 threads 1, alone: 1-alone: 117 answers given (epoch 5); the answer is in reach at 96.6 %, the run begins where a right one does 
+11:44:22 threads 1, o1: 1-o1: 222 answers given (epoch 5); the answer is in reach at 98.6 %, the run begins where a right one does at 
+11:44:26 threads 1, o2: 1-o2: 111 answers given (epoch 5); the answer is in reach at 98.2 %, the run begins where a right one does at 
+11:44:30 threads 2, alone: 2-alone: 117 answers given (epoch 5); the answer is in reach at 96.6 %, the run begins where a right one does 
+11:44:33 threads 2, o1: 2-o1: 222 answers given (epoch 5); the answer is in reach at 98.6 %, the run begins where a right one does at 
+11:44:37 threads 2, o2: 2-o2: 111 answers given (epoch 5); the answer is in reach at 98.2 %, the run begins where a right one does at 
+Stage 221: the dictionary counted on the spot and the number of threads (the first 5 MB of the library; the reader w090 of stage 212, nothing is taught)
+
+  the dictionary against the dictionary of 4 threads:
+    4 threads, counted in 7 seconds: the same 12606 words, the same file number for number
+    1 thread, counted in 4 seconds: the same 12606 words; 147599 of the 1260600 numbers differ (11.709 %), in 12264 of the words; the largest difference 0.00049, the mean size of a number 0.06937; the cosine of the two vectors of a word: the least 1.000000, the middle word 1.000000
+    2 threads, counted in 5 seconds: the same 12606 words; 154771 of the 1260600 numbers differ (12.278 %), in 12264 of the words; the largest difference 0.00049, the mean size of a number 0.06937; the cosine of the two vectors of a word: the least 1.000000, the middle word 1.000000
+
+  the dev parts, the exact match of the reader w090: the answers over the dictionary of 4 threads; then over the dictionary of every number of threads
+                                        was   4 thr   1 thr   2 thr
+    SQuAD (home):              117     25.6    25.6    25.6    25.6
+    RelationExtraction:        150     16.7    16.7    16.7    16.7
+    NaturalQuestionsShort:      72      9.7     9.7     9.7     9.7
+    HotpotQA:                  111      6.3     6.3     6.3     6.3
+    the other sets, middle:            10.9    10.9    10.9    10.9
+
+  4 threads: the same answer as before at 450 of the 450 questions (100.00 %); right where it was not 0, not right where it was 0; at home +0.00, the other sets in the middle +0.00
+  1 thread: the same answer as before at 450 of the 450 questions (100.00 %); right where it was not 0, not right where it was 0; at home +0.00, the other sets in the middle +0.00
+  2 threads: the same answer as before at 450 of the 450 questions (100.00 %); right where it was not 0, not right where it was 0; at home +0.00, the other sets in the middle +0.00
+
+  a trial: no rule is read
+11:44:38 run221 done
