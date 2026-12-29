@@ -1,0 +1,19 @@
+the memory: squad 87599 questions, 85770 answers with a vector
+the memory: re 1008 questions, 996 answers with a vector
+the memory: nq 6000 questions, 5914 answers with a vector
+the memory: hotpot 6000 questions, 5886 answers with a vector
+
+the memory: squad alone.  The middle of the five sets: as it is 21.5; the best of 36 choices ('idf', 4, 2.0, 0.0): 21.5; the worst 18.9; the middle choice 20.5
+    by the set (as it is -> the best choice): re 34.7 -> 35.3, nq 23.3 -> 22.0, drop 5.0 -> 5.0, hotpot 22.0 -> 22.7, bio 22.2 -> 22.2
+    chosen on half 0: ('idf', 4, 2.0, 0.0); on the other half: as it is 24.1, chosen 23.5
+    chosen on half 1: ('idf', 4, 4.0, 1.0); on the other half: as it is 18.8, chosen 17.6
+
+the memory: all but its own set.  The middle of the five sets: as it is 21.5; the best of 36 choices ('idf', 4, 2.0, 0.0): 21.8; the worst 19.1; the middle choice 20.6
+    by the set (as it is -> the best choice): re 34.7 -> 36.0, nq 23.3 -> 22.7, drop 5.0 -> 5.0, hotpot 22.0 -> 22.0, bio 22.2 -> 23.5
+    chosen on half 0: ('idf', 4, 2.0, 0.0); on the other half: as it is 24.1, chosen 23.5
+    chosen on half 1: ('mean', 16, 4.0, 1.0); on the other half: as it is 18.8, chosen 16.6
+
+the memory: all, its own set too.  The middle of the five sets: as it is 21.5; the best of 36 choices ('mean', 4, 4.0, 1.0): 22.6; the worst 19.6; the middle choice 21.0
+    by the set (as it is -> the best choice): re 34.7 -> 43.3, nq 23.3 -> 22.7, drop 5.0 -> 6.7, hotpot 22.0 -> 20.7, bio 22.2 -> 19.8
+    chosen on half 0: ('mean', 16, 2.0, 0.0); on the other half: as it is 24.1, chosen 23.5
+    chosen on half 1: ('mean', 4, 4.0, 1.0); on the other half: as it is 18.8, chosen 19.5

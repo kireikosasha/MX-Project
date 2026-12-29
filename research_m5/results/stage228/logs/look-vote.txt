@@ -1,0 +1,21 @@
+the dev parts: home 1587, re 150, nq 150, drop 119, hotpot 150, bio 81
+                                     home      re      nq    drop  hotpot     bio   the middle of the five
+words                                59.9    45.3    23.3    10.9    20.7    28.4   25.7
+w090                                 58.4    43.3    20.0    10.9    17.3    22.2   22.8
+glove                                58.3    46.0    18.7     8.4    21.3    21.0   23.1
+mix                                  62.4    41.3    20.7     8.4    25.3    22.2   23.6
+cell                                 62.2    40.7    22.7     7.6    20.0    24.7   23.1
+words+w090+glove                     60.1    46.7    21.3    11.8    22.0    28.4   26.0
+words+w090+glove+mix                 61.6    46.0    21.3    12.6    22.7    27.2   26.0
+words+w090+glove+mix+cell            62.6    46.7    24.0    10.9    22.0    25.9   25.9
+mix+cell                             63.9    41.3    22.0    10.9    21.3    23.5   23.8
+words+cell                           62.2    44.0    25.3    10.1    18.7    25.9   24.8
+words+w090+glove (by count)          60.1    46.7    20.7    11.8    20.0    25.9   25.0
+words+w090+glove+mix (by count)      61.3    45.3    21.3    12.6    22.7    25.9   25.6
+words+w090+glove+mix+cell (by coun   62.4    45.3    23.3    10.1    21.3    28.4   25.7
+home: one of the five is right at 76.6 %, all five say the same at 46.9 %
+re: one of the five is right at 60.7 %, all five say the same at 36.7 %
+nq: one of the five is right at 31.3 %, all five say the same at 32.7 %
+drop: one of the five is right at 20.2 %, all five say the same at 23.5 %
+hotpot: one of the five is right at 36.0 %, all five say the same at 38.7 %
+bio: one of the five is right at 40.7 %, all five say the same at 21.0 %

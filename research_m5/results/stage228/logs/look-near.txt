@@ -1,0 +1,61 @@
+the dev part: sentences of Wikipedia, questions from templates of relations 150, paragraphs of Wikipedia, queries typed into a search engine 150, paragraphs of Wikipedia, questions that compare and count 119, two paragraphs of Wikipedia, questions that need both 150, abstracts of biomedical papers, not Wikipedia 81
+RelationExtraction:    as it is 34.7; among the kept strings 92.0
+NaturalQuestionsShort: as it is 23.3; among the kept strings 75.3
+HotpotQA:              as it is 22.0; among the kept strings 63.3
+
+the middle of the three sets with a memory of 256 examples of the kind: as it is 26.7
+  mean  4 neighbours
+      shape 0:  W 0: 26.7, W 2: 27.8, W 4: 28.9, W 8: 28.0, W 16: 26.7
+      shape 1:  W 0: 26.2, W 2: 27.6, W 4: 28.4, W 8: 29.1, W 16: 26.9
+      shape 2:  W 0: 26.0, W 2: 27.6, W 4: 28.2, W 8: 28.2, W 16: 28.0
+      shape 4:  W 0: 26.9, W 2: 27.8, W 4: 28.2, W 8: 28.2, W 16: 27.3
+  mean 16 neighbours
+      shape 0:  W 0: 26.7, W 2: 26.7, W 4: 26.7, W 8: 26.2, W 16: 26.9
+      shape 1:  W 0: 26.7, W 2: 26.9, W 4: 28.0, W 8: 27.6, W 16: 28.0
+      shape 2:  W 0: 26.0, W 2: 26.4, W 4: 26.9, W 8: 27.3, W 16: 28.7
+      shape 4:  W 0: 26.0, W 2: 26.4, W 4: 26.2, W 8: 27.3, W 16: 28.7
+  mean 64 neighbours
+      shape 0:  W 0: 26.7, W 2: 26.4, W 4: 25.8, W 8: 26.4, W 16: 24.2
+      shape 1:  W 0: 26.2, W 2: 25.3, W 4: 24.9, W 8: 26.0, W 16: 26.7
+      shape 2:  W 0: 25.8, W 2: 24.9, W 4: 24.4, W 8: 25.1, W 16: 26.2
+      shape 4:  W 0: 26.0, W 2: 25.6, W 4: 25.1, W 8: 25.6, W 16: 24.9
+  idf   4 neighbours
+      shape 0:  W 0: 26.7, W 2: 27.6, W 4: 28.7, W 8: 27.3, W 16: 25.8
+      shape 1:  W 0: 27.3, W 2: 27.6, W 4: 27.6, W 8: 27.8, W 16: 27.1
+      shape 2:  W 0: 27.6, W 2: 27.8, W 4: 28.4, W 8: 29.1, W 16: 28.0
+      shape 4:  W 0: 27.3, W 2: 28.4, W 4: 28.7, W 8: 28.7, W 16: 27.6
+  idf  16 neighbours
+      shape 0:  W 0: 26.7, W 2: 25.8, W 4: 26.7, W 8: 27.6, W 16: 26.4
+      shape 1:  W 0: 27.1, W 2: 27.3, W 4: 27.6, W 8: 28.0, W 16: 27.6
+      shape 2:  W 0: 26.9, W 2: 27.3, W 4: 26.9, W 8: 27.6, W 16: 27.3
+      shape 4:  W 0: 27.1, W 2: 27.1, W 4: 27.1, W 8: 27.6, W 16: 27.3
+  idf  64 neighbours
+      shape 0:  W 0: 26.7, W 2: 26.0, W 4: 26.4, W 8: 26.0, W 16: 24.2
+      shape 1:  W 0: 26.0, W 2: 24.9, W 4: 26.2, W 8: 26.4, W 16: 25.8
+      shape 2:  W 0: 25.3, W 2: 25.6, W 4: 24.9, W 8: 24.7, W 16: 26.2
+      shape 4:  W 0: 26.2, W 2: 26.2, W 4: 26.0, W 8: 25.8, W 16: 24.7
+
+the best of 120: ('mean', 4, 8.0, 1.0) -> 29.1 (as it is 26.7); by the set: re 34.7 -> 46.7, nq 23.3 -> 22.7, hotpot 22.0 -> 18.0
+chosen on half 0: ('mean', 4, 16.0, 2.0); on the other half: as it is 32.0, chosen 26.7
+chosen on half 1: ('idf', 4, 4.0, 0.0); on the other half: as it is 21.3, chosen 22.7
+
+the size of the memory (the best choice above):
+    16 examples: re 38.0, nq 19.3, hotpot 17.3; the middle 24.9
+    64 examples: re 38.7, nq 21.3, hotpot 20.7; the middle 26.9
+   256 examples: re 46.7, nq 22.7, hotpot 18.0; the middle 29.1
+  1000 examples: re 52.0, nq 22.7, hotpot 20.7; the middle 31.8
+
+one memory of 3 x 256 examples, no kind told (the best choice above):
+  RelationExtraction:    as it is 34.7, with the memory 40.0; neighbours of its own kind 60 %
+  NaturalQuestionsShort: as it is 23.3, with the memory 22.0; neighbours of its own kind 44 %
+  DROP:                  as it is 5.0, with the memory 4.2 (no examples of this kind)
+  HotpotQA:              as it is 22.0, with the memory 20.0; neighbours of its own kind 74 %
+  BioASQ:                as it is 22.2, with the memory 17.3 (no examples of this kind)
+  the middle of five: as it is 21.5, with the memory 20.7
+RelationExtraction, 256 examples: 25 answers became right, 7 became wrong, of 150
+RelationExtraction, 1000 examples: 29 answers became right, 3 became wrong, of 150
+RelationExtraction, 256 examples, W 4, shape 0: 42.0
+RelationExtraction, 256 examples, W 8, shape 0: 40.7
+RelationExtraction, 256 examples, W 16, shape 0: 44.7
+RelationExtraction, 256 examples, W 4, shape 1: 43.3
+RelationExtraction, 256 examples, W 16, shape 1: 45.3
