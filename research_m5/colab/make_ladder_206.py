@@ -14,7 +14,24 @@ for name in ('ladder206.sh', 'enc206.py', 'decide206.py'):
     assert os.path.exists('results/stage206/' + name), name
 
 # the pair of stage 205 on the processor (the smallest net), the test parts: written in when stage 205 is closed
-TINY = None  # dict(home=..., five=(re, nq, drop, hotpot, bio))
+TINY = dict(home=58.1, five=(41.0, 30.1, 6.2, 19.2, 25.1))  # dict(home=..., five=(re, nq, drop, hotpot, bio))
+# for reading: the next rung on the processor (stage 207) and the same two nets taught whole (stages 184, 200)
+MORE = (
+    ('BERT-mini замороженный + читатель (этап 207, процессор)', '11,1 + 0,34 млн',
+     dict(home=61.47, five=(44.37, 35.48, 9.89, 22.67, 26.77))),
+    ('BERT-tiny, доученный целиком (этапы 184, 200)', '4,37 млн',
+     dict(home=37.1, five=(23.0, 22.4, 3.6, 15.0, 14.4))),
+    ('BERT-mini, доученный целиком (этапы 184, 200)', '11,1 млн',
+     dict(home=63.0, five=(46.6, 36.2, 9.8, 30.1, 31.6))),
+)
+
+
+def row_of(label, weights, known):
+    mid = sum(known['five']) / 5
+    return '| %s | %s | %s | %s | %s | %s |' % (
+        label, weights, ('%.1f' % known['home']).replace('.', ','),
+        ' | '.join(('%.1f' % v).replace('.', ',') for v in known['five']), ('%.1f' % mid).replace('.', ','),
+        ('%.2f' % (mid / known['home'])).replace('.', ','))
 
 # the nets: the name of the folder, the repository of huggingface.co, its revision, the files with their sha256
 BERT_VOCAB = '07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3'
@@ -57,11 +74,12 @@ def md(t): cells.append({"cell_type": "markdown", "metadata": {}, "source": t.st
 def code(t): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": t.strip("\n").splitlines(True)})
 
 if TINY:
-    mid = sum(TINY['five']) / 5
-    row = ('| BERT-tiny замороженный + читатель (этап 205, процессор) | 4,37 + 0,34 млн | %s | %s | %s | %.2f |' % (
-        ('%.1f' % TINY['home']).replace('.', ','), ' | '.join(('%.1f' % v).replace('.', ',') for v in TINY['five']),
-        ('%.1f' % mid).replace('.', ','), mid / TINY['home'])).replace('0.', '0,')
-    known = 'Нижнюю ступень лестницы процессор уже прошёл (этап 205) — её блокнот должен повторить (правило H).'
+    row = '\n'.join([row_of('BERT-tiny замороженный + читатель (этап 205, процессор)', '4,37 + 0,34 млн', TINY)]
+                    + [row_of(*more) for more in MORE])
+    known = ('Две нижние ступени лестницы процессор уже прошёл: BERT-tiny (этап 205) — её блокнот должен повторить\n'
+             '(правило H) — и BERT-mini (этап 207) — её блокнот повторяет для чтения, без правила. Две последние\n'
+             'строки — те же две сети, доученные целиком в той же школе (сеть читает вопрос и страницу вместе): по\n'
+             'ним видно, чего стоит заморозка.')
 else:
     row = '| BERT-tiny замороженный + читатель (этап 205, процессор) | 4,37 + 0,34 млн | этап стоит в очереди | | | | | | | |'
     known = ('Нижнюю ступень лестницы процессор проходит сам (этап 205, стоит в очереди); когда он закроется, его '

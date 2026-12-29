@@ -1,0 +1,76 @@
+stage 207 start Mon Dec 28 22:01:53 UTC 2026, 11534 MB free
+22:01:53 run207: the rung of mini of ladder206.sh on the processor, 4 cores
+22:02:21 the texts of SQuAD: school-1 school-2 school-3 school-4 school-5 alone (alone8 is the text of the processor, byte for byte)
+22:02:38 the questions of other people: 4181 and 2302 questions in two texts (byte for byte the texts of the processor)
+22:49:56 mini: mini (11104768 weights, nothing taught; it reads both ways), 884113 pieces of words (1.62 a word), 2270574 points, 544884 words, 2815458 states of 256
+00:12:11 mini: teach done: kept epoch 5 of 5 (the exact match 64.5 %, F1 73.6 % of the dev half): /home/user/MX-Project/resea
+00:16:47 mini: the answers are given, 134 minutes
+Stage 206: a ladder of frozen nets under one reader -- over the frozen states of a pre-trained net that nobody taught to answer, the reader of the device (340 722 weights) is taught as blind was; the pair answers the questions of SQuAD and of five other sets
+
+  mini:       11104768 weights, reads both ways; a state is 256 numbers (the two last layers in a basis of the first school text); the reader: taught on cpu kept epoch 5 of 5
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what the pair keeps of its home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    mini:     64.5 /  73.6     43.3    36.7     7.6    24.0    24.7     27.3   0.42
+
+  the test part, the exact match (at home also F1); the five other sets; their middle; what the pair keeps of its home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    mini:     61.5 /  71.9     44.4    35.5     9.9    22.7    26.8     27.8   0.45
+              56.1             39.2    28.9     6.1    18.6    28.0     24.2   0.43   the device: the cell dm-256 and blind (stages 177, 188), 1364441 weights
+              54.2             57.3    27.5    12.2    33.6    33.0     32.7   0.60   the reference: GPT-2 small taught whole in the same school, it writes its answer (stages 165, 188), 124439808 weights
+
+  H: not read (the smallest net is not here, or its numbers of the processor are not written in)
+  L: the frozen states of a large net that reads both ways do not carry the breadth (mini keeps 0.45 of its home number: 27.8 % in the middle of the five sets of its 61.5 % at home; the device keeps 0.43, the reference 0.60; 0.55 and more is to carry the breadth, 0.47 and less is not to); the shares: mini 0.45
+  F: mini frozen under the small reader answers the questions of other people more often than the device (+3.7 points in the middle of the five sets: 27.8 % against 24.2 %; at home 61.5 % against 56.1 %, +5.4; the threshold is 3.0)
+  for reading: against the device (the cell dm-256), the middle of the five sets and home: mini +3.7 and +5.4
+  for reading: a set by a set against the device: mini: RelationExtraction +5.2, NaturalQuestionsShort +6.6, DROP +3.8, HotpotQA +4.1, BioASQ -1.2
+00:16:49 ladder206 done
+Stage 207: a rung of the ladder on the processor -- the reader of the device (340 722 weights) over the frozen states of the net mini (11104768 weights, nobody taught it to answer; a state is 256 numbers: the two last layers in a basis of the first school text), next to the device and to the same net taught whole
+
+  the school of the reader: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of the reader: epoch 1 taught (917 s): a right run costs 3.753 bits in the schools; the dev half: the exact match 60.6 %, F1 69.3 % of 1587 answers (936 s)
+  the school of the reader: epoch 2 taught (921 s): a right run costs 2.629 bits in the schools; the dev half: the exact match 64.3 %, F1 72.9 % of 1587 answers (1857 s)
+  the school of the reader: epoch 3 taught (891 s): a right run costs 2.254 bits in the schools; the dev half: the exact match 63.9 %, F1 72.8 % of 1587 answers (2748 s)
+  the school of the reader: epoch 4 taught (1009 s): a right run costs 1.965 bits in the schools; the dev half: the exact match 64.5 %, F1 73.3 % of 1587 answers (3757 s)
+  the school of the reader: epoch 5 taught (1175 s): a right run costs 1.779 bits in the schools; the dev half: the exact match 64.5 %, F1 73.6 % of 1587 answers (4932 s)
+  the school of the reader: SPAN177 teach done: kept epoch 5 of 5 (the exact match 64.5 %, F1 73.6 % of the dev half): /home/user/MX-Project/research_m5/results/stage207/data/nets/mini/reader.pt (4932 s)
+
+  pair:  the net frozen and the reader of the device over its states (this stage)
+  cell:  the device: the cell dm-256 and blind
+  whole: the same net taught whole in the same school (stages 184, 200)
+  small: BERT-tiny frozen under the same reader (stage 205)
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                   at home       re      nq    drop  hotpot     bio   middle  keeps
+    pair:    64.5 /  73.6     43.3    36.7     7.6    24.0    24.7     27.3   0.42
+    cell:    57.0 /  65.5     34.7    23.3     5.0    22.0    22.2     21.5   0.38
+    whole:              -     38.0    26.7     9.2    30.7    28.4     26.6      -
+    small:   60.2 /  68.9     44.0    19.3     7.6    17.3    16.0     20.9   0.35
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: pair 83.3, cell 77.3, whole 87.3, small 89.3; NaturalQuestionsShort: pair 80.7, cell 74.0, whole 82.7, small 75.3; DROP: pair 69.7, cell 63.9, whole 64.7, small 69.7; HotpotQA: pair 77.3, cell 76.0, whole 82.0, small 74.0; BioASQ: pair 59.3, cell 54.3, whole 58.0, small 45.7
+
+  the test part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                   at home       re      nq    drop  hotpot     bio   middle  keeps
+    pair:    61.5 /  71.9     44.4    35.5     9.9    22.7    26.8     27.8   0.45
+    cell:    56.1 /  65.4     39.2    28.9     6.1    18.6    28.0     24.2   0.43
+    whole:   63.0 /  74.1     46.6    36.2     9.8    30.1    31.6     30.9   0.49
+    small:   58.1 /  68.3     41.0    30.1     6.2    19.2    25.1     24.3   0.42
+             54.2             57.3    27.5    12.2    33.6    33.0     32.7   0.60   GPT-2 small taught whole in the same school, it writes its answer (stages 165, 188)
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: pair 84.2, cell 77.3, whole 85.5, small 78.9; NaturalQuestionsShort: pair 82.1, cell 77.1, whole 81.0, small 79.7; DROP: pair 64.1, cell 63.6, whole 66.9, small 68.4; HotpotQA: pair 80.7, cell 75.6, whole 84.1, small 77.3; BioASQ: pair 60.6, cell 59.8, whole 63.1, small 58.8
+
+  the pairs of answers, the test parts:
+    at home, 1521 questions, the pair and the cell: both right 709, only the pair 226, only the cell 144 (such a split by chance: 0.000)
+    the five sets, 5833 questions, the pair and the cell: both right 993, only the pair 689, only the cell 444 (such a split by chance: 0.000)
+    at home, 1521 questions, the pair and the whole: both right 760, only the pair 175, only the whole 198 (such a split by chance: 0.255)
+    the five sets, 5833 questions, the pair and the whole: both right 1171, only the pair 511, only the whole 685 (such a split by chance: 0.000)
+    at home, 1521 questions, the pair and the small: both right 747, only the pair 188, only the small 136 (such a split by chance: 0.005)
+    the five sets, 5833 questions, the pair and the small: both right 1078, only the pair 604, only the small 388 (such a split by chance: 0.000)
+
+  D: the frozen states of the net do not carry the breadth (of its 61.5 % at home the reader over them keeps 0.45 on the questions of other people, 27.8 % in the middle of the five sets; the device keeps 0.43, the same net taught whole 0.49, the reference 0.60; 0.55 and more is to carry the breadth, 0.47 and less is not to)
+  F: the net frozen under the small reader answers the questions of other people more often than the device (+3.7 points of the exact match in the middle of the five sets: 27.8 % against 24.2 %; the threshold is 3.0)
+  Z: to freeze the net costs a part of the breadth (-3.0 points in the middle of the five sets against the same net taught whole: 27.8 % against 30.9 %; the device has 24.2 %; within 3.0 points is to cost no breadth, at the device or below is to cost all the net had above the device)
+  H: at home the pair answers more often than the device (+5.4 points: 61.5 % against 56.1 % on the test half of the questions of SQuAD alone under their pages; the same net taught whole has 63.0 %; the threshold is 3.0)
+  for reading: a set by a set, the pair against the device: RelationExtraction +5.2, NaturalQuestionsShort +6.6, DROP +3.8, HotpotQA +4.1, BioASQ -1.2; against the same net taught whole: RelationExtraction -2.2, NaturalQuestionsShort -0.7, DROP +0.1, HotpotQA -7.4, BioASQ -4.9
+  for reading: from BERT-tiny to this net under the same reader (1.35 doublings of the weights): the middle of the five sets 24.3 % -> 27.8 %, +2.61 points a doubling; at home 58.1 % -> 61.5 %, +2.54 a doubling; what is kept 0.42 -> 0.45
+00:16:52 run207 done
+run207 exit 0 Tue Dec 29 00:16:52 UTC 2026
+stage 207 end Tue Dec 29 00:16:52 UTC 2026, 9991 MB free

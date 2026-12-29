@@ -30,7 +30,18 @@ CELL = dict(what="the device: the cell dm-256 and blind (stages 177, 188)", weig
 WHOLE = dict(what="the reference: GPT-2 small taught whole in the same school, it writes its answer (stages 165, "
                   "188)",
              weights=124439808, home=54.2, five=(57.3, 27.5, 12.2, 33.6, 33.0))
-TINY = None  # the pair of stage 205 on the processor: dict(home=..., five=(...)); written in when stage 205 is closed
+TINY = dict(home=58.1, five=(41.0, 30.1, 6.2, 19.2, 25.1))  # the pair of stage 205 on the processor (rule H)
+# for reading: what else the processor has measured -- the two lowest rungs and the same two nets taught whole
+KNOWN = (
+    dict(what="on the processor: BERT-tiny frozen and the reader (stage 205)", weights=4369408, home=TINY["home"],
+         five=TINY["five"]),
+    dict(what="on the processor: BERT-mini frozen and the reader (stage 207)", weights=11104768,
+         **dict(home=61.47, five=(44.37, 35.48, 9.89, 22.67, 26.77))),
+    dict(what="BERT-tiny taught whole in the same school (stages 184, 200)", weights=4369666, home=37.1,
+         five=(23.0, 22.4, 3.6, 15.0, 14.4)),
+    dict(what="BERT-mini taught whole in the same school (stages 184, 200)", weights=11105282, home=63.0,
+         five=(46.6, 36.2, 9.8, 30.1, 31.6)),
+)
 
 
 def chance(a, b):
@@ -138,7 +149,7 @@ def main():
                 net + ":", home[part][net], pct(got[:, 1]), "  ".join(line), mid, " " if whole else "*",
                 "%.2f" % (mid / home[part][net]) if home[part][net] > 0 else "-"))
         if part == "test":
-            for ref in (CELL, WHOLE):
+            for ref in (CELL, WHOLE) + KNOWN:
                 print("    %-8s %5.1f           %s   %6.1f  %5.2f   %s, %d weights" % (
                     "", ref["home"], "  ".join("%6.1f" % v for v in ref["five"]), middle(ref["five"]),
                     middle(ref["five"]) / ref["home"], ref["what"], ref["weights"]))

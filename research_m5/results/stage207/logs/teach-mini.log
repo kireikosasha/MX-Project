@@ -1,0 +1,7 @@
+SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are runs among the candidates: 14662 of 15328 + 14687 of 15308 + 14736 of 15364 + 14612 of 15286 + 14721 of 15367; the epoch is chosen by the 1587 answers of the dev half of alone (18 s)
+epoch 1 taught (917 s): a right run costs 3.753 bits in the schools; the dev half: the exact match 60.6 %, F1 69.3 % of 1587 answers (936 s)
+epoch 2 taught (921 s): a right run costs 2.629 bits in the schools; the dev half: the exact match 64.3 %, F1 72.9 % of 1587 answers (1857 s)
+epoch 3 taught (891 s): a right run costs 2.254 bits in the schools; the dev half: the exact match 63.9 %, F1 72.8 % of 1587 answers (2748 s)
+epoch 4 taught (1009 s): a right run costs 1.965 bits in the schools; the dev half: the exact match 64.5 %, F1 73.3 % of 1587 answers (3757 s)
+epoch 5 taught (1175 s): a right run costs 1.779 bits in the schools; the dev half: the exact match 64.5 %, F1 73.6 % of 1587 answers (4932 s)
+SPAN177 teach done: kept epoch 5 of 5 (the exact match 64.5 %, F1 73.6 % of the dev half): /home/user/MX-Project/research_m5/results/stage207/data/nets/mini/reader.pt (4932 s)
