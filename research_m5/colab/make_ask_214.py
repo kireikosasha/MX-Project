@@ -1,9 +1,11 @@
 """Writes colab/ask_214.ipynb, the notebook of stage 214: the device with no net (a dictionary counted from the
-library, the look and the letters of a word, the kept reader `words` of stage 208) answers questions on pages that
-the one who runs it writes.  Nothing is taught and no graphics card is needed; no net reads the pages, so a batch of
-pages takes seconds.  The pages are read by results/stage214/own214.sh; the notebook downloads enwik8 (and enwik9,
-while the dictionary is not counted), and runs it: on the pages of the example, and on the same pages with their
-facts changed.
+library, the look and the letters of a word, a kept reader) answers questions on pages that the one who runs it
+writes.  Nothing is taught and no graphics card is needed; no net reads the pages, so a batch of pages takes
+seconds.  By default the device is the light one (rule D of stage 221): the dictionary is counted from the first
+90 MB of the library (enwik8) and the reader is `w090` of stage 212; with MX_LIBRARY=900 it is the dictionary of
+900 MB (enwik9) and the reader `words` of stage 208.  The pages are read by results/stage214/own214.sh; the notebook
+downloads enwik8 (and enwik9, only for the dictionary of 900 MB while it is not counted), and runs it: on the pages
+of the example, and on the same pages with their facts changed.
 
     python colab/make_ask_214.py        (from research_m5/)
 """
@@ -11,13 +13,15 @@ import hashlib
 import json
 import os
 
-READER = 'colab/readers/words.pt'
-for name in ('colab/pages_189.json', 'colab/pages_214.json', READER, 'results/stage214/own214.sh',
+READER, LIGHT = 'colab/readers/words.pt', 'colab/readers/w090.pt'
+for name in ('colab/pages_189.json', 'colab/pages_214.json', READER, LIGHT, 'results/stage214/own214.sh',
              'results/stage189/text189.py', 'results/stage189/show189.py', 'results/stage208/enc208.py',
              'results/stage201/kind201.py'):
     assert os.path.exists(name), name
 with open(READER, 'rb') as fh:
     SHA = hashlib.sha256(fh.read()).hexdigest()
+with open(LIGHT, 'rb') as fh:
+    SHA90 = hashlib.sha256(fh.read()).hexdigest()
 
 cells = []
 def md(t): cells.append({"cell_type": "markdown", "metadata": {}, "source": t.strip("\n").splitlines(True)})
@@ -31,44 +35,53 @@ md('''
 
 **Устройство**:
 
-- **словарь** — 100 чисел на слово, сосчитанные из первых 900 МБ Википедии (enwik9) без обучения: кто с кем стоит
-  рядом, и разложение этой таблицы (`results/stage201/kind201.py vectors`); 294 196 слов. Блокнот считает его сам,
-  один раз.
+- **словарь** — 100 чисел на слово, сосчитанные из первых 90 МБ Википедии (enwik8) без обучения: кто с кем стоит
+  рядом, и разложение этой таблицы (`results/stage201/kind201.py vectors`); 73 809 слов. Блокнот считает его сам,
+  один раз, меньше чем за минуту.
 - **вид слова и его буквы** — 12 и 104 числа, считаются по самому слову (`results/stage208/enc208.py`): слово,
   которого в словаре нет — выдуманное имя, редкое число, — читается тоже.
-- **читатель** `words` этапа 208 — 340 722 веса, `colab/readers/words.pt` (1,4 МБ): идёт по словам страницы,
-  смотрит на слова вопроса и выбирает отрезок страницы не длиннее 16 слов. Учился на вопросах SQuAD. Это
-  единственное в устройстве, что училось.
+- **читатель** `w090` этапа 212 — 340 722 веса, `colab/readers/w090.pt` (1,4 МБ): идёт по словам страницы,
+  смотрит на слова вопроса и выбирает отрезок страницы не длиннее 16 слов. Учился на вопросах SQuAD над этим
+  словарём. Это единственное в устройстве, что училось.
 
-**Что измерено на процессоре** (этапы 208 и 211; тестовая половина вопросов SQuAD, точное совпадение):
+Это лёгкое устройство: 36 МБ загрузки и минута процессора. Тяжёлое — словарь из первых 900 МБ (enwik9, 294 196 слов,
+около 12 минут счёта) и читатель `words` этапа 208 — включается настройкой `MX_LIBRARY=900`; дома оно отвечает так
+же часто (этап 212), на медицинских вопросах BioASQ — чаще на 5 пунктов.
+
+**Что измерено на процессоре** (этапы 208, 211 и 212; тестовая половина вопросов SQuAD, точное совпадение):
 
 | | весов | своя страница | найденная страница | пять чужих наборов |
 |---|---|---|---|---|
-| **устройство без сети** (этот блокнот) | 0,34 млн и словарь | 55,8 % | 43,7 % | 25,6 % |
+| **устройство без сети, словарь из 90 МБ** (этот блокнот) | 0,34 млн и словарь | 56,7 % | не мерилось | 24,9 % |
+| устройство без сети, словарь из 900 МБ (`MX_LIBRARY=900`) | 0,34 млн и словарь | 55,8 % | 43,7 % | 25,6 % |
 | устройство с ячейкой (`ask_189`) | 1,71 млн | 56,1 % | 43,5 % | 24,2 % |
 | GPT-2 small, доученный целиком, пишет ответ сам | 124,4 млн | 54,2 % | 40,4 % | 32,7 % |
 
 Знание лежит на странице, а не в весах. Строку, которой нет ни в каком словаре, устройство берёт со страницы так же
 охотно, как обычную (1,08 от страницы как есть); прежнего ответа после правки страницы оно не дало ни разу из 1 424.
 За страницей, где на месте ответа стоит ответ другого вопроса, оно идёт хуже устройства с ячейкой (0,82 против 0,94).
+Эти три числа мерились со словарём из 900 МБ (этап 211); с малым словарём — только на страницах примера ниже:
+12 правленых ответов из 12 (этап 220).
 
 **Чего ждать.** Примерно каждый второй ответ на вопросы людей неверен, и это честное число; на коротких страницах
 с простыми вопросами — лучше. Хуже всего: вопросы, где ответа на странице нет дословно (устройство всё равно выберет
 отрезок), счёт и сравнение, длинные ответы, длинные страницы (страница читается кусками по 200 слов), не английский
 текст, текст, не похожий на энциклопедию.
 
-**Сколько это стоит.** Первый запуск: enwik8 (36 МБ) и enwik9 (322 МБ, распакованный — 1 ГБ) и счёт словаря — на
-процессоре с четырьмя ядрами 694 секунды (этап 201); сколько памяти берёт счёт, мерит шаг этапа 213. Потом пачка
-страниц — секунды: страницы не читает ни ячейка, ни проход по библиотеке. На процессоре (этап 214, один поток)
-восемь страниц примера — 7 секунд, блокнот целиком с готовым словарём — 26 секунд. На Colab блокнот не шёл.
+**Сколько это стоит.** Первый запуск: enwik8 (36 МБ) и счёт словаря из его первых 90 МБ — около 40 секунд на
+процессоре, на одном потоке или на четырёх (этап 221: число потоков ответов не меняет); блокнот целиком из чистой
+папки — 64 секунды на одном потоке (этап 220). Потом пачка страниц — секунды: страницы не читает ни ячейка, ни
+проход по библиотеке; восемь страниц примера — 7 секунд. С `MX_LIBRARY=900` первый запуск дороже: enwik9 (322 МБ,
+распакованный — 1 ГБ) и 694 секунды счёта на четырёх ядрах (этап 201); сколько памяти берёт этот счёт, мерит шаг
+этапа 213. На Colab блокнот не шёл.
 ''')
 
 md('''
 ## Настройки
 
-- `MX_LIBRARY` — из скольких мегабайт библиотеки сосчитан словарь: `900` (по умолчанию; читатель `words` этапа 208).
-  `90` — только когда в репозитории есть читатель, ученный над таким словарём (`colab/readers/w090.pt`, этап 212):
-  тогда enwik9 не нужен, а словарь считается за полминуты. Читатель читает только над тем словарём, с которым учился.
+- `MX_LIBRARY` — из скольких мегабайт библиотеки сосчитан словарь: `90` (по умолчанию; читатель `w090` этапа 212;
+  enwik9 не нужен, словарь считается меньше чем за минуту) или `900` (читатель `words` этапа 208; нужен enwik9 и
+  около 12 минут счёта). Читатель читает только над тем словарём, с которым учился.
 - `MX_VECTORS` — готовый словарь (файл `kind201.py vectors` той же библиотеки), если он уже сосчитан где-то ещё.
   Словарь блокнота `floor_213.ipynb` в той же папке `MX_BIG` блокнот находит сам.
 - `MX_BIG` — папка для больших файлов (общая с другими блокнотами: enwik8 и enwik9 там могут уже лежать).
@@ -88,7 +101,7 @@ BIG = os.environ.get('MX_BIG', ROOT + '/big153')  # the folder of the public fil
 WORK = BIG + '/own214'
 os.makedirs(WORK, exist_ok=True)
 assert ' ' not in BIG, 'в пути MX_BIG не должно быть пробелов'
-LIBRARY = int(os.environ.get('MX_LIBRARY') or 900)
+LIBRARY = int(os.environ.get('MX_LIBRARY') or 90)
 assert LIBRARY in (900, 90), 'MX_LIBRARY — 900 или 90'
 CORES = int(os.environ.get('MX_CORES') or os.cpu_count() or 2)
 READER = M5 + ('/colab/readers/words.pt' if LIBRARY == 900 else '/colab/readers/w090.pt')
@@ -123,18 +136,17 @@ def digest(path, kind='sha256'):
             h.update(block)
     return h.hexdigest()
 
-if LIBRARY == 900:
-    assert digest(READER) == '{SHA}', 'the reader is not the reader of stage 208'
+assert digest(READER) == ('{SHA}' if LIBRARY == 900 else '{SHA90}'), 'the reader is not the kept reader'
 print('ядер:', CORES, '| словарь из', LIBRARY, 'МБ библиотеки:', VECTORS or 'будет сосчитан', '| читатель:',
       os.path.basename(READER), '— 340 722 веса')
-'''.replace('{SHA}', SHA))
+'''.replace('{SHA}', SHA).replace('{SHA90}', SHA90))
 
 md('''
 ## Публичные файлы
 
 enwik8 — с сайта Hutter Prize: в его проверочную часть кладутся страницы, а по первым 90 МБ считаются частоты слов
-для поиска слов вопроса на странице. enwik9 нужен, только пока словарь из 900 МБ не сосчитан. Каждый файл сверяется
-по sha256.
+для поиска слов вопроса на странице; из тех же 90 МБ считается словарь. enwik9 нужен только с `MX_LIBRARY=900`,
+пока словарь из 900 МБ не сосчитан. Каждый файл сверяется по sha256.
 ''')
 
 code('''

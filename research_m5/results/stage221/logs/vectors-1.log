@@ -1,0 +1,4 @@
+14:07:49 KIND201 vectors: the first 90 MB of SCRATCH/enwik8_dl/enwik8 are words (10 s)
+/home/user/MX-Project/research_m5/results/stage221/../stage201/kind201.py:96: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  m = torch.sparse_coo_tensor(torch.from_numpy(np.stack([r, c])), torch.from_numpy(v), (rows, 2 * C)).coalesce()
+14:08:16 KIND201 vectors: 13594477 words, 370364 different; 73809 get a vector of 100 numbers (seen 5 times and more), 30000 contexts; 12678616 pairs counted, 3290736 of them more often than chance: data/vectors-1/counted-00090.npz, 15 MB (26 s)

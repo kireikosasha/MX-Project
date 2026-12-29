@@ -1,0 +1,24 @@
+Stage 221: the dictionary counted on the spot and the number of threads (the first 90 MB of the library; the reader w090 of stage 212, nothing is taught)
+
+  the dictionary against the file of stage 201 (counted on four threads):
+    4 threads, counted in 41 seconds: the same 73809 words, the same file number for number
+    1 thread, counted in 38 seconds: the same 73809 words; 834804 of the 7380900 numbers differ (11.310 %), in 71595 of the words; the largest difference 0.00049, the mean size of a number 0.07195; the cosine of the two vectors of a word: the least 1.000000, the middle word 1.000000
+    2 threads, counted in 43 seconds: the same 73809 words; 803070 of the 7380900 numbers differ (10.880 %), in 71595 of the words; the largest difference 0.00049, the mean size of a number 0.07195; the cosine of the two vectors of a word: the least 1.000000, the middle word 1.000000
+
+  the dev parts, the exact match of the reader w090: the answers of stage 212 over the file; then over the dictionary of every number of threads
+                                        was   4 thr   1 thr   2 thr
+    SQuAD (home):             1587     58.4    58.4    58.4    58.4
+    RelationExtraction:        150     43.3    43.3    43.3    43.3
+    NaturalQuestionsShort:     150     20.0    20.0    20.0    20.0
+    DROP:                      119     10.9    10.9    10.9    10.9
+    HotpotQA:                  150     17.3    17.3    17.3    17.3
+    BioASQ:                     81     22.2    22.2    22.2    22.2
+    the other sets, middle:            22.8    22.8    22.8    22.8
+
+  4 threads: the same answer as before at 2237 of the 2237 questions (100.00 %); right where it was not 0, not right where it was 0; at home +0.00, the other sets in the middle +0.00
+  1 thread: the same answer as before at 2237 of the 2237 questions (100.00 %); right where it was not 0, not right where it was 0; at home +0.00, the other sets in the middle +0.00
+  2 threads: the same answer as before at 2237 of the 2237 questions (100.00 %); right where it was not 0, not right where it was 0; at home +0.00, the other sets in the middle +0.00
+
+  the chain: the dictionary counted today on 4 threads is the file of stage 201 number for number; the reader over it gives the answer of stage 212 at 100.00 % of the questions
+  P: the number of threads does not matter to the answers (1 thread: the same answer at 100.00 %, at home +0.00; 2 threads: the same answer at 100.00 %, at home +0.00; no matter: the same answer at 98 % of the questions and more and the home within 0.5 point; matters: fewer than 95 % or the home farther than 1.0)
+  D: the light device becomes the device of the notebook by default (the generator is changed and the notebook is checked again by a step of its own)
