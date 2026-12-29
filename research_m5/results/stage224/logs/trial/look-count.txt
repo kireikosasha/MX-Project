@@ -1,0 +1,97 @@
+the school of re: 1008 examples (1008 with their question found)
+the school of nq: 5249 examples (5249 with their question found)
+the school of hotpot: 3788 examples (3788 with their question found)
+the school of the home: 3000 examples are taken
+the dev parts: 650 questions, 650 with their question found
+
+the first 64 examples of a school (the home: 3000):
+  re (150 questions; an answer of people is among the first 20 runs at 92.0 %; the overlap counts of the kind none/some/all 0.83/0.13/0.04, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            34.7    33.3    32.7    30.0
+    0.25         38.7    37.3    35.3    31.3
+    0.5          25.3    25.3    24.7    23.3
+    1            20.0    18.7    17.3    18.0
+    2            14.0    14.0    14.0    14.0
+  nq (150 questions; an answer of people is among the first 20 runs at 75.3 %; the overlap counts of the kind none/some/all 0.77/0.22/0.01, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            23.3    23.3    23.3    22.7
+    0.25         18.0    18.0    18.0    18.0
+    0.5          13.3    13.3    13.3    13.3
+    1             7.3     7.3     7.3     7.3
+    2             7.3     7.3     7.3     7.3
+  hotpot (150 questions; an answer of people is among the first 20 runs at 63.3 %; the overlap counts of the kind none/some/all 0.80/0.16/0.04, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            22.0    22.7    22.0    18.0
+    0.25         18.7    18.0    17.3    15.3
+    0.5          14.0    14.0    14.0    12.0
+    1            10.7    10.7    10.7     9.3
+    2             6.0     6.0     6.0     5.3
+
+the first 256 examples of a school (the home: 3000):
+  re (150 questions; an answer of people is among the first 20 runs at 92.0 %; the overlap counts of the kind none/some/all 0.81/0.15/0.04, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            34.7    34.0    32.7    30.0
+    0.25         44.7    43.3    42.0    38.7
+    0.5          39.3    39.3    38.7    32.0
+    1            29.3    29.3    29.3    26.7
+    2            23.3    23.3    23.3    21.3
+  nq (150 questions; an answer of people is among the first 20 runs at 75.3 %; the overlap counts of the kind none/some/all 0.77/0.21/0.01, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            23.3    23.3    23.3    22.7
+    0.25         22.0    22.0    22.0    22.0
+    0.5          16.0    15.3    15.3    15.3
+    1            10.7    10.7    10.7    11.3
+    2             6.0     6.0     6.0     6.0
+  hotpot (150 questions; an answer of people is among the first 20 runs at 63.3 %; the overlap counts of the kind none/some/all 0.81/0.17/0.02, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            22.0    22.7    22.7    20.7
+    0.25         13.3    13.3    12.0    12.7
+    0.5           6.0     6.0     5.3     5.3
+    1             4.0     3.3     2.7     2.7
+    2             2.7     2.0     2.0     2.0
+
+the first 1024 examples of a school (the home: 3000):
+  re (150 questions; an answer of people is among the first 20 runs at 92.0 %; the overlap counts of the kind none/some/all 0.80/0.17/0.02, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            34.7    34.0    33.3    32.7
+    0.25         46.0    46.7    46.7    43.3
+    0.5          45.3    44.7    44.7    42.7
+    1            40.0    40.0    40.0    38.7
+    2            37.3    37.3    37.3    35.3
+  nq (150 questions; an answer of people is among the first 20 runs at 75.3 %; the overlap counts of the kind none/some/all 0.77/0.22/0.01, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            23.3    23.3    23.3    22.7
+    0.25         21.3    21.3    21.3    21.3
+    0.5          17.3    17.3    18.0    18.0
+    1            10.7    10.7    10.7    10.7
+    2             6.7     6.7     6.7     6.7
+  hotpot (150 questions; an answer of people is among the first 20 runs at 63.3 %; the overlap counts of the kind none/some/all 0.81/0.18/0.01, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            22.0    22.0    22.7    22.0
+    0.25         15.3    15.3    14.7    14.0
+    0.5          10.0     9.3     9.3     9.3
+    1             6.7     6.0     6.0     6.0
+    2             3.3     3.3     3.3     3.3
+
+the first all examples of a school (the home: 3000):
+  re (150 questions; an answer of people is among the first 20 runs at 92.0 %; the overlap counts of the kind none/some/all 0.80/0.17/0.02, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            34.7    34.0    33.3    32.7
+    0.25         46.0    46.7    46.7    43.3
+    0.5          45.3    44.7    44.7    42.7
+    1            40.0    40.0    40.0    38.7
+    2            37.3    37.3    37.3    35.3
+  nq (150 questions; an answer of people is among the first 20 runs at 75.3 %; the overlap counts of the kind none/some/all 0.77/0.22/0.01, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            23.3    23.3    23.3    22.7
+    0.25         21.3    21.3    21.3    21.3
+    0.5          17.3    18.0    18.0    18.0
+    1            11.3    12.0    11.3    11.3
+    2             6.0     6.0     6.0     6.7
+  hotpot (150 questions; an answer of people is among the first 20 runs at 63.3 %; the overlap counts of the kind none/some/all 0.79/0.19/0.02, of the home 0.75/0.24/0.01):
+    L \ M           0     0.5       1       2
+    0            22.0    22.0    22.7    21.3
+    0.25         17.3    17.3    16.7    15.3
+    0.5          13.3    12.7    12.0    11.3
+    1             8.7     8.7     8.7     8.0
+    2             6.0     6.0     6.0     6.0
