@@ -1,0 +1,222 @@
+stage 209 start Tue Dec 29 03:01:16 UTC 2026, 9896 MB free
+03:01:23 the cell of words is taught: 7 seconds
+03:01:23 the cell of words: CELL209 teach: 2000000 bytes of shuf8 (sha256 f35c97c117cef50d), 326893 words, 36204 different as they are written, 31342 in lower case; a word has a counted vector at 98.3 % of the places; 297010 words are taught, 29883 are kept for the look (1 s)
+03:01:23 the cell of words: CELL209 the half that reads from left to right: 444540 weights (the net 394752, its 108 numbers 27756, the telling of a word 22032); 14 steps of 64 rows of 64 words, 0.20 epochs, the rate 0.002 falling to a tenth (2 s)
+03:01:23 the cell of words: from left to right, step 14 of 14 (0.19 epochs): 10.252 bits to tell the next word among those of the batch, it is the first 5.2 % of the time; on the kept words 8.634 bits, the first 7.0 % of the time; by the first 52 numbers alone 8.648 bits (4 s)
+03:01:23 the cell of words: CELL209 the half that reads from right to left: 444540 weights (the net 394752, its 108 numbers 27756, the telling of a word 22032); 14 steps of 64 rows of 64 words, 0.20 epochs, the rate 0.002 falling to a tenth; a row begins anew with the chance 0.50 (4 s)
+03:01:23 the cell of words: from right to left, step 14 of 14 (0.19 epochs): 10.230 bits to tell the next word among those of the batch, it is the first 4.4 % of the time; on the kept words 8.555 bits, the first 5.9 % of the time; by the first 52 numbers alone 8.600 bits (6 s)
+03:01:23 the cell of words: CELL209 teach done: cell.pt kept, 889080 weights in the two halves (a dictionary of counted vectors and of letters is outside them) (6 s)
+03:01:28 mix, t1: shuf8: 400000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 2451 parts; 98101 points, 60539 words, 9469 different as they are written; a word has a counted vector at 98.1 % of the places; 158640 states of 256 numbers kept in 
+03:01:33 mix, alone: alone8: 400000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 673 parts; 102348 points, 60599 words, 3814 different as they are written; a word has a counted vector at 99.4 % of the places; 162947 states of 256 numbers kept in
+03:01:33 mix: the school and the questions alone are read: 10 seconds, 174 MB of states
+03:01:36 t1: t1: 1222 answers, the answer is a run of at most 16 words among the candidates at 1175 of them (96.2 %), 1514 runs; a page gives 183 candidates on ave
+03:01:38 alone: alone: 334 answers, the answer is a run of at most 16 words among the candidates at 322 of them (96.4 %), 388 runs; a page gives 172 candidates on ave
+03:01:57 mix: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+03:01:57 mix: epoch 1 taught (16 s): a right run costs 10.491 bits in the schools; the dev half: the exact match 8.7 %, F1 19.3 % of 334 answers (17 s)
+03:01:57 mix: teach done: kept epoch 1 of 1 (the exact match 8.7 %, F1 19.3 % of the dev half): data-small/heads/mix.pt (17 s)
+03:02:01 mix, o1: other8-1: 400000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 933 parts; 119151 points, 60062 words, 8380 different as they are written; a word has a counted vector at 98.3 % of the places; 179213 states of 256 numbers kept 
+03:02:03 o1: o1: 462 answers, the answer is a run of at most 16 words among the candidates at 454 of them (98.3 %), 580 runs; a page gives 123 candidates on averag
+03:02:08 mix, o2: other8-2: 400000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 569 parts; 100777 points, 60377 words, 9607 different as they are written; a word has a counted vector at 97.2 % of the places; 161154 states of 256 numbers kept 
+03:02:10 o2: o2: 282 answers, the answer is a run of at most 16 words among the candidates at 275 of them (97.5 %), 537 runs; a page gives 205 candidates on averag
+03:02:14 mix: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 13.2 %, the device's first choice does at 0.0 %: data-small/answers/mix.alone.jsonl
+03:02:14 mix: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 5.0 %, the device's first choice does at 2.9 %: data-small/answers/mix.o1.jsonl (2 s)
+03:02:14 mix: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 6.9 %, the device's first choice does at 0.9 %: data-small/answers/mix.o2.jsonl (1 s)
+03:02:18 net, t1: shuf8: 400000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 2451 parts; 98101 points, 60539 words, 9469 different as they are written; a word has a counted vector at 98.1 % of the places; 158640 states of 256 numbers kept in data-small/states/net/t1 (3 s)
+03:02:22 net, alone: alone8: 400000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 673 parts; 102348 points, 60599 words, 3814 different as they are written; a word has a counted vector at 99.4 % of the places; 162947 states of 256 numbers kept in data-small/states/net/alone (3 s)
+03:02:23 net: the school and the questions alone are read: 9 seconds, 174 MB of states
+03:02:41 net: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+03:02:41 net: epoch 1 taught (14 s): a right run costs 10.635 bits in the schools; the dev half: the exact match 8.7 %, F1 22.7 % of 334 answers (16 s)
+03:02:41 net: teach done: kept epoch 1 of 1 (the exact match 8.7 %, F1 22.7 % of the dev half): data-small/heads/net.pt (16 s)
+03:02:45 net, o1: other8-1: 400000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 933 parts; 119151 points, 60062 words, 8380 different as they are written; a word has a counted vector at 98.3 % of the places; 179213 states of 256 numbers kept in data-small/states/net/o1 (3 s)
+03:02:50 net, o2: other8-2: 400000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 569 parts; 100777 points, 60377 words, 9607 different as they are written; a word has a counted vector at 97.2 % of the places; 161154 states of 256 numbers kept in data-small/states/net/o2 (3 s)
+03:02:52 net: reads alone: 334 answers given (epoch 1); the answer is in reach at 96.4 %, the run begins where a right one does at 12.3 %, the device's first choice does at 0.0 %: data-small/answers/net.alone.jsonl
+03:02:52 net: reads o1: 419 answers given (epoch 1); the answer is in reach at 98.1 %, the run begins where a right one does at 5.7 %, the device's first choice does at 2.9 %: data-small/answers/net.o1.jsonl (1 s)
+03:02:52 net: reads o2: 231 answers given (epoch 1); the answer is in reach at 97.8 %, the run begins where a right one does at 3.5 %, the device's first choice does at 0.9 %: data-small/answers/net.o2.jsonl (1 s)
+Stage 209: a cell that reads words -- a small net of our own over the counted dictionary, taught on plain text to tell the next word -- under the reader of the device (340 722 weights) taught as blind was
+
+  the cell of words: CELL209 teach: 2000000 bytes of shuf8 (sha256 f35c97c117cef50d), 326893 words, 36204 different as they are written, 31342 in lower case; a word has a counted vector at 98.3 % of the places; 297010 words are taught, 29883 are kept for the look (1 s)
+  the cell of words: CELL209 the half that reads from left to right: 444540 weights (the net 394752, its 108 numbers 27756, the telling of a word 22032); 14 steps of 64 rows of 64 words, 0.20 epochs, the rate 0.002 falling to a tenth (2 s)
+  the cell of words: from left to right, step 14 of 14 (0.19 epochs): 10.252 bits to tell the next word among those of the batch, it is the first 5.2 % of the time; on the kept words 8.634 bits, the first 7.0 % of the time; by the first 52 numbers alone 8.648 bits (4 s)
+  the cell of words: CELL209 the half that reads from right to left: 444540 weights (the net 394752, its 108 numbers 27756, the telling of a word 22032); 14 steps of 64 rows of 64 words, 0.20 epochs, the rate 0.002 falling to a tenth; a row begins anew with the chance 0.50 (4 s)
+  the cell of words: from right to left, step 14 of 14 (0.19 epochs): 10.230 bits to tell the next word among those of the batch, it is the first 4.4 % of the time; on the kept words 8.555 bits, the first 5.9 % of the time; by the first 52 numbers alone 8.600 bits (6 s)
+  the cell of words: CELL209 teach done: cell.pt kept, 889080 weights in the two halves (a dictionary of counted vectors and of letters is outside them) (6 s)
+
+  the school of mix: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of mix: epoch 1 taught (16 s): a right run costs 10.491 bits in the schools; the dev half: the exact match 8.7 %, F1 19.3 % of 334 answers (17 s)
+  the school of mix: SPAN177 teach done: kept epoch 1 of 1 (the exact match 8.7 %, F1 19.3 % of the dev half): data-small/heads/mix.pt (17 s)
+
+  the school of net: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of net: epoch 1 taught (14 s): a right run costs 10.635 bits in the schools; the dev half: the exact match 8.7 %, F1 22.7 % of 334 answers (16 s)
+  the school of net: SPAN177 teach done: kept epoch 1 of 1 (the exact match 8.7 %, F1 22.7 % of the dev half): data-small/heads/net.pt (16 s)
+
+  mix:     the cell of words beside the dictionary: the counted vector of a word, its look, 52 numbers of each half of the net, the signs (this stage)
+  net:     the cell of words alone: 108 numbers of each half of the net, the signs (this stage)
+  words:   no net: the counted vector of a word, its look, its letters, the signs (stage 208)
+  cell:    the device: the cell dm-256 that reads bytes (1 364 441 weights, frozen) and blind
+  tiny:    BERT-tiny (4 369 408 weights, frozen) under the same reader (stage 205)
+  mini:    BERT-mini (11 104 768 weights, frozen) under the same reader (stage 207)
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    mix:       8.7 /  19.3      2.7     2.7     1.7     2.7     4.9      2.9   0.34
+    net:       8.7 /  22.7      4.0     2.7     0.0     0.0     0.0      1.3   0.15
+    words:    64.1 /  70.7     45.3    23.3    10.9    20.7    28.4     25.7   0.40
+    cell:     61.7 /  69.9     34.7    23.3     5.0    22.0    22.2     21.5   0.35
+    tiny:     66.5 /  74.0     44.0    19.3     7.6    17.3    16.0     20.9   0.31
+    mini:     66.2 /  75.9     43.3    36.7     7.6    24.0    24.7     27.3   0.41
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: mix 40.0, net 40.7, words 82.7, cell 77.3, tiny 89.3, mini 83.3; NaturalQuestionsShort: mix 54.0, net 52.7, words 79.3, cell 74.0, tiny 75.3, mini 80.7; DROP: mix 27.7, net 19.3, words 68.1, cell 63.9, tiny 69.7, mini 69.7; HotpotQA: mix 40.7, net 42.7, words 74.7, cell 76.0, tiny 74.0, mini 77.3; BioASQ: mix 43.2, net 38.3, words 53.1, cell 54.3, tiny 45.7, mini 59.3
+
+  a trial: the dev parts only, and of them the questions mix has answered (* the middle of the sets that have questions there); no rule is read
+03:02:54 run209 small done: the first 400000 bytes of the texts, 30 blocks of one epoch, the dev parts only
+run209 small exit 0 Tue Dec 29 03:02:54 UTC 2026
+03:26:51 the cell of words is taught: 1437 seconds
+03:26:51 the cell of words: CELL209 teach: 89000000 bytes of shuf8 (sha256 81a2c399090a381c), 13594476 words, 431222 different as they are written, 370364 in lower case; a word has a counted vector at 98.3 % of the places; 13442081 words are taught, 152395 are kept for the look (20 s)
+03:26:51 the cell of words: CELL209 the half that reads from left to right: 444540 weights (the net 394752, its 108 numbers 27756, the telling of a word 22032); 6562 steps of 64 rows of 64 words, 2.00 epochs, the rate 0.002 falling to a tenth (21 s)
+03:26:51 the cell of words: from left to right, step 2772 of 6562 (0.84 epochs): 7.200 bits to tell the next word among those of the batch, it is the first 18.8 % of the time (321 s)
+03:26:51 the cell of words: from left to right, step 3281 of 6562 (1.00 epochs): 6.899 bits to tell the next word among those of the batch, it is the first 20.5 % of the time; on the kept words 6.110 bits, the first 21.4 % of the time; by the first 52 numbers alone 6.165 bits (380 s)
+03:26:51 the cell of words: from left to right, step 6136 of 6562 (1.87 epochs): 6.774 bits to tell the next word among those of the batch, it is the first 21.4 % of the time (680 s)
+03:26:51 the cell of words: from left to right, step 6562 of 6562 (2.00 epochs): 6.759 bits to tell the next word among those of the batch, it is the first 21.5 % of the time; on the kept words 5.983 bits, the first 22.4 % of the time; by the first 52 numbers alone 6.041 bits (725 s)
+03:26:51 the cell of words: CELL209 the half that reads from right to left: 444540 weights (the net 394752, its 108 numbers 27756, the telling of a word 22032); 6562 steps of 64 rows of 64 words, 2.00 epochs, the rate 0.002 falling to a tenth; a row begins anew with the chance 0.50 (725 s)
+03:26:51 the cell of words: from right to left, step 3084 of 6562 (0.94 epochs): 7.167 bits to tell the next word among those of the batch, it is the first 19.0 % of the time (1025 s)
+03:26:51 the cell of words: from right to left, step 3281 of 6562 (1.00 epochs): 6.838 bits to tell the next word among those of the batch, it is the first 21.0 % of the time; on the kept words 6.028 bits, the first 21.9 % of the time; by the first 52 numbers alone 6.081 bits (1046 s)
+03:26:51 the cell of words: from right to left, step 6218 of 6562 (1.90 epochs): 6.789 bits to tell the next word among those of the batch, it is the first 21.4 % of the time (1346 s)
+03:26:51 the cell of words: from right to left, step 6562 of 6562 (2.00 epochs): 6.727 bits to tell the next word among those of the batch, it is the first 21.9 % of the time; on the kept words 5.928 bits, the first 22.7 % of the time; by the first 52 numbers alone 5.988 bits (1435 s)
+03:26:51 the cell of words: CELL209 teach done: cell.pt kept, 889080 weights in the two halves (a dictionary of counted vectors and of letters is outside them) (1435 s)
+03:27:01 the school texts 2..5 are made again, the same as in stage 168
+03:27:45 mix, t1: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 30657 parts; 1218694 points, 754250 words, 44045 different as they are written; a word has a counted vector at 98.1 % of the places; 1972944 states of 256 numbers k
+03:28:23 mix, t2: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 30617 parts; 1218956 points, 755385 words, 43861 different as they are written; a word has a counted vector at 98.2 % of the places; 1974341 states of 256 numbers k
+03:28:59 mix, t3: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 30729 parts; 1219514 points, 755161 words, 43906 different as they are written; a word has a counted vector at 98.2 % of the places; 1974675 states of 256 numbers k
+03:29:35 mix, t4: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 30573 parts; 1219291 points, 755030 words, 44108 different as they are written; a word has a counted vector at 98.1 % of the places; 1974321 states of 256 numbers k
+03:30:13 mix, t5: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 30735 parts; 1217320 points, 753198 words, 44077 different as they are written; a word has a counted vector at 98.1 % of the places; 1970518 states of 256 numbers k
+03:30:49 mix, alone: alone8: 5000000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 6217 parts; 2270574 points, 544884 words, 17435 different as they are written; a word has a counted vector at 99.1 % of the places; 2815458 states of 256 numbers k
+03:30:49 mix: the school and the questions alone are read: 228 seconds, 6794 MB of states
+03:30:56 t1: t1: 15328 answers, the answer is a run of at most 16 words among the candidates at 14662 of them (95.7 %), 18666 runs; a page gives 184 candidates on 
+03:31:03 t2: t2: 15308 answers, the answer is a run of at most 16 words among the candidates at 14687 of them (95.9 %), 18488 runs; a page gives 184 candidates on 
+03:31:11 t3: t3: 15364 answers, the answer is a run of at most 16 words among the candidates at 14736 of them (95.9 %), 18676 runs; a page gives 184 candidates on 
+03:31:18 t4: t4: 15286 answers, the answer is a run of at most 16 words among the candidates at 14612 of them (95.6 %), 18515 runs; a page gives 184 candidates on 
+03:31:25 t5: t5: 15367 answers, the answer is a run of at most 16 words among the candidates at 14721 of them (95.8 %), 18566 runs; a page gives 183 candidates on 
+03:31:31 alone: alone: 3108 answers, the answer is a run of at most 16 words among the candidates at 3020 of them (97.2 %), 3586 runs; a page gives 165 candidates on 
+04:47:57 mix: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+04:47:57 mix: epoch 1 taught (1025 s): a right run costs 4.151 bits in the schools; the dev half: the exact match 56.7 %, F1 65.6 % of 1587 answers (1044 s)
+04:47:57 mix: epoch 2 taught (919 s): a right run costs 3.043 bits in the schools; the dev half: the exact match 60.7 %, F1 69.6 % of 1587 answers (1964 s)
+04:47:57 mix: epoch 3 taught (859 s): a right run costs 2.756 bits in the schools; the dev half: the exact match 61.5 %, F1 70.2 % of 1587 answers (2822 s)
+04:47:57 mix: epoch 4 taught (865 s): a right run costs 2.557 bits in the schools; the dev half: the exact match 61.8 %, F1 70.6 % of 1587 answers (3688 s)
+04:47:57 mix: epoch 5 taught (896 s): a right run costs 2.436 bits in the schools; the dev half: the exact match 62.4 %, F1 71.2 % of 1587 answers (4583 s)
+04:47:57 mix: teach done: kept epoch 5 of 5 (the exact match 62.4 %, F1 71.2 % of the dev half): data/heads/mix.pt (4583 s)
+04:48:33 mix, o1: other8-1: 5000000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 8363 parts; 2416628 points, 553636 words, 29809 different as they are written; a word has a counted vector at 98.2 % of the places; 2970264 states of 256 numbers
+04:48:40 o1: o1: 4181 answers, the answer is a run of at most 16 words among the candidates at 4115 of them (98.4 %), 5332 runs; a page gives 126 candidates on ave
+04:49:13 mix, o2: other8-2: 5000000 bytes read by the cell of words cell.pt (889080 weights; the first 52 numbers of each half beside the counted vector and the look of the word), cut in 4605 parts; 2552037 points, 487523 words, 35932 different as they are written; a word has a counted vector at 97.0 % of the places; 3039560 states of 256 numbers
+04:49:20 o2: o2: 2302 answers, the answer is a run of at most 16 words among the candidates at 2266 of them (98.4 %), 4848 runs; a page gives 204 candidates on ave
+04:49:34 mix: reads alone: 3108 answers given (epoch 5); the answer is in reach at 97.2 %, the run begins where a right one does at 55.3 %, the device's first choice does at 0.0 %: data/answers/mix.alone.jsonl (12 
+04:49:34 mix: reads o1: 4181 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 33.5 %, the device's first choice does at 2.1 %: data/answers/mix.o1.jsonl (13 s)
+04:49:34 mix: reads o2: 2302 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 25.5 %, the device's first choice does at 1.0 %: data/answers/mix.o2.jsonl (11 s)
+04:50:10 net, t1: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 30657 parts; 1218694 points, 754250 words, 44045 different as they are written; a word has a counted vector at 98.1 % of the places; 1972944 states of 256 numbers kept in data/states/net/t1 (33 s)
+04:50:45 net, t2: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 30617 parts; 1218956 points, 755385 words, 43861 different as they are written; a word has a counted vector at 98.2 % of the places; 1974341 states of 256 numbers kept in data/states/net/t2 (33 s)
+04:51:19 net, t3: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 30729 parts; 1219514 points, 755161 words, 43906 different as they are written; a word has a counted vector at 98.2 % of the places; 1974675 states of 256 numbers kept in data/states/net/t3 (32 s)
+04:51:53 net, t4: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 30573 parts; 1219291 points, 755030 words, 44108 different as they are written; a word has a counted vector at 98.1 % of the places; 1974321 states of 256 numbers kept in data/states/net/t4 (33 s)
+04:52:28 net, t5: shuf8: 5000000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 30735 parts; 1217320 points, 753198 words, 44077 different as they are written; a word has a counted vector at 98.1 % of the places; 1970518 states of 256 numbers kept in data/states/net/t5 (33 s)
+04:53:00 net, alone: alone8: 5000000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 6217 parts; 2270574 points, 544884 words, 17435 different as they are written; a word has a counted vector at 99.1 % of the places; 2815458 states of 256 numbers kept in data/states/net/alone (31 s)
+04:53:00 net: the school and the questions alone are read: 205 seconds, 6794 MB of states
+06:08:00 net: a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that a
+06:08:00 net: epoch 1 taught (880 s): a right run costs 4.255 bits in the schools; the dev half: the exact match 55.7 %, F1 65.1 % of 1587 answers (899 s)
+06:08:00 net: epoch 2 taught (900 s): a right run costs 3.117 bits in the schools; the dev half: the exact match 59.5 %, F1 68.4 % of 1587 answers (1799 s)
+06:08:00 net: epoch 3 taught (877 s): a right run costs 2.809 bits in the schools; the dev half: the exact match 60.6 %, F1 69.6 % of 1587 answers (2675 s)
+06:08:00 net: epoch 4 taught (902 s): a right run costs 2.598 bits in the schools; the dev half: the exact match 60.9 %, F1 69.6 % of 1587 answers (3577 s)
+06:08:00 net: epoch 5 taught (921 s): a right run costs 2.471 bits in the schools; the dev half: the exact match 61.3 %, F1 70.0 % of 1587 answers (4498 s)
+06:08:00 net: teach done: kept epoch 5 of 5 (the exact match 61.3 %, F1 70.0 % of the dev half): data/heads/net.pt (4498 s)
+06:08:44 net, o1: other8-1: 5000000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 8363 parts; 2416628 points, 553636 words, 29809 different as they are written; a word has a counted vector at 98.2 % of the places; 2970264 states of 256 numbers kept in data/states/net/o1 (40 s)
+06:09:18 net, o2: other8-2: 5000000 bytes read by the cell of words cell.pt (889080 weights; both halves, 108 numbers of each), cut in 4605 parts; 2552037 points, 487523 words, 35932 different as they are written; a word has a counted vector at 97.0 % of the places; 3039560 states of 256 numbers kept in data/states/net/o2 (32 s)
+06:09:33 net: reads alone: 3108 answers given (epoch 5); the answer is in reach at 97.2 %, the run begins where a right one does at 54.1 %, the device's first choice does at 0.0 %: data/answers/net.alone.jsonl (13 
+06:09:33 net: reads o1: 4181 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 32.4 %, the device's first choice does at 2.1 %: data/answers/net.o1.jsonl (14 s)
+06:09:33 net: reads o2: 2302 answers given (epoch 5); the answer is in reach at 98.4 %, the run begins where a right one does at 25.5 %, the device's first choice does at 1.0 %: data/answers/net.o2.jsonl (12 s)
+Stage 209: a cell that reads words -- a small net of our own over the counted dictionary, taught on plain text to tell the next word -- under the reader of the device (340 722 weights) taught as blind was
+
+  the cell of words: CELL209 teach: 89000000 bytes of shuf8 (sha256 81a2c399090a381c), 13594476 words, 431222 different as they are written, 370364 in lower case; a word has a counted vector at 98.3 % of the places; 13442081 words are taught, 152395 are kept for the look (20 s)
+  the cell of words: CELL209 the half that reads from left to right: 444540 weights (the net 394752, its 108 numbers 27756, the telling of a word 22032); 6562 steps of 64 rows of 64 words, 2.00 epochs, the rate 0.002 falling to a tenth (21 s)
+  the cell of words: from left to right, step 2772 of 6562 (0.84 epochs): 7.200 bits to tell the next word among those of the batch, it is the first 18.8 % of the time (321 s)
+  the cell of words: from left to right, step 3281 of 6562 (1.00 epochs): 6.899 bits to tell the next word among those of the batch, it is the first 20.5 % of the time; on the kept words 6.110 bits, the first 21.4 % of the time; by the first 52 numbers alone 6.165 bits (380 s)
+  the cell of words: from left to right, step 6136 of 6562 (1.87 epochs): 6.774 bits to tell the next word among those of the batch, it is the first 21.4 % of the time (680 s)
+  the cell of words: from left to right, step 6562 of 6562 (2.00 epochs): 6.759 bits to tell the next word among those of the batch, it is the first 21.5 % of the time; on the kept words 5.983 bits, the first 22.4 % of the time; by the first 52 numbers alone 6.041 bits (725 s)
+  the cell of words: CELL209 the half that reads from right to left: 444540 weights (the net 394752, its 108 numbers 27756, the telling of a word 22032); 6562 steps of 64 rows of 64 words, 2.00 epochs, the rate 0.002 falling to a tenth; a row begins anew with the chance 0.50 (725 s)
+  the cell of words: from right to left, step 3084 of 6562 (0.94 epochs): 7.167 bits to tell the next word among those of the batch, it is the first 19.0 % of the time (1025 s)
+  the cell of words: from right to left, step 3281 of 6562 (1.00 epochs): 6.838 bits to tell the next word among those of the batch, it is the first 21.0 % of the time; on the kept words 6.028 bits, the first 21.9 % of the time; by the first 52 numbers alone 6.081 bits (1046 s)
+  the cell of words: from right to left, step 6218 of 6562 (1.90 epochs): 6.789 bits to tell the next word among those of the batch, it is the first 21.4 % of the time (1346 s)
+  the cell of words: from right to left, step 6562 of 6562 (2.00 epochs): 6.727 bits to tell the next word among those of the batch, it is the first 21.9 % of the time; on the kept words 5.928 bits, the first 22.7 % of the time; by the first 52 numbers alone 5.988 bits (1435 s)
+  the cell of words: CELL209 teach done: cell.pt kept, 889080 weights in the two halves (a dictionary of counted vectors and of letters is outside them) (1435 s)
+
+  the school of mix: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of mix: epoch 1 taught (1025 s): a right run costs 4.151 bits in the schools; the dev half: the exact match 56.7 %, F1 65.6 % of 1587 answers (1044 s)
+  the school of mix: epoch 2 taught (919 s): a right run costs 3.043 bits in the schools; the dev half: the exact match 60.7 %, F1 69.6 % of 1587 answers (1964 s)
+  the school of mix: epoch 3 taught (859 s): a right run costs 2.756 bits in the schools; the dev half: the exact match 61.5 %, F1 70.2 % of 1587 answers (2822 s)
+  the school of mix: epoch 4 taught (865 s): a right run costs 2.557 bits in the schools; the dev half: the exact match 61.8 %, F1 70.6 % of 1587 answers (3688 s)
+  the school of mix: epoch 5 taught (896 s): a right run costs 2.436 bits in the schools; the dev half: the exact match 62.4 %, F1 71.2 % of 1587 answers (4583 s)
+  the school of mix: SPAN177 teach done: kept epoch 5 of 5 (the exact match 62.4 %, F1 71.2 % of the dev half): data/heads/mix.pt (4583 s)
+
+  the school of net: SPAN177 teach on cpu (the states of the cell on cpu): a third reader of 340722 weights (both ways, 128 units, 1 layer, looks at 24 words of the question, gets nothing of the two readings; a run holds at most 16 words) on the answers of the schools that are run
+  the school of net: epoch 1 taught (880 s): a right run costs 4.255 bits in the schools; the dev half: the exact match 55.7 %, F1 65.1 % of 1587 answers (899 s)
+  the school of net: epoch 2 taught (900 s): a right run costs 3.117 bits in the schools; the dev half: the exact match 59.5 %, F1 68.4 % of 1587 answers (1799 s)
+  the school of net: epoch 3 taught (877 s): a right run costs 2.809 bits in the schools; the dev half: the exact match 60.6 %, F1 69.6 % of 1587 answers (2675 s)
+  the school of net: epoch 4 taught (902 s): a right run costs 2.598 bits in the schools; the dev half: the exact match 60.9 %, F1 69.6 % of 1587 answers (3577 s)
+  the school of net: epoch 5 taught (921 s): a right run costs 2.471 bits in the schools; the dev half: the exact match 61.3 %, F1 70.0 % of 1587 answers (4498 s)
+  the school of net: SPAN177 teach done: kept epoch 5 of 5 (the exact match 61.3 %, F1 70.0 % of the dev half): data/heads/net.pt (4498 s)
+
+  mix:     the cell of words beside the dictionary: the counted vector of a word, its look, 52 numbers of each half of the net, the signs (this stage)
+  net:     the cell of words alone: 108 numbers of each half of the net, the signs (this stage)
+  words:   no net: the counted vector of a word, its look, its letters, the signs (stage 208)
+  cell:    the device: the cell dm-256 that reads bytes (1 364 441 weights, frozen) and blind
+  tiny:    BERT-tiny (4 369 408 weights, frozen) under the same reader (stage 205)
+  mini:    BERT-mini (11 104 768 weights, frozen) under the same reader (stage 207)
+
+  the dev part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    mix:      62.4 /  71.2     41.3    20.7     8.4    25.3    22.2     23.6   0.38
+    net:      61.3 /  70.0     39.3    26.0     9.2    26.7    27.2     25.7   0.42
+    words:    59.9 /  67.9     45.3    23.3    10.9    20.7    28.4     25.7   0.43
+    cell:     57.0 /  65.5     34.7    23.3     5.0    22.0    22.2     21.5   0.38
+    tiny:     60.2 /  68.9     44.0    19.3     7.6    17.3    16.0     20.9   0.35
+    mini:     64.5 /  73.6     43.3    36.7     7.6    24.0    24.7     27.3   0.42
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: mix 86.7, net 85.3, words 82.7, cell 77.3, tiny 89.3, mini 83.3; NaturalQuestionsShort: mix 77.3, net 78.7, words 79.3, cell 74.0, tiny 75.3, mini 80.7; DROP: mix 66.4, net 68.9, words 68.1, cell 63.9, tiny 69.7, mini 69.7; HotpotQA: mix 76.0, net 80.7, words 74.7, cell 76.0, tiny 74.0, mini 77.3; BioASQ: mix 48.1, net 56.8, words 53.1, cell 54.3, tiny 45.7, mini 59.3
+
+  the test part, the exact match (at home also F1); the five other sets; their middle; what is kept of the home number:
+                    at home       re      nq    drop  hotpot     bio   middle  keeps
+    mix:      59.6 /  69.6     43.9    33.4     7.5    20.4    25.7     26.2   0.44
+    net:      58.6 /  68.6     41.9    32.4     6.7    21.0    22.7     25.0   0.43
+    words:    55.8 /  65.6     42.7    31.4     6.8    18.1    29.0     25.6   0.46
+    cell:     56.1 /  65.4     39.2    28.9     6.1    18.6    28.0     24.2   0.43
+    tiny:     58.1 /  68.3     41.0    30.1     6.2    19.2    25.1     24.3   0.42
+    mini:     61.5 /  71.9     44.4    35.5     9.9    22.7    26.8     27.8   0.45
+              54.2             57.3    27.5    12.2    33.6    33.0     32.7   0.60   GPT-2 small taught whole in the same school, it writes its answer (stages 165, 188)
+    the answer is a thing of the kind of the answer people gave (a number, a name, a common word), per cent of the questions: RelationExtraction: mix 83.9, net 82.0, words 84.7, cell 77.3, tiny 78.9, mini 84.2; NaturalQuestionsShort: mix 81.6, net 80.8, words 79.8, cell 77.1, tiny 79.7, mini 82.1; DROP: mix 69.5, net 67.7, words 68.0, cell 63.6, tiny 68.4, mini 64.1; HotpotQA: mix 80.7, net 79.6, words 77.7, cell 75.6, tiny 77.3, mini 80.7; BioASQ: mix 59.2, net 58.1, words 60.3, cell 59.8, tiny 58.8, mini 60.6
+
+  the pairs of answers, the test parts:
+    at home, 1521 questions, mix and words: both right 747, only mix 159, only words 101 (such a split by chance: 0.000)
+    the five sets, 5833 questions, mix and words: both right 1189, only mix 395, only words 338 (such a split by chance: 0.039)
+    at home, 1521 questions, mix and cell: both right 720, only mix 186, only cell 133 (such a split by chance: 0.004)
+    the five sets, 5833 questions, mix and cell: both right 1012, only mix 572, only cell 425 (such a split by chance: 0.000)
+    at home, 1521 questions, mix and tiny: both right 764, only mix 142, only tiny 119 (such a split by chance: 0.173)
+    the five sets, 5833 questions, mix and tiny: both right 1069, only mix 515, only tiny 397 (such a split by chance: 0.000)
+    at home, 1521 questions, mix and mini: both right 754, only mix 152, only mini 181 (such a split by chance: 0.125)
+    the five sets, 5833 questions, mix and mini: both right 1095, only mix 489, only mini 587 (such a split by chance: 0.003)
+    at home, 1521 questions, net and words: both right 729, only net 162, only words 119 (such a split by chance: 0.012)
+    the five sets, 5833 questions, net and words: both right 1130, only net 392, only words 397 (such a split by chance: 0.887)
+    at home, 1521 questions, net and cell: both right 713, only net 178, only cell 140 (such a split by chance: 0.038)
+    the five sets, 5833 questions, net and cell: both right 1002, only net 520, only cell 435 (such a split by chance: 0.007)
+    at home, 1521 questions, net and tiny: both right 740, only net 151, only tiny 143 (such a split by chance: 0.683)
+    the five sets, 5833 questions, net and tiny: both right 1041, only net 481, only tiny 425 (such a split by chance: 0.068)
+    at home, 1521 questions, net and mini: both right 739, only net 152, only mini 196 (such a split by chance: 0.021)
+    the five sets, 5833 questions, net and mini: both right 1060, only net 462, only mini 622 (such a split by chance: 0.000)
+    at home, 1521 questions, mix and net: both right 791, only mix 115, only net 100 (such a split by chance: 0.340)
+    the five sets, 5833 questions, mix and net: both right 1197, only mix 387, only net 325 (such a split by chance: 0.022)
+
+  P: over the dictionary the reader needs a net of our own that reads (+3.8 points at home: 59.6 % with the cell of words in the place of the letters, 55.8 % with no net, on the test half of the questions of SQuAD alone under their pages; 3.0 and more is to need it, 1.0 and less is not to)
+  W: at home the cell of words under the reader answers as often as the cell of bytes (+2.5 points: 58.6 % against 56.1 %; the threshold is 3.0)
+  F: with the cell of words (mix) the reader answers the questions of other people as often as the device (+2.0 points of the exact match in the middle of the five sets: 26.2 % against 24.2 %; the threshold is 3.0)
+  D: the states of the cell of words (mix) do not carry the breadth (of its 59.6 % at home the reader over them keeps 0.44 on the questions of other people; the device keeps 0.43, words 0.46, tiny 0.42, mini 0.45, the reference 0.60; 0.55 and more is to carry the breadth, 0.47 and less is not to)
+  for reading: mix, the middle of the five sets 26.2 % (+2.0 against the device), it keeps 0.44; a set by a set against the device: RelationExtraction +4.7, NaturalQuestionsShort +4.5, DROP +1.4, HotpotQA +1.8, BioASQ -2.4
+  for reading: net, the middle of the five sets 25.0 % (+0.8 against the device), it keeps 0.43; a set by a set against the device: RelationExtraction +2.7, NaturalQuestionsShort +3.5, DROP +0.6, HotpotQA +2.4, BioASQ -5.3
+  for reading: against words: at home mix +3.8, net +2.8; in the middle of the five sets mix +0.6, net -0.7
+  for reading: against tiny: at home mix +1.5, net +0.5; in the middle of the five sets mix +1.9, net +0.6
+  for reading: against mini: at home mix -1.9, net -2.9; in the middle of the five sets mix -1.7, net -2.9
+06:09:41 run209 done
+run209 exit 0 Tue Dec 29 06:09:41 UTC 2026
+stage 209 end Tue Dec 29 06:09:41 UTC 2026, 9710 MB free
