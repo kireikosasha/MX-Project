@@ -1,0 +1,39 @@
+09:08:31 nq: taught further on the first answers of the schools that are runs among the candidates: more-1 155 of 155 (of 158 questions) + home 442 of 442 (of 458 questions); 1 epochs of 8 blocks of 64 questions (8 steps), the step 0.001, the weights after the last epoch are kept
+09:08:31 nq: epoch 1 taught (42.3 s): a right run costs 3.502 bits in the school; the dev half of the home: the exact match 61.5 %, F1 71.4 % of 117 answers (46 s)
+09:08:31 nq: TUNE210 done: 597 questions, 8 steps in 43 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 61.5 %, F1 71.4 % of the dev half), a file of 1368563 bytes: data-small/heads/nq.pt (46 s)
+09:08:31 hotpot: taught further on the first answers of the schools that are runs among the candidates: more-2 109 of 109 (of 111 questions) + home 442 of 442 (of 458 questions); 1 epochs of 7 blocks of 64 questions (7 steps), the step 0.001, the weights after the last epoch are kept
+09:08:31 hotpot: epoch 1 taught (41.0 s): a right run costs 3.344 bits in the school; the dev half of the home: the exact match 61.5 %, F1 72.0 % of 117 answers (45 s)
+09:08:31 hotpot: TUNE210 done: 551 questions, 7 steps in 42 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 61.5 %, F1 72.0 % of the dev half), a file of 1369819 bytes: data-small/heads/hotpot.pt (45 s)
+09:08:31 news: taught further on the first answers of the schools that are runs among the candidates: more-3 89 of 89 (of 95 questions) + home 442 of 442 (of 458 questions); 1 epochs of 7 blocks of 64 questions (7 steps), the step 0.001, the weights after the last epoch are kept
+09:08:31 news: epoch 1 taught (45.7 s): a right run costs 3.325 bits in the school; the dev half of the home: the exact match 62.4 %, F1 71.3 % of 117 answers (49 s)
+09:08:31 news: TUNE210 done: 531 questions, 7 steps in 46 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 62.4 %, F1 71.3 % of the dev half), a file of 1369191 bytes: data-small/heads/news.pt (49 s)
+09:08:31 re: taught further on the first answers of the schools that are runs among the candidates: re 287 of 287 (of 287 questions) + home 442 of 442 (of 458 questions); 1 epochs of 10 blocks of 64 questions (10 steps), the step 0.001, the weights after the last epoch are kept
+09:08:31 re: epoch 1 taught (42.8 s): a right run costs 3.004 bits in the school; the dev half of the home: the exact match 62.4 %, F1 71.7 % of 117 answers (47 s)
+09:08:31 re: TUNE210 done: 729 questions, 10 steps in 43 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 62.4 %, F1 71.7 % of the dev half), a file of 1368563 bytes: data-small/heads/re.pt (47 s)
+Stage 219: a file of skill that does not forget the home -- every file of a kind is taught on the questions of its kind mixed with the first 3000 questions of the home school; the route, the signatures and the questions are those of stage 218 (bayes:1000:2:0.1)
+
+  the dev parts, the exact match: words (the home file); then for every file of a kind the plain file of stage 218 / the file with the rehearsal; route -- the device with the route, known -- the file of the set when the set is known (words where there is none), plain / with the rehearsal; then what part of the questions the route gives to every file
+                                    words             nq         hotpot           news             re          route          known      words       nq   hotpot     news       re
+    SQuAD (home):            117     60.7    56.4/  61.5    56.4/  61.5    58.1/  62.4    56.4/  62.4    59.0/  60.7    60.7/  60.7        53%       0%      11%      26%       9%
+    RelationExtraction:      150     45.3    37.3/  44.0    41.3/  44.7    36.7/  39.3    50.0/  52.0    50.0/  52.0    50.0/  52.0         4%       0%       3%       1%      93%
+    NaturalQuestionsShort:    72     18.1    22.2/  22.2    18.1/  19.4    18.1/  19.4    13.9/  16.7    22.2/  22.2    22.2/  22.2         0%     100%       0%       0%       0%
+    DROP:                      0      nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan       nan%     nan%     nan%     nan%     nan%
+    HotpotQA:                111     18.9    22.5/  21.6    19.8/  18.9    20.7/  23.4    20.7/  18.9    20.7/  18.0    19.8/  18.9        16%       0%      79%       3%       2%
+    BioASQ:                    0      nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan       nan%     nan%     nan%     nan%     nan%
+    NewsQA:                   38     28.9    28.9/  31.6    26.3/  23.7    31.6/  31.6    21.1/  23.7    26.3/  28.9    31.6/  31.6        11%       3%       3%      76%       8%
+    four sets with a file:           27.8    27.8/  29.9    26.4/  26.7    26.8/  28.4    26.4/  27.8    29.8/  30.3    30.9/  31.2
+    two sets with no file:            nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan
+    the six sets:                     nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan     nan/   nan
+
+  a trial: no rule is read
+
+  for reading: the device with the rehearsal: at home 60.7 %, the six sets nan % in the middle, it keeps nan of its home number (when the kind is known: 60.7, nan, nan; were the best of the five files taken for every question: 70.1, nan)
+  for reading: the device with the plain files: at home 59.0 %, the six sets nan % in the middle, it keeps nan of its home number (when the kind is known: 60.7, nan, nan; were the best of the five files taken for every question: 70.1, nan)
+  for reading: words alone: at home 60.7 %, the six sets nan % in the middle, it keeps nan
+  for reading: the five sets of stage 188 in the middle: the device with the rehearsal nan %, with the plain files nan %, words alone nan % (over the cell in stage 217, three files: 29.5; the one school of several sets 30.2)
+  for reading: a file on the sets that are not its own, the middle of the other five sets, plain / with the rehearsal: nq nan / nan, hotpot nan / nan, news nan / nan, re nan / nan
+  for reading: F1 of the device with the rehearsal: SQuAD (home) 69.3 (plain 66.8, words 68.9), RelationExtraction 59.2 (plain 57.1, words 56.2), NaturalQuestionsShort 42.2 (plain 44.9, words 35.4), DROP nan (plain nan, words nan), HotpotQA 28.6 (plain 29.1, words 30.0), BioASQ nan (plain nan, words nan), NewsQA 42.3 (plain 43.7, words 38.6)
+  for reading: the pairs of answers, all the 488 questions, the device with the rehearsal against the device with the plain files: both right 182, only the first 14, only the second 11 (such a split by chance: 0.690)
+  for reading: the pairs of answers, all the questions, the device with the rehearsal against the plain files when the kind is known: both right 183, only the first 13, only the second 13 (such a split by chance: 1.000)
+  for reading: the pairs of answers, at home, the device with the rehearsal against words alone: both right 70, only the first 1, only the second 1 (such a split by chance: 1.000)
+09:08:33 run219 small done: the first 150000 bytes of the texts, one short epoch a file, the dev parts only

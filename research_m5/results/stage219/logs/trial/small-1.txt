@@ -1,0 +1,20 @@
+09:05:05 the five texts are the texts of stage 218
+09:05:05 the rehearsal: the first 3000 questions of the home school, 3000 answers
+09:05:07 alone: alone8: 150000 bytes, no net reads them (words): 38037 points, 23014 words, 1754 different as they are written; a word has a counted vector at 99.2 % of the places (98.2 % of the different words); 610
+09:05:08 alone: alone: 117 answers, the answer is a run of at most 16 words among the candidates at 113 of them (96.6 %), 132 runs; a page gives 182 candidates on ave
+09:05:10 home: shuf8: 150000 bytes, no net reads them (words): 36774 points, 22690 words, 4822 different as they are written; a word has a counted vector at 98.1 % of the places (94.8 % of the different words); 5946
+09:05:11 home: home: 458 answers, the answer is a run of at most 16 words among the candidates at 442 of them (96.5 %), 552 runs; a page gives 184 candidates on aver
+09:05:13 more-1: more8-1: 150000 bytes, no net reads them (words): 45689 points, 22546 words, 4853 different as they are written; a word has a counted vector at 98.6 % of the places (97.7 % of the different words); 68
+09:05:15 more-1: more-1: 158 answers, the answer is a run of at most 16 words among the candidates at 155 of them (98.1 %), 167 runs; a page gives 134 candidates on av
+09:05:17 more-2: more8-2: 150000 bytes, no net reads them (words): 40082 points, 23225 words, 4745 different as they are written; a word has a counted vector at 97.9 % of the places (94.8 % of the different words); 63
+09:05:18 more-2: more-2: 111 answers, the answer is a run of at most 16 words among the candidates at 109 of them (98.2 %), 191 runs; a page gives 198 candidates on av
+09:06:08 nq: taught further on the first answers of the schools that are runs among the candidates: more-1 155 of 155 (of 158 questions) + home 442 of 442 (of 458 questions); 1 epochs of 8 blocks of 64 questions (8 steps), the step 0.001, the weights after the last epoch are kept
+09:06:08 nq: epoch 1 taught (42.3 s): a right run costs 3.502 bits in the school; the dev half of the home: the exact match 61.5 %, F1 71.4 % of 117 answers (46 s)
+09:06:08 nq: TUNE210 done: 597 questions, 8 steps in 43 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 61.5 %, F1 71.4 % of the dev half), a file of 1368563 bytes: data-small/heads/nq.pt (46 s)
+09:06:08 hotpot: taught further on the first answers of the schools that are runs among the candidates: more-2 109 of 109 (of 111 questions) + home 442 of 442 (of 458 questions); 1 epochs of 7 blocks of 64 questions (7 steps), the step 0.001, the weights after the last epoch are kept
+09:06:08 hotpot: epoch 1 taught (41.0 s): a right run costs 3.344 bits in the school; the dev half of the home: the exact match 61.5 %, F1 72.0 % of 117 answers (45 s)
+09:06:08 hotpot: TUNE210 done: 551 questions, 7 steps in 42 seconds with the looks at the home; the weights after epoch 1 are kept (at home the exact match 61.5 %, F1 72.0 % of the dev half), a file of 1369819 bytes: data-small/heads/hotpot.pt (45 s)
+09:06:10 more-3: more8-3: 150000 bytes, no net reads them (words): 37223 points, 23628 words, 4716 different as they are written; a word has a counted vector at 98.7 % of the places (97.2 % of the different words); 60
+09:06:12 more-3: more-3: 95 answers, the answer is a run of at most 16 words among the candidates at 89 of them (93.7 %), 110 runs; a page gives 229 candidates on aver
+09:06:13 re: re8: 150000 bytes, no net reads them (words): 51779 points, 19469 words, 3245 different as they are written; a word has a counted vector at 96.5 % of the places (92.7 % of the different words); 71248 
+09:06:15 re: re: 287 answers, the answer is a run of at most 16 words among the candidates at 287 of them (100.0 %), 296 runs; a page gives 62 candidates on averag
